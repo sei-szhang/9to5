@@ -25,9 +25,9 @@ import {
 /** Compiled buildings use 1 px = 1 cm, so meters × 100 = pixels. */
 export const PX_PER_M = 100;
 /** Default wall thickness when a wall gives none. */
-export const DEFAULT_WALL_THICKNESS_M = 0.15;
+const DEFAULT_WALL_THICKNESS_M = 0.15;
 /** A door may sit this far from its host wall's centerline. */
-export const HOST_WALL_SLACK_M = 0.3;
+const HOST_WALL_SLACK_M = 0.3;
 /** `profileId` stamped on compiled buildings. */
 export const BLUEPRINT_PROFILE_ID = "blueprint";
 

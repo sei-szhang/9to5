@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { off } from "../why";
 
 /** How long a {@link HoldButton} has to be held. */
-export const HOLD_MS = 1000;
+const HOLD_MS = 1000;
 
 /** How long "Keep holding" stays up after a button was let go too soon. */
 const HINT_MS = 1500;

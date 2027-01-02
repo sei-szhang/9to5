@@ -158,28 +158,6 @@
   font-weight: 700;
   color: var(--color-warn);
 }
-.ww-tasks {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ww-person {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-/* A gray line parts the portrait header from the rest of the dialog (SCR-441). */
-.ww-person {
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid rgb(128 128 128 / 0.35);
-}
-.ww-person + .ww-social {
-  margin-top: 0;
-  border-top: 0;
-}
 .ww-person__swatch {
   width: 16px;
   height: 16px;
@@ -672,14 +650,6 @@
   font-style: italic;
   opacity: 0.8;
 }
-.ww-social {
-  margin-top: 0.75rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid rgb(128 128 128 / 0.35);
-}
-.ww-social__head {
-  margin: 0 0 0.4rem;
-}
 .ww-social__dots {
   display: inline-flex;
   gap: 4px;
@@ -848,13 +818,7 @@
   font-weight: 700;
 }
 
-/* NPC dialog: portrait header (SCR-303) and Reputation requirement bar (SCR-302). */
-.ww-person__who {
-  display: grid;
-}
-.ww-person__name {
-  font-size: var(--text-md, 1rem);
-}
+/* NPC dialog: personality and the Reputation requirement bar (SCR-302). */
 .ww-person__kind {
   display: flex;
   align-items: center;
@@ -1010,10 +974,6 @@
   max-height: 50vh;
   object-fit: contain;
 }
-.ww-picture__text {
-  max-width: 40rem;
-  white-space: pre-line;
-}
 
 .ww-place {
   font-weight: 600;
@@ -1036,12 +996,6 @@
 }
 
 /* An object with a task of its own (SCR-1052). */
-.ww-object {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-}
-
 .ww-object__portrait {
   width: 6rem;
   height: 6rem;

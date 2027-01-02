@@ -7,7 +7,6 @@ import {
   randomScenario,
   recordDay,
   resetEp,
-  resetPp,
   resetScores,
   saveProgress,
   updateProgress,
@@ -50,10 +49,9 @@ describe("world progress", () => {
     expect(p.best.a?.day).toBe(3);
   });
 
-  it("resets EP and PP separately", () => {
+  it("resets EP and keeps the best", () => {
     const p = recordDay(emptyProgress(), { scenario: "a", pp: 3, dayEp: 9, at: AT, day: 2 });
     expect(resetEp(p)).toMatchObject({ ep: 0, best: { a: { pp: 3 } } });
-    expect(resetPp(p)).toMatchObject({ ep: 9, best: {} });
   });
 
   it("banks only what a scenario's day earns above its best (SCR-311)", () => {
@@ -68,7 +66,6 @@ describe("world progress", () => {
     p = recordDay(p, { ...day, scenario: "b", dayEp: 2 });
     expect(p.ep).toBe(11);
     expect(parseProgress(JSON.stringify(p)).banked).toEqual({ a: { 1: 5, 2: 4 }, b: { 1: 2 } });
-    expect(recordDay(resetPp(p), { ...day, dayEp: 5 }).ep).toBe(11);
     expect(recordDay(resetEp(p), { ...day, dayEp: 5 }).ep).toBe(5);
     expect(resetScores(p)).toEqual(emptyProgress());
   });

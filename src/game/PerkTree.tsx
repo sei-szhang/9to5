@@ -14,7 +14,7 @@ import "./perks.css";
 import { off } from "../ui";
 
 /** Buying and equipping, in the lobby's Customize popup. */
-export interface PerkShopActions {
+interface PerkShopActions {
   /** EP to spend. */
   readonly ep: number;
   readonly equipped: ReadonlySet<string>;

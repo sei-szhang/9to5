@@ -36,8 +36,6 @@ export function UnlockLine(props: {
   );
 }
 
-export { HintButton };
-
 /** A modal panel in the computer's style. */
 export function Panel(props: {
   readonly title: string;

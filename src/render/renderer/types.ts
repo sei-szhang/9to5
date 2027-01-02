@@ -22,7 +22,7 @@ export interface RenderOptions {
 }
 
 /** An entity as the renderer sees it (built from sim snapshots by the game). */
-export interface RenderEntity {
+interface RenderEntity {
   readonly id: number;
   readonly previous: { readonly position: Vec2; readonly facing: number };
   readonly current: { readonly position: Vec2; readonly facing: number };

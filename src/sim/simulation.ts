@@ -32,7 +32,7 @@ import { EntityStore, type EntityId } from "./ecs";
 import { connectorDistance, connectorUse, type FloorOption } from "./interaction";
 
 /** Game-time scale consulted each tick (FR-EXT-05). Phase 1 always returns 1. */
-export interface TimeScaleProvider {
+interface TimeScaleProvider {
   scale(): number;
 }
 

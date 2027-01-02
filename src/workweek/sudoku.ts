@@ -3,7 +3,7 @@
  * well under 30 seconds) and 6×6 with 2-row by 3-column boxes. The size comes from the board
  * itself. Boards are rows of numbers; 0 is an empty cell.
  */
-export const SUDOKU_SIZES = [4, 6] as const;
+const SUDOKU_SIZES = [4, 6] as const;
 
 /** A board, rows of numbers; 0 is empty. */
 export type Board = readonly (readonly number[])[];
@@ -16,7 +16,7 @@ export function boxShape(size: number): { rows: number; cols: number } | undefin
 }
 
 /** The game type string of a board size, e.g. `sudoku-4x4`. */
-export function gameTypeOf(size: number): string {
+function gameTypeOf(size: number): string {
   return `sudoku-${String(size)}x${String(size)}`;
 }
 
@@ -46,7 +46,7 @@ function groupsOf(size: number): readonly (readonly (readonly [number, number])[
 }
 
 /** The size of a square board (its row count). */
-export const sizeOf = (board: Board): number => board.length;
+const sizeOf = (board: Board): number => board.length;
 
 const cell = (b: Board, r: number, c: number): number => b[r]?.[c] ?? 0;
 
@@ -73,21 +73,6 @@ export function givensMatch(givens: Board, solution: Board): boolean {
       if (g !== 0 && g !== cell(solution, r, c)) return false;
     }
   return true;
-}
-
-/** Cells (row, column) that repeat a value in one of their groups: shown as conflicts. */
-export function conflicts(board: Board): Set<string> {
-  const out = new Set<string>();
-  for (const g of groupsOf(sizeOf(board))) {
-    const seen = new Map<number, [number, number][]>();
-    for (const [r, c] of g) {
-      const v = cell(board, r, c);
-      if (v !== 0) seen.set(v, [...(seen.get(v) ?? []), [r, c]]);
-    }
-    for (const cells of seen.values())
-      if (cells.length > 1) for (const [r, c] of cells) out.add(`${String(r)},${String(c)}`);
-  }
-  return out;
 }
 
 /** A board with `value` (0 clears) at (r, c), unless that cell is a given. */

@@ -6,7 +6,7 @@
 import type { StyleId } from "../../core";
 
 /** Red, green and blue, 0 to 1. */
-export type Rgb = readonly [number, number, number];
+type Rgb = readonly [number, number, number];
 
 /** How the hour changes a style's own light: colors and strengths multiply it. */
 export interface Daylight {

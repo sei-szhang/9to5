@@ -17,7 +17,7 @@ const WEEK = ["mon", "tue", "wed", "thu", "fri"] as const;
 
 /** What a scenario says about starting values and daily objectives (SCR-530). */
 /** How a Challenge scenario plays (SCR-1630). */
-export interface ChallengeRules {
+interface ChallengeRules {
   /** Reputation a miss takes. */
   readonly missCost: number;
   /** Seconds to answer each quiz question. */
@@ -98,7 +98,7 @@ export function goalText(g: Goal, names: GoalNames): string {
 }
 
 /** A limit as one line. */
-export function limitText(l: Limit): string {
+function limitText(l: Limit): string {
   if (l.kind === "reputation-floor") return `Keep Reputation at ${String(l.min)} or more all day`;
   if (l.max === 0) return "Do not use hints";
   return `Use a hint at most ${l.max === 1 ? "once" : `${String(l.max)} times`}`;

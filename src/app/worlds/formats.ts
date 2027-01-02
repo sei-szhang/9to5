@@ -8,7 +8,7 @@ import {
 } from "../../workweek";
 
 /** The section of the world an element sits in (SCR-054, SCR-400); `package` is the `.world`. */
-export type FormatGroup = "package" | "blueprint" | "library" | "manifest";
+type FormatGroup = "package" | "blueprint" | "library" | "manifest";
 
 /** What the editor knows about one JSON format: its short name, group and what it depends on. */
 export interface FormatInfo {
@@ -321,7 +321,7 @@ export function byGame(
 }
 
 /** The `simplename` a file gives its own tab, when it can be read. */
-export function peekSimplename(text: string | undefined): string | undefined {
+function peekSimplename(text: string | undefined): string | undefined {
   try {
     const name = (JSON.parse(text ?? "null") as { simplename?: unknown } | null)?.simplename;
     return typeof name === "string" && name.trim() ? name.trim() : undefined;

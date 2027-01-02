@@ -73,7 +73,7 @@ export const DIFFICULTY_COLORS: Readonly<Record<Difficulty, string>> = {
 };
 
 /** "open" covers active tasks; an expired task counts as abandoned (it was never finished). */
-export function statusGroup(a: TaskAttempt): Exclude<StatusFilter, "all"> {
+function statusGroup(a: TaskAttempt): Exclude<StatusFilter, "all"> {
   if (a.status === "active") return "open";
   return a.status === "completed" ? "completed" : "abandoned";
 }
@@ -109,7 +109,7 @@ const STATUS_RANK: Readonly<Record<TaskAttempt["status"], number>> = {
 };
 
 /** Whether a task passes all quick filters. */
-export function matchesFilters(a: TaskAttempt, f: TaskFilters): boolean {
+function matchesFilters(a: TaskAttempt, f: TaskFilters): boolean {
   const text = f.text.trim().toLowerCase();
   return (
     (f.status === "all" || statusGroup(a) === f.status) &&

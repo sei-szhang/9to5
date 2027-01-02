@@ -144,7 +144,7 @@ export function meetingDoneNotice(d: MeetingDone, pays = true): string {
 }
 
 /** The text of the notification for social capital gained or lost with an NPC. */
-export function socialNotice(name: string, award: SocialAward): string {
+function socialNotice(name: string, award: SocialAward): string {
   return `Social capital with ${name}: ${socialSummary(award.scores)}.`;
 }
 

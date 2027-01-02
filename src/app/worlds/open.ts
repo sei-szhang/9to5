@@ -26,7 +26,7 @@ export type OpenedFolder =
   | { readonly kind: "failed"; readonly message: string };
 
 /** The `.world` file of a folder: `<folder>.world`, else the only `.world` at its top. */
-export function packageFileOf(folder: WorldFolder): string | undefined {
+function packageFileOf(folder: WorldFolder): string | undefined {
   const own = packageName(folder.id);
   if (folder.files.has(own)) return own;
   return [...folder.files.keys()].find(isPackageFile);

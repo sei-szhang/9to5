@@ -323,7 +323,7 @@ function Bonuses({
 }
 
 /** Why a day was not passed, in one sentence. */
-export function failureText(r: DayReport): string {
+function failureText(r: DayReport): string {
   const parts: string[] = [];
   if (r.met < r.need)
     parts.push(

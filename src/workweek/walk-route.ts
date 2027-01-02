@@ -12,7 +12,7 @@ export interface SpaceRef {
 }
 
 /** A walk room with its floor; a plain space id is on the NPC's home floor. */
-export const walkRoom = (room: WalkRoom, homeFloorId: string): SpaceRef =>
+const walkRoom = (room: WalkRoom, homeFloorId: string): SpaceRef =>
   typeof room === "string" ? { floorId: homeFloorId, spaceId: room } : room;
 
 /** Every room of a walk with its floor. */
@@ -44,7 +44,7 @@ function ridesTo(spec: BuildingSpec, toFloorId: string): Map<string, number> {
 }
 
 /** True when stairs or elevators lead from one floor to the other. */
-export const floorsLinked = (spec: BuildingSpec, fromFloorId: string, toFloorId: string): boolean =>
+const floorsLinked = (spec: BuildingSpec, fromFloorId: string, toFloorId: string): boolean =>
   ridesTo(spec, toFloorId).has(fromFloorId);
 
 /** True when riding this connector from `fromFloorId` can get you to `toFloorId`. */

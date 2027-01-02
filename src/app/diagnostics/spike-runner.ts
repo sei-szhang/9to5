@@ -69,7 +69,7 @@ export class SpikeRunner {
 }
 
 /** Automation hook used by `npm run spikes` (tools/spikes). Diagnostics only. */
-export interface DiagnosticsHook {
+interface DiagnosticsHook {
   run(id: SpikeId, options?: SpikeRunOptions): Promise<SpikeResult>;
 }
 

@@ -74,7 +74,7 @@ const elementMeta = {
 const positive = finite.refine((v) => v > 0, { error: "must be > 0" });
 
 /** Wall centerline (`WallSpec`). */
-export const wallSchema = z.strictObject({
+const wallSchema = z.strictObject({
   ...elementMeta,
   a: vec2Schema,
   b: vec2Schema,
@@ -83,7 +83,7 @@ export const wallSchema = z.strictObject({
 });
 
 /** Door or leafless opening (`DoorSpec`). */
-export const doorSchema = z.strictObject({
+const doorSchema = z.strictObject({
   ...elementMeta,
   kind: z.enum(["single", "double", "opening"]),
   center: vec2Schema,
@@ -103,7 +103,7 @@ export const doorSchema = z.strictObject({
 });
 
 /** Room polygon and labels (`RoomSpec`). */
-export const roomSchema = z.strictObject({
+const roomSchema = z.strictObject({
   ...elementMeta,
   polygon: polygonSchema,
   label: z.string().max(80).optional(),
@@ -115,7 +115,7 @@ export const roomSchema = z.strictObject({
 });
 
 /** Badge-derived point of interest (`PoiSpec`). */
-export const poiSchema = z.strictObject({
+const poiSchema = z.strictObject({
   ...elementMeta,
   kind: z.enum(POI_KINDS),
   position: vec2Schema,
@@ -126,14 +126,14 @@ export const poiSchema = z.strictObject({
  * Column, shaft, stair treads or fixture (`ObstacleSpec`). `furnishing` is a Work Week furnishing
  * or NPC footprint: it blocks movement but is drawn by the furnishing layer (SCR-033).
  */
-export const obstacleSchema = z.strictObject({
+const obstacleSchema = z.strictObject({
   ...elementMeta,
   kind: z.enum(["column", "shaft", "stair-treads", "fixture", "other", "furnishing"]),
   polygon: polygonSchema,
 });
 
 /** Bookable overlay (`BookableAreaSpec`); its color is status at capture, not room type. */
-export const bookableAreaSchema = z.strictObject({
+const bookableAreaSchema = z.strictObject({
   ...elementMeta,
   polygon: polygonSchema,
   statusAtCapture: z.enum(["available", "booked"]),
@@ -143,7 +143,7 @@ export const bookableAreaSchema = z.strictObject({
 });
 
 /** OCR result kept for re-labeling (`TextItem`). */
-export const textItemSchema = z.strictObject({
+const textItemSchema = z.strictObject({
   ...elementMeta,
   bbox: rectSchema,
   style: z.enum(["base", "overlay"]),
@@ -154,7 +154,7 @@ export const textItemSchema = z.strictObject({
 });
 
 /** How a floor's scale was obtained (`ScaleEstimate`). */
-export const scaleEstimateSchema = z.strictObject({
+const scaleEstimateSchema = z.strictObject({
   method: z.enum(["door-leaf", "reference", "manual"]),
   metersPerPixel: positive,
   confidence: unitInterval,
@@ -162,7 +162,7 @@ export const scaleEstimateSchema = z.strictObject({
 });
 
 /** One floor (`FloorSpec`): geometry in image pixels plus the transform to plan meters. */
-export const floorSchema = z.strictObject({
+const floorSchema = z.strictObject({
   id: idSchema,
   name: z.string().min(1).max(80),
   /** A few words about the floor, shown at the top of its map. */
@@ -193,7 +193,7 @@ export const floorSchema = z.strictObject({
 });
 
 /** Stairwell or elevator linking floors (`ConnectorSpec`). */
-export const connectorSchema = z.strictObject({
+const connectorSchema = z.strictObject({
   id: idSchema,
   kind: z.enum(["stairs", "elevator"]),
   name: z.string().min(1).max(80),
@@ -206,7 +206,7 @@ const placedOnFloor = z.strictObject({ floorId: idSchema, position: vec2Schema }
 const roomRef = z.strictObject({ floorId: idSchema, roomId: idSchema });
 
 /** Gameplay anchors (`GameplayMarkers`). `extra` is open for free-form data. */
-export const markersSchema = z.strictObject({
+const markersSchema = z.strictObject({
   spawn: placedOnFloor.optional(),
   startDesks: z.array(
     z.strictObject({ floorId: idSchema, poiId: idSchema.optional(), position: vec2Schema }),
@@ -256,20 +256,10 @@ export type WallSpec = z.infer<typeof wallSchema>;
 export type DoorSpec = z.infer<typeof doorSchema>;
 /** Room. */
 export type RoomSpec = z.infer<typeof roomSchema>;
-/** Point of interest. */
-export type PoiSpec = z.infer<typeof poiSchema>;
 /** Obstacle. */
 export type ObstacleSpec = z.infer<typeof obstacleSchema>;
-/** Bookable area. */
-export type BookableAreaSpec = z.infer<typeof bookableAreaSchema>;
-/** OCR text item. */
-export type TextItem = z.infer<typeof textItemSchema>;
 /** Vertical connector. */
 export type ConnectorSpec = z.infer<typeof connectorSchema>;
-/** Gameplay markers. */
-export type GameplayMarkers = z.infer<typeof markersSchema>;
-/** Scale estimate. */
-export type ScaleEstimate = z.infer<typeof scaleEstimateSchema>;
 
 /** Short description shown in building lists. */
 export interface BuildingSummary {

@@ -28,7 +28,7 @@ export function textsOfFolder(folder: WorldFolder): Map<string, string> {
 const toRecord = <T>(m: ReadonlyMap<string, T>): Record<string, T> => Object.fromEntries(m);
 
 /** Bytes as base64 (for browser storage). */
-export function toBase64(bytes: Uint8Array): string {
+function toBase64(bytes: Uint8Array): string {
   let bin = "";
   for (let i = 0; i < bytes.length; i += 0x8000) {
     bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
@@ -37,7 +37,7 @@ export function toBase64(bytes: Uint8Array): string {
 }
 
 /** Ids of every world folder now listed. */
-export function takenIds(): Set<string> {
+function takenIds(): Set<string> {
   return new Set(allFolders().map((f) => f.id));
 }
 

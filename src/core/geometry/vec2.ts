@@ -9,19 +9,9 @@ export interface Rect {
   readonly height: number;
 }
 
-/** Sum of two vectors. */
-export function add(a: Vec2, b: Vec2): Vec2 {
-  return [a[0] + b[0], a[1] + b[1]];
-}
-
 /** Difference `a − b`. */
 export function sub(a: Vec2, b: Vec2): Vec2 {
   return [a[0] - b[0], a[1] - b[1]];
-}
-
-/** Vector scaled by `k`. */
-export function scale(a: Vec2, k: number): Vec2 {
-  return [a[0] * k, a[1] * k];
 }
 
 /** Dot product. */
@@ -32,11 +22,6 @@ export function dot(a: Vec2, b: Vec2): number {
 /** 2D cross product (z of the 3D cross product). */
 export function cross(a: Vec2, b: Vec2): number {
   return a[0] * b[1] - a[1] * b[0];
-}
-
-/** Euclidean length. */
-export function length(a: Vec2): number {
-  return Math.hypot(a[0], a[1]);
 }
 
 /** Distance between two points. */

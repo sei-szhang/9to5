@@ -193,7 +193,7 @@ export function Switch(props: SwitchProps): JSX.Element {
 }
 
 /** One option of a {@link Segmented} control. */
-export interface SegmentOption<T extends string> {
+interface SegmentOption<T extends string> {
   readonly value: T;
   readonly label: string;
 }

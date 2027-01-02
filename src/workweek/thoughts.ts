@@ -28,7 +28,7 @@ export const AUTOPLAY_THOUGHTS: readonly string[] = [
 ];
 
 /** Lines by mark, as the file writes them ("-25": [...]). */
-export type MarkLines = Readonly<Partial<Record<string, readonly string[] | undefined>>>;
+type MarkLines = Readonly<Partial<Record<string, readonly string[] | undefined>>>;
 
 /** The thoughts of a characters file, for everyone or for one character. */
 export interface Thoughts {
@@ -41,7 +41,7 @@ export interface Thoughts {
 }
 
 /** What a thought is about. */
-export type ThoughtTopic = "reputation" | SocialAxis;
+type ThoughtTopic = "reputation" | SocialAxis;
 
 /** A mark a value has just reached or passed. */
 export interface Mark {

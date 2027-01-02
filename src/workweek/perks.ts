@@ -22,9 +22,9 @@ export const PERK_THEME_NAMES: Readonly<Record<PerkTheme, string>> = {
 /** The tiers, cheapest first. */
 export const PERK_TIERS: readonly PerkTier[] = [1, 2, 3];
 /** The price of a perk the world does not price itself. */
-export const PERK_COSTS: Readonly<Record<PerkTier, number>> = { 1: 25, 2: 50, 3: 100 };
+const PERK_COSTS: Readonly<Record<PerkTier, number>> = { 1: 25, 2: 50, 3: 100 };
 /** The share of a finished week's EP added on top, when the world does not say. */
-export const DEFAULT_FINISH_BONUS = 0.2;
+const DEFAULT_FINISH_BONUS = 0.2;
 
 const perk = (theme: PerkTheme, tier: PerkTier, icon: string, name: string, text: string) => ({
   theme,
@@ -128,7 +128,7 @@ export const PERKS = {
  * Perks the game no longer has. A world file that still lists one loads without it (SCR-2370);
  * a saved pool gets it back at what was paid ({@link OfferedPerk} is never one of these).
  */
-export const RETIRED_PERKS: readonly string[] = ["hold-the-door"];
+const RETIRED_PERKS: readonly string[] = ["hold-the-door"];
 
 /** A perks document without the retired perks it lists. */
 export function withoutRetired(doc: unknown): unknown {
@@ -143,7 +143,7 @@ export function withoutRetired(doc: unknown): unknown {
 /** The id of a perk the game knows. */
 export type PerkId = keyof typeof PERKS;
 /** Every perk id, in catalog order. */
-export const PERK_IDS = Object.keys(PERKS) as readonly PerkId[];
+const PERK_IDS = Object.keys(PERKS) as readonly PerkId[];
 
 /** `9to5-perks`: whether a scenario has perks, and which. */
 export interface PerksConfig {

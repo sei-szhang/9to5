@@ -31,7 +31,7 @@ export interface RoomInfo {
 }
 
 /** A point of interest in plan meters. */
-export interface PoiInfo {
+interface PoiInfo {
   readonly id: string;
   readonly kind: PoiKind;
   readonly position: Vec2;
@@ -157,12 +157,7 @@ export function withBuildingPois(model: FloorModel, building: BuildingSpec): Flo
 }
 
 /** True when an agent of `radius` fits somewhere in the cell under the plan point. */
-export function isTraversable(
-  grid: NavGrid,
-  reach: Float32Array,
-  p: Vec2,
-  radius: number,
-): boolean {
+function isTraversable(grid: NavGrid, reach: Float32Array, p: Vec2, radius: number): boolean {
   const c = grid.cellOf(p);
   const i = grid.index(c.x, c.y);
   return i >= 0 && !grid.isBlockedIndex(i) && (reach[i] ?? 0) >= radius;

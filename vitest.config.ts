@@ -35,31 +35,10 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text-summary", "text", "cobertura", "html"],
-      include: ["src/**/*.ts"],
-      exclude: [
-        "src/**/*.test.ts",
-        "src/**/index.ts",
-        "src/**/*.d.ts",
-        // Browser-bound code (IndexedDB, WebGL, workers, DOM). Verified in real Chrome by
-        // `npm run spikes` and the smoke checklist; see docs/history/decisions-log.md (D-009).
-        "src/app/main.tsx",
-        "src/app/composition-root.ts",
-        "src/app/download.ts",
-        "src/app/diagnostics/**",
-        "src/platform/capabilities.ts",
-        "src/platform/clock.ts",
-        "src/platform/idb.ts",
-        "src/platform/storage-idb.ts",
-        "src/platform/files.ts",
-        "src/platform/blueprint-folder.ts",
-        // WebGL and DOM wiring of Play mode; verified in Chrome by the play smoke check (D-037).
-        "src/render/renderer.ts",
-        "src/render/meshes.ts",
-        "src/render/props.ts",
-        "src/render/plaques.ts",
-        "src/render/character.ts",
-        "src/game/session.ts",
-      ],
+      include: ["src/**/*.{ts,tsx}"],
+      // Browser-only code (screens, WebGL, IndexedDB) counts too, though the browser smoke test is
+      // what runs most of it: an untested file shows as untested.
+      exclude: ["src/**/*.test.ts", "src/**/index.ts", "src/**/*.d.ts"],
       // Sharded CI runs (SHARDED=1) each see only part of the tests; the merge job enforces these.
       thresholds: process.env.SHARDED
         ? {}

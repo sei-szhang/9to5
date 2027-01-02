@@ -2,7 +2,7 @@ import { FLAG_PATH, onDay, type Vec2, type WeekdayKey } from "../core";
 import type { FloorModel } from "../world";
 
 /** What a map symbol stands for. */
-export type MarkerKind =
+type MarkerKind =
   "computer" | "item" | "person" | "meeting" | "goal" | "locked" | "unlocked" | "treasure";
 
 /** An interactable thing that can show up on the maps once its room has been explored. */

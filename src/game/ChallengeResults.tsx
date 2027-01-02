@@ -6,7 +6,7 @@ import type { EpBanking } from "./day-end";
 import { DaySound } from "./Scorecard";
 
 /** The paths finished and the questions or games got right, of those the world has. */
-export function challengeTally(run: WorkWeekRun): {
+function challengeTally(run: WorkWeekRun): {
   readonly paths: { readonly done: number; readonly total: number };
   readonly right: number;
 } {

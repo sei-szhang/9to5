@@ -3,7 +3,6 @@ import { Rng } from "../core";
 import { solveMost } from "./help";
 import {
   boxShape,
-  conflicts,
   givensMatch,
   isFilled,
   isSolved,
@@ -57,7 +56,7 @@ describe("sudoku", () => {
     ).toBe(false);
   });
 
-  it("flags 4x4 conflicts and keeps givens fixed", () => {
+  it("keeps givens fixed", () => {
     const givens = [
       [1, 0, 0, 0],
       [0, 0, 0, 0],
@@ -65,7 +64,6 @@ describe("sudoku", () => {
       [0, 0, 0, 0],
     ];
     const board = setCell(givens, startBoard(givens), 1, 1, 1); // same box as the 1 at (0,0)
-    expect([...conflicts(board)].sort()).toEqual(["0,0", "1,1"]);
     expect(setCell(givens, board, 0, 0, 2)).toBe(board);
     expect(givensMatch(givens, SOLUTION_4)).toBe(true);
     expect(givensMatch([[2, 0, 0, 0], ...givens.slice(1)], SOLUTION_4)).toBe(false);
@@ -81,7 +79,6 @@ describe("sudoku", () => {
     const filled = solveMost(startBoard(givens), SOLUTION_4, new Rng(3));
     const left = filled.flat().filter((v) => v === 0).length;
     expect(left).toBe(1);
-    expect(conflicts(filled).size).toBe(0);
     const wrong = setCell(givens, startBoard(givens), 0, 1, 4);
     expect(
       solveMost(wrong, SOLUTION_4, new Rng(1))

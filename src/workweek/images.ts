@@ -9,7 +9,7 @@ import type { ImageDef, WorldFiles, WorldProblem } from "./types";
 export const IMAGE_FILE = /\.(svg|png|jpe?g)$/i;
 
 /** The largest picture file, in bytes. */
-export const MAX_IMAGE_BYTES = 2_000_000;
+const MAX_IMAGE_BYTES = 2_000_000;
 
 const FORBIDDEN: readonly (readonly [RegExp, string])[] = [
   [/<!(DOCTYPE|ENTITY)/i, "a DOCTYPE or ENTITY declaration"],
@@ -72,7 +72,7 @@ const startsWith = (bytes: Uint8Array, magic: readonly number[]): boolean =>
   magic.every((b, i) => bytes[i] === b);
 
 /** The most pixels a side of a PNG or JPEG may have: a small file can unpack to a huge picture. */
-export const MAX_IMAGE_SIDE = 4096;
+const MAX_IMAGE_SIDE = 4096;
 
 /** Width and height a PNG's or JPEG's header gives; undefined when it gives none. */
 function pixelSize(bytes: Uint8Array): readonly [number, number] | undefined {

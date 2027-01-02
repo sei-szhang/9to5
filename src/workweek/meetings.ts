@@ -82,7 +82,7 @@ export function selectCandidates(
 }
 
 /** Total EP and PP range of a task chain (unknown task ids count as nothing). */
-export function chainReward(
+function chainReward(
   taskIds: readonly string[],
   tasks: ReadonlyMap<string, TaskDefinition>,
 ): Meeting["reward"] {

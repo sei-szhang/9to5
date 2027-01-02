@@ -13,7 +13,7 @@ import type { Discovery, MapMarker } from "./discovery";
  */
 
 /** How near (m) the player must be to a door, on either side of it, to notice its lock. */
-export const ACCESS_SEE_M = 3.5;
+const ACCESS_SEE_M = 3.5;
 
 /** Notes the doors and floors with a lock that the player encounters where they stand now. */
 export function encounterAccess(discovery: Discovery, access: AccessState, sim: Simulation): void {
@@ -39,7 +39,7 @@ export function encounterAccess(discovery: Discovery, access: AccessState, sim: 
 }
 
 /** Hover text of a known lock: why it is shut, or that it is open now. */
-export function accessLabel(access: AccessState, id: string): string {
+function accessLabel(access: AccessState, id: string): string {
   return access.message(id) ?? `${access.nameOf(id)} is unlocked.`;
 }
 

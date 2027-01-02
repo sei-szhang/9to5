@@ -2,7 +2,7 @@ import * as THREE from "three";
 import type { Vec2 } from "../core";
 
 /** Distance between dots, their radius (m) and how faint they are. */
-export const PATH_DOT_GAP_M = 0.4;
+const PATH_DOT_GAP_M = 0.4;
 const DOT_RADIUS_M = 0.06;
 /** The white edge around a dot, so a grey one shows on a grey floor. */
 const RIM_RADIUS_M = 0.09;

@@ -34,7 +34,7 @@ export interface Furnishing {
 const ORIGIN: Vec2 = [0, 0];
 
 /** How far furnishings keep from a door's center, so thresholds and approaches stay clear. */
-export const DOOR_CLEARANCE_M = 0.75;
+const DOOR_CLEARANCE_M = 0.75;
 
 /** Local (width, depth) to a plan offset, rotated by `yaw` clockwise (plan y is down). */
 export function rotateLocal(local: Pt, yaw: number): Vec2 {
@@ -50,7 +50,7 @@ function bbox(poly: readonly Pt[]): { min: Vec2; max: Vec2 } {
 }
 
 /** The placement's center: `at`, or `atPct` of the space's bounding box. */
-export function placementCenter(p: FurnishingPlacement, space: readonly Pt[]): Vec2 {
+function placementCenter(p: FurnishingPlacement, space: readonly Pt[]): Vec2 {
   if (p.at) return [p.at[0], p.at[1]];
   const pct = p.atPct ?? [50, 50];
   const { min, max } = bbox(space);
@@ -58,7 +58,7 @@ export function placementCenter(p: FurnishingPlacement, space: readonly Pt[]): V
 }
 
 /** Resolves one placement in plan meters. */
-export function resolvePlacement(
+function resolvePlacement(
   p: FurnishingPlacement,
   def: FurnishingDefinition,
   space: readonly Pt[],
@@ -119,7 +119,7 @@ function quadInside(quad: readonly Vec2[], poly: readonly Pt[]): boolean {
 }
 
 /** Separating-axis test for two convex polygons (touching edges do not overlap). */
-export function convexOverlap(a: readonly Vec2[], b: readonly Vec2[]): boolean {
+function convexOverlap(a: readonly Vec2[], b: readonly Vec2[]): boolean {
   for (const poly of [a, b]) {
     for (let i = 0; i < poly.length; i += 1) {
       const p = poly[i] ?? ORIGIN;
@@ -192,7 +192,7 @@ export function resolveLayout(
 }
 
 /** The approach point in plan meters (scale 1). */
-export function approachPoint(f: Furnishing): Vec2 {
+function approachPoint(f: Furnishing): Vec2 {
   const o = f.approachOffset ?? [0, 0];
   return [f.center[0] + o[0], f.center[1] + o[1]];
 }

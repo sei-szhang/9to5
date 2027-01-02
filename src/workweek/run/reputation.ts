@@ -3,7 +3,7 @@ import { Rng } from "../../core";
 import { RunSocial } from "./social";
 
 /** Stable 32-bit hash of a string (FNV-1a), for per-event random streams. */
-export function hashString(s: string): number {
+function hashString(s: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i += 1) {
     h ^= s.charCodeAt(i);

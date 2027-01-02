@@ -76,7 +76,7 @@ export function namedCard(card: ScenarioCard, who: PlayerNames): ScenarioCard {
 }
 
 /** One day's objectives, as the run would report them before anything happened. */
-export interface DayCard {
+interface DayCard {
   readonly day: string;
   /** "Meet 2 of these" when the day lets the player choose. */
   readonly pick: string | undefined;

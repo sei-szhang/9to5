@@ -6,7 +6,7 @@ import * as THREE from "three";
 import type { Vec2 } from "../core";
 
 /** Fewer copies than this are drawn as they are. */
-export const MIN_COPIES = 2;
+const MIN_COPIES = 2;
 
 /** A placed furnishing: its object, at the plan position clicks on it name. */
 export interface Placed {

@@ -176,7 +176,7 @@ export interface ChatDeps {
 }
 
 /** Id used for the player's own bubble. */
-export const PLAYER_ID = "player";
+const PLAYER_ID = "player";
 
 /**
  * The chat: a persistent log, bubbles over heads, and the nearest NPC answering through the

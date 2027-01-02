@@ -107,7 +107,7 @@ export function greetByName(bank: DialogueBank, firstName: string): DialogueBank
 }
 
 /** NPCs greeting each other (SCR-1111). Times are simulated seconds. */
-export const PEER_GREETING = {
+const PEER_GREETING = {
   /** How long a greeting keeps both of them from starting another: its bubble's time. */
   busyS: 6,
   /** The same two do not greet again for this long: one game hour at a 6-minute day. */

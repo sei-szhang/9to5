@@ -1,7 +1,7 @@
 import { MINIGAME_TYPES } from "./minigames";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadListOf, packageFiles, packageName, pickScenario, readPackage } from "./package";
+import { loadListOf, packageName, pickScenario, readPackage } from "./package";
 
 const DIR = "content/tutorial/full-world-test/";
 const doc = (): Record<string, unknown> =>
@@ -27,17 +27,6 @@ describe("the .world package (SCR-050)", () => {
     expect(pkg && pickScenario(pkg)?.id).toBe("alice");
     expect(pkg && pickScenario(pkg, "bob")?.id).toBe("bob");
     expect(pkg && pickScenario(pkg, "nobody")?.id).toBe("alice");
-  });
-
-  it("names every file of the folder, and each one exists at its path", () => {
-    const pkg = readPackage("x.world", doc(), read).pkg;
-    const files = pkg ? packageFiles(pkg) : [];
-    expect(files).toContain("bp/blueprint.json");
-    expect(files.filter((f) => f.startsWith("lib/")).length).toBe(20);
-    expect(files).toContain("cfg/scenarios.json");
-    expect(files).toContain("cfg/characters.json");
-    expect(files.filter((f) => f.startsWith("cfg/")).length).toBe(14);
-    for (const f of files) expect(() => readFileSync(DIR + f), f).not.toThrow();
   });
 
   it("builds a scenario's file list from the Library and Manifest", () => {

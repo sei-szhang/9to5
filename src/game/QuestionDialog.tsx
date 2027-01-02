@@ -8,7 +8,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import {
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
-  STAKE_MAX,
+  SOCIAL_DELTA_MAX,
   questionSeconds,
   type DialoguePrompt,
   type PromptRoll,
@@ -423,7 +423,7 @@ function useSocialRoll(run: WorkWeekRun, id: string) {
 }
 
 /** A gain or loss as a spot from 0 to 1 within its color. */
-const spotOf = (stake: number): number => (stake + STAKE_MAX) / (2 * STAKE_MAX);
+const spotOf = (stake: number): number => (stake + SOCIAL_DELTA_MAX) / (2 * SOCIAL_DELTA_MAX);
 
 /** An answer's gain or loss: green "+n", red "-n". */
 function Stake({ value }: { readonly value: number }): JSX.Element {

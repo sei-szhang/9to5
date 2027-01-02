@@ -46,7 +46,7 @@ export function TeleportGate(props: {
 }
 
 /** "4 h", or "90 min" when the hours are not whole. */
-export function rechargeText(minutes: number): string {
+function rechargeText(minutes: number): string {
   return minutes % 60 === 0 ? `${String(minutes / 60)} h` : `${String(minutes)} min`;
 }
 

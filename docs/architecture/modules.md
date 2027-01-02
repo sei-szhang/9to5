@@ -59,6 +59,7 @@ through their `index.ts`; `core`, `plan`, `world`, `sim`, `workweek` are DOM-fre
 | `npm ci`                                                 | Install (Node ≥ 22; Windows Git Bash: `scripts/build.sh`)                                  |
 | `npm run ci`                                             | Everything CI runs: lint, format, typecheck, boundaries, unit, content, build, size budget |
 | `npx vitest run --project unit src/<module> test/<area>` | One module's tests                                                                         |
+| `npm run unused`                                         | Files, exports and packages nothing uses (knip); `npx knip --fix` removes the `export`s    |
 | `npm run test:perf`                                      | Timing budgets                                                                             |
 | `npm run presets`                                        | Regenerate the preset buildings (CI checks they are current)                               |
 | `npm run build`                                          | `dist/9to5.html`, a single offline file                                                    |

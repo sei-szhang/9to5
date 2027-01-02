@@ -69,30 +69,7 @@
 .inventory__mark {
   font-weight: 700;
 }
-
-.collect-find {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  text-align: center;
-}
-.collect-find .count-bar {
-  align-self: stretch;
-}
-.collect-find__image {
-  width: 8rem;
-  height: 8rem;
-  object-fit: contain;
-}
 .collect-find__tag {
   margin: 0;
   font-weight: 700;
-}
-.collect-find--first .collect-find__tag {
-  font-size: 1.4rem;
-  color: #b37400;
-}
-.collect-find--first .collect-find__image {
-  filter: drop-shadow(0 0 0.75rem #ffd54a);
 }

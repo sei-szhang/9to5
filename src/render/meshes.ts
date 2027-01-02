@@ -80,10 +80,10 @@ export function planGeometry(meshes: readonly PlanMesh[], y: number): THREE.Buff
 }
 
 /** Opacity of a wall faded out between the camera and the player (SCR-031). */
-export const WALL_FADE_OPACITY = 0.22;
+const WALL_FADE_OPACITY = 0.22;
 
 /** A see-through opening: along and up in the wall box's own units (x −0.5..0.5, y 0..1). */
-export type WallHole = readonly [x0: number, x1: number, y0: number, y1: number];
+type WallHole = readonly [x0: number, x1: number, y0: number, y1: number];
 
 /** A stretch of one wall piece holding at most one window opening. */
 export interface WallSegment {
@@ -101,7 +101,7 @@ const HOLE_INSET_M = 0.004;
  * How far a corner end stops short of the outer face of the wall it joins. Flush faces of two
  * walls share a plane and flicker against each other (z-fighting), so one is kept just behind.
  */
-export const WALL_END_RECESS_M = 0.004;
+const WALL_END_RECESS_M = 0.004;
 
 /** Extent of a wall box along a → b: corner ends extend by half the thickness (SCR-031). */
 function wallExtent(w: WallPiece): [number, number] {

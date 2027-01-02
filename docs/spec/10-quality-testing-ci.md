@@ -19,7 +19,8 @@ logging, `Math.random` and `Date.now` only in `core/rng` and `platform`. Module 
 | Browser smoke | `npm run smoke` | Opens the built file in Chromium, walks the main screens, takes screenshots, fails on console errors; phone profiles check layout |
 | Performance | `npm run test:perf` | A* and world build budgets |
 
-Coverage: at least 85 % of lines in domain modules, 70 % overall. Unit tests time out at 60 s.
+Coverage counts every source file, screens and drawing code included. Each module has its own minimum in
+`vitest.config.ts`, set just below what it reaches: raise it when tests are added, never lower it. Unit tests time out at 60 s.
 
 Every new interactable, task type or minigame gets a scripted-play test. Every new schema field or
 enum value gets a sample in the Full World Test in the same change.
@@ -30,7 +31,7 @@ GitHub Actions on pull requests and pushes to `main`; `npm run ci` runs the same
 
 | Job | Checks |
 |---|---|
-| Lint and checks | dependency audit (`npm audit`, shipped packages, high and above), lint, format, typecheck, boundaries, case-safe file names, generated presets |
+| Lint and checks | dependency audit (`npm audit`, shipped packages, high and above), lint, format, typecheck, boundaries, unused files, exports and packages ([knip](../../knip.json)), case-safe file names, generated presets |
 | Tests (3 shards) | unit and scripted-play tests with coverage, merged report, lines of code |
 | Build and smoke | single file, 100 MB budget, smoke test (skipped when only documents changed), screenshots and `9to5.html` artifacts |
 | Gate "Lint, test, build" | all of the above green |

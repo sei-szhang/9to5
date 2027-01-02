@@ -16,7 +16,7 @@ export interface NoticePlace {
 }
 
 /** Narrower than this (at zoom 1), a notice is too thin to read. */
-export const MIN_NOTICE_WIDTH = 150;
+const MIN_NOTICE_WIDTH = 150;
 
 /**
  * Where the notices of the Play screen go (SCR-1460): the bottom right corner, level with the Menu

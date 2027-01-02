@@ -100,7 +100,7 @@ function percentile(values: readonly number[], q: number): number | undefined {
  * along its medial axis, sampled on a grid of `step`. Ridge samples are refined to the tent
  * peak between their neighbors, so a straight corridor measures its true width.
  */
-export function corridorTypicalWidth(polygon: readonly Vec2[], step: number): number | undefined {
+function corridorTypicalWidth(polygon: readonly Vec2[], step: number): number | undefined {
   if (polygon.length < 3) return undefined;
   const xs = polygon.map((p) => p[0]);
   const zs = polygon.map((p) => p[1]);
@@ -220,7 +220,7 @@ interface SideLimits {
  * Widens a door narrower than `targetPx` symmetrically about its center, staying inside its host
  * walls' ends (minus their thickness) and clear of neighboring doors on the same wall.
  */
-export function widenDoor(floor: FloorSpec, door: DoorSpec, targetPx: number): DoorSpec {
+function widenDoor(floor: FloorSpec, door: DoorSpec, targetPx: number): DoorSpec {
   if (door.widthPx >= targetPx) return door;
   const limits = sideLimits(floor, door, targetPx);
   const half = Math.max(door.widthPx / 2, Math.min(targetPx / 2, limits.left, limits.right));

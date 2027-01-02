@@ -1,5 +1,5 @@
-import { distance, type PoiKind, type Vec2 } from "../core";
-import type { FloorModel, PoiInfo, RoomInfo } from "./floor-model";
+import { type Vec2 } from "../core";
+import type { FloorModel, RoomInfo } from "./floor-model";
 import { Navigator } from "./navigator";
 
 /** The room under a plan point, or undefined (FR-EXT-04). */
@@ -17,20 +17,6 @@ export function roomAt(model: FloorModel, p: Vec2): RoomInfo | undefined {
  */
 export function inRoom(model: FloorModel, p: Vec2, roomId: string | undefined): boolean {
   return roomId === undefined || roomAt(model, p)?.id === roomId;
-}
-
-/** Rooms matching a predicate. */
-export function roomsWhere(model: FloorModel, selector: (room: RoomInfo) => boolean): RoomInfo[] {
-  return model.rooms.filter(selector);
-}
-
-/** The POI of `kind` nearest to `from` (straight-line distance; ties by ID). */
-export function nearestPoi(model: FloorModel, kind: PoiKind, from: Vec2): PoiInfo | undefined {
-  return model.pois
-    .filter((p) => p.kind === kind)
-    .sort(
-      (a, b) => distance(a.position, from) - distance(b.position, from) || a.id.localeCompare(b.id),
-    )[0];
 }
 
 /** Walking distance between two points on the floor, or undefined when unreachable. */

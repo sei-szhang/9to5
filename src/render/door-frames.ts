@@ -6,7 +6,7 @@ import { rotationForDirection } from "../world";
 export type DoorFrameState = "locked" | "unlocked";
 
 /** The same red and green as the padlocks on the maps. */
-export const DOOR_FRAME_COLORS: Readonly<Record<DoorFrameState, string>> = {
+const DOOR_FRAME_COLORS: Readonly<Record<DoorFrameState, string>> = {
   locked: "#D32F2F",
   unlocked: "#2E7D32",
 };

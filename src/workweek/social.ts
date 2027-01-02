@@ -138,7 +138,7 @@ function words(text: string): Set<string> {
 }
 
 /** Word overlap (Jaccard) at or above which a message counts as a repeat. */
-export const REPEAT_SIMILARITY = 0.6;
+const REPEAT_SIMILARITY = 0.6;
 
 /**
  * True when `text` says nearly the same as one of `earlier` (word overlap at least
@@ -200,12 +200,12 @@ export interface SocialAward {
 }
 
 /** How well an answer lands (SCR-800). */
-export const SOCIAL_RESULTS = ["good", "okay", "poor"] as const;
+const SOCIAL_RESULTS = ["good", "okay", "poor"] as const;
 /** One of {@link SOCIAL_RESULTS}. */
 export type SocialResult = (typeof SOCIAL_RESULTS)[number];
 
 /** One answer of a social question. */
-export interface SocialAnswer {
+interface SocialAnswer {
   readonly id: string;
   readonly text: string;
   /** How it lands: how likely the NPC's color is. Without it, by chance. */
@@ -330,11 +330,9 @@ export function nextLead(
 export type SocialOdds = Readonly<Record<SocialAxis, number>>;
 
 /** The percent an answer gives the NPC's own color or colors together (SCR-1830). */
-export const MAIN_SHARE: Readonly<Record<SocialResult, number>> = { good: 70, okay: 46, poor: 19 };
+const MAIN_SHARE: Readonly<Record<SocialResult, number>> = { good: 70, okay: 46, poor: 19 };
 /** How far the NPC's share moves from one question to another, either way. */
 export const ODDS_JITTER = 5;
-/** The largest gain or loss an answer can put at stake; never 0 (SCR-1940). */
-export const STAKE_MAX = SOCIAL_DELTA_MAX;
 /** `total` points over `axes`, as evenly as whole numbers go. */
 function spread(out: Record<SocialAxis, number>, axes: readonly SocialAxis[], total: number): void {
   const each = Math.floor(total / axes.length);
@@ -367,10 +365,10 @@ export function socialOdds(
   return out;
 }
 
-/** A whole number from -{@link STAKE_MAX} to {@link STAKE_MAX}, 0 excluded. */
+/** A whole number from -{@link SOCIAL_DELTA_MAX} to {@link SOCIAL_DELTA_MAX}, 0 excluded. */
 function drawStake(rng: Rng): number {
-  const n = rng.int(1, 2 * STAKE_MAX);
-  return n <= STAKE_MAX ? n : STAKE_MAX - n;
+  const n = rng.int(1, 2 * SOCIAL_DELTA_MAX);
+  return n <= SOCIAL_DELTA_MAX ? n : SOCIAL_DELTA_MAX - n;
 }
 
 /** What each of a question's three answers gains or loses, drawn apart from how it lands. */

@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ComponentChildren, JSX } from "preact";
 import { off } from "../why";
 
 /** What a press does, which sets the color (doc 09 §3). */
-export type ButtonVariant =
+type ButtonVariant =
   "primary" | "secondary" | "go" | "again" | "help" | "control" | "ghost" | "danger";
 
 /** Props for {@link Button}. */

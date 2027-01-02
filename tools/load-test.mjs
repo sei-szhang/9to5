@@ -102,6 +102,12 @@ async function play(world) {
   await page.waitForTimeout(800);
   await page.keyboard.press("Escape");
   await page.waitForTimeout(300);
+  // The first run on a device also shows the basic controls, over the whole screen.
+  const controls = page.getByRole("dialog", { name: "Basic controls" });
+  if (await controls.isVisible()) {
+    await page.keyboard.press("Escape");
+    await controls.waitFor({ state: "hidden", timeout: TIMEOUT });
+  }
   return { load, longest: await page.evaluate(() => Math.round(globalThis.__longest)) };
 }
 

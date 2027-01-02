@@ -52,7 +52,7 @@ const UNLOCK_NEEDS: Partial<Record<TaskAttempt["offer"]["task"]["activity"]["typ
 };
 
 /** "+4 Reputation", "+5 Vibe": what an offer adds to the run's standing (SCR-2250). */
-export function standingRewards(run: WorkWeekRun, offer: Offer): string[] {
+function standingRewards(run: WorkWeekRun, offer: Offer): string[] {
   const { reputation, capital } = offer.task.reward;
   const colors = capital && offer.npcId !== undefined ? run.socialColors(offer.npcId) : [];
   return [

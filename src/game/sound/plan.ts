@@ -34,7 +34,7 @@ export interface SoundPlan {
 }
 
 /** How an NPC sounds, and who they are in the people bank. */
-export interface Speaker extends PersonSound {
+interface Speaker extends PersonSound {
   readonly personId?: string | undefined;
 }
 

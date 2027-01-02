@@ -14,7 +14,7 @@ export const FACES = ["sad", "neutral", "happy"] as const;
  */
 export const MOODS = ["very-sad", "sad", "neutral", "happy", "very-happy"] as const;
 /** How far past a border, as a share of the range, Reputation must go before the face changes. */
-export const MOOD_BUFFER = 0.02;
+const MOOD_BUFFER = 0.02;
 /** Allowed clothes on the upper body (SCR-850). A dress also covers the lower body. */
 export const TOPS = ["t-shirt", "long-shirt", "suit", "hoodie", "sleeveless", "dress"] as const;
 /** Allowed clothes on the lower body (SCR-850). */
@@ -37,17 +37,17 @@ export interface PersonSound {
 }
 
 /** A height value. */
-export type PersonHeight = (typeof HEIGHTS)[number];
+type PersonHeight = (typeof HEIGHTS)[number];
 /** A size value. */
-export type PersonSize = (typeof SIZES)[number];
+type PersonSize = (typeof SIZES)[number];
 /** A face value. */
-export type PersonFace = (typeof FACES)[number];
+type PersonFace = (typeof FACES)[number];
 /** An expression of the player's face. */
 export type Mood = (typeof MOODS)[number];
 /** A top value. */
-export type PersonTop = (typeof TOPS)[number];
+type PersonTop = (typeof TOPS)[number];
 /** A bottom value. */
-export type PersonBottom = (typeof BOTTOMS)[number];
+type PersonBottom = (typeof BOTTOMS)[number];
 
 /** What a person looks like. "Body color" (`clothingColor`) is the color of the top. */
 export interface PersonLook {
@@ -126,7 +126,7 @@ export function lookParams(look: PersonLook): LookParams {
 }
 
 /** Eye height of the unscaled figure (head center, m). */
-export const BASE_EYE_HEIGHT_M = 1.6;
+const BASE_EYE_HEIGHT_M = 1.6;
 
 /** Where a person's eyes are: the first-person camera scales with the height attribute. */
 export function eyeHeightM(look: PersonLookInput | undefined): number {

@@ -27,7 +27,7 @@ export interface WindowConfig {
 }
 
 /** Baseline window (doc 07, "Procedural exterior windows"). */
-export const WINDOW_DEFAULTS = { widthM: 1.2, heightM: 0.9, sillM: 1.0, clearM: 0.2 } as const;
+const WINDOW_DEFAULTS = { widthM: 1.2, heightM: 0.9, sillM: 1.0, clearM: 0.2 } as const;
 
 /** Room types that never get procedural windows. */
 const NO_WINDOW_TYPES: ReadonlySet<string> = new Set(["corridor", "stair", "elevator"]);

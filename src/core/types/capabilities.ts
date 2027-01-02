@@ -1,5 +1,5 @@
 /** Capabilities probed at startup (FR-PLT-04). */
-export type CapabilityId =
+type CapabilityId =
   "webgl2" | "indexedDb" | "persistentStorage" | "workers" | "wasm" | "clipboardImages";
 
 /** Probe outcome. `degraded` means the app works with a documented fallback. */

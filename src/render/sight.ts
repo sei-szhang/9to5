@@ -15,7 +15,7 @@ const BODY_POINTS: readonly (readonly [number, number])[] = [
 ];
 
 /** The walls as drawn, with the windows cut into them. */
-export interface SightWalls {
+interface SightWalls {
   readonly mesh: THREE.InstancedMesh;
   /** The wall piece that instance `i` belongs to. */
   pieceOf(i: number): number | undefined;

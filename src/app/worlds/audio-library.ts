@@ -18,7 +18,7 @@ export const SHELVES = [
   ["game", "Game sounds"],
 ] as const;
 /** A heading of the list. */
-export type Shelf = (typeof SHELVES)[number][0];
+type Shelf = (typeof SHELVES)[number][0];
 
 /** One sound of the list. */
 export interface Track {
@@ -52,7 +52,7 @@ function parse(text: string | undefined): Json {
 }
 
 /** The clips of an audio bank's text; none when it does not parse. */
-export function clipsOf(text: string | undefined): readonly AudioClip[] {
+function clipsOf(text: string | undefined): readonly AudioClip[] {
   return list(parse(text).clips).filter(
     (c) => typeof c.file === "string",
   ) as unknown as AudioClip[];
@@ -75,7 +75,7 @@ function musicUses(music: Json, floors: Map<string, string>, of: string, note: N
 }
 
 /** Where the world plays each clip, by clip id. */
-export function clipUses(files: ReadonlyMap<string, string>): Map<string, string[]> {
+function clipUses(files: ReadonlyMap<string, string>): Map<string, string[]> {
   const docs = [...files.values()].map(parse);
   const doc = (format: string): Json => docs.find((d) => d.format === format) ?? {};
   const layout = doc("9to5-sound-layout");

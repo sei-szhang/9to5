@@ -2,9 +2,9 @@ import { z } from "zod";
 import { finite, idSchema, POI_KINDS, ROOM_TYPES } from "../core";
 
 /** `format` value of a structured blueprint (SCR-028). */
-export const BLUEPRINT_FORMAT = "9to5-blueprint";
+const BLUEPRINT_FORMAT = "9to5-blueprint";
 /** Current `version` of the floor-plan format. */
-export const BLUEPRINT_VERSION = 3;
+const BLUEPRINT_VERSION = 3;
 
 const positive = finite.refine((v) => v > 0, { error: "must be > 0" });
 /** `[x, y]` in meters, building frame: origin at a building corner, x right, y down. */

@@ -10,7 +10,7 @@ import type { ClipKind, WorldFiles, WorldProblem, SoundCue } from "./types";
 export const AUDIO_FILE = /\.(mp3|ogg|wav|m4a)$/i;
 
 /** The largest audio file, in bytes. */
-export const MAX_AUDIO_BYTES = 8_000_000;
+const MAX_AUDIO_BYTES = 8_000_000;
 
 const ascii = (bytes: Uint8Array, at: number, text: string): boolean =>
   text.split("").every((c, i) => bytes[at + i] === c.charCodeAt(0));

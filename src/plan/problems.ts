@@ -1,5 +1,5 @@
 /** Severity of a floor-plan problem: errors block play, warnings do not. */
-export type ProblemSeverity = "error" | "warning";
+type ProblemSeverity = "error" | "warning";
 
 /** One validator finding, precise enough to paste back to the authoring AI (SCR-028). */
 export interface PlanProblem {

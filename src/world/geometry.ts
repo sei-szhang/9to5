@@ -17,7 +17,7 @@ import { triangulate } from "./triangulate";
 export type FloorMaterial = "base" | "office" | "conference" | "kitchen" | "restroom";
 
 /** Box batches drawn with instancing. */
-export type BoxKind =
+type BoxKind =
   | "lintel"
   | "elevator-frame"
   | "elevator-panel"
@@ -135,7 +135,7 @@ export interface GeometryDescription {
 }
 
 /** Room types that can be open areas, whose contents then always show (SCR-031, SCR-890). */
-export const OPEN_TYPES: ReadonlySet<RoomType> = new Set(["corridor", "lobby", "open-work"]);
+const OPEN_TYPES: ReadonlySet<RoomType> = new Set(["corridor", "lobby", "open-work"]);
 
 /** An open side at least this long keeps an open area's contents in view. */
 const OPEN_SIDE_M = 0.75;
@@ -239,7 +239,7 @@ export function rotationForDirection(d: Vec2): number {
 }
 
 /** Three.js Y rotation that maps the local +z axis (a prop's front) onto plan direction `d`. */
-export function rotationFacing(d: Vec2): number {
+function rotationFacing(d: Vec2): number {
   return Math.atan2(d[0], d[1]);
 }
 
@@ -300,7 +300,7 @@ export function describeGeometry(
 }
 
 /** Triangulates a plan polygon. */
-export function planMesh(polygon: readonly Vec2[]): PlanMesh {
+function planMesh(polygon: readonly Vec2[]): PlanMesh {
   const positions = new Float32Array(polygon.length * 2);
   polygon.forEach((p, i) => {
     positions[i * 2] = p[0];
@@ -465,7 +465,7 @@ function elevatorFrame(d: PlanDoor, floor: FloorSpec, config: WorldConfig): BoxI
  * Elevator car door panels (SCR-031): two panels in the wall plane that slide apart into the
  * jambs as `open` goes 0 → 1.
  */
-export function elevatorPanels(d: PlanDoor, config: WorldConfig, open: number): BoxInstance[] {
+function elevatorPanels(d: PlanDoor, config: WorldConfig, open: number): BoxInstance[] {
   const rotationY = rotationForDirection(d.dir);
   const w = d.width / 2;
   const shift = (w / 2) * (1 + Math.min(1, Math.max(0, open)) * 0.9);

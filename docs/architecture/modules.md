@@ -69,6 +69,19 @@ The interaction panel is `game/dock/` (`Dock.tsx` the frame, `NpcDock.tsx` peopl
 above it); `game/ObjectPanel.tsx` puts an object's games in it. The chat window's pin and fade are
 `game/chat-idle.ts`.
 
+Large rule files are folders, one file per subject; import the folder, never a file in it
+from outside (D-2711):
+
+| Folder                      | Files                                                               |
+| --------------------------- | ------------------------------------------------------------------- |
+| `world/geometry/`           | `types`, `rooms`, `doors`, `walls`, `stairs`, `plaques`, `describe` |
+| `workweek/package/`         | `formats`, `characters`, `scenarios`, `schema`, `read`, `play`      |
+| `workweek/autoplay/`        | `types`, `worth`, `work`, `next`, `perform`, `text`                 |
+| `workweek/access-check/`    | `reach`, `timeline`, `softlocks`, `config`, `check`                 |
+| `workweek/minigames/rules/` | `shared`, one file per game (`puzzles` holds three), `games`        |
+| `workweek/office/`          | `types`, `build`, `checks`, `places`, `windows`                     |
+| `app/worlds/progress/`      | `record`, `bank`, `perks`, `marks`, `store`                         |
+
 ## Dependency rules
 
 Doc 02 §3, enforced by `npm run boundaries` (`.dependency-cruiser.cjs`): import other modules only

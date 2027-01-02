@@ -73,7 +73,7 @@ format version still load without one.
 
 ## The `.world` file
 
-JSON, format `9to5-world`, version 3. Code: `src/workweek/package.ts` (zod schema); the JSON Schema
+JSON, format `9to5-world`, version 3. Code: `src/workweek/package/` (zod schema); the JSON Schema
 `docs/schemas/world.v3.schema.json` is generated from it (`UPDATE_SCHEMAS=1 npm test` rewrites
 it; a test fails when they differ). 
 
@@ -120,7 +120,7 @@ computer although the world calls that something else (question and puzzle banks
 `docs/schemas/scenarios.v3.schema.json`) holds `{ "format", "version", "id" (optional), "scenarios": [...] }`.
 **The characters file** (`cfg/characters.json`, format `9to5-characters`, version 2; JSON Schema
 `docs/schemas/characters.v2.schema.json`) holds `{ "format", "version", "id" (optional), "characters": [...] }`.
-Both schemas are generated from `src/workweek/package.ts`, and the World Editor shows each as a tab
+Both schemas are generated from `src/workweek/package/`, and the World Editor shows each as a tab
 under Manifest. **Characters** are who the player is; **scenarios** are how a run plays (each uses the same
 Blueprint and Library with its own Manifest elements). Any character can be played in any scenario. Character
 ids and scenario ids are each unique, lower-case words with dashes. Best scores and banked EP are kept
@@ -611,7 +611,7 @@ A schema's top-level `x-uses` lists the formats whose ids or keys that file name
 source of the editor's **Dependencies** buttons and the arrows of the Help map; world files do
 not repeat it (an AI reads a world's actual links from its config files). Add to it when a schema
 gains a field that names something in another element. The scenarios schema is generated, so its list
-is `scenariosMeta` in `src/workweek/package.ts`.
+is `scenariosMeta` in `src/workweek/package/`.
 
 ### Files and what they own
 

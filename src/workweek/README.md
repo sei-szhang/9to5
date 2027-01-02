@@ -4,7 +4,7 @@ Work Week content (docs/spec/04-world-format.md): loading, validation and, from 
 rules. Pure and DOM-free. Area: **Simulation**.
 
 - **Public API** (`index.ts`): `loadPackage(reader, "<name>.world", { scenarioId, asset, now,
-appVersion })` reads the `.world` package (`package.ts`, SCR-050) and loads one scenario;
+appVersion })` reads the `.world` package (`package/`, SCR-050) and loads one scenario;
   `loadWorld(reader, list, options)` loads the files a file list names. Both give
   `{ world?, problems }`; a `World` holds the schema-checked files, the floor plan, the
   playable `BuiltOffice` (spec with footprints, furnishings and NPCs in game meters,
@@ -17,7 +17,7 @@ appVersion })` reads the `.world` package (`package.ts`, SCR-050) and loads one 
   (references, answer keys, Sudoku grids, pool sizes, deadlines, meeting pools), (4) GLB assets
   and palettes, (5) furnishing fit in plan meters (`furnish.ts`: room polygon, overlaps, door
   clearance 0.75 m), (6) approaches and reachability from every start computer with the game's
-  own navigator (`office.ts`).
+  own navigator (`office/`).
 - **World**: solid furnishings and NPCs become `ObstacleSpec` of kind `furnishing` at their
   native size (the world scale moves centers, not sizes) and the world scale is pinned so the
   footprints cannot change it. The renderer draws them from the world, not as boxes.

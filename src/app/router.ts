@@ -53,6 +53,19 @@ export function playCharacterOf(hash: string): string | undefined {
   return new URLSearchParams(hash.split("?")[1] ?? "").get("character") ?? undefined;
 }
 
+/** The hash that plays a blueprint on its own from a room, as its Test tab does. */
+export function testHref(
+  buildingId: string,
+  start: { readonly floorId: string; readonly roomId: string },
+): string {
+  return `${playHref(buildingId, start)}&test=blueprint`;
+}
+
+/** True in a play hash that tests a blueprint. */
+export function playTestOf(hash: string): boolean {
+  return new URLSearchParams(hash.split("?")[1] ?? "").get("test") === "blueprint";
+}
+
 /** The start room in a play hash (`start=floor/room`), or undefined. */
 export function playStartOf(hash: string): { floorId: string; roomId: string } | undefined {
   const value = new URLSearchParams(hash.split("?")[1] ?? "").get("start");

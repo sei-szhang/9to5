@@ -148,7 +148,7 @@ function NewWorld(props: {
   );
 }
 
-/** Inspect, Copy, and for your own worlds Move to folder and Delete (held). */
+/** Inspect (built-in) or Edit (yours), Copy, and for your own worlds Move to folder and Delete (held). */
 function RowActions(props: {
   readonly row: WorldSummary;
   readonly services: AppServices;
@@ -175,7 +175,7 @@ function RowActions(props: {
   return (
     <span class="scn-actions">
       <a class="ui-button ui-button--primary" href={hrefFor("plans", row.id)}>
-        Inspect
+        {row.source === "user" ? "Edit" : "Inspect"}
       </a>
       <button
         type="button"

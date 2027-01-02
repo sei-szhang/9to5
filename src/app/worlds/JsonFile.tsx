@@ -8,8 +8,8 @@ import { HoldButton, off } from "../../ui";
 /**
  * One world JSON file in the viewer: the shared box with search and a status bar, and a
  * **Validate JSON** button (SCR-045). The box is uncontrolled and nothing is parsed while typing,
- * so even the largest file stays fast. A built-in's text cannot be edited. Edits go to the viewer through `onChange`; `extra` adds
- * buttons next to Validate.
+ * so even the largest file stays fast. A built-in's text cannot be edited. Edits go to the viewer through `onChange`; `links` sits
+ * between the name and the buttons.
  */
 export function JsonFile(props: {
   readonly name: string;
@@ -27,7 +27,7 @@ export function JsonFile(props: {
   /** Replaces the schema check of Validate JSON (the blueprint also checks its geometry). */
   readonly check?: ((name: string, text: string) => FileVerdict) | undefined;
   readonly onChange: (text: string) => void;
-  readonly extra?: JSX.Element | null;
+  readonly links?: JSX.Element | null;
 }): JSX.Element {
   const { name, text, readOnly } = props;
   const area = useRef<HTMLTextAreaElement>(null);
@@ -60,6 +60,7 @@ export function JsonFile(props: {
         {text === undefined ? <span class="scn-detail__missing"> (missing)</span> : null}
         {readOnly ? <span class="muted"> · read-only</span> : null}
       </div>
+      {props.links}
       <div class="fp-actions">
         <button type="button" class="ui-button" onClick={validate}>
           Validate JSON
@@ -72,7 +73,6 @@ export function JsonFile(props: {
             onDiscard={props.onDiscard}
           />
         ) : null}
-        {props.extra}
       </div>
       {props.problem && !verdict ? <p class="scn-detail__missing">{props.problem}</p> : null}
       <Verdict verdict={verdict} />

@@ -473,7 +473,11 @@
   border-color: var(--color-ink);
 }
 .scn-dep {
-  white-space: pre;
+  white-space: nowrap;
+}
+.scn-links {
+  align-items: center;
+  margin-bottom: var(--space-2);
 }
 .scn-map [data-section] {
   padding: var(--space-1) var(--space-2);

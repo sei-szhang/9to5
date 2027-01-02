@@ -12,7 +12,8 @@ import { type AppServices } from "../../composition-root";
 import { previewersOf } from "../previewers";
 import { SchemaView } from "../SchemaView";
 import { AiPane } from "../AiPane";
-import { type Texts, UNSAVED } from "./types";
+import { type FilesProps, type Texts, UNSAVED } from "./types";
+import { GoTo } from "./previews";
 import { takeTestReturn } from "../../plans/test-return";
 import { Tabs } from "./tabs";
 
@@ -59,6 +60,7 @@ function FloorEdit(
       onChange={(t) => {
         props.onChange(file, t);
       }}
+      links={<GoTo links={props.links(file)} from="blueprint" onGo={props.onGo} />}
     />
   );
 }
@@ -133,6 +135,9 @@ export function FloorSpecTab(props: {
   readonly onDiscard: (name: string) => void;
   readonly onAdd: (name: string) => void;
   readonly worldId: string;
+  /** The files that use the blueprint, and the way to one of them. */
+  readonly links: FilesProps["links"];
+  readonly onGo: (name: string) => void;
   /** Something in the world is not saved: View, Test and Create from AI are off (SCR-1790). */
   readonly unsaved: boolean;
 }): JSX.Element {

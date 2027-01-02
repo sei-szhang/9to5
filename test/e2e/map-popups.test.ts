@@ -36,6 +36,20 @@ describe("map info popups", () => {
     expect(tap(g, F1, room.interiorPoint!)!.lines).not.toContain("Not discovered yet.");
   });
 
+  it("offers a teleport to every room in a blueprint test, with no perk", () => {
+    const g = new Playtest(demoWorld(), { seed: 7 });
+    const room = g.models.get(F2).rooms[0]!;
+    const s = { ...g.mapSources(F2), discovered: true, testing: true };
+    const info = mapInfo(s, { kind: "room", id: room.id, floorId: F2 })!;
+    expect(info.commands.find((c) => c.jump)).toMatchObject({
+      label: "Teleport",
+      floorId: F2,
+      disabled: false,
+    });
+    const played = tap(g, F1, g.models.get(F1).rooms[0]!.interiorPoint!);
+    expect(played?.commands.some((c) => c.jump)).not.toBe(true);
+  });
+
   it("follows a walking NPC and lists them in their room", () => {
     const g = new Playtest(demoWorld(), { seed: 7 });
     const id = "priya-wanders";

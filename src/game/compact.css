@@ -151,14 +151,20 @@
   overflow: hidden;
 }
 
-@media (max-width: 40rem), (max-height: 30rem) {
-  .play {
-    /* Right of the Menu button, whose scale may differ from the clock's. */
-    --clock-left: calc(5.5rem * var(--ui-bl, 1) / var(--ui-bc, 1));
-    /* Stops well short of the right edge and the phone's rounded corner (SCR-1090). */
-    --clock-width: min(14rem, calc(100% - var(--clock-left) - var(--space-4)));
+/*
+ * The chat window ends above the time bar. Where the window is narrow enough for the interact
+ * button in the middle to reach it, it ends above that too.
+ */
+.play .chatwin {
+  bottom: calc(var(--popup-base) / var(--ui-scale, 1));
+}
+@media (max-width: 75rem), (max-height: 30rem) {
+  .play .chatwin {
+    bottom: calc((var(--popup-base) + 2.25rem * var(--ui-bc, 1)) / var(--ui-scale, 1));
   }
+}
 
+@media (max-width: 40rem), (max-height: 30rem) {
   /* Also the loading screen (SCR-861). */
   .play .play__loading {
     zoom: var(--ui-scale, 1);
@@ -282,11 +288,16 @@
     bottom: var(--space-2);
     left: var(--space-2);
   }
-  .play__clock {
+  .play__bottom {
     bottom: var(--space-2);
-    right: auto;
+  }
+  .play__bottom-row {
+    padding-inline: calc(4.5rem * var(--ui-bl, 1));
+  }
+  .play__clock {
+    /* Stops well short of the phone's rounded corners (SCR-1090). */
+    flex-basis: 20rem;
     min-height: 1.75rem;
-    transform: none;
     gap: var(--space-2);
     padding: 0 var(--space-2);
     font-size: var(--text-xs);
@@ -303,21 +314,8 @@
   }
   .chatwin {
     left: var(--space-2);
-    /* Just above the Menu button (SCR-1733). */
-    bottom: calc(var(--space-2) + 1.75rem + var(--space-1));
     width: min(26rem, calc(100% - 2 * var(--space-2)));
     height: min(12rem, 35%);
-  }
-  .play__hint {
-    /* The middle of the screen: the clock bar it stands over is off center here (SCR-1959). */
-    left: 50%;
-    bottom: calc(1.75rem + var(--space-2) + var(--space-1));
-    width: max-content;
-    max-width: 90%;
-    text-align: center;
-  }
-  .play:has(.chatwin) .play__hint {
-    display: none;
   }
   /* Dialogs and windows use the whole width. */
   .play .play__dialog,
@@ -454,13 +452,6 @@
   }
 }
 
-/* A sideways phone: the clock bar, and what stands over it, is in the middle (SCR-1733). */
-@media (max-height: 30rem) and (orientation: landscape) {
-  .play {
-    --clock-left: max(5.5rem * var(--ui-bl, 1) / var(--ui-bc, 1), calc(50% - 7rem));
-  }
-}
-
 /* A sideways phone: the map takes the height, with everything about it in a column beside it. */
 @media (max-height: 30rem) {
   .play .play__map {
@@ -541,20 +532,8 @@
     -webkit-line-clamp: 2;
   }
 }
-/* An upright phone runs the clock bar to the right edge; notices.ts ends it short of a notice
-   that stands in its row (SCR-1596). */
+/* An upright phone's notices are narrow: no icon, a small close button, three lines. */
 @media (max-width: 40rem) and (orientation: portrait) {
-  .play {
-    --clock-width: calc(100% - var(--clock-left) - var(--space-2));
-  }
-  /* With no notice in the page the whole row is the clock's, whatever was last measured: a missed
-     measurement cannot leave it short (SCR-1640). */
-  .app:not(:has(.ui-toast)) .play {
-    --clock-width: calc(100% - var(--clock-left) - var(--space-2)) !important;
-  }
-  .app:has(.ui-toast) .play[data-notice-beside] .play__clock-pct {
-    display: none;
-  }
   .app:has(.play) .ui-toast {
     gap: var(--space-1);
   }

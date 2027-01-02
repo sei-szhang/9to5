@@ -81,14 +81,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .characterhud .fx-gain,
-  .characterhud .fx-loss {
-    animation: none;
-    outline: 2px solid #ffd95e;
-  }
-  .characterhud .fx-loss {
-    outline-color: #e5484d;
-  }
   .dock__picture.is-cheer,
   .dock__picture.is-slump {
     animation: none;

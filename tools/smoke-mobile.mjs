@@ -61,49 +61,75 @@ async function checkLayout(page, what, errors) {
     { panels: PANELS, hud: HUD },
   );
   problems.push(...(await page.evaluate(closeButtonProblems)));
-  problems.push(...(await page.evaluate(clockRowProblems)));
+  problems.push(...(await page.evaluate(bottomCenterProblems)));
   for (const p of problems) errors.push(`${what}: ${p}`);
 }
 
-/**
- * On an upright phone the clock bar reaches the notice in its row, or else the screen's edge
- * (SCR-1596). A window open or not, a hidden notice takes no room.
- */
-function clockRowProblems() {
-  const { innerWidth: w, innerHeight: h, document: doc } = globalThis;
-  const clock = doc.querySelector(".play__clock")?.getBoundingClientRect();
-  if (!clock || w > h) return [];
-  const row = [...doc.querySelectorAll(".ui-toast")]
-    .filter((t) => t.getClientRects().length > 0)
-    .map((t) => t.getBoundingClientRect())
-    .filter((t) => t.bottom > clock.top && t.top < clock.bottom);
-  const gap = Math.round(Math.min(w, ...row.map((t) => t.left)) - clock.right);
-  return gap > 16 ? [`the clock bar stops ${String(gap)} px short`] : [];
+/** The time bar and the interact button stand in the middle of the screen (SCR-2580). */
+function bottomCenterProblems() {
+  const { innerWidth: w, document: doc } = globalThis;
+  return [".play__clock", ".play__hint"].flatMap((s) => {
+    const r = doc.querySelector(s)?.getBoundingClientRect();
+    if (!r || r.width === 0) return [];
+    const off = Math.round((r.left + r.right - w) / 2);
+    return Math.abs(off) > 2 ? [`${s} is ${String(off)} px off the middle`] : [];
+  });
 }
 
 /**
- * With no notice left, the clock bar fills its row even if the width measured for the last one is
- * still set, as after a missed measurement (SCR-1640). Read in one go, before anything re-measures.
+ * Narrows and widens the window a step at a time, down to a phone's width and back through the
+ * two layouts: at every step the time bar and the interact button are in the middle, on screen, and
+ * clear of the Menu button and of each other (SCR-2580).
  */
-async function checkClockLetsGo(page, what, errors, timeout) {
-  await page.evaluate(() => {
-    for (const b of globalThis.document.querySelectorAll(".ui-toast .ui-close")) b.click();
-  });
-  const handle = await page.waitForFunction(
-    () => {
-      const doc = globalThis.document;
-      if (doc.querySelector(".ui-toast")) return false;
-      const play = doc.querySelector(".play");
-      play.style.setProperty("--clock-width", "100px");
-      const clock = doc.querySelector(".play__clock").getBoundingClientRect();
-      play.style.removeProperty("--clock-width");
-      return { gap: Math.round(globalThis.innerWidth - clock.right) };
-    },
-    null,
-    { timeout },
-  );
-  const { gap } = await handle.jsonValue();
-  if (gap > 16) errors.push(`${what}: the clock bar stays ${String(gap)} px short`);
+export async function checkBottomCenter(page, what, errors) {
+  const start = page.viewportSize();
+  const sizes = [];
+  for (let width = 1600; width >= 320; width -= 40) sizes.push({ width, height: 800 });
+  for (let width = 320; width <= 1600; width += 160) sizes.push({ width, height: 420 });
+  const found = new Set();
+  for (const size of sizes) {
+    await page.setViewportSize(size);
+    await page.evaluate(
+      () =>
+        new Promise((done) => {
+          globalThis.requestAnimationFrame(() => globalThis.requestAnimationFrame(done));
+        }),
+    );
+    const problems = await page.evaluate(bottomCenterProblems);
+    problems.push(
+      ...(await page.evaluate(() => {
+        const { innerWidth: w, document: doc } = globalThis;
+        const box = (s) => {
+          const r = doc.querySelector(s)?.getBoundingClientRect();
+          return r && r.width > 0 ? r : undefined;
+        };
+        const hit = (p, q) =>
+          p.left < q.right - 1 &&
+          q.left < p.right - 1 &&
+          p.top < q.bottom - 1 &&
+          q.top < p.bottom - 1;
+        const out = [];
+        const parts = [".play__clock", ".play__hint"].map((s) => [s, box(s)]);
+        for (const [s, r] of parts) {
+          if (!r) {
+            out.push(`${s} is not shown`);
+            continue;
+          }
+          if (r.left < 0 || r.right > w + 1) out.push(`${s} leaves the screen`);
+          for (const other of [".play__start", ".chatwin:not(.chatwin--faded)"]) {
+            const q = box(other);
+            if (q && hit(r, q)) out.push(`${s} covers ${other}`);
+          }
+        }
+        const [clock, hint] = parts.map(([, r]) => r);
+        if (clock && hint && hint.bottom > clock.top) out.push("the button is not above the bar");
+        return out;
+      })),
+    );
+    for (const p of problems) found.add(`${p} at ${String(size.width)}x${String(size.height)}`);
+  }
+  for (const p of [...found].slice(0, 12)) errors.push(`${what}: ${p}`);
+  await page.setViewportSize(start);
 }
 
 /** Two fingers spreading over an open popup leave the page at its own size (SCR-2430). */
@@ -278,7 +304,7 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       await controls.tap({ position: { x: 5, y: 5 } });
       await controls.waitFor({ state: "detached", timeout });
       await check("hud");
-      await checkClockLetsGo(page, `${name} stale clock`, errors, timeout);
+      await checkBottomCenter(page, `${name} bottom center`, errors);
       // The prompt is a button that does what a tap on the object does (SCR-1461).
       await page.getByRole("button", { name: "Use the computer" }).tap();
       const computer = page.locator(".computer__screen");

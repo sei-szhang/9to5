@@ -3,6 +3,8 @@ import { entranceSpot, type RoomEntrance } from "../../workweek";
 import { type SpawnPoint } from "../../world";
 import { SessionView } from "./view";
 import { inSteps } from "./in-steps";
+import { noKeys } from "../input";
+import { releaseSticks } from "../touch-controls";
 import { type HudState } from "./types";
 
 /** End of day: fade out, stay dark, fade in (issue #29). */
@@ -91,6 +93,7 @@ export abstract class SessionDay extends SessionView {
   /** Respawns at the start point (doors close) and starts `day` at 9:00. */
   private beginDay(day: number): void {
     this.sim.respawn(this.spawn);
+    this.letGo();
     this.route = undefined;
     this.walkedFrom = undefined;
     this.countedRoom = "";
@@ -100,6 +103,19 @@ export abstract class SessionDay extends SessionView {
     if (this.options.stats) this.options.stats.day = day;
     this.countRoom();
     this.loop.resume();
+  }
+
+  /**
+   * Drops what was steering the player, so that a day starts standing (SCR-2581): held keys, the
+   * mouse, the joystick, and any walk ordered but not yet begun.
+   */
+  private letGo(): void {
+    Object.assign(this.keys, noKeys());
+    releaseSticks();
+    this.holding = false;
+    this.lastDir = [0, 0];
+    this.toFace = undefined;
+    this.queue.clear();
   }
 
   /** Where the player would stand outside a room's entrance (builds that floor if needed). */

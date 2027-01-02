@@ -19,7 +19,9 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   short manual." It closes with Esc or its button. While it or a later day's objectives popup is up
   the clock and the player stand still and no key opens anything behind it.
 - The scenario's start room holds the starting point (`canStart`); the run seed picks one when there
-  are several. Every morning starts there at 09:00.
+  are several. Every morning starts there at 09:00,
+  standing, also when the day ended in the middle of a walk: held keys, the mouse, the joystick and
+  a walk under way are all let go.
 - A run is Monday to Friday, or fewer days when the world's `days` says so (the last of them then stands for Friday below), 09:00 to 17:00. A day takes 6 real minutes at normal **Game speed**.
   The HUD clock shows seconds and a progress bar.
 - **Game speed** (setting): Very slow ×0.6, Slow ×0.8, Normal ×1, Fast ×1.2, Very fast ×1.4. It
@@ -576,7 +578,8 @@ neither. The NPC who gave a finished task or a work talk, or with whom social ca
 or slumps: the figure hops or sinks and the panel's portrait with it, once no window covers them.
 The phone buzzes once for a gain and three times for a loss alone, where the browser can
 (iPhone browsers cannot), unless Settings → Game → **Vibrate on rewards** is off; the switch shows
-only where it can. With reduced motion nothing flies, hops or shakes: the bar is outlined.
+only where it can. The flight, the swell and the shake play also with reduced motion, which many
+phones have on; the hop or sinking of the panel's portrait does not.
 
 Every reward, Reputation change, social capital award, unlock, finished meeting and discovery
 is a notification. The chat window has tabs **Chat**, **Events** (notifications and updates

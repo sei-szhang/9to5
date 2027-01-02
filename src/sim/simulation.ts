@@ -337,6 +337,8 @@ export class Simulation {
     if (m) m.vel = [0, 0];
     e.path.delete(this.player);
     e.intent.set(this.player, { moveDir: [0, 0], hurry: true });
+    // Standing, not frozen mid-step: nothing steps the animation while the night holds (SCR-2581).
+    e.animation.set(this.player, { state: "idle", phase: 0 });
     this.transition = { phase: "idle" };
     this.choice = undefined;
     this.doors.clear();

@@ -47,6 +47,18 @@ describe("end-of-day scorecard", () => {
     expect(s.of(1).people).toEqual(["a"]);
   });
 
+  it("says which share of the running clock the player stood still", () => {
+    const s = new RunStats();
+    s.pass(8, false);
+    s.pass(2, true);
+    s.day = 1;
+    s.pass(10, true);
+    const idle = scorecardRows(s, 1, undefined).find((r) => r.id === "idle");
+    expect(idle?.values).toEqual([20, 100, undefined, undefined, undefined]);
+    expect(idle?.total).toBe(60);
+    expect(idle?.unit).toBe("%");
+  });
+
   it("days after Friday count on Friday", () => {
     const s = new RunStats();
     s.day = 7;

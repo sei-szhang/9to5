@@ -57,6 +57,9 @@ its tooltip). Use the tokens `--color-blueprint`,
 | Table | 14 px, muted bold headers, row rules, sortable headers. Numbers and units as below |
 | Pill | 12 px bold with a dot (circle ok, diamond warn, square danger) |
 | Dialog | Centered sideways, ≤ 512 px, padding 24, radius 6, sticky title row with a 40 px × at top right. Outside a run it sits between the page's top bar and the version bar, and scrolls inside |
+| Result screen | A question's answer or a finished game has its own **Continue** or **Done** and no ×; the × stays on Menu windows and on the starting point's dialogs |
+| Red "!" | Something to do: on **Menu**, on the menu entry, then on the thing itself (a task's Start or Open; a meeting that is starting, in Calendar) |
+| Countdown in a tooltip | A reason that counts down (a hint's or a teleport's cooldown) changes while it is shown: the game's own popup, on hover too, not the browser's tooltip |
 | Toast | Bottom right, text centered on the line of its ×, 4 px colored left edge; mail `#e8f1fc` / `#1f6fd0`, reward `#fff6d6` / `#c28a00`, always dark text |
 
 **Button colors.** One style for every button, on menus and editors and in play (`theme.css`). No

@@ -73,19 +73,6 @@ Footprint 34 × 14 m.
 The catalogue desk stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
 
 - **Object:** catalogue desk: a card catalogue cabinet with brass-labelled drawers and a green reading lamp.
-- **Its desktop is called:** The Drawers.
-
-| Usual name | Name in this world |
-| ---------- | ------------------ |
-| Inbox      | Post Tray          |
-| Help!      | Visitor Guide      |
-| AI Chat    | The Docent         |
-| Map        | Floor Plan         |
-| Tasks      | Work Cards         |
-| Calendar   | Exhibit Dates      |
-| Directory  | Staff Cards        |
-| Me         | My Badge           |
-| Leave Work | Lights Out         |
 
 ## Things to find and play
 

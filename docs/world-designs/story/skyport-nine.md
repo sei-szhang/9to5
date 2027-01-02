@@ -55,19 +55,6 @@ enlarged.
 The dispatch pylon stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
 
 - **Object:** dispatch pylon: a slim glowing post that throws a holographic board above a ring-shaped counter.
-- **Its desktop is called:** Tower Console.
-
-| Usual name | Name in this world |
-| ---------- | ------------------ |
-| Inbox      | Calls              |
-| Help!      | Flight Rules       |
-| AI Chat    | Co-pilot           |
-| Map        | Deck Chart         |
-| Tasks      | Manifest           |
-| Calendar   | Departures         |
-| Directory  | Crew               |
-| Me         | Crew Pass          |
-| Leave Work | Clock Off          |
 
 ## Things to find and play
 

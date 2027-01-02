@@ -92,19 +92,6 @@ Footprint 40 × 22 m.
 The copy desk stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
 
 - **Object:** copy desk: a typewriter, a candlestick telephone and a spike full of copy under a desk lamp.
-- **Its desktop is called:** The Blotter.
-
-| Usual name | Name in this world |
-| ---------- | ------------------ |
-| Inbox      | The Wire           |
-| Help!      | Style Book         |
-| AI Chat    | The Tipster        |
-| Map        | Floor Plan         |
-| Tasks      | Assignments        |
-| Calendar   | Deadlines          |
-| Directory  | Contacts           |
-| Me         | Press Card         |
-| Leave Work | Put to Bed         |
 
 ## Things to find and play
 

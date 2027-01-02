@@ -76,19 +76,6 @@ Footprint 48 × 18 m.
 The drafting table stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
 
 - **Object:** drafting table: a tilted drawing board with a parallel rule, a roll of tracing paper and two name plates.
-- **Its desktop is called:** The Board.
-
-| Usual name | Name in this world |
-| ---------- | ------------------ |
-| Inbox      | Transmittals       |
-| Help!      | Field Notes        |
-| AI Chat    | Third Partner      |
-| Map        | Plans              |
-| Tasks      | Punch List         |
-| Calendar   | Schedule           |
-| Directory  | Both Teams         |
-| Me         | Portfolio          |
-| Leave Work | Pencils Down       |
 
 ## Things to find and play
 

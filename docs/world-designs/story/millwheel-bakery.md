@@ -92,19 +92,6 @@ One open eight-sided room 12 m across, with a gallery ring outside it under the 
 The order board stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
 
 - **Object:** order board: a flour-dusted slate on an oak easel, with a brass order bell and paper slips on a spike.
-- **Its desktop is called:** The Slate.
-
-| Usual name | Name in this world |
-| ---------- | ------------------ |
-| Inbox      | Order Slips        |
-| Help!      | Kitchen Notes      |
-| AI Chat    | Ask Nutmeg         |
-| Map        | Mill Plan          |
-| Tasks      | To Bake            |
-| Calendar   | Bake Days          |
-| Directory  | Regulars           |
-| Me         | My Apron           |
-| Leave Work | Hang Apron         |
 
 ## Things to find and play
 

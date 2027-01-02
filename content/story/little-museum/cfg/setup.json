@@ -1384,53 +1384,6 @@
   }
  ],
  "minigameLogo": true,
- "minigameText": [
-  {
-   "gameType": "calendar-tetris",
-   "title": "Hang the wall",
-   "line": "Fit every frame on the wall, none overlapping."
-  },
-  {
-   "gameType": "spot-the-typo",
-   "title": "Read the label",
-   "line": "One wrong letter and visitors write in."
-  },
-  {
-   "gameType": "meeting-memory",
-   "title": "Which drawer",
-   "line": "Small things live in pairs of drawers."
-  },
-  {
-   "gameType": "cable-connect",
-   "title": "Light the case",
-   "line": "Lamps to sockets, no crossed wires."
-  },
-  {
-   "gameType": "inbox-sort",
-   "title": "Sort the post",
-   "line": "What needs a signature today, and what can wait."
-  },
-  {
-   "gameType": "spreadsheet-sum",
-   "title": "Count the tickets",
-   "line": "Find the two numbers that make the total."
-  },
-  {
-   "gameType": "stapler-timing",
-   "title": "One clean press",
-   "line": "Glue, pin or seat it: once."
-  },
-  {
-   "gameType": "coffee-run",
-   "title": "The order",
-   "line": "Cups for drivers and donors, all correct."
-  },
-  {
-   "gameType": "sudoku-4x4",
-   "title": "Fit the pieces",
-   "line": "Every row, column and block once."
-  }
- ],
  "objectTasks": [
   {
    "placementId": "label-press",

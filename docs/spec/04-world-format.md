@@ -354,9 +354,8 @@ The setup's optional `keptItems` are things the player takes and keeps with no t
 or a badge: each has an `id`, a `key` (an `objectBindings` key: where it is taken), a `label` and
 optionally an `imageId` of the image bank and the `scenarios` it is in.
 
-The setup's optional `minigameText` gives games the world's own words: entries of `gameType`,
-`title` (up to 40 characters) and `line` (up to 100). `"minigameLogo": true` shows the picture
-layout's `desktopImageId` behind the games too.
+`"minigameLogo": true` in the setup shows the picture layout's `desktopImageId` behind every
+minigame.
 
 ### Perks
 
@@ -513,8 +512,7 @@ Scenarios of one world share their config files. An entry that differs between t
 scenarios that use it (`scenarios`, a list of scenario ids):
 
 - line pools of the dialogue bank, and the questions of the question bank;
-- a day of an NPC in the setup (`npcPlacements[].days[]`), a day of an object task, and a
-  `minigameText` entry;
+- a day of an NPC in the setup (`npcPlacements[].days[]`) and a day of an object task;
 - a picture of the picture layout;
 - a headline and a line of the endings.
 

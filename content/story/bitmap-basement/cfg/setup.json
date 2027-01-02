@@ -1328,58 +1328,6 @@
   }
  ],
  "minigameLogo": true,
- "minigameText": [
-  {
-   "gameType": "calendar-tetris",
-   "title": "Pack the memory",
-   "line": "Every block has to fit somewhere."
-  },
-  {
-   "gameType": "copier-jam",
-   "title": "Free the printer",
-   "line": "Tractor feed. Pull gently."
-  },
-  {
-   "gameType": "meeting-memory",
-   "title": "Match the sprites",
-   "line": "Find each sprite's twin."
-  },
-  {
-   "gameType": "inbox-sort",
-   "title": "Triage",
-   "line": "Crash, typo or feature?"
-  },
-  {
-   "gameType": "spot-the-typo",
-   "title": "Find the bug",
-   "line": "One wrong letter ships ten thousand times."
-  },
-  {
-   "gameType": "spreadsheet-sum",
-   "title": "Count the bytes",
-   "line": "Find the numbers that make the total."
-  },
-  {
-   "gameType": "stapler-timing",
-   "title": "Frame perfect",
-   "line": "Press on the frame."
-  },
-  {
-   "gameType": "coffee-run",
-   "title": "The order",
-   "line": "Eight people, eight opinions."
-  },
-  {
-   "gameType": "sudoku-4x4",
-   "title": "Memory map",
-   "line": "Every row, column and block once."
-  },
-  {
-   "gameType": "cable-connect",
-   "title": "Patch the bus",
-   "line": "Every plug has one socket."
-  }
- ],
  "objectTasks": [
   {
    "placementId": "arcade-old",

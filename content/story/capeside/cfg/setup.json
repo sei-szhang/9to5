@@ -1662,58 +1662,6 @@
   }
  ],
  "minigameLogo": true,
- "minigameText": [
-  {
-   "gameType": "cable-connect",
-   "title": "Rewire the ray",
-   "line": "Every colour to its twin, no crossings."
-  },
-  {
-   "gameType": "copier-jam",
-   "title": "Cape in the works",
-   "line": "Heroes and paper feeders never mix."
-  },
-  {
-   "gameType": "sudoku-4x4",
-   "title": "Vault code",
-   "line": "Every row, column and block once."
-  },
-  {
-   "gameType": "stapler-timing",
-   "title": "Percussive repair",
-   "line": "Hit it once, at exactly the right moment."
-  },
-  {
-   "gameType": "inbox-sort",
-   "title": "Triage the calls",
-   "line": "What is on fire, and what only smells of it."
-  },
-  {
-   "gameType": "spreadsheet-sum",
-   "title": "Damage total",
-   "line": "Find the two numbers that make the total."
-  },
-  {
-   "gameType": "spot-the-typo",
-   "title": "Proofread",
-   "line": "One wrong letter can unmask a hero."
-  },
-  {
-   "gameType": "meeting-memory",
-   "title": "Who is who",
-   "line": "Masks and faces, in pairs."
-  },
-  {
-   "gameType": "calendar-tetris",
-   "title": "Patrol rota",
-   "line": "Everyone on, nobody twice."
-  },
-  {
-   "gameType": "coffee-run",
-   "title": "The order",
-   "line": "Every cup right, or there will be speeches."
-  }
- ],
  "objectTasks": [
   {
    "placementId": "fuse-panel",

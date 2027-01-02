@@ -11,6 +11,7 @@ import {
   MINIGAME_TYPES,
   SHARED_BANKS,
   solveSlide,
+  staplerHearts,
   staplerTargets,
   type AnyLevel,
   type Levels,
@@ -170,6 +171,21 @@ describe("the shared minigame levels (SCR-760)", () => {
         expect(seconds, l.id).toBeLessThanOrEqual(30);
       }
     });
+  });
+
+  it("start Coffee Run at a full walk, with no gentle levels left (SCR-2570)", () => {
+    const bank = SHARED_BANKS.find((b) => b.gameType === "coffee-run");
+    const levels = (bank?.puzzles ?? []) as readonly Levels["coffee-run"][];
+    for (const l of levels) expect(l.obstacles.length, l.id).toBeGreaterThanOrEqual(10);
+  });
+
+  it("take a stapler heart for each miss, until the level cannot be won (SCR-2571)", () => {
+    const level = { id: "s", difficulty: "easy", zoneWidth: 0.2, sweepSeconds: 2 } as const;
+    const miss = { hit: false };
+    // Three hits wanted in six presses: the fourth miss loses.
+    expect(staplerHearts(level, [])).toBe(4);
+    expect(staplerHearts(level, [{ hit: true }, miss])).toBe(3);
+    expect(staplerHearts(level, [miss, miss, miss, miss])).toBe(0);
   });
 
   it("are what a world draws from unless it has its own of that difficulty", () => {

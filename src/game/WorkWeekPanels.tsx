@@ -322,18 +322,20 @@ export function Sudoku({
   );
   return (
     <div class={`ww-sudoku-wrap${backing.class}`} style={backing.style} inert={!active}>
-      <HintButton
-        solves
-        run={run}
-        active={active}
-        free={isPractice(attempt)}
-        effect="Fills in most of the board."
-        onAsking={setAsking}
-        onConfirm={() => {
-          if (run.helpSudoku(attempt.id)) setBoard(s.board);
-        }}
-      />
-      {active ? <p class="mg__how">Fill each row, column and box with 1 to {n}.</p> : null}
+      <div class="mg__head">
+        <HintButton
+          solves
+          run={run}
+          active={active}
+          free={isPractice(attempt)}
+          effect="Fills in most of the board."
+          onAsking={setAsking}
+          onConfirm={() => {
+            if (run.helpSudoku(attempt.id)) setBoard(s.board);
+          }}
+        />
+        {active ? <p class="mg__how">Fill each row, column and box with 1 to {n}.</p> : null}
+      </div>
       <DifficultyContext.Provider value={attempt.offer.task.difficulty}>
         {s.seconds === undefined ? (
           view

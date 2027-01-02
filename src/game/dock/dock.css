@@ -230,7 +230,7 @@
 /* A game being played has its own words: the strip says nothing under it. */
 .play:has(.ww-panel .mg:not(.is-over), .ww-panel .ww-sudoku)
   .dock--strip
-  :is(.dock__talk, .dock__picture) {
+  :is(.dock__talk, .dock__who) {
   visibility: hidden;
 }
 

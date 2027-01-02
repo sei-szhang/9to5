@@ -248,7 +248,8 @@ export abstract class SessionMap extends SessionDay {
       const ownRoom = readables.includes(spot) || hidden.some((h) => h === spot);
       return !ownRoom || inRoom(this.sim.model, p, spot.roomId);
     };
-    for (const spot of [...pickups, ...readables, ...hidden]) {
+    const left = pickups.filter((s) => !this.options.collected?.(s.id));
+    for (const spot of [...left, ...readables, ...hidden]) {
       if (spot.floorId !== this.sim.model.floorId || !onDay(spot.days, this.day)) continue;
       if (!room(spot) || (accept && !accept(spot))) continue;
       const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);

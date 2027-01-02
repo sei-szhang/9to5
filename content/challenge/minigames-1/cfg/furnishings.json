@@ -12,8 +12,8 @@
       "spaceId": "f1-crossroads",
       "yawDeg": 0,
       "at": [
-        21.6,
-        21.6
+        26.6,
+        26.6
       ]
     },
     {
@@ -23,8 +23,8 @@
       "spaceId": "f1-crossroads",
       "yawDeg": 0,
       "at": [
-        28.4,
-        21.6
+        33.4,
+        26.6
       ]
     },
     {
@@ -34,8 +34,8 @@
       "spaceId": "f1-crossroads",
       "yawDeg": 0,
       "at": [
-        28.4,
-        28.4
+        33.4,
+        33.4
       ]
     },
     {
@@ -45,8 +45,8 @@
       "spaceId": "f1-crossroads",
       "yawDeg": 0,
       "at": [
-        21.6,
-        28.4
+        26.6,
+        33.4
       ]
     },
     {
@@ -56,8 +56,8 @@
       "spaceId": "f2-crossroads",
       "yawDeg": 0,
       "at": [
-        21.6,
-        21.6
+        26.6,
+        26.6
       ]
     },
     {
@@ -67,8 +67,8 @@
       "spaceId": "f2-crossroads",
       "yawDeg": 0,
       "at": [
-        28.4,
-        21.6
+        33.4,
+        26.6
       ]
     },
     {
@@ -78,8 +78,8 @@
       "spaceId": "f2-crossroads",
       "yawDeg": 0,
       "at": [
-        28.4,
-        28.4
+        33.4,
+        33.4
       ]
     },
     {
@@ -89,8 +89,8 @@
       "spaceId": "f2-crossroads",
       "yawDeg": 0,
       "at": [
-        21.6,
-        28.4
+        26.6,
+        33.4
       ]
     },
     {
@@ -100,8 +100,8 @@
       "spaceId": "f3-crossroads",
       "yawDeg": 0,
       "at": [
-        21.6,
-        21.6
+        26.6,
+        26.6
       ]
     },
     {
@@ -111,8 +111,8 @@
       "spaceId": "f3-crossroads",
       "yawDeg": 0,
       "at": [
-        28.4,
-        21.6
+        33.4,
+        26.6
       ]
     },
     {
@@ -122,8 +122,8 @@
       "spaceId": "f3-crossroads",
       "yawDeg": 0,
       "at": [
-        28.4,
-        28.4
+        33.4,
+        33.4
       ]
     },
     {
@@ -133,8 +133,8 @@
       "spaceId": "f3-crossroads",
       "yawDeg": 0,
       "at": [
-        21.6,
-        28.4
+        26.6,
+        33.4
       ]
     },
     {
@@ -144,8 +144,8 @@
       "spaceId": "f4-crossroads",
       "yawDeg": 0,
       "at": [
-        21.6,
-        21.6
+        26.6,
+        26.6
       ]
     },
     {
@@ -155,8 +155,8 @@
       "spaceId": "f4-crossroads",
       "yawDeg": 0,
       "at": [
-        28.4,
-        21.6
+        33.4,
+        26.6
       ]
     },
     {
@@ -166,8 +166,8 @@
       "spaceId": "f4-crossroads",
       "yawDeg": 0,
       "at": [
-        28.4,
-        28.4
+        33.4,
+        33.4
       ]
     },
     {
@@ -177,8 +177,8 @@
       "spaceId": "f4-crossroads",
       "yawDeg": 0,
       "at": [
-        21.6,
-        28.4
+        26.6,
+        33.4
       ]
     },
     {
@@ -188,8 +188,8 @@
       "spaceId": "f1-grid-1",
       "yawDeg": 270,
       "at": [
-        21.6,
-        19.4
+        26.6,
+        24.4
       ]
     },
     {
@@ -199,8 +199,8 @@
       "spaceId": "f1-grid-1",
       "yawDeg": 90,
       "at": [
-        28.4,
-        19.4
+        33.4,
+        24.4
       ]
     },
     {
@@ -210,8 +210,8 @@
       "spaceId": "f1-grid-1",
       "yawDeg": 270,
       "at": [
-        21.6,
-        15.4
+        26.6,
+        20.4
       ]
     },
     {
@@ -221,8 +221,8 @@
       "spaceId": "f1-grid-2",
       "yawDeg": 270,
       "at": [
-        21.6,
-        12.4
+        26.6,
+        17.4
       ]
     },
     {
@@ -232,8 +232,8 @@
       "spaceId": "f1-grid-2",
       "yawDeg": 90,
       "at": [
-        28.4,
-        12.4
+        33.4,
+        17.4
       ]
     },
     {
@@ -243,8 +243,8 @@
       "spaceId": "f1-grid-3",
       "yawDeg": 270,
       "at": [
-        21.6,
-        3.4
+        26.6,
+        8.4
       ]
     },
     {
@@ -254,8 +254,8 @@
       "spaceId": "f1-grid-3",
       "yawDeg": 90,
       "at": [
-        28.4,
-        3.4
+        33.4,
+        8.4
       ]
     },
     {
@@ -265,8 +265,8 @@
       "spaceId": "f1-grid-1",
       "yawDeg": 0,
       "at": [
-        28.4,
-        15.2
+        33.4,
+        20.2
       ]
     },
     {
@@ -276,8 +276,8 @@
       "spaceId": "f1-grid-2",
       "yawDeg": 0,
       "at": [
-        21.6,
-        8
+        26.6,
+        13
       ]
     },
     {
@@ -287,18 +287,40 @@
       "spaceId": "f1-grid-2",
       "yawDeg": 0,
       "at": [
-        28.4,
-        8
+        33.4,
+        13
       ]
     },
     {
       "id": "grid-trophy",
       "furnishingId": "trophy",
       "floorId": "f1-hall",
-      "spaceId": "f1-grid-3",
+      "spaceId": "f1-grid-prize",
       "yawDeg": 0,
       "at": [
-        25,
+        30,
+        1
+      ]
+    },
+    {
+      "id": "grid-prize-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-prize",
+      "yawDeg": 0,
+      "at": [
+        27.4,
+        1
+      ]
+    },
+    {
+      "id": "grid-prize-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-prize",
+      "yawDeg": 0,
+      "at": [
+        32.6,
         1
       ]
     },
@@ -309,8 +331,8 @@
       "spaceId": "f1-inbox-1",
       "yawDeg": 0,
       "at": [
-        30.6,
-        21.6
+        35.6,
+        26.6
       ]
     },
     {
@@ -320,8 +342,8 @@
       "spaceId": "f1-inbox-1",
       "yawDeg": 180,
       "at": [
-        30.6,
-        28.4
+        35.6,
+        33.4
       ]
     },
     {
@@ -331,8 +353,8 @@
       "spaceId": "f1-inbox-1",
       "yawDeg": 0,
       "at": [
-        34.6,
-        21.6
+        39.6,
+        26.6
       ]
     },
     {
@@ -342,8 +364,8 @@
       "spaceId": "f1-inbox-2",
       "yawDeg": 0,
       "at": [
-        37.6,
-        21.6
+        42.6,
+        26.6
       ]
     },
     {
@@ -353,8 +375,8 @@
       "spaceId": "f1-inbox-2",
       "yawDeg": 180,
       "at": [
-        37.6,
-        28.4
+        42.6,
+        33.4
       ]
     },
     {
@@ -364,8 +386,8 @@
       "spaceId": "f1-inbox-3",
       "yawDeg": 0,
       "at": [
-        46.6,
-        21.6
+        51.6,
+        26.6
       ]
     },
     {
@@ -375,8 +397,8 @@
       "spaceId": "f1-inbox-3",
       "yawDeg": 180,
       "at": [
-        46.6,
-        28.4
+        51.6,
+        33.4
       ]
     },
     {
@@ -386,8 +408,8 @@
       "spaceId": "f1-inbox-1",
       "yawDeg": 0,
       "at": [
-        34.8,
-        28.4
+        39.8,
+        33.4
       ]
     },
     {
@@ -397,8 +419,8 @@
       "spaceId": "f1-inbox-2",
       "yawDeg": 0,
       "at": [
-        42,
-        21.6
+        47,
+        26.6
       ]
     },
     {
@@ -408,19 +430,41 @@
       "spaceId": "f1-inbox-2",
       "yawDeg": 0,
       "at": [
-        42,
-        28.4
+        47,
+        33.4
       ]
     },
     {
       "id": "inbox-trophy",
       "furnishingId": "trophy",
       "floorId": "f1-hall",
-      "spaceId": "f1-inbox-3",
+      "spaceId": "f1-inbox-prize",
       "yawDeg": 90,
       "at": [
-        49,
-        25
+        59,
+        30
+      ]
+    },
+    {
+      "id": "inbox-prize-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-prize",
+      "yawDeg": 0,
+      "at": [
+        59,
+        27.4
+      ]
+    },
+    {
+      "id": "inbox-prize-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-prize",
+      "yawDeg": 0,
+      "at": [
+        59,
+        32.6
       ]
     },
     {
@@ -430,8 +474,8 @@
       "spaceId": "f1-stapler-1",
       "yawDeg": 180,
       "at": [
-        19.4,
-        28.4
+        24.4,
+        33.4
       ]
     },
     {
@@ -441,8 +485,8 @@
       "spaceId": "f1-stapler-1",
       "yawDeg": 0,
       "at": [
-        19.4,
-        21.6
+        24.4,
+        26.6
       ]
     },
     {
@@ -452,8 +496,8 @@
       "spaceId": "f1-stapler-1",
       "yawDeg": 180,
       "at": [
-        15.4,
-        28.4
+        20.4,
+        33.4
       ]
     },
     {
@@ -463,8 +507,8 @@
       "spaceId": "f1-stapler-2",
       "yawDeg": 180,
       "at": [
-        12.4,
-        28.4
+        17.4,
+        33.4
       ]
     },
     {
@@ -474,8 +518,8 @@
       "spaceId": "f1-stapler-2",
       "yawDeg": 0,
       "at": [
-        12.4,
-        21.6
+        17.4,
+        26.6
       ]
     },
     {
@@ -485,8 +529,8 @@
       "spaceId": "f1-stapler-3",
       "yawDeg": 180,
       "at": [
-        3.4,
-        28.4
+        8.4,
+        33.4
       ]
     },
     {
@@ -496,8 +540,8 @@
       "spaceId": "f1-stapler-3",
       "yawDeg": 0,
       "at": [
-        3.4,
-        21.6
+        8.4,
+        26.6
       ]
     },
     {
@@ -507,8 +551,8 @@
       "spaceId": "f1-stapler-1",
       "yawDeg": 0,
       "at": [
-        15.2,
-        21.6
+        20.2,
+        26.6
       ]
     },
     {
@@ -518,8 +562,8 @@
       "spaceId": "f1-stapler-2",
       "yawDeg": 0,
       "at": [
-        8,
-        28.4
+        13,
+        33.4
       ]
     },
     {
@@ -529,19 +573,41 @@
       "spaceId": "f1-stapler-2",
       "yawDeg": 0,
       "at": [
-        8,
-        21.6
+        13,
+        26.6
       ]
     },
     {
       "id": "stapler-trophy",
       "furnishingId": "trophy",
       "floorId": "f1-hall",
-      "spaceId": "f1-stapler-3",
+      "spaceId": "f1-stapler-prize",
       "yawDeg": 270,
       "at": [
         1,
-        25
+        30
+      ]
+    },
+    {
+      "id": "stapler-prize-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-prize",
+      "yawDeg": 0,
+      "at": [
+        1,
+        32.6
+      ]
+    },
+    {
+      "id": "stapler-prize-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-prize",
+      "yawDeg": 0,
+      "at": [
+        1,
+        27.4
       ]
     },
     {
@@ -551,8 +617,8 @@
       "spaceId": "f2-cables-1",
       "yawDeg": 270,
       "at": [
-        21.6,
-        19.4
+        26.6,
+        24.4
       ]
     },
     {
@@ -562,8 +628,8 @@
       "spaceId": "f2-cables-1",
       "yawDeg": 90,
       "at": [
-        28.4,
-        19.4
+        33.4,
+        24.4
       ]
     },
     {
@@ -573,8 +639,8 @@
       "spaceId": "f2-cables-1",
       "yawDeg": 270,
       "at": [
-        21.6,
-        15.4
+        26.6,
+        20.4
       ]
     },
     {
@@ -584,8 +650,8 @@
       "spaceId": "f2-cables-2",
       "yawDeg": 270,
       "at": [
-        21.6,
-        12.4
+        26.6,
+        17.4
       ]
     },
     {
@@ -595,8 +661,8 @@
       "spaceId": "f2-cables-2",
       "yawDeg": 90,
       "at": [
-        28.4,
-        12.4
+        33.4,
+        17.4
       ]
     },
     {
@@ -606,8 +672,8 @@
       "spaceId": "f2-cables-3",
       "yawDeg": 270,
       "at": [
-        21.6,
-        3.4
+        26.6,
+        8.4
       ]
     },
     {
@@ -617,8 +683,8 @@
       "spaceId": "f2-cables-3",
       "yawDeg": 90,
       "at": [
-        28.4,
-        3.4
+        33.4,
+        8.4
       ]
     },
     {
@@ -628,8 +694,8 @@
       "spaceId": "f2-cables-1",
       "yawDeg": 0,
       "at": [
-        28.4,
-        15.2
+        33.4,
+        20.2
       ]
     },
     {
@@ -639,8 +705,8 @@
       "spaceId": "f2-cables-2",
       "yawDeg": 0,
       "at": [
-        21.6,
-        8
+        26.6,
+        13
       ]
     },
     {
@@ -650,18 +716,40 @@
       "spaceId": "f2-cables-2",
       "yawDeg": 0,
       "at": [
-        28.4,
-        8
+        33.4,
+        13
       ]
     },
     {
       "id": "cables-trophy",
       "furnishingId": "trophy",
       "floorId": "f2-hall",
-      "spaceId": "f2-cables-3",
+      "spaceId": "f2-cables-prize",
       "yawDeg": 0,
       "at": [
-        25,
+        30,
+        1
+      ]
+    },
+    {
+      "id": "cables-prize-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-prize",
+      "yawDeg": 0,
+      "at": [
+        27.4,
+        1
+      ]
+    },
+    {
+      "id": "cables-prize-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-prize",
+      "yawDeg": 0,
+      "at": [
+        32.6,
         1
       ]
     },
@@ -672,8 +760,8 @@
       "spaceId": "f2-sums-1",
       "yawDeg": 0,
       "at": [
-        30.6,
-        21.6
+        35.6,
+        26.6
       ]
     },
     {
@@ -683,8 +771,8 @@
       "spaceId": "f2-sums-1",
       "yawDeg": 180,
       "at": [
-        30.6,
-        28.4
+        35.6,
+        33.4
       ]
     },
     {
@@ -694,8 +782,8 @@
       "spaceId": "f2-sums-1",
       "yawDeg": 0,
       "at": [
-        34.6,
-        21.6
+        39.6,
+        26.6
       ]
     },
     {
@@ -705,8 +793,8 @@
       "spaceId": "f2-sums-2",
       "yawDeg": 0,
       "at": [
-        37.6,
-        21.6
+        42.6,
+        26.6
       ]
     },
     {
@@ -716,8 +804,8 @@
       "spaceId": "f2-sums-2",
       "yawDeg": 180,
       "at": [
-        37.6,
-        28.4
+        42.6,
+        33.4
       ]
     },
     {
@@ -727,8 +815,8 @@
       "spaceId": "f2-sums-3",
       "yawDeg": 0,
       "at": [
-        46.6,
-        21.6
+        51.6,
+        26.6
       ]
     },
     {
@@ -738,8 +826,8 @@
       "spaceId": "f2-sums-3",
       "yawDeg": 180,
       "at": [
-        46.6,
-        28.4
+        51.6,
+        33.4
       ]
     },
     {
@@ -749,8 +837,8 @@
       "spaceId": "f2-sums-1",
       "yawDeg": 0,
       "at": [
-        34.8,
-        28.4
+        39.8,
+        33.4
       ]
     },
     {
@@ -760,8 +848,8 @@
       "spaceId": "f2-sums-2",
       "yawDeg": 0,
       "at": [
-        42,
-        21.6
+        47,
+        26.6
       ]
     },
     {
@@ -771,19 +859,41 @@
       "spaceId": "f2-sums-2",
       "yawDeg": 0,
       "at": [
-        42,
-        28.4
+        47,
+        33.4
       ]
     },
     {
       "id": "sums-trophy",
       "furnishingId": "trophy",
       "floorId": "f2-hall",
-      "spaceId": "f2-sums-3",
+      "spaceId": "f2-sums-prize",
       "yawDeg": 90,
       "at": [
-        49,
-        25
+        59,
+        30
+      ]
+    },
+    {
+      "id": "sums-prize-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-prize",
+      "yawDeg": 0,
+      "at": [
+        59,
+        27.4
+      ]
+    },
+    {
+      "id": "sums-prize-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-prize",
+      "yawDeg": 0,
+      "at": [
+        59,
+        32.6
       ]
     },
     {
@@ -793,8 +903,8 @@
       "spaceId": "f2-copier-1",
       "yawDeg": 180,
       "at": [
-        19.4,
-        28.4
+        24.4,
+        33.4
       ]
     },
     {
@@ -804,8 +914,8 @@
       "spaceId": "f2-copier-1",
       "yawDeg": 0,
       "at": [
-        19.4,
-        21.6
+        24.4,
+        26.6
       ]
     },
     {
@@ -815,8 +925,8 @@
       "spaceId": "f2-copier-1",
       "yawDeg": 180,
       "at": [
-        15.4,
-        28.4
+        20.4,
+        33.4
       ]
     },
     {
@@ -826,8 +936,8 @@
       "spaceId": "f2-copier-2",
       "yawDeg": 180,
       "at": [
-        12.4,
-        28.4
+        17.4,
+        33.4
       ]
     },
     {
@@ -837,8 +947,8 @@
       "spaceId": "f2-copier-2",
       "yawDeg": 0,
       "at": [
-        12.4,
-        21.6
+        17.4,
+        26.6
       ]
     },
     {
@@ -848,8 +958,8 @@
       "spaceId": "f2-copier-3",
       "yawDeg": 180,
       "at": [
-        3.4,
-        28.4
+        8.4,
+        33.4
       ]
     },
     {
@@ -859,8 +969,8 @@
       "spaceId": "f2-copier-3",
       "yawDeg": 0,
       "at": [
-        3.4,
-        21.6
+        8.4,
+        26.6
       ]
     },
     {
@@ -870,8 +980,8 @@
       "spaceId": "f2-copier-1",
       "yawDeg": 0,
       "at": [
-        15.2,
-        21.6
+        20.2,
+        26.6
       ]
     },
     {
@@ -881,8 +991,8 @@
       "spaceId": "f2-copier-2",
       "yawDeg": 0,
       "at": [
-        8,
-        28.4
+        13,
+        33.4
       ]
     },
     {
@@ -892,19 +1002,41 @@
       "spaceId": "f2-copier-2",
       "yawDeg": 0,
       "at": [
-        8,
-        21.6
+        13,
+        26.6
       ]
     },
     {
       "id": "copier-trophy",
       "furnishingId": "trophy",
       "floorId": "f2-hall",
-      "spaceId": "f2-copier-3",
+      "spaceId": "f2-copier-prize",
       "yawDeg": 270,
       "at": [
         1,
-        25
+        30
+      ]
+    },
+    {
+      "id": "copier-prize-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-prize",
+      "yawDeg": 0,
+      "at": [
+        1,
+        32.6
+      ]
+    },
+    {
+      "id": "copier-prize-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-prize",
+      "yawDeg": 0,
+      "at": [
+        1,
+        27.4
       ]
     },
     {
@@ -914,8 +1046,8 @@
       "spaceId": "f3-coffee-1",
       "yawDeg": 270,
       "at": [
-        21.6,
-        19.4
+        26.6,
+        24.4
       ]
     },
     {
@@ -925,8 +1057,8 @@
       "spaceId": "f3-coffee-1",
       "yawDeg": 90,
       "at": [
-        28.4,
-        19.4
+        33.4,
+        24.4
       ]
     },
     {
@@ -936,8 +1068,8 @@
       "spaceId": "f3-coffee-1",
       "yawDeg": 270,
       "at": [
-        21.6,
-        15.4
+        26.6,
+        20.4
       ]
     },
     {
@@ -947,8 +1079,8 @@
       "spaceId": "f3-coffee-2",
       "yawDeg": 270,
       "at": [
-        21.6,
-        12.4
+        26.6,
+        17.4
       ]
     },
     {
@@ -958,8 +1090,8 @@
       "spaceId": "f3-coffee-2",
       "yawDeg": 90,
       "at": [
-        28.4,
-        12.4
+        33.4,
+        17.4
       ]
     },
     {
@@ -969,8 +1101,8 @@
       "spaceId": "f3-coffee-3",
       "yawDeg": 270,
       "at": [
-        21.6,
-        3.4
+        26.6,
+        8.4
       ]
     },
     {
@@ -980,8 +1112,8 @@
       "spaceId": "f3-coffee-3",
       "yawDeg": 90,
       "at": [
-        28.4,
-        3.4
+        33.4,
+        8.4
       ]
     },
     {
@@ -991,8 +1123,8 @@
       "spaceId": "f3-coffee-1",
       "yawDeg": 0,
       "at": [
-        28.4,
-        15.2
+        33.4,
+        20.2
       ]
     },
     {
@@ -1002,8 +1134,8 @@
       "spaceId": "f3-coffee-2",
       "yawDeg": 0,
       "at": [
-        21.6,
-        8
+        26.6,
+        13
       ]
     },
     {
@@ -1013,18 +1145,40 @@
       "spaceId": "f3-coffee-2",
       "yawDeg": 0,
       "at": [
-        28.4,
-        8
+        33.4,
+        13
       ]
     },
     {
       "id": "coffee-trophy",
       "furnishingId": "trophy",
       "floorId": "f3-hall",
-      "spaceId": "f3-coffee-3",
+      "spaceId": "f3-coffee-prize",
       "yawDeg": 0,
       "at": [
-        25,
+        30,
+        1
+      ]
+    },
+    {
+      "id": "coffee-prize-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-prize",
+      "yawDeg": 0,
+      "at": [
+        27.4,
+        1
+      ]
+    },
+    {
+      "id": "coffee-prize-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-prize",
+      "yawDeg": 0,
+      "at": [
+        32.6,
         1
       ]
     },
@@ -1035,8 +1189,8 @@
       "spaceId": "f3-typos-1",
       "yawDeg": 0,
       "at": [
-        30.6,
-        21.6
+        35.6,
+        26.6
       ]
     },
     {
@@ -1046,8 +1200,8 @@
       "spaceId": "f3-typos-1",
       "yawDeg": 180,
       "at": [
-        30.6,
-        28.4
+        35.6,
+        33.4
       ]
     },
     {
@@ -1057,8 +1211,8 @@
       "spaceId": "f3-typos-1",
       "yawDeg": 0,
       "at": [
-        34.6,
-        21.6
+        39.6,
+        26.6
       ]
     },
     {
@@ -1068,8 +1222,8 @@
       "spaceId": "f3-typos-2",
       "yawDeg": 0,
       "at": [
-        37.6,
-        21.6
+        42.6,
+        26.6
       ]
     },
     {
@@ -1079,8 +1233,8 @@
       "spaceId": "f3-typos-2",
       "yawDeg": 180,
       "at": [
-        37.6,
-        28.4
+        42.6,
+        33.4
       ]
     },
     {
@@ -1090,8 +1244,8 @@
       "spaceId": "f3-typos-3",
       "yawDeg": 0,
       "at": [
-        46.6,
-        21.6
+        51.6,
+        26.6
       ]
     },
     {
@@ -1101,8 +1255,8 @@
       "spaceId": "f3-typos-3",
       "yawDeg": 180,
       "at": [
-        46.6,
-        28.4
+        51.6,
+        33.4
       ]
     },
     {
@@ -1112,8 +1266,8 @@
       "spaceId": "f3-typos-1",
       "yawDeg": 0,
       "at": [
-        34.8,
-        28.4
+        39.8,
+        33.4
       ]
     },
     {
@@ -1123,8 +1277,8 @@
       "spaceId": "f3-typos-2",
       "yawDeg": 0,
       "at": [
-        42,
-        21.6
+        47,
+        26.6
       ]
     },
     {
@@ -1134,19 +1288,41 @@
       "spaceId": "f3-typos-2",
       "yawDeg": 0,
       "at": [
-        42,
-        28.4
+        47,
+        33.4
       ]
     },
     {
       "id": "typos-trophy",
       "furnishingId": "trophy",
       "floorId": "f3-hall",
-      "spaceId": "f3-typos-3",
+      "spaceId": "f3-typos-prize",
       "yawDeg": 90,
       "at": [
-        49,
-        25
+        59,
+        30
+      ]
+    },
+    {
+      "id": "typos-prize-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-prize",
+      "yawDeg": 0,
+      "at": [
+        59,
+        27.4
+      ]
+    },
+    {
+      "id": "typos-prize-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-prize",
+      "yawDeg": 0,
+      "at": [
+        59,
+        32.6
       ]
     },
     {
@@ -1156,8 +1332,8 @@
       "spaceId": "f3-faces-1",
       "yawDeg": 180,
       "at": [
-        19.4,
-        28.4
+        24.4,
+        33.4
       ]
     },
     {
@@ -1167,8 +1343,8 @@
       "spaceId": "f3-faces-1",
       "yawDeg": 0,
       "at": [
-        19.4,
-        21.6
+        24.4,
+        26.6
       ]
     },
     {
@@ -1178,8 +1354,8 @@
       "spaceId": "f3-faces-1",
       "yawDeg": 180,
       "at": [
-        15.4,
-        28.4
+        20.4,
+        33.4
       ]
     },
     {
@@ -1189,8 +1365,8 @@
       "spaceId": "f3-faces-2",
       "yawDeg": 180,
       "at": [
-        12.4,
-        28.4
+        17.4,
+        33.4
       ]
     },
     {
@@ -1200,8 +1376,8 @@
       "spaceId": "f3-faces-2",
       "yawDeg": 0,
       "at": [
-        12.4,
-        21.6
+        17.4,
+        26.6
       ]
     },
     {
@@ -1211,8 +1387,8 @@
       "spaceId": "f3-faces-3",
       "yawDeg": 180,
       "at": [
-        3.4,
-        28.4
+        8.4,
+        33.4
       ]
     },
     {
@@ -1222,8 +1398,8 @@
       "spaceId": "f3-faces-3",
       "yawDeg": 0,
       "at": [
-        3.4,
-        21.6
+        8.4,
+        26.6
       ]
     },
     {
@@ -1233,8 +1409,8 @@
       "spaceId": "f3-faces-1",
       "yawDeg": 0,
       "at": [
-        15.2,
-        21.6
+        20.2,
+        26.6
       ]
     },
     {
@@ -1244,8 +1420,8 @@
       "spaceId": "f3-faces-2",
       "yawDeg": 0,
       "at": [
-        8,
-        28.4
+        13,
+        33.4
       ]
     },
     {
@@ -1255,19 +1431,41 @@
       "spaceId": "f3-faces-2",
       "yawDeg": 0,
       "at": [
-        8,
-        21.6
+        13,
+        26.6
       ]
     },
     {
       "id": "faces-trophy",
       "furnishingId": "trophy",
       "floorId": "f3-hall",
-      "spaceId": "f3-faces-3",
+      "spaceId": "f3-faces-prize",
       "yawDeg": 270,
       "at": [
         1,
-        25
+        30
+      ]
+    },
+    {
+      "id": "faces-prize-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-prize",
+      "yawDeg": 0,
+      "at": [
+        1,
+        32.6
+      ]
+    },
+    {
+      "id": "faces-prize-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-prize",
+      "yawDeg": 0,
+      "at": [
+        1,
+        27.4
       ]
     },
     {
@@ -1277,8 +1475,8 @@
       "spaceId": "f4-giant-1",
       "yawDeg": 270,
       "at": [
-        21.6,
-        19.4
+        26.6,
+        24.4
       ]
     },
     {
@@ -1288,8 +1486,8 @@
       "spaceId": "f4-giant-1",
       "yawDeg": 90,
       "at": [
-        28.4,
-        19.4
+        33.4,
+        24.4
       ]
     },
     {
@@ -1299,8 +1497,8 @@
       "spaceId": "f4-giant-1",
       "yawDeg": 270,
       "at": [
-        21.6,
-        15.4
+        26.6,
+        20.4
       ]
     },
     {
@@ -1310,8 +1508,8 @@
       "spaceId": "f4-giant-2",
       "yawDeg": 270,
       "at": [
-        21.6,
-        12.4
+        26.6,
+        17.4
       ]
     },
     {
@@ -1321,8 +1519,8 @@
       "spaceId": "f4-giant-2",
       "yawDeg": 90,
       "at": [
-        28.4,
-        12.4
+        33.4,
+        17.4
       ]
     },
     {
@@ -1332,8 +1530,8 @@
       "spaceId": "f4-giant-3",
       "yawDeg": 270,
       "at": [
-        21.6,
-        3.4
+        26.6,
+        8.4
       ]
     },
     {
@@ -1343,8 +1541,8 @@
       "spaceId": "f4-giant-3",
       "yawDeg": 90,
       "at": [
-        28.4,
-        3.4
+        33.4,
+        8.4
       ]
     },
     {
@@ -1354,8 +1552,8 @@
       "spaceId": "f4-giant-1",
       "yawDeg": 0,
       "at": [
-        28.4,
-        15.2
+        33.4,
+        20.2
       ]
     },
     {
@@ -1365,8 +1563,8 @@
       "spaceId": "f4-giant-2",
       "yawDeg": 0,
       "at": [
-        21.6,
-        8
+        26.6,
+        13
       ]
     },
     {
@@ -1376,18 +1574,40 @@
       "spaceId": "f4-giant-2",
       "yawDeg": 0,
       "at": [
-        28.4,
-        8
+        33.4,
+        13
       ]
     },
     {
       "id": "giant-trophy",
       "furnishingId": "trophy",
       "floorId": "f4-hall",
-      "spaceId": "f4-giant-3",
+      "spaceId": "f4-giant-prize",
       "yawDeg": 0,
       "at": [
-        25,
+        30,
+        1
+      ]
+    },
+    {
+      "id": "giant-prize-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-prize",
+      "yawDeg": 0,
+      "at": [
+        27.4,
+        1
+      ]
+    },
+    {
+      "id": "giant-prize-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-prize",
+      "yawDeg": 0,
+      "at": [
+        32.6,
         1
       ]
     },
@@ -1398,8 +1618,8 @@
       "spaceId": "f4-blocks-1",
       "yawDeg": 0,
       "at": [
-        30.6,
-        21.6
+        35.6,
+        26.6
       ]
     },
     {
@@ -1409,8 +1629,8 @@
       "spaceId": "f4-blocks-1",
       "yawDeg": 180,
       "at": [
-        30.6,
-        28.4
+        35.6,
+        33.4
       ]
     },
     {
@@ -1420,8 +1640,8 @@
       "spaceId": "f4-blocks-1",
       "yawDeg": 0,
       "at": [
-        34.6,
-        21.6
+        39.6,
+        26.6
       ]
     },
     {
@@ -1431,8 +1651,8 @@
       "spaceId": "f4-blocks-2",
       "yawDeg": 0,
       "at": [
-        37.6,
-        21.6
+        42.6,
+        26.6
       ]
     },
     {
@@ -1442,8 +1662,8 @@
       "spaceId": "f4-blocks-2",
       "yawDeg": 180,
       "at": [
-        37.6,
-        28.4
+        42.6,
+        33.4
       ]
     },
     {
@@ -1453,8 +1673,8 @@
       "spaceId": "f4-blocks-3",
       "yawDeg": 0,
       "at": [
-        46.6,
-        21.6
+        51.6,
+        26.6
       ]
     },
     {
@@ -1464,8 +1684,8 @@
       "spaceId": "f4-blocks-3",
       "yawDeg": 180,
       "at": [
-        46.6,
-        28.4
+        51.6,
+        33.4
       ]
     },
     {
@@ -1475,8 +1695,8 @@
       "spaceId": "f4-blocks-1",
       "yawDeg": 0,
       "at": [
-        34.8,
-        28.4
+        39.8,
+        33.4
       ]
     },
     {
@@ -1486,8 +1706,8 @@
       "spaceId": "f4-blocks-2",
       "yawDeg": 0,
       "at": [
-        42,
-        21.6
+        47,
+        26.6
       ]
     },
     {
@@ -1497,19 +1717,41 @@
       "spaceId": "f4-blocks-2",
       "yawDeg": 0,
       "at": [
-        42,
-        28.4
+        47,
+        33.4
       ]
     },
     {
       "id": "blocks-trophy",
       "furnishingId": "trophy",
       "floorId": "f4-hall",
-      "spaceId": "f4-blocks-3",
+      "spaceId": "f4-blocks-prize",
       "yawDeg": 90,
       "at": [
-        49,
-        25
+        59,
+        30
+      ]
+    },
+    {
+      "id": "blocks-prize-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-prize",
+      "yawDeg": 0,
+      "at": [
+        59,
+        27.4
+      ]
+    },
+    {
+      "id": "blocks-prize-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-prize",
+      "yawDeg": 0,
+      "at": [
+        59,
+        32.6
       ]
     },
     {
@@ -1519,8 +1761,8 @@
       "spaceId": "f4-gauntlet-1",
       "yawDeg": 180,
       "at": [
-        19.4,
-        28.4
+        24.4,
+        33.4
       ]
     },
     {
@@ -1530,8 +1772,8 @@
       "spaceId": "f4-gauntlet-1",
       "yawDeg": 0,
       "at": [
-        19.4,
-        21.6
+        24.4,
+        26.6
       ]
     },
     {
@@ -1541,8 +1783,8 @@
       "spaceId": "f4-gauntlet-1",
       "yawDeg": 180,
       "at": [
-        15.4,
-        28.4
+        20.4,
+        33.4
       ]
     },
     {
@@ -1552,8 +1794,8 @@
       "spaceId": "f4-gauntlet-2",
       "yawDeg": 180,
       "at": [
-        12.4,
-        28.4
+        17.4,
+        33.4
       ]
     },
     {
@@ -1563,8 +1805,8 @@
       "spaceId": "f4-gauntlet-2",
       "yawDeg": 0,
       "at": [
-        12.4,
-        21.6
+        17.4,
+        26.6
       ]
     },
     {
@@ -1574,8 +1816,8 @@
       "spaceId": "f4-gauntlet-3",
       "yawDeg": 180,
       "at": [
-        3.4,
-        28.4
+        8.4,
+        33.4
       ]
     },
     {
@@ -1585,8 +1827,8 @@
       "spaceId": "f4-gauntlet-3",
       "yawDeg": 0,
       "at": [
-        3.4,
-        21.6
+        8.4,
+        26.6
       ]
     },
     {
@@ -1596,8 +1838,8 @@
       "spaceId": "f4-gauntlet-1",
       "yawDeg": 0,
       "at": [
-        15.2,
-        21.6
+        20.2,
+        26.6
       ]
     },
     {
@@ -1607,8 +1849,8 @@
       "spaceId": "f4-gauntlet-2",
       "yawDeg": 0,
       "at": [
-        8,
-        28.4
+        13,
+        33.4
       ]
     },
     {
@@ -1618,19 +1860,41 @@
       "spaceId": "f4-gauntlet-2",
       "yawDeg": 0,
       "at": [
-        8,
-        21.6
+        13,
+        26.6
       ]
     },
     {
       "id": "gauntlet-trophy",
       "furnishingId": "trophy",
       "floorId": "f4-hall",
-      "spaceId": "f4-gauntlet-3",
+      "spaceId": "f4-gauntlet-prize",
       "yawDeg": 270,
       "at": [
         1,
-        25
+        30
+      ]
+    },
+    {
+      "id": "gauntlet-prize-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-prize",
+      "yawDeg": 0,
+      "at": [
+        1,
+        32.6
+      ]
+    },
+    {
+      "id": "gauntlet-prize-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-prize",
+      "yawDeg": 0,
+      "at": [
+        1,
+        27.4
       ]
     }
   ]

@@ -93,16 +93,23 @@ A scenario with a `challenge` field (doc 04) is a test with a few lives, played 
   minigames are scored elsewhere: all of it within half the time limit, half of it at the limit. A
   game whose pace is fixed pays all of it. Tasks pay their EP as usual.
 - **Trophy.** Once a path's `finalTask` is answered, right or wrong, its trophy shows a "!". Using
-  it asks **End run** or **Keep playing**, and says more PP waits while a path is unfinished. Before
-  that it only says the path is not finished.
+  it asks **Take it** or **Play on**, and says that playing on gives this trophy up and that a lost
+  run counts no PP. A trophy played past cannot be used again. While the choice is there, Esc does
+  not close the dialog. The last trophy still to be had cannot be given up: its dialog has **Take
+  it** and **Not yet**, and Esc closes it. Before the path is done the trophy only says so. Shipped
+  worlds keep each trophy in a room of its own behind the path's third room.
 - **Path collectibles.** A path's collectible appears once its `finalTask` is answered, to show
-  which paths were finished. Like any collectible it stays found between runs.
-- **The end.** Below the minimum the run is over. It keeps its PP for the record, banks no EP and
-  does not beat the scenario. **End run** at a trophy wins. The results open with no walk back to a
-  computer: paths finished, right answers or games solved, misses, PP and the EP banked, with **Try again** and
-  **End run**.
+  which paths were finished. It is picked up like any collectible and stays found between runs.
+- **The end.** **Take it** at a trophy wins, and only then does the run's PP count as a record.
+  Below the minimum the run is over: no PP counts, and it does not beat the scenario. Leaving the
+  run counts no PP either, and the Exit dialog says so. The results open with no walk back to a
+  computer: paths finished, right answers or games solved, misses, PP ("Not counted" for a lost
+  run) and the EP banked, with **Try again** and **End run**.
 - **No starting point needed.** Without a starting point the run starts at the blueprint's start point.
-- The start popup says how many misses are allowed, in place of the day and the first-time hint.
+- **The start popup** lists the scenario's rules in place of the day and the first-time hint: the
+  seconds a question, what a miss is, which miss ends the run, what an answer or game pays, and that
+  PP counts only by a trophy.
+- **In-game help** is the controls only.
 
 ## 2. Scores
 

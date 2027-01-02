@@ -76,12 +76,22 @@
       "access": "locked"
     },
     {
+      "connectionId": "f1-door-grid-prize",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
       "connectionId": "f1-door-inbox-2",
       "state": "closed",
       "access": "locked"
     },
     {
       "connectionId": "f1-door-inbox-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-inbox-prize",
       "state": "closed",
       "access": "locked"
     },
@@ -96,12 +106,22 @@
       "access": "locked"
     },
     {
+      "connectionId": "f1-door-stapler-prize",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
       "connectionId": "f2-door-cables-2",
       "state": "closed",
       "access": "locked"
     },
     {
       "connectionId": "f2-door-cables-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f2-door-cables-prize",
       "state": "closed",
       "access": "locked"
     },
@@ -116,12 +136,22 @@
       "access": "locked"
     },
     {
+      "connectionId": "f2-door-sums-prize",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
       "connectionId": "f2-door-copier-2",
       "state": "closed",
       "access": "locked"
     },
     {
       "connectionId": "f2-door-copier-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f2-door-copier-prize",
       "state": "closed",
       "access": "locked"
     },
@@ -136,12 +166,22 @@
       "access": "locked"
     },
     {
+      "connectionId": "f3-door-coffee-prize",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
       "connectionId": "f3-door-typos-2",
       "state": "closed",
       "access": "locked"
     },
     {
       "connectionId": "f3-door-typos-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f3-door-typos-prize",
       "state": "closed",
       "access": "locked"
     },
@@ -156,12 +196,22 @@
       "access": "locked"
     },
     {
+      "connectionId": "f3-door-faces-prize",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
       "connectionId": "f4-door-giant-2",
       "state": "closed",
       "access": "locked"
     },
     {
       "connectionId": "f4-door-giant-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f4-door-giant-prize",
       "state": "closed",
       "access": "locked"
     },
@@ -176,12 +226,22 @@
       "access": "locked"
     },
     {
+      "connectionId": "f4-door-blocks-prize",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
       "connectionId": "f4-door-gauntlet-2",
       "state": "closed",
       "access": "locked"
     },
     {
       "connectionId": "f4-door-gauntlet-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f4-door-gauntlet-prize",
       "state": "closed",
       "access": "locked"
     }

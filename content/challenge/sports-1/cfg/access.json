@@ -64,6 +64,26 @@
       "connectionId": "f1-door-pro-shop",
       "state": "closed",
       "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-sport-prize",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-athletes-prize",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-rules-prize",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-gear-prize",
+      "state": "closed",
+      "access": "locked"
     }
   ],
   "floors": []

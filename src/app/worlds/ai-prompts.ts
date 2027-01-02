@@ -67,6 +67,7 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
   ],
   "9to5-scenarios": [
     "Each start room has a starting point, placed by the Furnishings element of the Manifest.",
+    'Give each later scenario its own look: "scenarios" in Finishes, Furnishings and Pictures changes the defaults.',
   ],
 };
 

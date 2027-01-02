@@ -307,6 +307,7 @@ export interface Earning {
 export interface RunSnapshot {
   readonly misses?: number;
   readonly won?: boolean;
+  readonly trophiesGone?: Set<string>;
   readonly inventory?: InventoryEntry[];
   readonly entered?: Set<string>;
   readonly helpFullAt?: number;

@@ -283,7 +283,7 @@ A scenario with `challenge` is a Challenge (doc 05 §1): `missCost` (1 to 100) i
 miss takes, `seconds` (5 to 120) the time for each quiz question, `ppPerRight` (0 to 100) the PP of
 a right answer (a solved minigame pays it by speed), and `paths` the ways through, each a `finalTask` and a `trophy`
 (a furnishing placement), and optionally a `collectible` that lies in the building only once that
-path is done; taking the trophy also picks up those of finished paths. The lives are the scenario's start Reputation and `minReputation`. Its
+path is done. The lives are the scenario's start Reputation and `minReputation`. Its
 world has 1 day, an NPC offers every `finalTask`, every `trophy` exists, and it names no Perks
 element; each of these is an error otherwise. A Challenge's layout may have no `canStart`
 workstation: the run then starts at the blueprint's start point. A trivia question's `difficulty`
@@ -520,6 +520,37 @@ unknown scenario id is an error.
 under `scenarios` in that file, by scenario id, and each field named there replaces the file's own
 for that scenario: `doors` and `floors` (access), `days` (schedule), `mood`, `music`, `effects` and
 `greetings` (sounds). Every scenario that uses one of these elements names the same file.
+
+### Finishes, furnishings and pictures of one scenario
+
+The finishes, the furnishing layout and the picture layout hold the **defaults of every scenario at
+the top** and what a scenario changes under `scenarios`, by scenario id, so that a later scenario of
+a story can look different in the same building without repeating the rest:
+
+| File       | Under `scenarios.<id>`                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------ |
+| Finishes   | `defaultPresetId`, `defaultDoorColor`, `signColors`, `proceduralWindows` (each replaces); `roomOverrides` (by room), `doorColors` (by door), `windows` (by id) |
+| Furnishings | `placements` (by id), `remove`                                                            |
+| Pictures   | `pictures` (by id), `remove`                                                               |
+
+An entry of a list takes the place of the default with the same room, door or id, and is added when
+there is none. It is written whole. `remove` lists ids of defaults the scenario does not have. Each
+scenario is checked as it is played: its footprints, approaches and reachability, and the ids other
+files name. So a placement that a task, a binding or the Access element names may be moved but not
+removed.
+
+```json
+{
+  "format": "9to5-furnishing-layout",
+  "placements": [{ "id": "desk", "furnishingId": "desk-computer", "...": "..." }],
+  "scenarios": {
+    "the-sequel": {
+      "placements": [{ "id": "trophy-shelf", "furnishingId": "supply-shelf", "...": "..." }],
+      "remove": ["old-crates"]
+    }
+  }
+}
+```
 
 ### Social questions
 

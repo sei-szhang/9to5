@@ -24,6 +24,8 @@ export function ExitDialog(props: {
   readonly lost: Earned;
   /** Auto play or a tester code stopped the recording. */
   readonly unrecorded: boolean;
+  /** Set in a Challenge, which keeps its PP only by a trophy (SCR-2640). */
+  readonly challengePp?: number | undefined;
   readonly onExit: () => void;
   readonly onStay: () => void;
 }): JSX.Element {
@@ -46,14 +48,20 @@ export function ExitDialog(props: {
     <div class="play__scrim">
       <div class="play__dialog" role="alertdialog" aria-modal="true" aria-label="Exit?">
         <h2>Exit?</h2>
-        <dl class="play__exit">
-          <dt>Kept (earlier days)</dt>
-          <dd data-testid="exit-kept">{amounts(props.kept)}</dd>
-          <dt>Lost (today)</dt>
-          <dd data-testid="exit-lost">{amounts(props.lost)}</dd>
-        </dl>
+        {props.challengePp === undefined ? (
+          <>
+            <dl class="play__exit">
+              <dt>Kept (earlier days)</dt>
+              <dd data-testid="exit-kept">{amounts(props.kept)}</dd>
+              <dt>Lost (today)</dt>
+              <dd data-testid="exit-lost">{amounts(props.lost)}</dd>
+            </dl>
+            <p>The run is not saved.</p>
+          </>
+        ) : (
+          <p>Your {String(props.challengePp)} PP counts only if you leave with a trophy.</p>
+        )}
         {props.unrecorded ? <p>Nothing since auto play is recorded.</p> : null}
-        <p>The run is not saved.</p>
         <div class="play__pause-actions">
           <Button variant="danger" onClick={props.onExit} autoFocus>
             Exit <kbd>X</kbd>

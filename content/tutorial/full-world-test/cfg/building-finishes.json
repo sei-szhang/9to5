@@ -84,5 +84,22 @@
       "presetId": "conference-blue",
       "windows": false
     }
-  ]
+  ],
+  "scenarios": {
+    "bob": {
+      "roomOverrides": [
+        {
+          "floorId": "f1-floor",
+          "spaceId": "f1-office-east",
+          "presetId": "conference-blue"
+        }
+      ],
+      "doorColors": [
+        {
+          "connectionId": "f1-door-lobby",
+          "color": "#2E7D5B"
+        }
+      ]
+    }
+  }
 }

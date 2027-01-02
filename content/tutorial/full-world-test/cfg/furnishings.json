@@ -266,5 +266,25 @@
         12.8
       ]
     }
-  ]
+  ],
+  "scenarios": {
+    "bob": {
+      "placements": [
+        {
+          "id": "east-plant",
+          "furnishingId": "plant",
+          "floorId": "f1-floor",
+          "spaceId": "f1-office-east",
+          "yawDeg": 0,
+          "atPct": [
+            85,
+            85
+          ]
+        }
+      ],
+      "remove": [
+        "conference-plant"
+      ]
+    }
+  }
 }

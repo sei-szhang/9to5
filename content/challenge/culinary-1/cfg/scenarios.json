@@ -41,9 +41,9 @@
         ]
       },
       "intro": {
-        "background": "Four halls of food and drink trivia, one through each door. Each ends in a master's boss question and a trophy.",
+        "background": "Four halls of food and drink trivia, one through each door. Each ends in a master's boss question and a trophy room.",
         "role": "You are {player}, the challenger.",
-        "goal": "Take a trophy to win; every right answer is 1 PP. 30 seconds a question, and the third miss ends the run."
+        "goal": "Leave with a trophy to keep your PP; every right answer is 1 PP. 30 seconds a question, and the third miss ends the run."
       },
       "config": {
         "setup": "cfg/setup.json",
@@ -94,9 +94,9 @@
         ]
       },
       "intro": {
-        "background": "Four halls of food and drink trivia, one through each door. Each ends in a master's boss question and a trophy.",
+        "background": "Four halls of food and drink trivia, one through each door. Each ends in a master's boss question and a trophy room.",
         "role": "You are {player}, the challenger.",
-        "goal": "Take a trophy to win; every right answer is 1 PP. 30 seconds a question, and one miss ends the run."
+        "goal": "Leave with a trophy to keep your PP; every right answer is 1 PP. 30 seconds a question, and one miss ends the run."
       },
       "config": {
         "setup": "cfg/setup.json",

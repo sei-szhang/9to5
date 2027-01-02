@@ -121,5 +121,24 @@
       "widthM": 1.6,
       "heightM": 0.8
     }
-  ]
+  ],
+  "scenarios": {
+    "bob": {
+      "pictures": [
+        {
+          "id": "east-rug",
+          "imageId": "company-logo",
+          "floorId": "f1-floor",
+          "spaceId": "f1-office-east",
+          "on": "floor",
+          "atPct": [
+            50,
+            70
+          ],
+          "widthM": 1.2,
+          "heightM": 1
+        }
+      ]
+    }
+  }
 }

@@ -211,7 +211,10 @@ function bankDay(
   // /win jumps to the last day: what was earned on the day it was typed is that day's EP.
   const played = run.cheats.has("win") ? Math.floor(run.now / 1440) : day;
   const dayEp = run.earnings.filter((e) => e.day === played).reduce((s, e) => s + e.ep, 0);
-  const noRecord = ["epm", "win", "unl"].some((c) => run.cheats.has(c as CheatCode));
+  // A Challenge's PP counts only when the run leaves by a trophy (SCR-2640).
+  const noRecord =
+    ["epm", "win", "unl"].some((c) => run.cheats.has(c as CheatCode)) ||
+    (run.challenge !== undefined && !run.won);
   const share =
     isLastDay(day, run.dayCount) && !run.belowMinimum ? (run.scenarioRules.finishBonus ?? 0) : 0;
   const forfeit = run.belowMinimum && !BELOW_MINIMUM_BANKS_EP;

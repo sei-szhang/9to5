@@ -15,10 +15,10 @@
           "flavor": "The fire button still sticks a little.",
           "imageId": "golden-joystick",
           "floorId": "f1-hall",
-          "spaceId": "f1-vault",
+          "spaceId": "f1-arcade-prize",
           "at": [
-            23.6,
-            1.6
+            30,
+            2.7
           ]
         },
         {
@@ -28,10 +28,10 @@
           "flavor": "Warm. It may have just moved.",
           "imageId": "dragon-egg",
           "floorId": "f1-hall",
-          "spaceId": "f1-keep",
+          "spaceId": "f1-quest-prize",
           "at": [
-            48.4,
-            23.6
+            57.3,
+            30
           ]
         },
         {
@@ -41,10 +41,10 @@
           "flavor": "One boot. Someone is hopping.",
           "imageId": "rocket-boot",
           "floorId": "f1-hall",
-          "spaceId": "f1-arena",
+          "spaceId": "f1-action-prize",
           "at": [
-            26.4,
-            48.4
+            30,
+            57.3
           ]
         },
         {
@@ -54,10 +54,10 @@
           "flavor": "The one that was under the sofa.",
           "imageId": "golden-piece",
           "floorId": "f1-hall",
-          "spaceId": "f1-studio",
+          "spaceId": "f1-studio-prize",
           "at": [
-            1.6,
-            26.4
+            2.7,
+            30
           ]
         }
       ]

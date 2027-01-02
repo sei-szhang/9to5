@@ -24,6 +24,11 @@
     },
     {
       "floorId": "f1-hall",
+      "spaceId": "f1-grid-prize",
+      "presetId": "grid-prize"
+    },
+    {
+      "floorId": "f1-hall",
       "spaceId": "f1-inbox-1",
       "presetId": "inbox-1"
     },
@@ -39,6 +44,11 @@
     },
     {
       "floorId": "f1-hall",
+      "spaceId": "f1-inbox-prize",
+      "presetId": "inbox-prize"
+    },
+    {
+      "floorId": "f1-hall",
       "spaceId": "f1-stapler-1",
       "presetId": "stapler-1"
     },
@@ -51,6 +61,11 @@
       "floorId": "f1-hall",
       "spaceId": "f1-stapler-3",
       "presetId": "stapler-3"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-prize",
+      "presetId": "stapler-prize"
     },
     {
       "floorId": "f2-hall",
@@ -69,6 +84,11 @@
     },
     {
       "floorId": "f2-hall",
+      "spaceId": "f2-cables-prize",
+      "presetId": "cables-prize"
+    },
+    {
+      "floorId": "f2-hall",
       "spaceId": "f2-sums-1",
       "presetId": "sums-1"
     },
@@ -84,6 +104,11 @@
     },
     {
       "floorId": "f2-hall",
+      "spaceId": "f2-sums-prize",
+      "presetId": "sums-prize"
+    },
+    {
+      "floorId": "f2-hall",
       "spaceId": "f2-copier-1",
       "presetId": "copier-1"
     },
@@ -96,6 +121,11 @@
       "floorId": "f2-hall",
       "spaceId": "f2-copier-3",
       "presetId": "copier-3"
+    },
+    {
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-prize",
+      "presetId": "copier-prize"
     },
     {
       "floorId": "f3-hall",
@@ -114,6 +144,11 @@
     },
     {
       "floorId": "f3-hall",
+      "spaceId": "f3-coffee-prize",
+      "presetId": "coffee-prize"
+    },
+    {
+      "floorId": "f3-hall",
       "spaceId": "f3-typos-1",
       "presetId": "typos-1"
     },
@@ -129,6 +164,11 @@
     },
     {
       "floorId": "f3-hall",
+      "spaceId": "f3-typos-prize",
+      "presetId": "typos-prize"
+    },
+    {
+      "floorId": "f3-hall",
       "spaceId": "f3-faces-1",
       "presetId": "faces-1"
     },
@@ -141,6 +181,11 @@
       "floorId": "f3-hall",
       "spaceId": "f3-faces-3",
       "presetId": "faces-3"
+    },
+    {
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-prize",
+      "presetId": "faces-prize"
     },
     {
       "floorId": "f4-hall",
@@ -159,6 +204,11 @@
     },
     {
       "floorId": "f4-hall",
+      "spaceId": "f4-giant-prize",
+      "presetId": "giant-prize"
+    },
+    {
+      "floorId": "f4-hall",
       "spaceId": "f4-blocks-1",
       "presetId": "blocks-1"
     },
@@ -174,6 +224,11 @@
     },
     {
       "floorId": "f4-hall",
+      "spaceId": "f4-blocks-prize",
+      "presetId": "blocks-prize"
+    },
+    {
+      "floorId": "f4-hall",
       "spaceId": "f4-gauntlet-1",
       "presetId": "gauntlet-1"
     },
@@ -186,6 +241,11 @@
       "floorId": "f4-hall",
       "spaceId": "f4-gauntlet-3",
       "presetId": "gauntlet-3"
+    },
+    {
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-prize",
+      "presetId": "gauntlet-prize"
     }
   ]
 }

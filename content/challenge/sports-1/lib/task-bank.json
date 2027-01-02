@@ -99,6 +99,54 @@
           "f1-door-workshop"
         ]
       }
+    },
+    {
+      "id": "sport-end",
+      "name": "The Mystery Arena",
+      "description": "Answer all three players in The Mystery Arena.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-sport-prize"
+        ]
+      }
+    },
+    {
+      "id": "athletes-end",
+      "name": "The Hall of Fame",
+      "description": "Answer all three players in The Hall of Fame.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-athletes-prize"
+        ]
+      }
+    },
+    {
+      "id": "rules-end",
+      "name": "The Replay Booth",
+      "description": "Answer all three players in The Replay Booth.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-rules-prize"
+        ]
+      }
+    },
+    {
+      "id": "gear-end",
+      "name": "The Workshop",
+      "description": "Answer all three players in The Workshop.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-gear-prize"
+        ]
+      }
     }
   ],
   "tasks": [
@@ -246,7 +294,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "sport-end"
     },
     {
       "id": "athletics-events-quiz",
@@ -266,7 +315,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "sport-end"
     },
     {
       "id": "sport-boss",
@@ -296,7 +346,8 @@
         "target-sports-quiz",
         "regional-sports-quiz",
         "athletics-events-quiz"
-      ]
+      ],
+      "epicId": "sport-end"
     },
     {
       "id": "summer-olympians-quiz",
@@ -442,7 +493,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "athletes-end"
     },
     {
       "id": "motor-cycling-quiz",
@@ -462,7 +514,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "athletes-end"
     },
     {
       "id": "athletes-boss",
@@ -492,7 +545,8 @@
         "other-team-quiz",
         "nicknames-quiz",
         "motor-cycling-quiz"
-      ]
+      ],
+      "epicId": "athletes-end"
     },
     {
       "id": "ball-points-quiz",
@@ -638,7 +692,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "rules-end"
     },
     {
       "id": "cricket-baseball-quiz",
@@ -658,7 +713,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "rules-end"
     },
     {
       "id": "rules-boss",
@@ -688,7 +744,8 @@
         "timed-quiz",
         "golf-bowling-quiz",
         "cricket-baseball-quiz"
-      ]
+      ],
+      "epicId": "rules-end"
     },
     {
       "id": "balls-quiz",
@@ -834,7 +891,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "gear-end"
     },
     {
       "id": "riding-archery-quiz",
@@ -854,7 +912,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "gear-end"
     },
     {
       "id": "gear-boss",
@@ -884,7 +943,8 @@
         "clubs-bats-quiz",
         "climb-cycle-quiz",
         "riding-archery-quiz"
-      ]
+      ],
+      "epicId": "gear-end"
     }
   ]
 }

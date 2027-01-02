@@ -20,9 +20,14 @@ export interface DecorDoc {
   readonly presets: readonly Preset[];
 }
 
-interface Finishes {
+/** The fields of a finishes file that name a finish: at the top, and in each scenario's part. */
+interface Part {
   readonly defaultPresetId?: string;
   readonly roomOverrides?: readonly { readonly presetId?: string }[];
+}
+
+interface Finishes extends Part {
+  readonly scenarios?: Readonly<Record<string, Part>>;
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> =>
@@ -71,10 +76,17 @@ export function presetIdProblem(doc: DecorDoc, index: number, id: string): strin
 
 type Override = NonNullable<Finishes["roomOverrides"]>[number];
 
-/** The room overrides of a finishes file that may be half-typed. */
-function overridesOf(doc: Finishes | undefined): readonly Override[] {
-  const list: unknown = doc?.roomOverrides;
+/** The room overrides of a part of a finishes file that may be half-typed. */
+function overridesOf(doc: Part): readonly Override[] {
+  const list: unknown = doc.roomOverrides;
   return Array.isArray(list) ? (list as unknown[]).filter(isObject) : [];
+}
+
+/** The defaults and every scenario's own part. */
+function partsOf(doc: Finishes | undefined): readonly Part[] {
+  if (!doc) return [];
+  const own: unknown = doc.scenarios;
+  return [doc, ...(isObject(own) ? Object.values(own).filter(isObject) : [])];
 }
 
 /** Where the world's finishes files use a finish. */
@@ -82,11 +94,24 @@ export function presetUses(
   finishes: readonly (string | undefined)[],
   id: string,
 ): { readonly isDefault: boolean; readonly rooms: number } {
-  const docs = finishes.map((t) => parseObject(t) as Finishes | undefined);
+  const parts = finishes.flatMap((t) => partsOf(parseObject(t)));
   return {
-    isDefault: docs.some((d) => d?.defaultPresetId === id),
-    rooms: docs.flatMap(overridesOf).filter((o) => o.presetId === id).length,
+    isDefault: parts.some((d) => d.defaultPresetId === id),
+    rooms: parts.flatMap(overridesOf).filter((o) => o.presetId === id).length,
   };
+}
+
+/** One part with the finish `from` called `to`. */
+function renamedIn<T extends Part>(part: T, from: string, to: string): T {
+  const rooms = overridesOf(part).some((o) => o.presetId === from)
+    ? {
+        roomOverrides: overridesOf(part).map((o) =>
+          o.presetId === from ? { ...o, presetId: to } : o,
+        ),
+      }
+    : {};
+  const def = part.defaultPresetId === from ? { defaultPresetId: to } : {};
+  return { ...part, ...def, ...rooms };
 }
 
 /** The finishes files as they read once the finish `from` is called `to`; only those that change. */
@@ -101,16 +126,15 @@ export function renamePreset(
     const doc = parseObject(text) as Finishes | undefined;
     const used = presetUses([text], from);
     if (!doc || (!used.isDefault && used.rooms === 0)) return [];
-    const rooms =
-      used.rooms === 0
-        ? {}
-        : {
-            roomOverrides: overridesOf(doc).map((o) =>
-              o.presetId === from ? { ...o, presetId: to } : o,
-            ),
-          };
-    const def = doc.defaultPresetId === from ? { defaultPresetId: to } : {};
-    return [[name, toText({ ...doc, ...def, ...rooms })]];
+    const own: unknown = doc.scenarios;
+    const scenarios = isObject(own)
+      ? {
+          scenarios: Object.fromEntries(
+            Object.entries(own).map(([id, p]) => [id, isObject(p) ? renamedIn(p, from, to) : p]),
+          ),
+        }
+      : {};
+    return [[name, toText({ ...renamedIn(doc, from, to), ...scenarios })]];
   });
 }
 

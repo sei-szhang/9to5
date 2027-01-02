@@ -596,11 +596,11 @@ Create 1 more new song for the same game world. This is Song N. It follows
 every song you have already made here, and plays in another level of that
 world.
 
-Songs 1 to 3 told the main story. Song N is a new chapter after it: a
-different place, moment or mood in the same world.
+Song N is the next chapter in the world's continuing story: a new place,
+moment or mood.
 
 Keep from the earlier songs: the world, the overall style, the core
-instruments, and a hint of the short melody from Song 1.
+instruments, and a short melody they share, in a new form.
 
 Make it clearly different from every earlier song: its own main melody, tempo,
 rhythm, mood and lead instrument. A listener should know within seconds that

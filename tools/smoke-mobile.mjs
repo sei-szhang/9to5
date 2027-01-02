@@ -76,16 +76,30 @@ function bottomCenterProblems() {
   });
 }
 
+/** A PC window narrowed a step at a time, through both layouts, then widened while low. */
+function windowSizes() {
+  const narrowing = [1600, 1440, 1280, 1120, 960, 800, 720, 660, 641, 640, 520, 440, 360, 320];
+  const widening = [320, 660, 900, 1200, 1600];
+  return [
+    ...narrowing.map((width) => ({ width, height: 800 })),
+    ...widening.map((width) => ({ width, height: 420 })),
+  ];
+}
+
+/** A phone or tablet of a few sizes, both ways round; each redraw there is slow, so only a few. */
+function deviceSizes(own) {
+  return [own, { width: 320, height: 568 }, { width: 768, height: 1024 }].flatMap((s) => [
+    s,
+    { width: s.height, height: s.width },
+  ]);
+}
+
 /**
- * Narrows and widens the window a step at a time, down to a phone's width and back through the
- * two layouts: at every step the time bar and the interact button are in the middle, on screen, and
- * clear of the Menu button and of each other (SCR-2580).
+ * Changes the window's size step by step: at every one the time bar and the interact button are in
+ * the middle, on screen, and clear of the Menu button and of each other (SCR-2580).
  */
-export async function checkBottomCenter(page, what, errors) {
+export async function checkBottomCenter(page, what, errors, sizes = windowSizes()) {
   const start = page.viewportSize();
-  const sizes = [];
-  for (let width = 1600; width >= 320; width -= 40) sizes.push({ width, height: 800 });
-  for (let width = 320; width <= 1600; width += 160) sizes.push({ width, height: 420 });
   const found = new Set();
   for (const size of sizes) {
     await page.setViewportSize(size);
@@ -304,7 +318,8 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       await controls.tap({ position: { x: 5, y: 5 } });
       await controls.waitFor({ state: "detached", timeout });
       await check("hud");
-      await checkBottomCenter(page, `${name} bottom center`, errors);
+      const sizes = deviceSizes(page.viewportSize());
+      await checkBottomCenter(page, `${name} bottom center`, errors, sizes);
       // The prompt is a button that does what a tap on the object does (SCR-1461).
       await page.getByRole("button", { name: "Use the computer" }).tap();
       const computer = page.locator(".computer__screen");

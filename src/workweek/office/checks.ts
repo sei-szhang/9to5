@@ -1,186 +1,12 @@
-import {
-  isCounterClockwise,
-  pixelToPlan,
-  polygonContains,
-  reversePolygon,
-  planToPixel,
-  type BuildingSpec,
-  type FloorSpec,
-  type ObstacleSpec,
-  type Vec2,
-} from "../core";
-import type { Blueprint } from "../plan";
-import {
-  FloorModelCache,
-  Navigator,
-  resolveWorldScale,
-  toGameSpec,
-  type FloorModel,
-  type SpawnPoint,
-  placePictures,
-  placeWindows,
-  type WindowConfig,
-} from "../world";
-import { toGame } from "./world-frame";
-import { collectiblesOf, collectibleSpot } from "./collectibles";
-import { rotateLocal, type Furnishing } from "./furnish";
-import type { NpcPlacement, WorldFiles, WorldProblem } from "./types";
-import { leadsTo, walkRooms } from "./walk-route";
-import { WALK_CONFIG } from "./walk-config";
-
-/** Half the side of the square a standing NPC blocks. */
-const NPC_HALF_M = 0.25;
-/** How far from an NPC the player may stand to talk. */
-const NPC_REACH_M = 1.4;
-
-/** A furnishing in game meters (after the world scale; footprints keep their native size). */
-export interface PlacedFurnishing extends Furnishing {
-  /** Footprint center, game meters. */
-  readonly position: Vec2;
-  /** Approach point, game meters, if the furnishing has one. */
-  readonly approach: Vec2 | undefined;
-}
-
-/** An NPC in game meters. */
-export interface PlacedNpc {
-  readonly placement: NpcPlacement;
-  readonly position: Vec2;
-  /** Facing (radians, plan angle) toward the room's middle. */
-  readonly facing: number;
-  /** A standable point next to them, if any. */
-  readonly approach: Vec2 | undefined;
-}
-
-/** The building to play: the compiled plan with furnishing and NPC footprints added. */
-export interface BuiltOffice {
-  readonly spec: BuildingSpec;
-  readonly furnishings: readonly PlacedFurnishing[];
-  readonly npcs: readonly PlacedNpc[];
-  /** Eligible start computers (canStart workstations with a standable approach). */
-  readonly starts: readonly PlacedFurnishing[];
-  readonly problems: readonly WorldProblem[];
-  /** Floor models the checks built, for the play session to reuse (SCR-040). */
-  readonly models: FloorModelCache;
-  /** Floors not checked yet (a lazy load checks only the start computers' floors). */
-  readonly deferred: readonly string[];
-  /** Runs (once) and returns the checks of a floor, e.g. on its first visit. */
-  readonly checkFloor: (floorId: string) => readonly WorldProblem[];
-}
-
-const ccw = (poly: Vec2[]): [number, number][] =>
-  (isCounterClockwise(poly) ? poly : reversePolygon(poly)).map((p) => [p[0], p[1]]);
-
-function obstacle(id: string, floor: FloorSpec, corners: readonly Vec2[]): ObstacleSpec {
-  return {
-    id,
-    origin: "manual",
-    confidence: 1,
-    kind: "furnishing",
-    polygon: ccw(
-      corners.map((c) => {
-        const p = planToPixel(floor.transform, c);
-        return [p[0], p[1]] as [number, number];
-      }),
-    ),
-  };
-}
-
-/** Corners (game meters) of a native-size footprint centered on `center`. */
-function gameCorners(f: Furnishing, center: Vec2): Vec2[] {
-  const hw = f.size[0] / 2;
-  const hd = f.size[1] / 2;
-  return (
-    [
-      [-hw, -hd],
-      [hw, -hd],
-      [hw, hd],
-      [-hw, hd],
-    ] as const
-  ).map((l) => {
-    const o = rotateLocal(l, f.yaw);
-    return [center[0] + o[0], center[1] + o[1]] as Vec2;
-  });
-}
-
-function square(c: Vec2, h: number): Vec2[] {
-  return [
-    [c[0] - h, c[1] - h],
-    [c[0] + h, c[1] - h],
-    [c[0] + h, c[1] + h],
-    [c[0] - h, c[1] + h],
-  ];
-}
-
-/**
- * Builds the playable building: compiles nothing itself, but adds every solid furnishing and
- * NPC as an obstacle (kind "furnishing", drawn by the furnishing layer, SCR-033) at the
- * native size, pins the world scale, then checks approaches and reachability from every start
- * computer with the game's own navigation (docs/spec/04-world-format.md).
- */
-export function buildOffice(
-  base: BuildingSpec,
-  plan: Blueprint,
-  files: WorldFiles,
-  furnishings: readonly Furnishing[],
-  options: {
-    /** Check only the start computers' floors now; the rest on demand (Play, SCR-040). */
-    readonly lazy?: boolean | undefined;
-    /** No start computer is fine: the run starts at the blueprint's start point (SCR-1671). */
-    readonly computerOptional?: boolean;
-  } = {},
-): BuiltOffice {
-  const k = resolveWorldScale(base).k;
-  const pinned: BuildingSpec = { ...base, worldScale: k };
-  const game = toGameSpec(pinned);
-  const gameFloor = new Map(game.floors.map((f) => [f.id, f]));
-  const placed: PlacedFurnishing[] = [];
-  const extra = new Map<string, ObstacleSpec[]>();
-  const add = (floorId: string, o: ObstacleSpec): void => {
-    extra.set(floorId, [...(extra.get(floorId) ?? []), o]);
-  };
-  for (const f of furnishings) {
-    const floor = gameFloor.get(f.floorId);
-    if (!floor) continue;
-    const position = toGame(floor, f.center);
-    const approach = f.approachOffset
-      ? ([position[0] + f.approachOffset[0], position[1] + f.approachOffset[1]] as Vec2)
-      : undefined;
-    placed.push({ ...f, position, approach });
-    if (f.def.solid)
-      add(f.floorId, obstacle(`furnishing.${f.id}`, floor, gameCorners(f, position)));
-  }
-  const npcs = files.setup.npcPlacements.flatMap((c): PlacedNpc[] => {
-    const floor = gameFloor.get(c.floorId);
-    if (!floor) return [];
-    const position = toGame(floor, [c.at[0], c.at[1]]);
-    // A walker leaves their spot, so only NPCs who stay put block the floor (SCR-110).
-    if (!c.walk && !c.wander)
-      add(c.floorId, obstacle(`npc.${c.id}`, floor, square(position, NPC_HALF_M)));
-    return [{ placement: c, position, facing: facingIntoRoom(plan, c), approach: undefined }];
-  });
-  const spec: BuildingSpec = {
-    ...pinned,
-    floors: pinned.floors.map((f) => ({
-      ...f,
-      obstacles: [...f.obstacles, ...(extra.get(f.id) ?? [])],
-    })),
-  };
-  return checkWorld(spec, files, placed, npcs, {
-    lazy: options.lazy ?? false,
-    computerOptional: options.computerOptional ?? false,
-  });
-}
-
-/** NPCs face their room's center. */
-function facingIntoRoom(plan: Blueprint, c: NpcPlacement): number {
-  const poly =
-    plan.floors.find((f) => f.id === c.floorId)?.spaces.find((s) => s.id === c.spaceId)?.polygon ??
-    [];
-  const n = Math.max(1, poly.length);
-  const cx = poly.reduce((s, p) => s + p[0], 0) / n;
-  const cy = poly.reduce((s, p) => s + p[1], 0) / n;
-  return Math.atan2(cy - c.at[1], cx - c.at[0]);
-}
+/** Checks that everything in the built office can be reached and used. */
+import { type PlacedFurnishing, type PlacedNpc, type BuiltOffice, NPC_REACH_M } from "./types";
+import { type BuildingSpec, type Vec2, pixelToPlan } from "../../core";
+import { toGameSpec, FloorModelCache, Navigator, type FloorModel, placeWindows } from "../../world";
+import type { WorldProblem, WorldFiles } from "../types";
+import { walkRooms, leadsTo } from "../walk-route";
+import { floorPictures } from "./windows";
+import { collectiblesOf, collectibleSpot } from "../collectibles";
+import { WALK_CONFIG } from "../walk-config";
 
 /** Kinds whose approach the player must reach (pickups, computers). */
 const REACHED_KINDS = new Set(["workstation", "pickup"]);
@@ -205,7 +31,8 @@ interface FloorCheck {
   readonly starts: readonly PlacedFurnishing[];
 }
 
-function checkWorld(
+/** Problems with reaching and using what is in the built office. */
+export function checkWorld(
   spec: BuildingSpec,
   files: WorldFiles,
   placed: readonly PlacedFurnishing[],
@@ -342,41 +169,6 @@ function windowProblems(model: FloorModel, files: WorldFiles): WorldProblem[] {
     model.wallHeightM,
   );
   return problems.map((p) => ({ file: "building-finishes.json", id: p.id, message: p.message }));
-}
-
-/** Procedural switch, per-room opt-outs and manual windows of the finishes (SCR-180). */
-export function windowConfig(files: WorldFiles): WindowConfig {
-  const fin = files.finishes;
-  const optOut = new Set(
-    (fin?.roomOverrides ?? [])
-      .filter((o) => o.windows === false)
-      .map((o) => `${o.floorId}/${o.spaceId}`),
-  );
-  return { procedural: fin?.proceduralWindows === true, optOut, manual: fin?.windows ?? [] };
-}
-
-/**
- * Where the pictures of one floor hang and lie (SCR-550). Like windows, wall offsets and sizes are
- * meters of the built floor; a floor picture's `at` is plan meters, as furnishings' is.
- */
-export function floorPictures(
-  spec: BuildingSpec,
-  files: WorldFiles,
-  model: FloorModel,
-): ReturnType<typeof placePictures> {
-  const mine = (files.pictures?.pictures ?? []).filter((p) => p.floorId === model.floorId);
-  const floor = toGameSpec(spec).floors.find((f) => f.id === model.floorId);
-  if (mine.length === 0 || !floor) return { placements: [], problems: [] };
-  const { walls } = model.geometry;
-  const windows = placeWindows(
-    model.floorId,
-    walls,
-    model.rooms,
-    windowConfig(files),
-    model.wallHeightM,
-  ).placements;
-  const entries = mine.map((p) => (p.at ? { ...p, at: toGame(floor, p.at) } : p));
-  return placePictures(walls, model.rooms, windows, entries, model.wallHeightM);
 }
 
 /** A collectible lies in its room, where the player can get close enough to pick it up. */
@@ -536,75 +328,4 @@ function reachTargets(
       });
   }
   return out;
-}
-
-/** The spawn beside a start computer, facing it. */
-export function startSpawn(start: PlacedFurnishing): SpawnPoint {
-  const at = start.approach ?? start.position;
-  return {
-    floorId: start.floorId,
-    position: at,
-    facing: Math.atan2(start.position[1] - at[1], start.position[0] - at[0]),
-    source: "start-desk",
-    startDeskIndex: undefined,
-  };
-}
-
-/** A room binding of the setup: the room and the door used as its entrance. */
-export interface RoomEntrance {
-  readonly floorId: string;
-  readonly spaceId: string;
-  readonly entranceConnectionId: string;
-}
-
-/**
- * Where the player stands just outside a room's entrance door, facing it (meetings: the calendar
- * teleport and "put outside the door", round 3 items 27 and 28). `model` is the entrance floor's
- * model. Undefined when the door is unknown or nobody can stand near it outside the room.
- */
-export function entranceSpot(model: FloorModel, entrance: RoomEntrance): SpawnPoint | undefined {
-  if (model.floorId !== entrance.floorId) return undefined;
-  const door = model.doors.find((d) => d.id === entrance.entranceConnectionId);
-  if (!door) return undefined;
-  const room = model.rooms.find((r) => r.id === entrance.spaceId);
-  const nav = new Navigator(model);
-  const c = door.position;
-  const inside = room?.interiorPoint ?? c;
-  // Prefer the side of the door away from the room's interior.
-  const away: Vec2 = [c[0] - inside[0], c[1] - inside[1]];
-  let best: { p: Vec2; score: number } | undefined;
-  for (const r of [0.8, 1.1, 1.5]) {
-    for (let k = 0; k < 16; k += 1) {
-      const a = (k / 16) * Math.PI * 2;
-      const p: Vec2 = [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r];
-      if (room && polygonContains(room.polygon, p)) continue;
-      if (!nav.canStand(p)) continue;
-      const score = (p[0] - c[0]) * away[0] + (p[1] - c[1]) * away[1];
-      if (!best || score > best.score) best = { p, score };
-    }
-    if (best) break;
-  }
-  if (!best) return undefined;
-  return {
-    floorId: entrance.floorId,
-    position: best.p,
-    facing: Math.atan2(c[1] - best.p[1], c[0] - best.p[0]),
-    source: "room",
-    startDeskIndex: undefined,
-  };
-}
-
-/** The middle of a room (average of its corners) in game meters, for a map symbol. */
-export function roomCenter(spec: BuildingSpec, floorId: string, spaceId: string): Vec2 | undefined {
-  const floor = toGameSpec(spec).floors.find((f) => f.id === floorId);
-  const room = floor?.rooms.find((r) => r.id === spaceId);
-  if (!floor || !room || room.polygon.length === 0) return undefined;
-  let x = 0;
-  let y = 0;
-  for (const v of room.polygon) {
-    const p = pixelToPlan(floor.transform, v);
-    x += p[0];
-    y += p[1];
-  }
-  return [x / room.polygon.length, y / room.polygon.length];
 }

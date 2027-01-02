@@ -1,6 +1,6 @@
 # Auto play and hints
 
-Both come from one planner, `src/workweek/autoplay.ts`. A hint is auto play's next step, said
+Both come from one planner, `src/workweek/autoplay/`. A hint is auto play's next step, said
 instead of done. Neither needs anything from the world's author.
 
 ## What the planner knows

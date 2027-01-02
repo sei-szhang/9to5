@@ -45,6 +45,30 @@
    "label": "Library: warm paper",
    "floorColor": "#8F6A48",
    "wallColor": "#EFE3C6"
+  },
+  {
+   "id": "river",
+   "label": "River green: the entry",
+   "floorColor": "#4F8F8C",
+   "wallColor": "#A6DCD0"
+  },
+  {
+   "id": "crit",
+   "label": "Crit yellow",
+   "floorColor": "#A98A63",
+   "wallColor": "#F6E2A8"
+  },
+  {
+   "id": "overdue",
+   "label": "Overdue: plum grey",
+   "floorColor": "#665073",
+   "wallColor": "#C6B3DC"
+  },
+  {
+   "id": "tired",
+   "label": "Tired: unpainted",
+   "floorColor": "#8B857A",
+   "wallColor": "#D6D2C8"
   }
  ]
 }

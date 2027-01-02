@@ -3,6 +3,7 @@ import { cloud, cup, house, pane, paper, person, sun, table, tree } from "../pro
 import { meetingPicture, figure } from "../meeting-art.mjs";
 import { PEOPLE } from "./people.mjs";
 import { makeStudio } from "../studio.mjs";
+import { lookImages } from "./looks-art.mjs";
 
 const INK = "#2B2F38";
 const RUST = "#B4533A";
@@ -1128,4 +1129,5 @@ export const IMAGES = [
       },
     }),
   },
+  ...lookImages(sheet),
 ];

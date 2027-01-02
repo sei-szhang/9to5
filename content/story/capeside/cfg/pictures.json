@@ -138,5 +138,190 @@
    "widthM": 1.1,
    "heightM": 1.1
   }
- ]
+ ],
+ "scenarios": {
+  "gadget-monday": {
+   "pictures": [
+    {
+     "id": "d-parade",
+     "imageId": "cs-parade",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 2.18,
+     "bottomM": 1,
+     "widthM": 1.8,
+     "heightM": 1.15,
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ]
+    },
+    {
+     "id": "d-list",
+     "imageId": "cs-rehearse",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 11.91,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "tue",
+      "wed",
+      "thu"
+     ]
+    }
+   ]
+  },
+  "secret-identities": {
+   "pictures": [
+    {
+     "id": "d-streamers",
+     "imageId": "cs-streamers",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "on": "floor",
+     "atPct": [
+      50,
+      62
+     ],
+     "widthM": 3,
+     "heightM": 2.2,
+     "popup": {
+      "title": "After the parade",
+      "text": "Nobody will admit to owning a broom."
+     }
+    },
+    {
+     "id": "d-float",
+     "imageId": "cs-led",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 2.63,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15
+    },
+    {
+     "id": "d-courant",
+     "imageId": "cs-courant",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 13.28,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15,
+     "popup": {
+      "title": "Last Saturday's Courant",
+      "text": "Dana Quill has circled one boot and written: whose?"
+     }
+    },
+    {
+     "id": "d-masks",
+     "imageId": "cs-masks",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "on": "wall",
+     "side": "west",
+     "offsetM": 7.44,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ]
+    },
+    {
+     "id": "d-deadline",
+     "imageId": "cs-deadline",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "on": "wall",
+     "side": "south",
+     "offsetM": 10.31,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "wed",
+      "thu"
+     ]
+    }
+   ]
+  },
+  "villains-intern": {
+   "pictures": [
+    {
+     "id": "d-toast",
+     "imageId": "cs-toast",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "on": "floor",
+     "atPct": [
+      45,
+      40
+     ],
+     "widthM": 2.4,
+     "heightM": 1.8,
+     "popup": {
+      "title": "The first morning",
+      "text": "The toaster ray, by itself. Robin says so, loudly."
+     }
+    },
+    {
+     "id": "d-wanted",
+     "imageId": "cs-wanted",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 2.29,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15
+    },
+    {
+     "id": "d-welcome",
+     "imageId": "cs-welcome",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 9.85,
+     "bottomM": 1,
+     "widthM": 1.8,
+     "heightM": 1.15
+    },
+    {
+     "id": "d-vote",
+     "imageId": "cs-vote",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "on": "wall",
+     "side": "south",
+     "offsetM": 10.31,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ]
+    }
+   ]
+  }
+ }
 }

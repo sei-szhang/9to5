@@ -442,6 +442,18 @@
    ],
    "solid": true,
    "modelKey": "plant"
+  },
+  {
+   "id": "bunting",
+   "label": "Bunting",
+   "kind": "decor",
+   "sizeM": [
+    3.4,
+    0.19
+   ],
+   "solid": false,
+   "modelKey": "base-bunting",
+   "tint": "#7f93ad"
   }
  ]
 }

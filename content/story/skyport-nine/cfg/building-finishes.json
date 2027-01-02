@@ -220,5 +220,25 @@
    "spaceId": "f4-mast",
    "presetId": "mast"
   }
- ]
+ ],
+ "scenarios": {
+  "lost-luggage": {
+   "roomOverrides": [
+    {
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "presetId": "lostbags"
+    }
+   ]
+  },
+  "mayors-flight": {
+   "roomOverrides": [
+    {
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "presetId": "state"
+    }
+   ]
+  }
+ }
 }

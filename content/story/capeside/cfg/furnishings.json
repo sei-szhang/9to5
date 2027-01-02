@@ -589,5 +589,278 @@
     21.26
    ]
   }
- ]
+ ],
+ "scenarios": {
+  "gadget-monday": {
+   "placements": [
+    {
+     "id": "desk-copier",
+     "furnishingId": "copier",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      12.51,
+      5.03
+     ]
+    },
+    {
+     "id": "parade-bunting",
+     "furnishingId": "bunting",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      11.91,
+      4.73
+     ],
+     "days": [
+      "thu",
+      "fri"
+     ]
+    }
+   ]
+  },
+  "secret-identities": {
+   "placements": [
+    {
+     "id": "hotline",
+     "furnishingId": "hotline",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      12.04,
+      5.83
+     ],
+     "canStart": true
+    },
+    {
+     "id": "start-chair",
+     "furnishingId": "chair",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      12.04,
+      4.93
+     ]
+    },
+    {
+     "id": "front-desk",
+     "furnishingId": "front-desk",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      6.41,
+      7.56
+     ]
+    },
+    {
+     "id": "desk-cabinet",
+     "furnishingId": "cabinet",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 270,
+     "at": [
+      0.45,
+      8.35
+     ]
+    },
+    {
+     "id": "desk-copier",
+     "furnishingId": "copier",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 270,
+     "at": [
+      0.5,
+      10.82
+     ]
+    },
+    {
+     "id": "desk-desk",
+     "furnishingId": "desk",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 180,
+     "at": [
+      3.89,
+      14.63
+     ]
+    },
+    {
+     "id": "desk-planter",
+     "furnishingId": "planter",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      12.94,
+      4.98
+     ]
+    },
+    {
+     "id": "mask-rack",
+     "furnishingId": "costume-rack",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      2.75,
+      4.93
+     ]
+    },
+    {
+     "id": "witness-pigeon",
+     "furnishingId": "pigeon-cage",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 180,
+     "at": [
+      10.99,
+      15.43
+     ]
+    },
+    {
+     "id": "float-trophy",
+     "furnishingId": "trophy-wall",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      10.04,
+      4.93
+     ]
+    }
+   ]
+  },
+  "villains-intern": {
+   "placements": [
+    {
+     "id": "hotline",
+     "furnishingId": "hotline",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 270,
+     "at": [
+      2.4,
+      9.92
+     ],
+     "canStart": true
+    },
+    {
+     "id": "start-chair",
+     "furnishingId": "chair",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 270,
+     "at": [
+      1.5,
+      9.92
+     ]
+    },
+    {
+     "id": "front-desk",
+     "furnishingId": "front-desk",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      10.99,
+      12.6
+     ]
+    },
+    {
+     "id": "desk-cabinet",
+     "furnishingId": "cabinet",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 270,
+     "at": [
+      0.45,
+      10.92
+     ]
+    },
+    {
+     "id": "desk-fountain",
+     "furnishingId": "fountain",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 270,
+     "at": [
+      0.4,
+      7.1
+     ]
+    },
+    {
+     "id": "desk-copier",
+     "furnishingId": "copier",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      12.41,
+      5.03
+     ]
+    },
+    {
+     "id": "desk-desk",
+     "furnishingId": "desk",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      7.33,
+      7.56
+     ]
+    },
+    {
+     "id": "gloom-ray",
+     "furnishingId": "shrink-ray",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      7.33,
+      11.91
+     ]
+    },
+    {
+     "id": "gloom-crates",
+     "furnishingId": "crates",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      9.61,
+      5.18
+     ]
+    },
+    {
+     "id": "gloom-crates-2",
+     "furnishingId": "crates",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      10.91,
+      5.18
+     ]
+    },
+    {
+     "id": "gloom-fuses",
+     "furnishingId": "fuse-panel",
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "yawDeg": 0,
+     "at": [
+      4.12,
+      4.78
+     ]
+    }
+   ]
+  }
+ }
 }

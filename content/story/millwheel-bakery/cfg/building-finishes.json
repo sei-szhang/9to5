@@ -120,5 +120,25 @@
    "spaceId": "f3-gallery",
    "presetId": "sky"
   }
- ]
+ ],
+ "scenarios": {
+  "runaway-starter": {
+   "roomOverrides": [
+    {
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "presetId": "sourdough"
+    }
+   ]
+  },
+  "three-weddings": {
+   "roomOverrides": [
+    {
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "presetId": "blush"
+    }
+   ]
+  }
+ }
 }

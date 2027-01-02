@@ -3,6 +3,8 @@ import { cat, cloud, house, person, star, table } from "../props.mjs";
 import { meetingPicture, figure } from "../meeting-art.mjs";
 import { PEOPLE } from "./people.mjs";
 import { makeStudio } from "../studio.mjs";
+import { motifImages } from "../look-art.mjs";
+import { LOOK_ART } from "./looks.mjs";
 
 const INK = "#1B1B2F";
 const PAPER = "#FFF6DC";
@@ -767,4 +769,5 @@ export const IMAGES = [
       },
     }),
   },
+  ...motifImages(frame, LOOK_ART),
 ];

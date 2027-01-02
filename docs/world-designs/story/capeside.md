@@ -289,6 +289,16 @@ Favors for this week's colors: Skill down from Dr., Nan; Vibe from Tuck, Marigol
 
 <!-- standing:end -->
 
+## The look of each week
+
+The building above is week one's. Weeks two and three change it (`tools/worlds/capeside/looks.mjs`).
+
+| Week                 | Starting room (front desk)                                                                                                                                                                                                  | Rest of the floor | Through the week                           |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------ |
+| Gadget Monday        | As built                                                                                                                                                                                                                    | As built          | Parade banner, the gear list, then bunting |
+| Secret Identities    | Press-week violet. The hotline is at the far end of the north wall; masks on a rack, the witness pigeon and the float trophy are in; the parade's streamers are still on the floor; the Courant's front page is on the wall | The bay at dusk   | Masks on from Tuesday; the print deadline  |
+| The Villain's Intern | Bottle green. The hotline is over on the west side; the shrink ray that went off, Gloom's crates and a fuse panel stand in the room; a scorch mark; a wanted poster and a welcome banner                                    | The bay at dusk   | A team vote from Wednesday                 |
+
 ## Music brief
 
 The world plays its own song, “Heroic, Mostly”, made by Claude in code

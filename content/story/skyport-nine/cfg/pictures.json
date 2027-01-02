@@ -147,5 +147,172 @@
    "widthM": 1.3,
    "heightM": 1
   }
- ]
+ ],
+ "scenarios": {
+  "festival-rush": {
+   "pictures": [
+    {
+     "id": "a-crowd",
+     "imageId": "sp-crowd",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 18,
+     "bottomM": 1,
+     "widthM": 1.6,
+     "heightM": 1.2,
+     "days": [
+      "tue",
+      "wed",
+      "thu"
+     ]
+    },
+    {
+     "id": "a-works",
+     "imageId": "sp-works",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 35.5,
+     "bottomM": 1,
+     "widthM": 1.6,
+     "heightM": 1.2,
+     "days": [
+      "thu",
+      "fri"
+     ]
+    },
+    {
+     "id": "a-litter",
+     "imageId": "sp-litter",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "on": "floor",
+     "atPct": [
+      44,
+      55
+     ],
+     "widthM": 3,
+     "heightM": 2.2,
+     "days": [
+      "fri"
+     ]
+    }
+   ]
+  },
+  "lost-luggage": {
+   "pictures": [
+    {
+     "id": "a-routes",
+     "imageId": "sp-routes",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "on": "floor",
+     "atPct": [
+      12,
+      60
+     ],
+     "widthM": 8,
+     "heightM": 3.8,
+     "popup": {
+      "title": "Where each one went",
+      "text": "The cello has been to three cities. It has never been happier."
+     }
+    },
+    {
+     "id": "a-champs",
+     "imageId": "sp-champs",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 11,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15,
+     "popup": {
+      "title": "Last week",
+      "text": "The tower sent a rosette. It has already been lost once."
+     }
+    },
+    {
+     "id": "a-lost",
+     "imageId": "sp-lost",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 5,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15
+    },
+    {
+     "id": "a-tags",
+     "imageId": "sp-tags",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 45,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15,
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ]
+    }
+   ]
+  },
+  "mayors-flight": {
+   "pictures": [
+    {
+     "id": "a-carpet",
+     "imageId": "sp-carpet",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "on": "floor",
+     "atPct": [
+      18,
+      60
+     ],
+     "widthM": 8,
+     "heightM": 3.6
+    },
+    {
+     "id": "a-visit",
+     "imageId": "sp-visit",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 18,
+     "bottomM": 1,
+     "widthM": 2.2,
+     "heightM": 1.4
+    },
+    {
+     "id": "a-press",
+     "imageId": "sp-press",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 35.5,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ]
+    }
+   ]
+  }
+ }
 }

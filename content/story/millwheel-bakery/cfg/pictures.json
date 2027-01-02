@@ -147,5 +147,169 @@
     "text": "Great-grandmother to Mabel, all holding the same crock. It has a chip on the left."
    }
   }
- ]
+ ],
+ "scenarios": {
+  "fair-week": {
+   "pictures": [
+    {
+     "id": "s-fair",
+     "imageId": "mb-fair",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "on": "wall",
+     "side": "east",
+     "offsetM": 7.05,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "mon",
+      "tue",
+      "wed"
+     ]
+    },
+    {
+     "id": "s-prize",
+     "imageId": "mb-rosette",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "on": "wall",
+     "side": "east",
+     "offsetM": 7.05,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "thu",
+      "fri"
+     ]
+    },
+    {
+     "id": "s-flags",
+     "imageId": "mb-bunting",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "on": "wall",
+     "side": "west",
+     "offsetM": 2.11,
+     "bottomM": 1,
+     "widthM": 1.6,
+     "heightM": 1.15,
+     "days": [
+      "tue",
+      "wed"
+     ]
+    }
+   ]
+  },
+  "runaway-starter": {
+   "pictures": [
+    {
+     "id": "s-prints",
+     "imageId": "mb-floury",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "on": "floor",
+     "atPct": [
+      68,
+      55
+     ],
+     "widthM": 2.4,
+     "heightM": 1.8,
+     "popup": {
+      "title": "Prints",
+      "text": "Some have five toes. Some are webbed. All are floury."
+     }
+    },
+    {
+     "id": "s-rosette",
+     "imageId": "mb-rosette",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 19.56,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15,
+     "popup": {
+      "title": "Last week's rosette",
+      "text": "Still smells faintly of buttercream."
+     }
+    },
+    {
+     "id": "s-missing",
+     "imageId": "mb-missing",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "on": "wall",
+     "side": "west",
+     "offsetM": 2.11,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15
+    },
+    {
+     "id": "s-rota",
+     "imageId": "mb-rota",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "on": "wall",
+     "side": "east",
+     "offsetM": 7.05,
+     "bottomM": 1,
+     "widthM": 1.3,
+     "heightM": 1,
+     "days": [
+      "wed"
+     ]
+    }
+   ]
+  },
+  "three-weddings": {
+   "pictures": [
+    {
+     "id": "s-aisle",
+     "imageId": "mb-petals",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "on": "floor",
+     "atPct": [
+      70,
+      55
+     ],
+     "widthM": 2.4,
+     "heightM": 1.8,
+     "popup": {
+      "title": "The aisle",
+      "text": "Laid so three cakes can leave without meeting."
+     }
+    },
+    {
+     "id": "s-banner",
+     "imageId": "mb-banner",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "on": "wall",
+     "side": "west",
+     "offsetM": 2.11,
+     "bottomM": 1,
+     "widthM": 1.6,
+     "heightM": 1.15
+    },
+    {
+     "id": "s-orders",
+     "imageId": "mb-orders",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "on": "wall",
+     "side": "east",
+     "offsetM": 7.05,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15
+    }
+   ]
+  }
+ }
 }

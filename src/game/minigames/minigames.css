@@ -373,8 +373,20 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* A face and its name: the figure gives way, so that the name is never cut off. */
+.mg__card:has(.mg__name) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
 .mg__card svg {
+  flex: 0 1 auto;
+  min-height: 0;
   max-width: 100%;
+}
+.mg__name {
+  flex: none;
 }
 
 .mg__grid {
@@ -722,17 +734,65 @@
   }
 }
 
-/*
- * A game window wider than it is tall (SCR-880), on a desktop as on a phone held sideways: what to
- * read and press goes in a column on the left and the board beside it, sized by the window's
- * height, so that a timed game never scrolls.
- */
-@container mgwindow (min-width: 32rem) and (max-height: 32rem) {
+/* One centered column (SCR-2574), top to bottom: what to do, the numbers, the game, its buttons,
+   the clock. */
+.mg > .mg__head {
+  justify-content: center;
+  margin-top: auto;
+  text-align: center;
+}
+.mg > .mg__timebar {
+  margin-top: auto;
+}
+@container mgwindow (min-height: 21.01rem) {
+  .mg {
+    --mg-fit: max(11rem, calc(100cqh - 10.5rem));
+  }
+  .mg__board,
+  .mg__jam {
+    width: min(100%, 26rem, var(--mg-fit));
+  }
+  .mg__board .mg__grid {
+    width: 100%;
+  }
+  .mg > .mg__grid,
+  .mg__calendar .mg__day {
+    width: min(100%, 26rem, var(--mg-fit) * var(--mg-columns) / var(--mg-rows));
+  }
+  .mg__hall {
+    height: min(22rem, var(--mg-fit) - 1rem);
+  }
+  .mg__cards {
+    width: min(100%, 28rem, var(--mg-fit) * 1.05);
+  }
+  .mg__cards.is-many {
+    width: min(100%, 24rem, var(--mg-fit));
+  }
+  .mg__calendar {
+    flex-direction: column;
+    align-items: center;
+  }
+  .mg__jam {
+    width: min(100%, 26rem, var(--mg-fit) - 3rem);
+  }
+  .mg__calendar .mg__day {
+    width: min(100%, 24rem, (var(--mg-fit) - 5rem) * var(--mg-columns) / var(--mg-rows));
+  }
+}
+/* The game window uses the height there is. */
+@media (min-height: 34rem) {
+  .play .computer .computer__screen.ww-panel--full {
+    height: min(44rem, 100%);
+  }
+}
+/* Only a window too short for that (a phone held sideways) moves the text to the side; the buttons
+   stay under the game. */
+@container mgwindow (min-width: 32rem) and (max-height: 21rem) {
   .mg {
     --mg-fit: calc(100cqh - 2.5rem);
     display: grid;
-    grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
-    grid-auto-rows: min-content;
+    grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr);
+    grid-template-rows: repeat(4, min-content) 1fr min-content;
     justify-items: center;
     align-items: center;
     gap: var(--space-1) var(--space-3);
@@ -741,37 +801,43 @@
     grid-column: 1;
   }
   .mg > .mg__head {
-    justify-self: stretch;
+    margin-top: 0;
   }
   .mg__head p {
     font-size: var(--text-sm);
   }
-  .mg > :is(.mg__board, .mg__jam, .mg__hall, .mg__grid, .mg__cards, .mg__sheet, .mg__mail) {
+  .mg
+    > :is(
+      .mg__board,
+      .mg__jam,
+      .mg__hall,
+      .mg__grid,
+      .mg__cards,
+      .mg__sheet,
+      .mg__mail,
+      .mg__staple,
+      .mg__memo,
+      .mg__calendar
+    ) {
     grid-column: 2;
-    grid-row: 1 / span 6;
-    align-self: start;
+    grid-row: 1 / span 5;
+    align-self: center;
   }
-  .mg > :is(.mg__staple, .mg__memo, .mg__calendar) {
+  .mg > :is(.mg__row, .computer__button, .mg__submit) {
     grid-column: 2;
-    grid-row: 1 / span 6;
-    align-self: start;
-  }
-  /* Inbox Sort's two buttons go under the mail card, clear of the timer. */
-  .mg[data-game="inbox-sort"] > .mg__mail {
-    grid-row: 1;
-  }
-  .mg[data-game="inbox-sort"] > .mg__row {
-    grid-column: 2;
-    grid-row: 2 / span 2;
+    grid-row: 6;
   }
   .mg > .mg__timebar {
     grid-column: 1 / -1;
+    grid-row: 7;
+    margin: 0;
   }
-  /* A game not yet started has only its button. */
   .mg > .mg__start {
     grid-column: 1 / -1;
   }
-  /* The board must fit, even where that makes its cells smaller than a usual button. */
+  .mg:has(> :is(.mg__row, .computer__button.mg__big:not(.mg__start))) {
+    --mg-fit: calc(100cqh - 5.5rem);
+  }
   .play .mg .mg__cell {
     min-width: 0;
     min-height: 0;
@@ -790,40 +856,23 @@
     height: var(--mg-fit);
   }
   .mg__cards {
-    width: min(100%, 20rem, var(--mg-fit) * 1.1);
+    width: min(100%, 24rem, var(--mg-fit) * var(--mg-columns) * 0.36);
   }
   .mg__cards.is-many {
     width: min(100%, var(--mg-fit));
-  }
-  .mg .mg__sheet .computer__button.mg__big {
-    min-height: 2.75rem;
   }
   .mg__memo {
     margin: 0;
   }
   .mg .computer__button.mg__big {
     min-width: 5rem;
-    min-height: 2.75rem;
-  }
-  .mg__row {
-    gap: var(--space-2);
+    min-height: 2.5rem;
   }
   .mg__calendar {
     flex-wrap: nowrap;
   }
   .mg__calendar .mg__day {
     width: min(50%, var(--mg-fit) * var(--mg-columns) / var(--mg-rows));
-  }
-  .mg:has(.mg__calendar) {
-    grid-template-columns: 9rem minmax(0, 1fr);
-  }
-  .mg__blocks {
-    flex: 1;
-    gap: var(--space-1);
-  }
-  .mg .computer__button.mg__submit {
-    min-width: 0;
-    min-height: 2.25rem;
   }
   .computer__button.mg__block {
     min-height: 2.25rem;
@@ -832,11 +881,77 @@
   }
 }
 
-/* A window that is short and very wide shows many cards in two rows of eight. */
-@container mgwindow (min-width: 48rem) and (max-height: 32rem) {
-  .mg__cards.is-many {
-    grid-template-columns: repeat(8, 1fr);
-    width: min(100%, 32rem);
+/* Sudoku is laid out the same way: what to do, the board, its buttons, the clock (SCR-2574). */
+.ww-sudoku-wrap > .mg__head {
+  justify-content: center;
+  margin-top: auto;
+  text-align: center;
+}
+.ww-sudoku-wrap > .mg__timebar {
+  margin-top: auto;
+}
+.ww-sudoku-wrap > :is(.ww-sudoku, .mg__start):last-child {
+  margin-bottom: auto;
+}
+@container mgwindow (min-height: 21.01rem) {
+  .ww-sudoku-wrap > .ww-sudoku {
+    flex: none;
+    flex-direction: column;
+    max-width: 100%;
+  }
+  .ww-sudoku-wrap .ww-sudoku__grid {
+    flex: none;
+    --sudoku: min(100cqw, 26rem, max(9rem, 100cqh - 11rem));
+    width: var(--sudoku);
+    height: var(--sudoku);
+    grid-template-rows: repeat(var(--ww-sudoku-n, 4), minmax(0, 1fr));
+  }
+  .ww-sudoku-wrap .ww-sudoku__pad {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: min(100cqw, 30rem);
+  }
+  .play .ww-sudoku-wrap .ww-sudoku__cell {
+    font-size: clamp(1rem, var(--sudoku) / 9, 3rem);
+    line-height: 1;
+  }
+  .play .ww-sudoku-wrap .ww-sudoku__pad > button {
+    min-width: 3rem;
+    min-height: 2.5rem;
+  }
+}
+@container mgwindow (min-width: 32rem) and (max-height: 21rem) {
+  .ww-panel__body > .ww-sudoku-wrap {
+    display: grid;
+    grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr);
+    grid-template-rows: 1fr min-content;
+    align-items: center;
+  }
+  .ww-sudoku-wrap > .mg__head {
+    flex-direction: column;
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+  .ww-sudoku-wrap > .ww-sudoku {
+    flex-direction: row;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ww-sudoku-wrap .ww-sudoku__grid {
+    flex: none;
+    width: min(60cqw, 100cqh - 3rem);
+    height: auto;
+  }
+  .ww-sudoku-wrap > .mg__timebar {
+    justify-self: center;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+  }
+  .ww-sudoku-wrap > .mg__start {
+    grid-column: 1 / -1;
   }
 }
 

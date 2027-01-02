@@ -435,8 +435,10 @@ unlocks. Cable Connect levels give a quarter less time than the others at the sa
 
 **Window.** Where the screen has room (at least 960 × 544 CSS px), the game window leaves the
 corners free: the player, the minimap, the clock and the side controls stay visible behind a light
-dimming. A window wider than tall, on a desktop or a phone held sideways, puts the text and buttons
-in a column beside the board. The time bar stays at the bottom when a window has to scroll.
+dimming. Every game is one centered column, top to bottom: what to do, its numbers, the board, its
+buttons and the time bar. Only a window too short for that (a phone held sideways) moves the text to
+a column on the left; the buttons stay with the board and the time bar runs along the bottom. The
+time bar stays at the bottom when a window has to scroll.
 
 **Start.** Every game first shows one **Start** button naming the level's difficulty; no seconds or
 counts. Copier Jam and Spot the Typo have **Submit**; Cable Connect and Calendar Tetris end by

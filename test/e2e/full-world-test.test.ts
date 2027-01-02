@@ -216,7 +216,6 @@ describe("Task board world", () => {
       arrangeTasks(all, { ...NO_FILTERS, ...f }, k, d).map((a) => a.id);
     expect(names({ status: "open" }, "due")).toEqual(["mon-talk", "mon-puzzle"]);
     expect(names({ status: "expired" }, "due")).toHaveLength(1);
-    expect(names({ type: "trivia" }, "due")).toEqual(["mon-trivia"]);
     expect(names({}, "due", "asc")[0]).toBe("mon-trivia"); // due 14:30, the others 17:00
     expect(names({}, "due", "desc").at(-1)).toBe("mon-trivia");
     expect(g.run.earnings).toEqual([]);

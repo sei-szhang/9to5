@@ -9,7 +9,7 @@ import { useNewMeetings } from "../new-meetings";
 import { startPopupReady } from "../start-popup";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { codeOf, isKey } from "../keybindings";
-import { needsTasksWindow } from "../tracker-model";
+import { meetingStarting, needsTasksWindow } from "../tracker-model";
 import { type PlayScreenProps, type PlayWorkWeek, type Recap } from "./types";
 
 /** The Menu window on screen, if any: Map, Tasks, Calendar, Directory, Me or Settings. */
@@ -237,6 +237,12 @@ interface StartEntryDeps {
   };
 }
 
+/** The "!" on Calendar: a meeting is starting, or an invitation has not been looked at. */
+function meetingMark(run: PlayWorkWeek["run"], newMeeting: boolean): string | undefined {
+  if (run?.calendar().some(meetingStarting)) return "A meeting is starting";
+  return newMeeting ? "New meeting" : undefined;
+}
+
 /** The Menu's last line: it asks before going back to the menus (SCR-1782). */
 function exitEntry(d: StartEntryDeps): StartMenuEntry {
   return {
@@ -278,7 +284,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
       id: "calendar",
       label: "Calendar",
       key: "C",
-      mark: d.newMeeting ? "New meeting" : undefined,
+      mark: meetingMark(ww.run, d.newMeeting),
       enabled: ww.run !== undefined,
       run: () => {
         ww.setModal({ t: "calendar" });

@@ -88,10 +88,6 @@
   border: 0;
   border-top: 1px solid var(--color-line);
 }
-.computer__app-sub {
-  font-size: var(--text-xs);
-  line-height: 1.2;
-}
 .computer__desktop {
   overflow: auto;
   display: flex;

@@ -13,6 +13,8 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes, "size"> {
   readonly busy?: boolean;
   /** Why the button is off: it shows grayed, and says so when pressed. */
   readonly why?: string | false | undefined;
+  /** `why` counts down, so it is shown live. */
+  readonly ticks?: boolean;
   readonly children?: ComponentChildren;
 }
 
@@ -23,6 +25,7 @@ export function Button({
   busy = false,
   disabled,
   why,
+  ticks,
   type = "button",
   children,
   ...rest
@@ -36,7 +39,7 @@ export function Button({
       type={type}
       class={classes}
       disabled={busy || (!why && Boolean(disabled))}
-      {...off(why)}
+      {...off(why, ticks)}
       aria-busy={busy}
     >
       {busy ? <span class="ui-button__spinner" aria-hidden="true" /> : null}

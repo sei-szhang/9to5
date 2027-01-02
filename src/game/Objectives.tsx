@@ -31,15 +31,24 @@ function Group(props: {
   );
 }
 
+/** "All of these", or the window's word with "any 2 of 3" where not all are asked. */
+function primaryTitle(report: DayReport, word: string | undefined): string {
+  const { need, goals } = report;
+  if (word === undefined) return needText(need, goals.length);
+  return need >= goals.length ? word : `${word}: any ${String(need)} of ${String(goals.length)}`;
+}
+
 /** The goals, limits and bonus goals of one day, each as a bar. */
 export function ObjectiveList(props: {
   readonly report: DayReport;
   readonly view: View;
+  /** The window's own word for the day's main goals; the usual words when left out. */
+  readonly primary?: string;
 }): JSX.Element {
   const { report, view } = props;
   return (
     <div class="objectives">
-      <Group title={needText(report.need, report.goals.length)} goals={report.goals} view={view} />
+      <Group title={primaryTitle(report, props.primary)} goals={report.goals} view={view} />
       <Group title="Limits" goals={report.limits} view={view} />
       <Group title="Bonus" goals={report.bonus} view={view} />
     </div>

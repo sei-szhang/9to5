@@ -372,9 +372,11 @@ export function PlayerHud(props: {
         onWalkBack={() => {
           props.session.current?.walkToComputer();
         }}
-        teleportWhy={() => {
+        teleportState={() => {
           const t = props.session.current?.computerTeleport();
-          return t ? t.why : "Needs the perk Back to Work or Room Hop.";
+          return t
+            ? { why: t.why, ticks: t.wait > 0 }
+            : { why: "Needs the perk Back to Work or Room Hop.", ticks: false };
         }}
         onTeleport={() => {
           const perk = props.session.current?.computerTeleport()?.perk;

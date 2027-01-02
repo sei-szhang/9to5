@@ -1,5 +1,5 @@
 import type { JSX } from "preact";
-import { AssistBar, type TaskHint } from "../AssistBar";
+import { AssistBar, FutureLine, type TaskHint } from "../AssistBar";
 import { HintPopup, useTaskHint } from "../TaskHint";
 import { ObjectiveList } from "../Objectives";
 import { weekdayName } from "../Scorecard";
@@ -38,7 +38,7 @@ function TaskListTop(props: {
       </div>
       {report ? (
         <>
-          <ObjectiveList report={report} view="progress" />
+          <ObjectiveList report={report} view="progress" primary="Primary" />
           <hr class="ww-objectives__rule" />
         </>
       ) : null}
@@ -47,8 +47,8 @@ function TaskListTop(props: {
 }
 
 /**
- * Task table: click a column header to sort (again to reverse), quick filters for status, type,
- * difficulty and text. Open tasks come first, soonest due first, until the player chooses.
+ * Task table: click a column header to sort (again to reverse), a search box and quick filters
+ * for status. Open tasks come first, soonest due first, until the player chooses.
  */
 export function TasksList(props: {
   readonly run: WorkWeekRun;
@@ -85,6 +85,7 @@ export function TasksList(props: {
   return (
     <div class="ww-tasklist" ref={hint.list}>
       {today}
+      <FutureLine run={run} />
       <TaskFilterBar filters={filters} set={set} />
       {groups.length === 0 ? <p class="computer__note">No tasks match these filters.</p> : null}
       {groups.length > 0 ? (

@@ -2,7 +2,7 @@ import { dismissPopover } from "../ui";
 import { closeLocked, overlayEsc } from "./close-lock";
 import { isKey } from "./keybindings";
 import { createContext } from "preact";
-import { useContext, useEffect, useReducer, useRef } from "preact/hooks";
+import { useContext, useEffect, useReducer, useRef, useState } from "preact/hooks";
 import type { WorkWeekRun } from "../workweek";
 
 /** Re-renders the caller whenever the run changes. */
@@ -15,6 +15,23 @@ export function useRun(run: WorkWeekRun | undefined): void {
       }),
     [run],
   );
+}
+
+/**
+ * Re-renders the caller as the run's clock passes each game minute, for countdowns: the run
+ * itself only reports changes when there is news.
+ */
+export function useRunMinute(run: WorkWeekRun | undefined): void {
+  const [, setMinute] = useState(0);
+  useEffect(() => {
+    if (!run) return undefined;
+    const timer = window.setInterval(() => {
+      setMinute(Math.floor(run.now));
+    }, 250);
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [run]);
 }
 
 /** True while the game menu is open on top of a panel: the panel shows but takes no input. */

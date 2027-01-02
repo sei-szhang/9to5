@@ -4,6 +4,7 @@ import { type EpicTask, type EpicView, type WorkWeekRun, typeLabel } from "../..
 import type { Folds } from "./folds";
 import { TaskRow } from "./TaskRow";
 import { columns } from "./columns";
+import { MapSymbolIcon } from "../../ui";
 
 /** An epic's heading and, unless folded shut, its tasks. A hint about one of them opens it. */
 export function EpicRows(props: {
@@ -48,7 +49,10 @@ export function EpicRows(props: {
   );
 }
 
-/** The epic's heading row: name, description, progress and what finishing it pays. */
+/**
+ * The epic's heading row: name and description, and what finishing it pays under the EP and PP
+ * columns, with a check once earned. What it unlocks carries the map legend's padlocks.
+ */
 function EpicHeader(props: {
   readonly run: WorkWeekRun;
   readonly view: EpicView;
@@ -59,9 +63,12 @@ function EpicHeader(props: {
   const reward = epic.reward;
   const unlocks = props.run.access.rewardNames(reward?.unlock);
   const complete = done === tasks.length;
+  const pays = (v: number | undefined): string =>
+    v === undefined ? "" : `${complete ? "✓ " : ""}${String(v)}`;
+  const span = columns(props.run.earnsEp).findIndex(([key]) => key === "ep" || key === "pp");
   return (
     <tr class="ww-epic__head">
-      <th scope="rowgroup" colSpan={columns(props.run.earnsEp).length}>
+      <th scope="rowgroup" colSpan={span}>
         <div class="ww-table__task">
           <button
             type="button"
@@ -72,26 +79,29 @@ function EpicHeader(props: {
             <span aria-hidden="true">{props.open ? "▾ " : "▸ "}</span>
             <strong>{epic.name}</strong>
           </button>
-          <span class="ww-epic__progress">
-            {done} of {tasks.length} done
-          </span>
-          <progress max={tasks.length} value={done} aria-label={`${epic.name} progress`} />
           <span class="ww-tasks__meta">{epic.description}</span>
-          {reward ? (
+          {unlocks.length > 0 ? (
             <span class="ww-tasks__meta">
-              {complete ? "Epic reward earned" : "Epic reward"}:{" "}
-              {props.run.earnsEp ? `EP ${String(reward.ep)} · ` : ""}PP {reward.pp}
-              {unlocks.length > 0 ? ` · unlocks ${unlocks.join(", ")}` : ""}
+              <MapSymbolIcon symbol="unlocked" label="Unlocks" /> {unlocks.join(", ")}
             </span>
           ) : null}
           {stillLocked.length > 0 && !complete ? (
             <span class="ww-tasks__meta" data-testid="epic-locked">
-              Still locked after a missed unlock: {stillLocked.join(", ")}. Later tasks may be out
-              of reach.
+              <MapSymbolIcon symbol="locked" label="Still locked after a missed unlock" />{" "}
+              {stillLocked.join(", ")}
             </span>
           ) : null}
         </div>
       </th>
+      {props.run.earnsEp ? (
+        <td class="ww-table__num" data-col="EP">
+          {pays(reward?.ep)}
+        </td>
+      ) : null}
+      <td class="ww-table__num" data-col="PP">
+        {pays(reward?.pp)}
+      </td>
+      <td colSpan={2} />
     </tr>
   );
 }
@@ -113,11 +123,12 @@ function UpcomingRow(props: {
         <div class="ww-table__task">
           <strong>{t.title}</strong>
           <span class="ww-tasks__meta">
-            {state === "expired"
-              ? null
-              : state === "locked"
-                ? `Requires ${waitingFor.join(", ")}`
-                : `${next}.`}
+            {state === "expired" ? null : state === "locked" ? null : `${next}.`}
+            {state === "locked" ? (
+              <>
+                <MapSymbolIcon symbol="locked" label="Requires" /> {waitingFor.join(", ")}
+              </>
+            ) : null}
           </span>
         </div>
       </th>

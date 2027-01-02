@@ -85,7 +85,6 @@ export function AssistBar(props: {
   if (!assist || props.run.challenge) return null;
   // Future Sight says it anyway, so there is nothing to ask for (SCR-1750).
   const seer = props.run.hasPerk("early-word");
-  const future = seer ? assist.future() : undefined;
   return (
     <div class="ww-assist">
       <AutoPlayButton run={props.run} assist={assist} />
@@ -99,11 +98,18 @@ export function AssistBar(props: {
           if (hint) props.onHint(hint);
         }}
       />
-      {future === undefined ? null : (
-        <p class="ww-future" data-testid="future">
-          The future says: "{future}"
-        </p>
-      )}
     </div>
+  );
+}
+
+/** What Future Sight says to do next, at the top of the task list. */
+export function FutureLine(props: { readonly run: WorkWeekRun }): JSX.Element | null {
+  const assist = useContext(AssistContext);
+  if (!assist || props.run.challenge || !props.run.hasPerk("early-word")) return null;
+  const future = assist.future();
+  return future === undefined ? null : (
+    <p class="ww-future" data-testid="future">
+      The future says: "{future}"
+    </p>
   );
 }

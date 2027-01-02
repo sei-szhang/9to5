@@ -33,9 +33,6 @@
   text-align: left;
   cursor: pointer;
 }
-.ww-epic__progress {
-  font-variant-numeric: tabular-nums;
-}
 .ww-epic .ww-table__row > th {
   padding-left: var(--space-5, 24px);
 }
@@ -79,8 +76,19 @@
 .ww-table .ww-tasks__meta {
   display: block;
 }
+/* The search box has its own row, above the status filters. */
+.ww-tasks__start {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+.ui-symbol {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
 .ww-tasks__search {
-  flex: 1;
+  flex: 1 1 100%;
   min-width: 6em;
 }
 
@@ -112,8 +120,7 @@
   filter: grayscale(1);
 }
 .ww-future {
-  margin: 0;
-  flex: 1 1 12rem;
+  margin: 0 0 var(--space-2);
   font-style: italic;
 }
 .ww-bulbs {

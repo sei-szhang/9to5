@@ -1,4 +1,11 @@
-import type { DayReport, EpicView, GoalStatus, TaskAttempt, WorkWeekRun } from "../workweek";
+import type {
+  CalendarEntry,
+  DayReport,
+  EpicView,
+  GoalStatus,
+  TaskAttempt,
+  WorkWeekRun,
+} from "../workweek";
 
 /** A task or epic as the on-screen tracker names it (SCR-1030). */
 export interface TrackerTask {
@@ -13,14 +20,23 @@ export interface TrackerTask {
  * Whether an open task is played from the Tasks window: a quiz, game or Sudoku with no place to
  * go to. A meeting's task is played in the meeting (SCR-2422).
  */
-export function needsTasksWindow(run: Pick<WorkWeekRun, "attempts" | "placeToGo">): boolean {
-  return [...run.attempts.values()].some(
-    (a) =>
-      a.status === "active" &&
-      !a.id.startsWith("meeting:") &&
-      (a.trivia !== undefined || a.sudoku !== undefined || a.game !== undefined) &&
-      run.placeToGo(a) === undefined,
+export function waitsInTasks(run: Pick<WorkWeekRun, "placeToGo">, a: TaskAttempt): boolean {
+  return (
+    a.status === "active" &&
+    !a.id.startsWith("meeting:") &&
+    (a.trivia !== undefined || a.sudoku !== undefined || a.game !== undefined) &&
+    run.placeToGo(a) === undefined
   );
+}
+
+/** True while some task waits in the Tasks window: the Menu's "!" on Tasks. */
+export function needsTasksWindow(run: Pick<WorkWeekRun, "attempts" | "placeToGo">): boolean {
+  return [...run.attempts.values()].some((a) => waitsInTasks(run, a));
+}
+
+/** A meeting on the calendar is starting and the player is not in it yet. */
+export function meetingStarting(e: CalendarEntry): boolean {
+  return e.status === "starting" && e.state.attendance === "none";
 }
 
 /** Open epics, each with its open tasks under it, then the open tasks of no epic. */

@@ -61,13 +61,7 @@ export const PERKS = {
     "Process of Elimination",
     "Two wrong trivia answers are always grayed out.",
   ),
-  "early-word": perk(
-    "knowledge",
-    2,
-    "binoculars",
-    "Future Sight",
-    "Your tasks always say what to do next.",
-  ),
+  "remote-work": perk("knowledge", 2, "💻", "Remote Work", "Use your {station} from anywhere."),
   "treasure-sense": perk(
     "knowledge",
     2,
@@ -75,7 +69,13 @@ export const PERKS = {
     "Treasure Sense",
     "The map marks collectibles not yet found.",
   ),
-  "remote-work": perk("knowledge", 3, "💻", "Remote Work", "Use your {station} from anywhere."),
+  "early-word": perk(
+    "knowledge",
+    3,
+    "binoculars",
+    "Future Sight",
+    "Your tasks always say what to do next.",
+  ),
   "grace-period": perk(
     "focus",
     1,
@@ -120,7 +120,7 @@ export const PERKS = {
     3,
     "🔗",
     "Networker",
-    "Teleport to people you have met, and one more social question each.",
+    "Teleport to people you have met, and one more social question each. 4 h cooldown.",
   ),
 } as const;
 

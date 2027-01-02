@@ -453,6 +453,19 @@
   .play .ww-table td:nth-of-type(4)::before {
     content: "PP ";
   }
+  /* An epic's rewards stay to the right of its name. */
+  .play .ww-table .ww-epic__head {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    background: var(--color-surface-sunken);
+  }
+  .play .ww-table .ww-epic__head th {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .play .ww-table .ww-epic__head td[data-col]:not(:empty)::before {
+    content: attr(data-col) " ";
+  }
 }
 
 /* A sideways phone: the map takes the height, with everything about it in a column beside it. */

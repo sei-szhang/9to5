@@ -3,6 +3,7 @@
 //
 //   node tools/build-world.mjs two-names
 import { IMAGES } from "./art.mjs";
+import { LOOKS, LOOK_PRESETS } from "./looks.mjs";
 import * as models from "./models.mjs";
 import { CHARACTERS, PEOPLE, THOUGHTS } from "./people.mjs";
 import { S1 } from "./s1.mjs";
@@ -141,6 +142,9 @@ const furnishings = [
     modelKey: "game-meeting-memory",
   }),
   def("plant", "Plant", "decor", [0.45, 0.45], { modelKey: "plant" }),
+  def("glass-case", "The library model", "pickup", [1.04, 1.04], { copy: "glass-case" }),
+  def("crates", "Unsent boxes", "pickup", [0.85, 0.85], { copy: "toy-crates" }),
+  def("bunting", "Bunting", "decor", [3.4, 0.19], { copy: "bunting", solid: false }),
 ];
 
 // [id, furnishing, room, [x, y] from the room's top left corner, yaw, extra]
@@ -427,6 +431,7 @@ export const world = {
     },
     { id: "commons", label: "Commons: sage", floorColor: "#A98A63", wallColor: "#DFE8D2" },
     { id: "library", label: "Library: warm paper", floorColor: "#8F6A48", wallColor: "#EFE3C6" },
+    ...LOOK_PRESETS,
   ],
   furnishings,
   placements,
@@ -484,5 +489,5 @@ export const world = {
     title: "Strictly Speaking",
     mood: "A loose vibraphone line and a precise clavinet line that slowly agree, brushed drums and upright bass, relaxed and wry.",
   },
-  scenarios: [S1, S2, S3],
+  scenarios: [S1, S2, S3].map((s) => ({ ...s, look: LOOKS[s.id] })),
 };

@@ -178,6 +178,16 @@ The week is meetings, talks and social questions. Minigames and fetching are few
 | Mini Sudoku     | 1     |
 | Copier Jam      | 1     |
 
+## The look of each week
+
+The building above is week one's. Weeks two and three change it (`tools/worlds/two-names/looks.mjs`).
+
+| Week              | Starting room (Library)                                                                                                                                  | Rest of the floor                                                                                                | Through the week                                                                            |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Two Kitchens      | As built                                                                                                                                                 | As built                                                                                                         | Two tool lists, the chair count, a ballot box, then the new name and bunting in the Commons |
+| The First Project | River green. The drafting table faces the south wall; a competition model, a board and the site plan on the floor; the new name on the wall              | Crit-yellow Commons with a second board                                                                          | The entry date, both schemes, then the sent parcel                                          |
+| One Year On       | Plum grey. The table is by the east wall, nearer the door; the reading-room model in a glass case, unsent boxes, unopened letters, the slipped programme | Unpainted Commons and gallery; the long table pushed to the wall, chairs taken back to each kitchen, two kettles | The framed napkin goes up on Wednesday, a supper invitation on Thursday                     |
+
 ## Target numbers
 
 Measure with `npm run difficulty` and tune the goals above until they fit. The goals are starting values.

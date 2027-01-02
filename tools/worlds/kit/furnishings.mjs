@@ -3,6 +3,7 @@ import { writeFileSync } from "node:fs";
 import { glb } from "../glb.mjs";
 import { spread } from "../scale.mjs";
 import { place } from "./blueprint.mjs";
+import { placementsOf, scenarioParts } from "./looks.mjs";
 
 /** The object definitions: copies from the base library, and models drawn by the world. */
 function definitionsOf({ world, out }) {
@@ -20,12 +21,12 @@ function definitionsOf({ world, out }) {
 }
 
 /** Where everything and everyone in a room stands once the building is scaled, by id. */
-function standingPlaces({ world, scale }, definitions) {
+function standingPlaces({ world, scale }, definitions, placements) {
   const sizes = new Map(definitions.map((d) => [d.id, d.sizeM]));
   const standing = new Map();
   for (const room of world.floor.rooms) {
     const things = [
-      ...world.placements
+      ...placements
         .filter(([, , r]) => r === room.id)
         .map(([id, furnishingId, , at, yawDeg = 0]) => ({
           key: id,
@@ -51,21 +52,33 @@ export function writeFurnishings(kit) {
     version: 2,
     definitions,
   });
-  const standing = standingPlaces(kit, definitions);
-  write("cfg/furnishings.json", {
-    ...head("furnishing-layout", "Furnishings"),
-    version: 2,
-    buildingId: world.building.id,
-    placements: world.placements.map(([id, furnishingId, room, , yawDeg = 0, extra = {}]) => ({
+  const entries = (placements) => {
+    const standing = standingPlaces(kit, definitions, placements);
+    const list = placements.map(([id, furnishingId, room, , yawDeg = 0, extra = {}]) => ({
       id,
       furnishingId,
       ...spot.at(room),
       yawDeg,
       at: standing.get(id),
       ...extra,
+    }));
+    return { standing, list };
+  };
+  const own = entries(world.placements);
+  const shared = new Map(own.list.map((p) => [p.id, JSON.stringify(p)]));
+  write("cfg/furnishings.json", {
+    ...head("furnishing-layout", "Furnishings"),
+    version: 2,
+    buildingId: world.building.id,
+    placements: own.list,
+    ...scenarioParts(world, (look) => ({
+      placements: entries(placementsOf(world, look)).list.filter(
+        (p) => shared.get(p.id) !== JSON.stringify(p),
+      ),
+      remove: look.remove,
     })),
   });
-  return standing;
+  return own.standing;
 }
 
 /** Writes the wall and floor finishes and the door colors. */
@@ -87,5 +100,11 @@ export function writeFinishes({ world, write, head, spot }) {
     roomOverrides: rooms
       .filter((r) => r.preset)
       .map((r) => ({ ...spot.at(r.id), presetId: r.preset })),
+    ...scenarioParts(world, (look) => ({
+      roomOverrides: Object.entries(look.rooms ?? {}).map(([room, presetId]) => ({
+        ...spot.at(room),
+        presetId,
+      })),
+    })),
   });
 }

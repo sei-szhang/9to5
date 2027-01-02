@@ -1,6 +1,6 @@
 import type { ComponentChildren, JSX } from "preact";
 import { createContext } from "preact";
-import { useContext, useEffect, useRef, useState } from "preact/hooks";
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { isPractice, rulesOf, type TaskAttempt, type WorkWeekRun } from "../../workweek";
 import { useRun } from "../ww-hooks";
 import { HintButton } from "../HintButton";
@@ -39,6 +39,9 @@ function AttemptResult({
 /** Leaves the window a game is played in; unset where the window has its own way on. */
 export const GameDone = createContext<(() => void) | undefined>(undefined);
 
+/** Tells the window that its game's result screen is up. */
+export const GameEnded = createContext<((ended: boolean) => void) | undefined>(undefined);
+
 /** More to press on an end screen, beside Done: Practice, or Play again. */
 export const EndActions = createContext<ComponentChildren>(null);
 
@@ -46,6 +49,11 @@ export const EndActions = createContext<ComponentChildren>(null);
 function EndScreen({ children }: { readonly children: JSX.Element }): JSX.Element {
   const done = useContext(GameDone);
   const more = useContext(EndActions);
+  const ended = useContext(GameEnded);
+  useLayoutEffect(() => {
+    ended?.(true);
+    return () => ended?.(false);
+  }, [ended]);
   return (
     <>
       {children}

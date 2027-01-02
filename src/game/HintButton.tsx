@@ -1,7 +1,7 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import type { WorkWeekRun } from "../workweek";
-import { useRun } from "./ww-hooks";
+import { useRun, useRunMinute } from "./ww-hooks";
 import { off } from "../ui";
 import { ConfirmPopup } from "./ConfirmPopup";
 
@@ -28,7 +28,7 @@ export function Bulb(props: {
       data-testid={props.testId}
       aria-label="Hint"
       title={props.effect}
-      {...off(props.why)}
+      {...off(props.why, left > 0)}
       onClick={props.onClick}
     >
       <span class="ww-bulb__icon" aria-hidden="true">
@@ -55,6 +55,7 @@ export function HintButton(props: {
 }): JSX.Element | null {
   const { run } = props;
   useRun(run);
+  useRunMinute(run);
   const [asking, setOpen] = useState(false);
   const setAsking = (open: boolean): void => {
     setOpen(open);

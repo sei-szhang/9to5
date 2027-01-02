@@ -11,6 +11,9 @@ interface DayTally {
   distanceM: number;
   floorChanges: number;
   aiMessages: number;
+  /** Seconds the office clock ran, and how many of them the player stood still. */
+  clockS: number;
+  idleS: number;
   readonly people: string[];
   readonly rooms: string[];
   /** Reputation when the day ended (Work Week only). */
@@ -21,6 +24,8 @@ const emptyDay = (): DayTally => ({
   distanceM: 0,
   floorChanges: 0,
   aiMessages: 0,
+  clockS: 0,
+  idleS: 0,
   people: [],
   rooms: [],
 });
@@ -60,6 +65,12 @@ export class RunStats {
   /** Adds meters walked today. */
   walk(meters: number): void {
     if (meters > 0) this.today.distanceM += meters;
+  }
+
+  /** Adds time the office clock ran; `still` when the player did nothing but stand. */
+  pass(seconds: number, still: boolean): void {
+    this.today.clockS += seconds;
+    if (still) this.today.idleS += seconds;
   }
 
   /** Counts an NPC talked to (each person once a day). */
@@ -130,6 +141,22 @@ export interface ScoreRow {
 const sum = (xs: readonly (number | undefined)[]): number =>
   xs.reduce<number>((s, x) => s + (x ?? 0), 0);
 
+/** The share of the clock's time spent standing still, each day and over the days played. */
+function idleRow(
+  stats: RunStats,
+  days: readonly number[],
+  played: (d: number) => boolean,
+): ScoreRow {
+  const share = (idle: number, all: number): number =>
+    all > 0 ? Math.round((100 * idle) / all) : 0;
+  const values = days.map((d) =>
+    played(d) ? share(stats.of(d).idleS, stats.of(d).clockS) : undefined,
+  );
+  const seen = days.filter(played).map((d) => stats.of(d));
+  const total = share(sum(seen.map((s) => s.idleS)), sum(seen.map((s) => s.clockS)));
+  return { id: "idle", label: "Idle time", values, total, unit: "%" };
+}
+
 /**
  * The scorecard rows after `lastDay` (0-based, the day that just ended): one column per weekday
  * and a total. Days after `lastDay` are blank. Work Week rows appear only with a run.
@@ -176,6 +203,7 @@ export function scorecardRows(
   }
   rows.push(
     row("distance", "Distance walked", (d) => Math.round(stats.of(d).distanceM), { unit: "m" }),
+    idleRow(stats, days, played),
     row("rooms", "Rooms visited", (d) => stats.of(d).rooms.length),
     row("floors", "Floor changes", (d) => stats.of(d).floorChanges),
     row("ai", "AI messages", (d) => stats.of(d).aiMessages),

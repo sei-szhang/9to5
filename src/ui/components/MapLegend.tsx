@@ -105,6 +105,19 @@ const marked = (mark: string): JSX.Element => (
   </>
 );
 
+/** One map symbol on its own, named by `label`, to stand for a word in a window. */
+export function MapSymbolIcon(props: {
+  readonly symbol: MapSymbol;
+  readonly label: string;
+}): JSX.Element {
+  return (
+    <svg class="ui-symbol" viewBox="0 0 16 16" role="img" aria-label={props.label}>
+      <title>{props.label}</title>
+      {SYMBOLS[props.symbol][1]}
+    </svg>
+  );
+}
+
 /** A compact key to a map's symbols, one row that wraps. */
 export function MapLegend(props: {
   readonly symbols: readonly MapSymbol[];

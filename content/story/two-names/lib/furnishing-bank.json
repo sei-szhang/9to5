@@ -341,6 +341,50 @@
    ],
    "solid": true,
    "modelKey": "plant"
+  },
+  {
+   "id": "glass-case",
+   "label": "The library model",
+   "kind": "pickup",
+   "sizeM": [
+    1.04,
+    1.04
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1.07
+   ],
+   "modelKey": "base-glass-case",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "crates",
+   "label": "Unsent boxes",
+   "kind": "pickup",
+   "sizeM": [
+    0.85,
+    0.85
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9750000000000001
+   ],
+   "modelKey": "base-crates",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "bunting",
+   "label": "Bunting",
+   "kind": "decor",
+   "sizeM": [
+    3.4,
+    0.19
+   ],
+   "solid": false,
+   "modelKey": "base-bunting",
+   "tint": "#d9c49a"
   }
  ]
 }

@@ -451,3 +451,17 @@ dozens of quiz questions. Settle the people and the facts the quizzes ask about 
 - **The Harbor Gazette:** ordered tasks and games at objects both moved idle time more than expected.
 - **Skyport Nine:** a large building makes morning meetings impossible, so start them at 11:00 or
   later.
+
+## A look for each scenario
+
+A later scenario gets its own look in the same building: a look beside the scenario (room finishes,
+moved, added and removed furniture, pictures), which the kit writes under `scenarios` in the world's
+files ([format](../spec/04-world-format.md#finishes-furnishings-and-pictures-of-one-scenario); the
+fields are listed in `tools/worlds/kit/looks.mjs`).
+
+- Change the starting room most: move the starting point to another wall, give it a strong color
+  (the drawn styles wash colors out), move the furniture and add what the last week left behind.
+- What changes through a week is a picture or a non-solid object with `days`.
+- Keep collectibles uncovered and placements that tasks name (move them, never remove them).
+- Each scenario is checked as it is played. Measure difficulty before and after; a moved starting
+  point changes walking.

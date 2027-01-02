@@ -10,7 +10,7 @@ import {
   type WorkWeekRun,
 } from "../workweek";
 import { Clock, TimeUp } from "./minigames/Clock";
-import { EndActions, GameDone, Minigame, useEndScreen } from "./minigames/Minigame";
+import { EndActions, GameDone, GameEnded, Minigame, useEndScreen } from "./minigames/Minigame";
 import { askQuestion } from "./ask";
 import { DifficultyContext } from "./minigames/shared";
 import { useCloseLocked } from "./close-lock";
@@ -50,6 +50,8 @@ export function Panel(props: {
 }): JSX.Element {
   useModalKeys(props.onClose);
   const locked = useCloseLocked();
+  // A result screen has its own Done button, so it has no X.
+  const [ended, setEnded] = useState(false);
   useStage();
   return (
     <div class="computer" role="dialog" aria-modal="true" aria-label={props.title}>
@@ -60,11 +62,13 @@ export function Panel(props: {
           <span>{props.title}</span>
           <span class="computer__bar-actions">
             {props.actions}
-            {locked ? null : <CloseButton onClose={props.onClose} />}
+            {locked || ended ? null : <CloseButton onClose={props.onClose} />}
           </span>
         </div>
         <div class="ww-panel__body">
-          <GameDone.Provider value={props.onClose}>{props.children}</GameDone.Provider>
+          <GameDone.Provider value={props.onClose}>
+            <GameEnded.Provider value={setEnded}>{props.children}</GameEnded.Provider>
+          </GameDone.Provider>
         </div>
       </div>
     </div>

@@ -4,6 +4,7 @@ import type { WorkWeekRun } from "../workweek";
 import { Character } from "./Character";
 import type { PlayerCard } from "./CharacterSheet";
 import { MailIcon } from "./MailIcon";
+import { useRunMinute } from "./ww-hooks";
 import { RobotIcon } from "./RobotIcon";
 import { playerMood } from "./mood";
 import { gainsWords } from "./words";
@@ -15,11 +16,13 @@ function SideColumn(
   props: Parameters<typeof CharacterHud>[0] & { readonly run: WorkWeekRun },
 ): JSX.Element {
   const { run } = props;
+  // The teleport's countdown in the mail popup runs with the clock.
+  useRunMinute(run);
   return (
     <div class="characterhud__side">
       <MailIcon
         unread={run.unread()}
-        teleport={{ why: props.teleportWhy(), go: props.onTeleport }}
+        teleport={{ ...props.teleportState(), go: props.onTeleport }}
         onWalk={props.onWalkBack}
         onOpen={run.hasPerk("remote-work") ? props.onComputer : undefined}
       />
@@ -46,7 +49,7 @@ export function CharacterHud(props: {
   /** Walks back to the computer, from the mail popup (SCR-2494). */
   readonly onWalkBack: () => void;
   /** Why the computer cannot be teleported to now; undefined when it can. */
-  readonly teleportWhy: () => string | undefined;
+  readonly teleportState: () => { why: string | undefined; ticks: boolean };
 }): JSX.Element {
   const { run, player } = props;
   const [, tick] = useState(0);

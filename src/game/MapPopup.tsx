@@ -77,6 +77,7 @@ export function MapPopup(props: {
             key={c.id}
             variant={i === 0 ? "primary" : "secondary"}
             why={c.disabled && (c.why ?? "Not available now.")}
+            ticks={c.ticks === true}
             onClick={() => {
               props.onCommand(c);
             }}

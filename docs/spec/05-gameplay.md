@@ -46,11 +46,14 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   the last also shows the day's **teaser**, one line about tomorrow (04-world-format). Then the
   objective results (§9) and three sections that start closed:
   **Stats** (one row each for EP, PP, tasks completed and accepted, emails, people talked to,
-  distance, rooms visited, floor changes, AI messages, Reputation and the day's change on each of
+  distance, idle time, rooms visited, floor changes, AI messages, Reputation and the day's change on each of
   the four social capital axes, a column per weekday and a total) and **Encounters**. A day is a Failure when
   its objectives are not passed or Reputation fell below the minimum; any other day is a Success,
   also one that asked for nothing. From a successful day: **Start <next day>** or **End run**;
   after Friday, **Play the week again**.
+  **Idle time** is the share, in percent, of the time the office clock ran in which the player stood
+  still, also with a Menu window open. Dialogs, tasks, meetings and minigames stop the clock and
+  count in neither part; a ride on stairs or an elevator is not idle.
 - **Minimum Reputation:** every scenario has one (0 unless it says otherwise), a red tick on every
   Reputation bar. While Reputation is at or below it, the bar's solid part is in the danger color
   and flashes (not with reduced motion). The moment Reputation falls below it the run is lost. An open talk or meeting
@@ -63,8 +66,9 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   tab brings up the browser's own question, where the browser has one.
 - Runs are **not saved**. Leaving the world discards the run; the day-end writes of the EP bank,
   best PP and furthest day stay. The Saves tab can return to any morning of the current run (and to
-  Monday 09:00). **Exit** (X, the Menu's last line) always asks, showing the run's EP and PP, then
-  leaves for the menus. In that dialog X leaves too, so Esc, X, X quits; Esc stays.
+  Monday 09:00). **Exit** (X, the Menu's last line) always asks, showing on a line each the EP
+  and PP **Kept (earlier days)** and **Lost (today)**, and that nothing since auto play is recorded
+  where that is so, then leaves for the menus. In that dialog X leaves too, so Esc, X, X quits; Esc stays.
   Returning to a morning also puts the chat window (Chat and the event tabs) and AI Chat back to
   how they were then. So do the explored rooms, the hint and teleport cooldowns and the doors Hold
   the door has open; what a perk gives from the start is there again.
@@ -186,9 +190,9 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | Movement | Express Pass | 3 | Teleport to the stairs or elevator of a visited, unlocked floor |
 | Knowledge | Insider's Map | 1 | Every floor's map and every lock's condition known from the start; rooms still pay EP only when entered |
 | Knowledge | Process of Elimination | 1 | Two wrong quiz answers start grayed out; a hint then grays all the other wrong ones |
-| Knowledge | Future Sight (`early-word`) | 2 | The task list always reads *The future says: "…"*, the next step a hint would give; its hint button is off ("You can see the future already.") |
 | Knowledge | Treasure Sense | 2 | The map stars rooms with a collectible not yet found, also undiscovered rooms of floors on the map |
-| Knowledge | Remote Work | 3 | The mail icon becomes a computer button that opens the starting point from anywhere (not during a dialog that covers the screen). The clock holds while it is open, as at the desk. Auto play still walks to the desk |
+| Knowledge | Future Sight (`early-word`) | 3 | The top of the task list, above the search box, reads *The future says: "…"*, the next step a hint would give; its hint button is off ("You can see the future already.") |
+| Knowledge | Remote Work | 2 | The mail icon becomes a computer button that opens the starting point from anywhere (not during a dialog that covers the screen). The clock holds while it is open, as at the desk. Auto play still walks to the desk |
 | Focus | Grace Period | 1 | Task offers are due at the end of their day |
 | Focus | Two in the Tank | 1 | Two hint charges, refilling one at a time; both full each morning |
 | Focus | Extra Seconds | 2 | 5 more seconds on a minigame's countdown, drawn in their own color; speed is scored on the original time, so finishing in the bonus counts as using all of it. Inbox Sort shares them over its emails; Coffee Run, a walk of fixed length, has none |
@@ -198,7 +202,7 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | People | Social Butterfly (`projecting-voice`) | 1 | Social capital never moves the wrong way: a loss counts as 0, or a gain on a color with a low goal |
 | People | People Greeter | 1 | The Directory lists everyone; **Go here** walks to an NPC the player has met |
 | People | Thick Skin | 2 | Reputation losses are halved, rounded up |
-| People | Networker | 3 | **Teleport** in the Directory jumps to an NPC the player has met, unless a lock is in the way; two scored social questions per NPC instead of one |
+| People | Networker | 3 | **Teleport** in the Directory jumps to an NPC the player has met, unless a lock is in the way; two scored social questions per NPC instead of one; 4 h cooldown on the teleport |
 
 Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference, one enabled without its earlier tiers is given back, and so is one the world no longer sells. A perk the game has removed is left out of a world file that still lists it. The saved pool is brought up to date this way as soon as the Play list shows it, and then held to the most the world can hold.
 
@@ -235,7 +239,7 @@ windows as apps, then another line and **Leave Work** alone:
 
 - **Inbox** (mail, task offers, meeting invitations), **Help!** (short
   paged manual that fits its window) and **AI Chat**. AI Chat needs an LLM; without one it is grayed
-  out and says "No LLM API". It gets only the day and time, the player, the place, active tasks and
+  out, and its tooltip says to add one in Settings. It gets only the day and time, the player, the place, active tasks and
   deadlines, EP, PP, Reputation, time left and the last five events, has a "How am I doing?" button,
   stamps each line with in-game time and cannot change the game.
 - **Map**, **Tasks**, **Calendar**, **Directory** and **Me**: the same windows as the Menu's, with the
@@ -281,10 +285,13 @@ in the task list (which can be filtered by these), the Inbox or the on-screen tr
   replay is open the task counts as not finished.
 - **Chains and epics:** a task with `requires` cannot be accepted until those are finished (any
   result). An epic groups tasks; it pays its reward once when all are finished. The list shows an
-  epic heading with progress once one of its tasks was accepted, the others as "Locked" or "Open",
+  epic heading once one of its tasks was accepted, with what finishing it pays under the EP and PP
+  columns (with ✓ once earned) and what it unlocks beside the map legend's padlock, the others as "Locked" or "Open",
   with a hint where to get the next step. A notice says when finishing a task opens another.
-- **Task list:** a sortable table (Task, Type, Difficulty, EP, PP, Status, Due) with quick filters
-  for status (default Open), type, difficulty and text. An epic's heading folds and opens its rows. Minigames show as "Minigame · <name>".
+- **Task list:** a sortable table (Task, Type, Difficulty, EP, PP, Status, Due) with a search box
+  and under it quick filters for status (default Open). Unlocks and requirements carry the map
+  legend's padlocks instead of words. A task that can be started from the list has the Menu's red
+  "!" beside its **Start** or **Open**. The day's main goals are headed **Primary**. An epic's heading folds and opens its rows. Minigames show as "Minigame · <name>".
   It only lists accepted tasks, under today's objectives. Tasks and meetings start in the Inbox
   or with an NPC, never here.
 
@@ -548,7 +555,7 @@ with its EP) and **Practice**.
   many are needed), **bonus** goals paying EP, all-day **limits** (`reputation-floor`, `help` uses)
   and a midday **checkIn** notice. `carryOver` lowers the next day's PP goal by a share of the
   surplus. Objectives show in a popup at the start of a day (the world's name, the weekday under it) and atop
-  the task list, with a line between them and the tasks, and in the scorecard. Everywhere each goal,
+  the task list (there headed **Primary**), with a line between them and the tasks, and in the scorecard. Everywhere each goal,
   limit and bonus goal is one bar with a mark at the target. Beside a Reputation or social capital goal or a
   limit it says only the bound ("≥ 20", "≤ -20"); a count says `value / target`, and only the target in the
   scenario picker (SCR-2493). The task list and

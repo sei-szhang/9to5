@@ -3,7 +3,7 @@ import { controlsKind, type ControlsKind } from "./device-text";
 import { useStartPopupKeys } from "./start-popup";
 import { HelpSwitch, type HelpSetting } from "./GameHelp";
 
-type Icon = "keys" | "click" | "turn" | "zoom" | "tap" | "drag" | "pinch";
+type Icon = "keys" | "click" | "turn" | "zoom" | "tap" | "drag" | "pinch" | "walk" | "look";
 
 const MOUSE =
   "M24 8c8 0 12 6 12 14v8c0 8-5 12-12 12s-12-4-12-12v-8c0-8 4-14 12-14zM24 8v14M12 22h24";
@@ -20,6 +20,15 @@ const ICONS: Readonly<Record<Icon, { readonly line: string; readonly mark?: stri
   zoom: { line: MOUSE, mark: "M22 11h4v9h-4zM42 6l5 8H37zM42 30l5-8H37z" },
   tap: { line: `${HAND}M15 14a8 8 0 0116 0` },
   drag: { line: HAND, mark: "M2 14l8-6v12zM46 14l-8-6v12z" },
+  // A thumb stick with its four ways, and an eye.
+  walk: {
+    line: "M24 12a12 12 0 100 24 12 12 0 000-24z",
+    mark: "M24 18a6 6 0 100 12 6 6 0 000-12zM24 2l-5 7h10zM24 46l-5-7h10zM2 24l7-5v10zM46 24l-7-5v10z",
+  },
+  look: {
+    line: "M3 24q9-13 21-13t21 13q-9 13-21 13T3 24z",
+    mark: "M24 17a7 7 0 100 14 7 7 0 000-14z",
+  },
   pinch: { line: HAND, mark: "M4 4h11l-4 3 6 6-3 3-6-6-4 4zM44 4H33l4 3-6 6 3 3 6-6 4 4z" },
 };
 
@@ -35,7 +44,8 @@ const STEPS: Readonly<Record<ControlsKind, readonly (readonly [Icon, string, str
     ["tap", "Use", "Tap a person or a thing"],
     ["drag", "Turn the camera", "Drag with one finger"],
     ["pinch", "Zoom", "Pinch with two fingers"],
-    ["drag", "First person", "Left half moves, right half looks"],
+    ["walk", "Move (First person)", "Drag on the left half"],
+    ["look", "Look (First person)", "Drag on the right half"],
   ],
 };
 

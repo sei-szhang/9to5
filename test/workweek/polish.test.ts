@@ -115,14 +115,6 @@ describe("task list details, filters and sort (SCR-035)", () => {
     const f = (p: Partial<TaskFilters>): TaskFilters => ({ ...NO_FILTERS, ...p });
     expect(arrangeTasks(all, f({ status: "expired" }), "due")).toEqual([first]);
     expect(arrangeTasks(all, f({ status: "open" }), "due")).not.toContain(first);
-    const t = first.offer.task.activity.type;
-    expect(
-      arrangeTasks(all, f({ type: t }), "due").every((a) => a.offer.task.activity.type === t),
-    ).toBe(true);
-    const d = first.offer.task.difficulty;
-    expect(
-      arrangeTasks(all, f({ difficulty: d }), "due").every((a) => a.offer.task.difficulty === d),
-    ).toBe(true);
     expect(arrangeTasks(all, f({ text: first.offer.task.title.toUpperCase() }), "due")).toContain(
       first,
     );

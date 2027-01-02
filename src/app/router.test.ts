@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { hrefFor, parseLocation, playHref, playStartOf, playScenarioOf } from "./router";
+import {
+  hrefFor,
+  parseLocation,
+  playHref,
+  playStartOf,
+  playScenarioOf,
+  playTestOf,
+  testHref,
+} from "./router";
 
 describe("router (FR-APP-01)", () => {
   it("parses known routes and defaults to the menu", () => {
@@ -44,5 +52,15 @@ describe("play start room (human feedback 3)", () => {
     const href = playHref("b1", { floorId: "f2", roomId: "r 203/x" });
     expect(playStartOf(href)).toEqual({ floorId: "f2", roomId: "r 203/x" });
     expect(playStartOf(playHref("b1"))).toBeUndefined();
+  });
+});
+
+describe("blueprint tests", () => {
+  it("marks a Test tab run, and no other", () => {
+    const start = { floorId: "f1", roomId: "r1" };
+    const href = testHref("plan-a", start);
+    expect(playTestOf(href)).toBe(true);
+    expect(playStartOf(href)).toEqual(start);
+    expect(playTestOf(playHref("plan-a", start))).toBe(false);
   });
 });

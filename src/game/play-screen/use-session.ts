@@ -411,6 +411,7 @@ function sessionOptions(
     style: props.graphics.style,
     seed: props.seed,
     start: props.start,
+    testing: props.testing,
     scene: props.scene,
     ...runHooks(set),
     onPerf: props.onPerf,

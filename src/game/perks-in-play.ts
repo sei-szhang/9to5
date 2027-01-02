@@ -100,13 +100,22 @@ export function useTeleportCommand(
   const { perks, models, radius, start, facing } = from;
   if (command.teleport === "back-to-work")
     return perks?.useTeleport(command.teleport) === true ? start : undefined;
-  const nav = new Navigator(models.get(command.floorId), radius);
-  const position = nav.canStand(command.target)
-    ? command.target
-    : nav.nearestStandable(command.target, 4);
-  if (!position || perks?.useTeleport(command.teleport) !== true) return undefined;
-  const { floorId } = command;
-  return { floorId, position, facing, source: "room", startDeskIndex: undefined };
+  const spot = jumpSpot(command, models, radius, facing);
+  if (!spot || perks?.useTeleport(command.teleport) !== true) return undefined;
+  return spot;
+}
+
+/** Where a teleport to `command`'s point lands: there, or the nearest place to stand. */
+export function jumpSpot(
+  command: Pick<MapCommand, "floorId" | "target">,
+  models: FloorModelCache,
+  radius: number,
+  facing: number,
+): SpawnPoint | undefined {
+  const { floorId, target } = command;
+  const nav = new Navigator(models.get(floorId), radius);
+  const position = nav.canStand(target) ? target : nav.nearestStandable(target, 4);
+  return position && { floorId, position, facing, source: "room", startDeskIndex: undefined };
 }
 
 /** The bonus time of Extra Seconds, on a minigame with a countdown. */

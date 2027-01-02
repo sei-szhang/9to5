@@ -43,6 +43,8 @@ export interface MapCommand {
   readonly via?: string;
   /** The teleport perk the command uses (SCR-1300); unset for a walk. */
   readonly teleport?: PerkId;
+  /** A blueprint test's teleport: no perk and no wait. */
+  readonly jump?: boolean;
   /** Why the button is locked, as its tooltip. */
   readonly title?: string;
   /** The destination floor is known to be locked (SCR-204), or a teleport cannot be used. */
@@ -85,6 +87,8 @@ export interface MapSources {
   readonly words?: StationWords | undefined;
   /** The run's perks, for the Teleport buttons. */
   readonly perks?: SessionPerks | undefined;
+  /** A blueprint test: every room offers a teleport. */
+  readonly testing?: boolean | undefined;
   readonly person: (id: string) =>
     | {
         readonly name: string;
@@ -196,16 +200,20 @@ export function mapSources(game: {
   readonly words?: StationWords | undefined;
   /** Where the player stands, when `floorId` is their floor. */
   readonly playerPos?: Vec2 | undefined;
+  /** A blueprint test, where nothing is left to discover. */
+  readonly testing?: boolean | undefined;
 }): MapSources {
   const { floorId, discovery, access, perks } = game;
   // A building with no run has nothing to discover.
-  const known = (roomId: string): boolean => perks?.hasEntered(floorId, roomId) ?? true;
+  const known = (roomId: string): boolean =>
+    game.testing === true || (perks?.hasEntered(floorId, roomId) ?? true);
   return {
     spec: game.spec,
     model: game.model,
     floorId,
     playerFloorId: game.playerFloorId,
-    discovered: floorId === game.playerFloorId || discovery.visitedFloor(floorId),
+    discovered:
+      game.testing === true || floorId === game.playerFloorId || discovery.visitedFloor(floorId),
     markers: mapMarkers(
       discovery,
       access,
@@ -221,6 +229,7 @@ export function mapSources(game: {
     person: game.person,
     perks: game.perks,
     words: game.words,
+    testing: game.testing,
   };
 }
 
@@ -423,6 +432,12 @@ function roomInfo(
 
 /** The computer's teleport for its room, else Room Hop for this floor's rooms. */
 function roomTeleports(s: MapSources, room: RoomInfo, position: Vec2): MapCommand[] {
+  if (s.testing === true) {
+    const floorId = s.floorId;
+    return [
+      { id: "jump", label: "Teleport", floorId, target: position, jump: true, disabled: false },
+    ];
+  }
   if (s.markers.some((m) => m.kind === "computer" && m.roomId === room.id))
     return teleports(computerCommand(s, position));
   if (s.floorId !== s.playerFloorId) return [];

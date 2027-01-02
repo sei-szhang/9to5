@@ -44,6 +44,8 @@ export interface PlayScreenProps {
   readonly seed: number;
   /** Start room or "random" (see `SessionOptions.start`). */
   readonly start?: SessionOptions["start"];
+  /** A blueprint test: see `SessionOptions.testing`. */
+  readonly testing?: boolean | undefined;
   /** Real minutes per workday for the 9to5 clock; undefined = no clock. */
   readonly dayLengthMinutes?: number | undefined;
   /** Game speed (SCR-1110): 1 is normal. */

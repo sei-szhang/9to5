@@ -62,7 +62,7 @@ export const EMPTY_TEXT: Readonly<Record<SourceFilter, string>> = {
     "No story worlds yet: the first one is on the way. Meanwhile, Tutorial shows small " +
     "worlds that try out the game's features, and All shows everything.",
   challenge: "No challenge worlds yet: the first one is on the way.",
-  user: "You have no worlds of your own yet. Create one, or copy a built-in one, in the World Inspector.",
+  user: "You have no worlds of your own yet. Create one, or copy a built-in one, in the Editor.",
 };
 
 /** A world never played is "new"; one updated after it was last played is "updated". */

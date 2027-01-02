@@ -89,6 +89,8 @@ export interface SessionOptions {
    * random room (human feedback 5), or undefined for the building's spawn rules.
    */
   readonly start?: { readonly floorId: string; readonly roomId: string } | "random" | undefined;
+  /** A blueprint test: the map shows every floor and room, and teleports to any of them. */
+  readonly testing?: boolean | undefined;
   /** Real minutes per workday (settings `game.dayLengthMinutes`); undefined = no clock. */
   readonly dayLengthMinutes?: number | undefined;
   /** False keeps the light still (a Challenge has no time of day). */

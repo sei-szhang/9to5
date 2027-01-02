@@ -24,7 +24,13 @@ function atExit(world: World, off = 1.5) {
   events.on("AccessRefused", ({ id }) => seen.push(`refused ${id}`));
   const sim = createSimulation(world.office.spec, models, {
     seed: 7,
-    spawn: { floorId: "f1-floor", position: inside, facing: 0 },
+    spawn: {
+      floorId: "f1-floor",
+      position: inside,
+      facing: 0,
+      source: "room",
+      startDeskIndex: undefined,
+    },
     events,
     access: run.access,
   });

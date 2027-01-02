@@ -29,7 +29,8 @@ export type AiScope =
 
 const enc = new TextEncoder();
 const entry = (path: string, text: string): ZipEntry => ({ path, data: enc.encode(text) });
-const PRESET = "preset/full-world-test";
+/** The shipped world whose files are the examples. */
+export const EXAMPLE_WORLD = "preset/full-world-test";
 
 /** The schema file of a format at its current version: `[zip path, text]`, or undefined. */
 function schemaOf(format: string): [string, string] | undefined {
@@ -41,7 +42,7 @@ function schemaOf(format: string): [string, string] | undefined {
 function exampleOf(format: string): [string, string] | undefined {
   const name = format.replace(/^9to5-/, "");
   if (format === "9to5-blueprint") return [`example/${name}.example.json`, floorExampleText];
-  const folder = bundledFolder(PRESET);
+  const folder = bundledFolder(EXAMPLE_WORLD);
   for (const doc of folder?.files.values() ?? []) {
     if (peekFormat(JSON.stringify(doc)).format === format) {
       return [`example/${name}.example.json`, JSON.stringify(doc, null, 2)];

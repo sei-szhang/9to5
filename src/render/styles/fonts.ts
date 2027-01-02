@@ -1,4 +1,7 @@
-/** The fonts of the styles, built into the file (the game loads nothing from elsewhere). */
+/**
+ * The fonts of the styles: in the file itself, or beside the page in the hosted version (the game
+ * loads nothing from elsewhere).
+ */
 import inter400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?inline";
 import inter600 from "@fontsource/inter/files/inter-latin-600-normal.woff2?inline";
 import bangers from "@fontsource/bangers/files/bangers-latin-400-normal.woff2?inline";

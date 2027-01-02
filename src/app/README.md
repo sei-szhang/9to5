@@ -13,8 +13,10 @@ Shell, routing, screens and the composition root. Area: **Shell**.
 - **Build info**: `build-info.ts` (`BUILD`, `buildLabel`) from Vite defines `__APP_VERSION__`,
   `__BUILD_HASH__`, `__BUILD_DATE__` (build time in UTC; "dev" and "" without git, D-080).
 - **Worlds**: `worlds/` (SCR-036, SCR-042). `analyze.ts` works out present/missing elements
-  from a world's files; `meta.ts` reads the `.world` metadata; `bundled.ts` groups
-  `content/tutorial/<name>/**` and `content/story/<name>/**` into folders (`preset/<name>`; files keyed by path, SCR-050);
+  from a world's files; `meta.ts` reads the `.world` metadata; `bundled.ts` has the
+  shipped folders (`preset/<name>`; files keyed by path, SCR-050), from `shipped.ts` (in the single
+  file) or `shipped.web.ts` (hosted: call `loadFolder` before reading more than the lists show,
+  SCR-2550);
   `user-folder.ts` reads and writes the connected `content/user/` folder (File System Access, grant
   kept in IndexedDB) and holds the storage status; `store.ts` saves, creates, imports and deletes
   (connected folder, else `browser.ts` browser storage); `import.ts` imports a `.world` (or a .zip);

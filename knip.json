@@ -5,7 +5,9 @@
     "tools/**/*.{mjs,js}",
     "tools/difficulty/*.ts",
     "test/**/*.ts",
-    "src/**/*.test.ts"
+    "src/**/*.test.ts",
+    "src/app/worlds/shipped.web.ts",
+    "src/app/worlds/catalog-entry.ts"
   ],
   "project": ["src/**/*.{ts,tsx}", "test/**/*.ts", "tools/**/*.{mjs,js,ts}"],
   "ignoreBinaries": ["cloc", "ffmpeg"]

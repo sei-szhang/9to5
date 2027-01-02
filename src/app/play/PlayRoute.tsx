@@ -14,6 +14,7 @@ import {
   type Logger,
 } from "../../core";
 import {
+  loadBuiltinProps,
   LoadingScreen,
   PlayScreen,
   sessionScene,
@@ -34,6 +35,8 @@ import {
   isUnlocked,
   loadProgress,
   loadBrowserFolders,
+  loadFolder,
+  modelKeysOf,
   openFolder,
   ownedPerks,
   packageOf,
@@ -85,7 +88,12 @@ async function loadState(
   seed: number,
 ): Promise<LoadState> {
   await Promise.all([loadBrowserFolders(services.storage), restoreUserFolder()]);
-  const folder = folderById(buildingId);
+  let folder: ReturnType<typeof folderById>;
+  try {
+    folder = await downloaded(buildingId);
+  } catch (error) {
+    return { t: "failed", message: error instanceof Error ? error.message : String(error) };
+  }
   if (folder) {
     const opened = openFolder(
       folder,
@@ -114,6 +122,14 @@ async function loadState(
   } catch (error) {
     return { t: "failed", message: error instanceof Error ? error.message : String(error) };
   }
+}
+
+/** The world folder with all it needs to be played; the hosted version downloads it (SCR-2550). */
+async function downloaded(id: string): Promise<ReturnType<typeof folderById>> {
+  await loadFolder(id);
+  const folder = folderById(id);
+  await loadBuiltinProps(folder ? modelKeysOf(folder) : undefined);
+  return folder;
 }
 
 /** Why an address that names a locked scenario cannot be played (SCR-1511). */

@@ -322,24 +322,6 @@ const pickups = [
   "loft-shelf",
 ];
 
-/** A spot in a ring room as a share of its bounding box, which is how a collectible is placed. */
-const pct = (id, [r, deg]) => {
-  const poly = rooms.find((x) => x.id === id).poly;
-  const [x, y] = polar(C, r + OUTER - 6, deg);
-  const share = (v, list) =>
-    Math.round(((v - Math.min(...list)) / (Math.max(...list) - Math.min(...list))) * 100);
-  return [
-    share(
-      x,
-      poly.map((p) => p[0]),
-    ),
-    share(
-      y,
-      poly.map((p) => p[1]),
-    ),
-  ];
-};
-
 const figure = (id, name, hint, flavor, at, atPct) => [id, name, hint, flavor, at, atPct];
 
 const collectibles = {
@@ -351,7 +333,7 @@ const collectibles = {
       "Among the capes.",
       "A pink cape. It was recalled within the hour.",
       "costume",
-      pct("costume", [5.2, 162]),
+      [30, 88],
     ),
     figure(
       "fig-gust",
@@ -359,7 +341,7 @@ const collectibles = {
       "Where the spares live.",
       "Mostly a streak. The box says collectors love the streak.",
       "tools",
-      [20, 75],
+      [20, 91],
     ),
     figure(
       "fig-stone",
@@ -367,7 +349,7 @@ const collectibles = {
       "Somewhere for private complaints.",
       "Already checking badges.",
       "booth1",
-      [82, 80],
+      [91, 80],
     ),
     figure(
       "fig-mothwing",
@@ -375,7 +357,7 @@ const collectibles = {
       "Among old posters.",
       "Wings and all, from the year of the tram.",
       "memorial",
-      pct("memorial", [5.2, 290]),
+      [7, 58],
     ),
     figure(
       "fig-pip",
@@ -391,7 +373,7 @@ const collectibles = {
       "Where the scorch marks are.",
       "The original had a working spark. Briefly.",
       "testcell",
-      [85, 82],
+      [94, 82],
     ),
     figure(
       "fig-villain",
@@ -407,7 +389,7 @@ const collectibles = {
       "Where the letters pile up.",
       "Comes with three tiny birthday cakes.",
       "post",
-      [20, 80],
+      [20, 91],
     ),
   ],
 };

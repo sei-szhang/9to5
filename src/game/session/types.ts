@@ -99,6 +99,8 @@ export interface SessionOptions {
   readonly onNotice: (text: string) => void;
   /** Opens the computer station's screen (issue #40). */
   readonly onComputer?: () => void;
+  /** The player tries a way out that is open: ask whether to leave work (SCR-2591). */
+  readonly onExitDoor?: () => void;
   /** Work Week furnishings, NPCs, start computer and spawn (SCR-033). */
   readonly scene?: SessionScene | undefined;
   /** Locked doors and floors of the run (SCR-201). */

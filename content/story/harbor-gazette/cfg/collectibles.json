@@ -43,8 +43,8 @@
      "floorId": "f1-floor",
      "spaceId": "f1-newsstand",
      "atPct": [
-      37,
-      60
+      14,
+      74
      ]
     },
     {
@@ -57,7 +57,7 @@
      "spaceId": "f2-dark",
      "atPct": [
       18,
-      50
+      94
      ]
     },
     {
@@ -70,7 +70,7 @@
      "spaceId": "f2-layout",
      "atPct": [
       30,
-      27
+      6
      ]
     },
     {
@@ -83,7 +83,7 @@
      "spaceId": "f3-cards",
      "atPct": [
       23,
-      50
+      6
      ]
     },
     {
@@ -95,7 +95,7 @@
      "floorId": "f3-floor",
      "spaceId": "f3-maps",
      "atPct": [
-      80,
+      95,
       46
      ]
     },
@@ -108,7 +108,7 @@
      "floorId": "f3-floor",
      "spaceId": "f3-nook",
      "atPct": [
-      20,
+      6,
       33
      ]
     }

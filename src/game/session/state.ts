@@ -151,6 +151,9 @@ export abstract class SessionState {
       this.events.on("AccessRefused", () => {
         this.cue("door-locked");
       }),
+      this.events.on("ExitReached", () => {
+        options.onExitDoor?.();
+      }),
     );
     const stats = options.stats;
     if (stats) {

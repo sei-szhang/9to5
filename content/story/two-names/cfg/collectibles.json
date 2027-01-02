@@ -17,8 +17,8 @@
      "floorId": "f1-floor",
      "spaceId": "f1-larkin-office",
      "atPct": [
-      60,
-      80
+      62,
+      95
      ]
     },
     {
@@ -30,8 +30,8 @@
      "floorId": "f1-floor",
      "spaceId": "f1-larkin-kitchen",
      "atPct": [
-      85,
-      30
+      90,
+      32
      ]
     },
     {
@@ -43,8 +43,8 @@
      "floorId": "f1-floor",
      "spaceId": "f1-model-shop",
      "atPct": [
-      50,
-      55
+      26,
+      60
      ]
     },
     {
@@ -57,7 +57,7 @@
      "spaceId": "f1-larkin-meeting",
      "atPct": [
       20,
-      80
+      95
      ]
     },
     {
@@ -69,7 +69,7 @@
      "floorId": "f1-floor",
      "spaceId": "f1-library",
      "atPct": [
-      55,
+      92,
       30
      ]
     },
@@ -109,7 +109,7 @@
      "spaceId": "f1-odunsi-office",
      "atPct": [
       20,
-      75
+      95
      ]
     }
    ]

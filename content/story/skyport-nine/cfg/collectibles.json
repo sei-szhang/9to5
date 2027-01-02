@@ -17,8 +17,8 @@
      "floorId": "f1-floor",
      "spaceId": "f1-arrivals",
      "atPct": [
-      88,
-      50
+      85,
+      93
      ]
     },
     {
@@ -30,8 +30,8 @@
      "floorId": "f1-floor",
      "spaceId": "f1-lost",
      "atPct": [
-      14,
-      81
+      9,
+      85
      ]
     },
     {
@@ -56,8 +56,8 @@
      "floorId": "f2-floor",
      "spaceId": "f2-records",
      "atPct": [
-      35,
-      43
+      26,
+      60
      ]
     },
     {
@@ -69,8 +69,8 @@
      "floorId": "f2-floor",
      "spaceId": "f2-kiosk",
      "atPct": [
-      74,
-      79
+      94,
+      80
      ]
     },
     {
@@ -82,8 +82,8 @@
      "floorId": "f3-floor",
      "spaceId": "f3-gatec",
      "atPct": [
-      13,
-      33
+      20,
+      7
      ]
     },
     {
@@ -108,8 +108,8 @@
      "floorId": "f4-floor",
      "spaceId": "f4-mast",
      "atPct": [
-      69,
-      69
+      77,
+      76
      ]
     }
    ]

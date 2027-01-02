@@ -15,6 +15,7 @@ const door = (over: Partial<PlanDoor>): PlanDoor => ({
   hostWallIds: [],
   elevatorId: undefined,
   glazed: false,
+  exterior: false,
   ...over,
 });
 

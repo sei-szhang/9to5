@@ -147,16 +147,6 @@ const rooms = [
 // Furniture is placed in plan meters, so every room's corner is the plan's own.
 for (const r of rooms) r.rect = [0, 0, 0, 0];
 
-/** A point as the percent of a room's box, which a collectible is placed by. */
-function percent(roomId, [x, y]) {
-  const poly = rooms.find((r) => r.id === roomId).poly;
-  const xs = poly.map((p) => p[0]);
-  const ys = poly.map((p) => p[1]);
-  const share = (v, list) =>
-    Math.round(((v - Math.min(...list)) / (Math.max(...list) - Math.min(...list))) * 100);
-  return [share(x, xs), share(y, ys)];
-}
-
 const furnishings = [
   def("order-board", "Order board", "workstation", [1.3, 0.65], { model: models.orderBoard }),
   def("spiral", "Spiral stair", "decor", [1.6, 1.6], { model: models.spiralStair }),
@@ -259,14 +249,7 @@ const pickups = [
   "loft-shelf",
 ];
 
-const item = (id, name, hint, flavor, roomId, spot) => [
-  id,
-  name,
-  hint,
-  flavor,
-  roomId,
-  percent(roomId, spot),
-];
+const item = (id, name, hint, flavor, roomId, spot) => [id, name, hint, flavor, roomId, spot];
 const collectibles = {
   set: { id: "margin-notes", name: "The margin notes" },
   items: [
@@ -276,7 +259,7 @@ const collectibles = {
       "Near the counter, where it was needed.",
       "“A pinch is what my fingers hold. Yours are smaller. Take two.”",
       "shop",
-      [2.0, 4.4],
+      [9, 94],
     ),
     item(
       "winter-loaf",
@@ -284,7 +267,7 @@ const collectibles = {
       "Among the flour sacks.",
       "“In a hard frost, sleep with the dough. It sulks if it is left.”",
       "pantry",
-      [3.4, 11.4],
+      [21, 52],
     ),
     item(
       "secret-zest",
@@ -292,7 +275,7 @@ const collectibles = {
       "Somewhere cool and dim.",
       "“It is orange. It was always orange. Tell your cousin it is lemon.”",
       "cellar",
-      [10.4, 11],
+      [5, 33],
     ),
     item(
       "burnt-one",
@@ -300,7 +283,7 @@ const collectibles = {
       "Where the heat is.",
       "“Burnt, 1951. Kept the recipe. Changed the baker.”",
       "shed",
-      [19.3, 4.2],
+      [60, 42],
     ),
     item(
       "left-whisk",
@@ -308,7 +291,7 @@ const collectibles = {
       "Beside the bowls.",
       "“Whisk the other way round on Sundays, so the arm is not offended.”",
       "mixing",
-      at(4, 70),
+      [88, 54],
     ),
     item(
       "goose-clause",
@@ -316,7 +299,7 @@ const collectibles = {
       "With the orders and the paper.",
       "“No goose shall be paid in cake. This was tried. There are now more geese.”",
       "office",
-      at(4.2, 245),
+      [63, 54],
     ),
     item(
       "plum-1902",
@@ -324,7 +307,7 @@ const collectibles = {
       "Where things get tasted.",
       "“Plum, 1902: the best we ever made. Forgot to write it down.”",
       "tasting",
-      at(4.3, 345),
+      [96, 48],
     ),
     item(
       "last-page",
@@ -332,7 +315,7 @@ const collectibles = {
       "Up under the sails.",
       "“Whoever reads this far: the recipe is yours. Write in the margin.”",
       "loft",
-      at(4.6, 135),
+      [84, 86],
     ),
   ],
 };

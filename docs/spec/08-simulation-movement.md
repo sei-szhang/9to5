@@ -41,7 +41,8 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
   gap (within 1.5 m), or the held direction points at it (within 60° of straight on). Walking past,
   even brushing it, leaves it shut (SCR-830). Doors close once the player is 3 m away and at day end. Brisk Walk and Errand Runner raise
   the player's walking speed (doc 05 §2).
-  Locked doors never open. An NPC's door opens the same way, from 1.2 m ahead of them to 0.9 m
+  Locked doors never open, and neither do doors to `outside`: reaching one refuses or asks to
+  leave work (doc 05 §6, SCR-2591). An NPC's door opens the same way, from 1.2 m ahead of them to 0.9 m
   behind.
 - Using stairs or an elevator (click within reach): stairs with stops both ways and elevators show a
   floor picker ("Stay here" is its ×). Fade out 0.35 s, place at the arrival point, fade in (the

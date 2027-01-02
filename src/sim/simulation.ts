@@ -7,6 +7,7 @@ import {
   type Vec2,
 } from "../core";
 import {
+  beyondDoor,
   Navigator,
   roomAt,
   type ConnectorZone,
@@ -167,7 +168,8 @@ export class Simulation {
     const { grid, geometry } = this.currentModel;
     const out = new Set<number>();
     for (const d of geometry.doors) {
-      if (access.message(d.door.id) === undefined) continue;
+      // A way out needs no shutting here: the bar across it holds the player (SCR-2591).
+      if (d.door.exterior || access.message(d.door.id) === undefined) continue;
       const { a, b } = doorBlocker(d);
       const reach = grid.cellM;
       const lo = grid.cellOf([Math.min(a[0], b[0]) - reach, Math.min(a[1], b[1]) - reach]);
@@ -184,7 +186,8 @@ export class Simulation {
     const ids = this.options.access?.openAtStart();
     if (!ids || ids.size === 0) return;
     for (const f of this.spec.floors)
-      for (const d of f.doors) if (ids.has(d.id)) this.doors.holdOpen(f.id, d.id);
+      for (const d of f.doors)
+        if (ids.has(d.id) && !d.leadsOutside) this.doors.holdOpen(f.id, d.id);
   }
 
   /** Runs one fixed step with the commands due this tick. */
@@ -379,8 +382,7 @@ export class Simulation {
       const away = Math.hypot(p[0] - c[0], p[1] - c[1]) > DOOR_CONFIG.closeDistanceM;
       if (!open) {
         const reach = this.config.playerRadius + b.half + DOOR_CONFIG.bumpM;
-        if (distanceToSegment(p, b.a, b.b) <= reach && this.headsThrough(d))
-          this.bumpDoor(floorId, d);
+        if (distanceToSegment(p, b.a, b.b) <= reach && this.tries(d)) this.bumpDoor(floorId, d);
         else if (away) this.refused.delete(d.door.id);
       } else if (!away) {
         this.doors.release(floorId, d.door.id);
@@ -388,6 +390,17 @@ export class Simulation {
         this.doors.closeDoor(floorId, d.door.id);
       }
     }
+  }
+
+  /**
+   * Whether the player means to use this door: walking through it, or, for a way out that nothing
+   * lies beyond, walking up to it (SCR-2591).
+   */
+  private tries(d: FloorModel["geometry"]["doors"][number]): boolean {
+    if (this.headsThrough(d)) return true;
+    const end = d.door.exterior ? this.entities.path.get(this.player)?.target : undefined;
+    const c = d.door.center;
+    return end !== undefined && Math.hypot(end[0] - c[0], end[1] - c[1]) <= d.door.width / 2 + 0.4;
   }
 
   /** Whether the player is walking or steering through this door (SCR-830). */
@@ -400,19 +413,27 @@ export class Simulation {
     return routeCrosses(d, p, path.waypoints.slice(path.index), DOOR_CONFIG.lookAheadM);
   }
 
+  /** The player tries a shut door: it opens, says why not, or, a way out, asks to leave. */
   private bumpDoor(floorId: string, d: FloorModel["geometry"]["doors"][number]): void {
-    const locked = this.options.access?.message(d.door.id);
-    if (locked === undefined) {
-      this.refused.delete(d.door.id);
+    const { exterior, id } = d.door;
+    const pos = this.playerTransform().pos;
+    const locked = this.options.access?.message(id, beyondDoor(this.currentModel, d, pos));
+    if (locked === undefined && !exterior) {
+      this.refused.delete(id);
       this.doors.openDoor(floorId, d);
       return;
     }
     // A walk that was only possible up to this door ends here.
-    if (this.entities.path.get(this.player)?.toLock) this.entities.path.delete(this.player);
-    if (this.refused.has(d.door.id)) return;
-    this.refused.add(d.door.id);
+    const path = this.entities.path.get(this.player);
+    if (path?.toLock || (path && exterior)) this.entities.path.delete(this.player);
+    if (this.refused.has(id)) return;
+    this.refused.add(id);
+    if (locked === undefined) {
+      this.options.events?.emit("ExitReached", { id });
+      return;
+    }
     this.notices.push(locked);
-    this.options.events?.emit("AccessRefused", { id: d.door.id });
+    this.options.events?.emit("AccessRefused", { id });
   }
 
   /** Switches the player to the target floor at the connector's arrival point. */

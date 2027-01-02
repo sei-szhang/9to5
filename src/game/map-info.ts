@@ -151,10 +151,12 @@ export function mapMarkers(
   model: FloorModel,
   day: number,
   goals: readonly MapMarker[] = [],
+  /** Where the player stands, when on this floor. */
+  at?: Vec2,
 ): MapMarker[] {
   const here = goals.filter((g) => g.floorId === model.floorId);
   return [
-    ...accessMarkers(discovery, access, model),
+    ...accessMarkers(discovery, access, model, at),
     ...discovery.visible(scene, model.floorId, day).filter((m) => !here.some((g) => g.id === m.id)),
     // Last, so a goal is drawn over any other symbol beside it.
     ...here,
@@ -192,6 +194,8 @@ export function mapSources(game: {
   readonly person: MapSources["person"];
   readonly perks?: SessionPerks | undefined;
   readonly words?: StationWords | undefined;
+  /** Where the player stands, when `floorId` is their floor. */
+  readonly playerPos?: Vec2 | undefined;
 }): MapSources {
   const { floorId, discovery, access, perks } = game;
   // A building with no run has nothing to discover.
@@ -209,6 +213,7 @@ export function mapSources(game: {
       game.model(floorId),
       game.day,
       game.goals,
+      game.playerPos,
     ).filter((m) => shownWhileUndiscovered(m) || known(m.roomId)),
     known,
     named: (roomId) => known(roomId) || perks?.hasPerk("insiders-map") === true,

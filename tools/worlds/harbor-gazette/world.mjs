@@ -211,23 +211,6 @@ for (const r of rooms) r.rect = [0, 0, 0, 0];
 for (const r of rooms)
   if (r.level > 1 && r.door?.to === "stair") r.door.to = `stair${String(r.level)}`;
 
-/** A point as the percent of a room's box, which a collectible is placed by. */
-function percent(roomId, [x, y]) {
-  const poly = rooms.find((r) => r.id === roomId).poly;
-  const share = (v, list) =>
-    Math.round(((v - Math.min(...list)) / (Math.max(...list) - Math.min(...list))) * 100);
-  return [
-    share(
-      x,
-      poly.map((p) => p[0]),
-    ),
-    share(
-      y,
-      poly.map((p) => p[1]),
-    ),
-  ];
-}
-
 const furnishings = [
   def("copy-desk", "Copy desk", "workstation", [1.5, 0.8], { model: models.copyDesk }),
   def("press", "Printing press", "furniture", [3.0, 1.4], { model: models.press }),
@@ -342,7 +325,7 @@ const item = (n, name, hint, flavor, roomId, spot) => [
   hint,
   flavor,
   roomId,
-  percent(roomId, spot),
+  spot,
 ];
 const collectibles = {
   set: { id: "lead-type", name: "Eight lead type blocks" },
@@ -353,7 +336,7 @@ const collectibles = {
       "Where the sacks arrive.",
       "Last used in 1958, for “Fire at the Fish Dock”.",
       "mail",
-      [36, 7],
+      [33, 58],
     ),
     item(
       1,
@@ -361,7 +344,7 @@ const collectibles = {
       "By the biggest noise.",
       "Last used in 1933, for “Ocean Liner Calls”.",
       "pressroom",
-      [20, 10],
+      [57, 42],
     ),
     item(
       2,
@@ -369,7 +352,7 @@ const collectibles = {
       "Where the regulars stand.",
       "Last used in 1971, for “Umbrellas Sold Out”.",
       "newsstand",
-      [2.6, 11.8],
+      [14, 74],
     ),
     item(
       3,
@@ -377,7 +360,7 @@ const collectibles = {
       "Where the red light burns.",
       "Last used in 1949, for “Night Ferry Returns”.",
       "dark",
-      [21, 18],
+      [18, 94],
     ),
     item(
       4,
@@ -385,7 +368,7 @@ const collectibles = {
       "On the light tables.",
       "Last used in 1962, for “Dog Elected Harbor Mascot”.",
       "layout",
-      [12, 16.6],
+      [30, 6],
     ),
     item(
       5,
@@ -393,7 +376,7 @@ const collectibles = {
       "Among the names.",
       "Last used in 1987, for “Every Boat Home”.",
       "cards",
-      [18.4, 6],
+      [23, 6],
     ),
     item(
       6,
@@ -401,7 +384,7 @@ const collectibles = {
       "Old plans keep it.",
       "Last used in 2001, for “Roof Repaired, Mostly”.",
       "maps",
-      [28.6, 6],
+      [95, 46],
     ),
     item(
       7,
@@ -409,7 +392,7 @@ const collectibles = {
       "Where a typesetter sat.",
       "Never used. It was kept for a name that was not to be printed.",
       "nook",
-      [19.2, 15],
+      [6, 33],
     ),
   ],
 };

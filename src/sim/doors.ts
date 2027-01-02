@@ -34,8 +34,11 @@ export interface DoorBlocker {
 export interface SimAccess {
   /** Changes whenever a lock opens. */
   readonly revision: number;
-  /** Why door or floor `id` cannot be used, for the player; undefined when it can. */
-  message(id: string): string | undefined;
+  /**
+   * Why door or floor `id` cannot be used, for the player; undefined when it can. `leadsTo` names
+   * what lies behind the door from where the player stands.
+   */
+  message(id: string, leadsTo?: string): string | undefined;
   /** Doors that stand open at the start of a day. */
   openAtStart(): ReadonlySet<string>;
 }

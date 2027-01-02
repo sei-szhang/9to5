@@ -21,6 +21,7 @@ export {
   type DynamicDoor,
   type FloorMaterial,
   type GeometryDescription,
+  type PlanDoor,
   type PlanMesh,
   type PropKind,
   type Vec3,
@@ -34,7 +35,7 @@ export {
 } from "./windows";
 export { Navigator } from "./navigator";
 
-export { pathDistance, inRoom, roomAt } from "./queries";
+export { pathDistance, inRoom, roomAt, beyondDoor } from "./queries";
 export { chooseSpawn, mainRegion, roomSpawn, type SpawnPoint } from "./spawn";
 export { solidifyClosedRooms } from "./closed-rooms";
 export { triangulate } from "./triangulate";

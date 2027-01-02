@@ -83,6 +83,8 @@ export class AccessState {
   private readonly byTalk: ReadonlySet<string>;
   private readonly titles: ReadonlyMap<string, string>;
   private version = 0;
+  private exits: ReadonlySet<string> = new Set();
+  private whyShut: () => string | undefined = () => undefined;
 
   constructor(
     private readonly config: AccessConfig | undefined,
@@ -121,6 +123,20 @@ export class AccessState {
     return this.open;
   }
 
+  /**
+   * The doors out of the building (SCR-2591): shut while `whyShut` says why. They are kept apart
+   * from the locks, since they shut again each morning and hold no room back.
+   */
+  watchExits(ids: Iterable<string>, whyShut: () => string | undefined): void {
+    this.exits = new Set(ids);
+    this.whyShut = whyShut;
+  }
+
+  /** True while the ways out can be used; changes during a day without a new {@link revision}. */
+  get exitsOpen(): boolean {
+    return this.exits.size > 0 && this.whyShut() === undefined;
+  }
+
   /** True while the door or floor `id` is locked. */
   isLocked(id: string): boolean {
     return this.locks.has(id) && !this.open.has(id);
@@ -128,12 +144,14 @@ export class AccessState {
 
   /** Locked, or unlocked during the run; undefined for what never had a lock. */
   status(id: string): AccessStatus | undefined {
+    if (this.exits.has(id)) return this.whyShut() === undefined ? "unlocked" : "locked";
     if (!this.locks.has(id)) return undefined;
     return this.open.has(id) ? "unlocked" : "locked";
   }
 
   /** The name of a door or floor ("Supply storage 108", "Floor 3"). */
   nameOf(id: string): string {
+    if (this.exits.has(id)) return "The way out";
     return this.names.get(id) ?? id;
   }
 
@@ -142,24 +160,29 @@ export class AccessState {
     return (ids ?? []).filter((id) => this.locks.has(id)).map((id) => this.nameOf(id));
   }
 
-  /** Why `id` cannot be used now ("Floor 3 is locked until Wed 9:00 AM."); undefined when it can. */
-  message(id: string): string | undefined {
+  /**
+   * Why `id` cannot be used now ("Floor 3 is locked until Wed 9:00 AM."); undefined when it can.
+   * `leadsTo` is the room behind a door from where the player stands (SCR-2590).
+   */
+  message(id: string, leadsTo?: string): string | undefined {
+    if (this.exits.has(id)) return this.whyShut();
     const lock = this.locks.get(id);
     if (!lock || this.open.has(id)) return undefined;
+    const name = leadsTo ?? this.nameOf(id);
     const until = lock.at ? ` until ${formatDeadline(lock.at)}` : "";
     if (lock.onAccept !== undefined) {
       const title = `“${this.titles.get(lock.onAccept) ?? lock.onAccept}”`;
       const mail = this.offers.get(lock.onAccept)?.mail === true;
       const what = mail ? `Check your ${this.words.name} and accept ${title}` : `Accept ${title}`;
       const when = lock.at ? "to open it sooner" : "first";
-      return `${this.nameOf(id)} is locked${until}. ${what} ${when}.`;
+      return `${name} is locked${until}. ${what} ${when}.`;
     }
     const by = [
       ...(this.byTask.has(id) ? ["task"] : []),
       ...(this.byTalk.has(id) ? ["talk"] : []),
     ].join(" or ");
     const how = by === "" ? "" : ` A ${by} can unlock it${lock.at ? " sooner" : ""}.`;
-    return `${this.nameOf(id)} is locked${until}.${how}`;
+    return `${name} is locked${until}.${how}`;
   }
 
   /**

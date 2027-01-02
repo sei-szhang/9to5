@@ -62,7 +62,13 @@ export abstract class SessionMap extends SessionDay {
     const markers = this.options.scene?.markers ?? [];
     const model = this.models.get(floorId);
     const goals = this.taskGoals();
-    return mapMarkers(this.discovery, this.options.access, markers, model, this.day, goals);
+    const { access } = this.options;
+    return mapMarkers(this.discovery, access, markers, model, this.day, goals, this.at(floorId));
+  }
+
+  /** Where the player stands, if on `floorId`. */
+  private at(floorId: string): Vec2 | undefined {
+    return floorId === this.sim.model.floorId ? this.sim.playerTransform().pos : undefined;
   }
 
   /** Where the goals of active tasks and meetings are now, on every floor (SCR-1040). */
@@ -79,6 +85,7 @@ export abstract class SessionMap extends SessionDay {
       model: (id) => this.models.get(id),
       floorId,
       playerFloorId: this.sim.model.floorId,
+      playerPos: this.at(floorId),
       discovery: this.discovery,
       access: this.options.access,
       markers: [

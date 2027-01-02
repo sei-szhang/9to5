@@ -1,16 +1,17 @@
 # World making
 
-For people who make worlds: the World Inspector, the World Editor, Create from AI and world folders.
+For people who make worlds: the Editor's world list, the World Editor, Create from AI and world folders.
 The in-game [user manual](user-manual.md) is for players. The formats are in
 [04 - World format](../spec/04-world-format.md).
 
-## The World Inspector
+## The world list
 
-It lists every world and whether its parts are there.
+**Editor** on the main menu lists every world and whether its parts are there.
 
 - **All**, **Tutorial**, **Story**, **Challenge** and **User** filter the list, which starts on **Story**. **Blueprint**, **Manifest** and **Library** show
   how many parts each world has.
-- **Inspect** opens a world in the World Editor.
+- **Inspect** opens a built-in world in the **World Inspector**, which is read-only. **Edit** opens
+  one of your own in the **World Editor**.
 - **Create world** makes a new one with a small building.
 - **Copy** makes your own copy of any world, under a new name, and shows the **User** list.
 - **Config Size (Lines)** counts the lines of its JSON files. **File Size (KB)** is the size of all its
@@ -27,7 +28,7 @@ It lists every world and whether its parts are there.
 
 ## The World Editor
 
-The **Help** button of the editor and the World Inspector shows [which file uses which](../spec/world-map.md).
+The **Help** button of the editor and the world list shows [which file uses which](../spec/world-map.md).
 
 ### Editing characters
 
@@ -51,6 +52,18 @@ title, personality and manner of speaking, and no strengths or weaknesses. You c
 and delete people. A changed id is updated in every file that names the person, and someone a file
 still names cannot be deleted.
 
+### Editing decor
+
+**Library**, **Decor** opens in **Visualize**: the finishes as color chips, and the picked one on a
+3D sample room beside its name and floor and wall colors. A read-only world shows the same controls,
+grayed out.
+
+### Looking different in each scenario
+
+The building finishes, furnishing layout and picture layout can change by scenario. Their defaults
+come first, and a `scenarios` block after them lists only what differs. See
+[World format](../spec/04-world-format.md#finishes-furnishings-and-pictures-of-one-scenario).
+
 ### Editing a file
 
 - **Edit** is the JSON itself, with search. The **Dependencies** buttons open what it
@@ -73,11 +86,10 @@ still names cannot be deleted.
   content there, the file is created and added to the world.
 - The Library's **Images** and the Manifest's **Pictures** elements have a **Preview**.
 - The box above the tabs edits the world's name, description, author and source, its default
-  **Style**, and its starting point: what stands where the computer does, with its own name, mark,
-  app names and icons.
+  **Style**, and its starting point: what stands where the computer does, with its own name and mark.
 - A world of an older format offers **Upgrade a copy**, which leaves the original as it was.
 - **Export zip** downloads the world. Presets are read-only: use **Copy** in the
-  World Inspector.
+  world list.
 - **Objects** has a **Preview** of the 3D models.
 
 ### Looking over and testing the building
@@ -89,7 +101,9 @@ The **Blueprint** tab has two more tabs once its JSON can be read.
 - Drag to move the map, and scroll or pinch to zoom. The slider zooms too, and **↺** puts it back.
 - Click a room and it flashes. Click it again to go to **Test** with that room picked.
 - **Test** lists every room. Filter it, pick one and press **Test in Play** to start there. It needs a
-  building with no errors. Save first, or you are asked whether to leave your changes.
+  building with no errors. Save first, or you are asked whether to leave your changes. The test plays
+  the blueprint alone, and each room on its map has **Teleport**. **Play** at the top of the editor
+  uses every file.
 
 ![Edit, validate, save, then play](diagrams/editing.svg)
 

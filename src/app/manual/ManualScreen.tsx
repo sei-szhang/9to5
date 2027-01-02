@@ -37,11 +37,7 @@ function helpPage(id: string): ComponentChildren {
       <p>{fill(page.lead)}</p>
       {/* The chapter shows a screenshot itself, so GitHub readers see it too. */}
       {diagram.shot ? null : figure(diagram.src, fill(diagram.alt))}
-      <Points numbered={page.numbered}>
-        {page.points.map((p) => (
-          <li key={p}>{fill(p)}</li>
-        ))}
-      </Points>
+      <Points numbered={page.numbered} points={page.points} fill={fill} />
     </>
   );
 }

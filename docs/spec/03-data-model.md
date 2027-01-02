@@ -87,7 +87,7 @@ so the Saves tab can return to it. Nothing of a run survives leaving the world.
 | Data | Where |
 |---|---|
 | Settings | IndexedDB |
-| Progress per world: EP bank, best EP banked per scenario and day, best PP with its date and character, and furthest day per scenario, last played, collectibles ever found (`found`), perks enabled with their EP price and those equipped (`perks`), finish bonus banked per scenario, real time played per scenario in milliseconds (`playedMs`) | `content/user/<name>/.progress.json` for a connected user folder, else browser storage `progress:<world id>` |
+| Progress per world: EP bank, best EP banked per scenario and day, best PP with its date and character, and furthest day per scenario, last played, collectibles ever found (`found`), people ever networked (`networked`), perks enabled with their EP price and those equipped (`perks`), finish bonus banked per scenario, real time played per scenario in milliseconds (`playedMs`) | `content/user/<name>/.progress.json` for a connected user folder, else browser storage `progress:<world id>` |
 | The end of the log and the loading step, for the page after a crash | `localStorage`, key `9to5-last-page` |
 | User worlds | the connected `content/user/` folder, else browser storage |
 | Folder grant | IndexedDB (File System Access handle) |

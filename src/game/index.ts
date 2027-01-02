@@ -12,7 +12,7 @@ export { sessionScene, type SessionScene } from "./workweek-scene";
 
 export type { EpBanking } from "./day-end";
 export { HELP_DIAGRAMS, Points } from "./HelpApp";
-export { helpPages } from "./help-pages";
+export { helpPages, pointLines } from "./help-pages";
 export { controlsKind, forDevice, type ControlsKind } from "./device-text";
 export { Character } from "./Character";
 export { CollectiblesTab } from "./InventoryTab";

@@ -77,23 +77,24 @@ async function shot(page, name, { of, clip, height, width = 900 } = {}) {
   await save(name, png, width);
 }
 
-/** Numbered circles over the parts of the screen, in the order the text lists them. */
+/** Numbered labels over the parts of the screen, in the order the text lists them. */
 async function mark(page, spots) {
   const points = [];
-  for (const { at, dx = 0, dy = 0 } of spots) {
+  for (const { at, label, dx = 0, dy = 0 } of spots) {
     const box = await page.locator(at).first().boundingBox();
     if (!box) throw new Error(`no ${at} on screen`);
-    points.push([box.x + box.width / 2 + dx, box.y + box.height / 2 + dy]);
+    points.push([box.x + box.width / 2 + dx, box.y + box.height / 2 + dy, label]);
   }
   await page.evaluate((points) => {
-    points.forEach(([x, y], i) => {
-      const dot = globalThis.document.createElement("div");
-      dot.className = "shot-mark";
-      dot.textContent = String(i + 1);
-      dot.style.cssText = `position:fixed;left:${x - 15}px;top:${y - 15}px;width:30px;height:30px;
-        border-radius:50%;background:#d32f2f;color:#fff;border:2px solid #fff;z-index:99999;
-        font:700 17px/30px Arial,sans-serif;text-align:center;box-shadow:0 1px 4px #0008`;
-      globalThis.document.body.append(dot);
+    points.forEach(([x, y, label], i) => {
+      const tag = globalThis.document.createElement("div");
+      tag.className = "shot-mark";
+      tag.textContent = `${i + 1}  ${label}`;
+      tag.style.cssText = `position:fixed;left:${x}px;top:${y}px;transform:translate(-50%,-50%);
+        padding:0 10px;height:30px;border-radius:15px;background:#d32f2f;color:#fff;
+        border:2px solid #fff;z-index:99999;white-space:pre;
+        font:700 17px/26px Arial,sans-serif;box-shadow:0 1px 4px #0008`;
+      globalThis.document.body.append(tag);
     });
   }, points);
 }
@@ -334,13 +335,13 @@ try {
   await page.waitForTimeout(3000);
   if (wanted("screen")) {
     await mark(page, [
-      { at: '[data-testid="character-button"]', dx: 30, dy: 30 },
-      { at: '[data-testid="social-hud"]', dx: 120 },
-      { at: ".tracker", dx: 140 },
-      { at: ".play__minimap", dx: -110 },
-      { at: '[aria-label="Chat window"]', dx: 190 },
-      { at: 'button:text-is("Menu")', dx: -20, dy: -18 },
-      { at: ".play__clock", dx: 135 },
+      { at: '[data-testid="character-button"]', label: "You", dx: 30, dy: 52 },
+      { at: '[data-testid="social-hud"]', label: "Scores", dx: 120 },
+      { at: ".tracker", label: "Goals and tasks", dx: 140 },
+      { at: ".play__minimap", label: "Map and camera", dx: -110 },
+      { at: '[aria-label="Chat window"]', label: "Chat and notices", dx: 190 },
+      { at: 'button:text-is("Menu")', label: "Menu", dx: 32, dy: -34 },
+      { at: ".play__clock", label: "Day and time", dx: 40 },
     ]);
     await shot(page, "screen");
     await unmark(page);

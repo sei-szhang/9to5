@@ -98,8 +98,7 @@ is listed in `tools/pictures.mjs`.
 ![Scenario popup](ui/scenario-popup.jpg)
 
 The main menu is the logo (§8) at the top left, then a large "Nine **to** Five" wordmark ("to" in accent) over a dark directory board
-(`#23272d`): one row per destination with a round purple icon, name, description and a room-like
-location label. The QR code sits at the top right with the repository link under it. The version
+(`#23272d`): one row per destination with a round purple icon, name and description. The QR code sits at the top right with the repository link under it. The version
 bar stays at the bottom of the window.
 
 ## 4. Play screen

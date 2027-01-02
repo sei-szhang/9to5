@@ -38,7 +38,7 @@ export function announceReaction(npcId: string, kind: Reaction): void {
 }
 
 /** What an NPC does as the player leaves them, by how Reputation moved while they talked. */
-export function leaveEmote(change: number): EmoteId | undefined {
+function leaveEmote(change: number): EmoteId | undefined {
   if (change === 0) return undefined;
   return change > 0 ? "clap" : "facepalm";
 }

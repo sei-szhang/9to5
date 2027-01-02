@@ -257,12 +257,13 @@ export class Emoter {
     }
     const bow = (pose.bow ?? 0) * w;
     if (bow === 0 || this.hip === 0) return;
-    const legs = new Set(this.figure.limbs.filter((l) => !l.arm).map((l) => l.pivot));
+    const legs = new Set<THREE.Object3D>(
+      this.figure.limbs.filter((l) => !l.arm).map((l) => l.pivot),
+    );
     // Joints hang from their limbs, which carry them.
     const carried = new Set<THREE.Object3D | undefined>(this.figure.limbs.map((l) => l.joint));
     for (const r of this.rest)
-      if (!legs.has(r.object as THREE.Group) && !carried.has(r.object))
-        swing(r.object, this.hip, ACROSS, -bow);
+      if (!legs.has(r.object) && !carried.has(r.object)) swing(r.object, this.hip, ACROSS, -bow);
   }
 
   private poseBody(pose: EmotePose, w: number): void {

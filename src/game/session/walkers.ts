@@ -73,7 +73,7 @@ export abstract class SessionWalkers extends SessionTravel {
     for (const id of this.greetings.update(this.day, player, scene.walkers.poses().values())) {
       this.peers?.hold(id, this.sim.gameSeconds);
       onGreet(id);
-      if (Math.random() < WAVE_CHANCE) this.emote(id, "wave");
+      if (this.waves.next() < WAVE_CHANCE) this.emote(id, "wave");
     }
   }
 
@@ -90,7 +90,7 @@ export abstract class SessionWalkers extends SessionTravel {
       // Heard only in the player's own room (SCR-1211).
       const near = here.find((p) => p.id === g.from)?.roomId === room;
       onPeerGreet(g.from, g.text, near);
-      if (Math.random() < WAVE_CHANCE) this.emote(g.from, "wave", false);
+      if (this.waves.next() < WAVE_CHANCE) this.emote(g.from, "wave", false);
     }
   }
 

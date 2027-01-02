@@ -1,4 +1,12 @@
-import { EventBus, eyeHeightM, type BuildingSpec, type CoreEvents, type Vec2 } from "../../core";
+import {
+  EventBus,
+  eyeHeightM,
+  Rng,
+  seedFromString,
+  type BuildingSpec,
+  type CoreEvents,
+  type Vec2,
+} from "../../core";
 import { PerfTracker, SlowWatch } from "./perf-record";
 import { FrameCap } from "./frame-cap";
 import { type RouteLeg } from "../floor-map";
@@ -188,6 +196,8 @@ export abstract class SessionState {
   protected greetings: GreetingWatcher | undefined;
 
   protected peers: PeerGreetings | undefined;
+  /** Draws who waves with a hello (SCR-2662). */
+  protected readonly waves = new Rng(seedFromString("waves"));
 
   protected lockKey = "";
 

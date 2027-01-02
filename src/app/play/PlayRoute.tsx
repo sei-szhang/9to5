@@ -188,7 +188,7 @@ function withProgress(
   const run = { id, scenario, perks, offered, cap, character };
   return {
     ...state,
-    progress: runProgress(services.storage, warn, run, had.found),
+    progress: runProgress(services.storage, warn, run, had.found, had.networked),
   };
 }
 

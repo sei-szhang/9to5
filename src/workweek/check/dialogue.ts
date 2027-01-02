@@ -78,7 +78,22 @@ export function checkPeopleAndDialogue(f: WorldFiles, out: Out): void {
         message: "Give capital or capitals, not both.",
       });
     }
+  checkNetwork(f, out);
   checkDialogue(f, personalities, out);
+}
+
+/** A need gives one of min and max, and a person asks each capital once (SCR-2670). */
+function checkNetwork(f: WorldFiles, out: Out): void {
+  for (const p of f.peopleBank.people) {
+    const needs = p.network?.needs ?? [];
+    const one = needs.every((n) => (n.min === undefined) !== (n.max === undefined));
+    if (one && new Set(needs.map((n) => n.axis)).size === needs.length) continue;
+    out.push({
+      file: f.setup.files.peopleBank,
+      id: p.id,
+      message: "Each network need gives min or max, and each capital is asked once.",
+    });
+  }
 }
 
 /** Every task a line waits for is in the task bank (SCR-2510). */

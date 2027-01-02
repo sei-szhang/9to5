@@ -152,6 +152,8 @@ export interface WorldSummary {
   readonly style?: StyleId;
   /** Ids of the things to find in any scenario (SCR-1071). */
   readonly collectibles: readonly string[];
+  /** Ids of the people who can be networked with (SCR-2670). */
+  readonly networkable: readonly string[];
   /** The characters of the `.world` (id and name), in file order. */
   readonly characters: readonly { readonly id: string; readonly name: string }[];
   readonly elements: Readonly<Record<ElementId, ElementState>>;
@@ -399,6 +401,29 @@ function collectibleIds(
   return [...new Set(ids.filter((id) => typeof id === "string"))];
 }
 
+/** The people of the bank with a `network` entry who work in a scenario (SCR-2670). */
+function networkableIds(
+  pkg: WorldPackage | undefined,
+  files: ReadonlyMap<string, unknown>,
+): string[] {
+  interface Bank {
+    people?: { id?: unknown; network?: unknown }[];
+  }
+  interface Setup {
+    npcPlacements?: { personId?: unknown }[];
+  }
+  const bank = files.get(pkg?.library?.peopleBank ?? "") as Bank | undefined;
+  const placed = new Set(
+    (pkg?.scenarios ?? []).flatMap((v) => {
+      const setup = files.get(v.config.setup) as Setup | undefined;
+      return (setup?.npcPlacements ?? []).map((c) => c.personId);
+    }),
+  );
+  return (bank?.people ?? []).flatMap((p) =>
+    p.network && typeof p.id === "string" && placed.has(p.id) ? [p.id] : [],
+  );
+}
+
 /**
  * Works out which elements a world folder has. With a valid `.world` the package names each
  * element's files, so a named file that is not there counts as missing; without one, an element
@@ -443,6 +468,7 @@ export function summarizeWorld(args: {
     ...styleOf(pkg),
     characters: pkg?.characters.map((a) => ({ id: a.id, name: a.name })) ?? [],
     collectibles: collectibleIds(pkg, files),
+    networkable: networkableIds(pkg, files),
     elements,
     counts: {
       manifest: countGroup("manifest", pkg, files),

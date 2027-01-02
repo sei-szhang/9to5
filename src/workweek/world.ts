@@ -467,6 +467,7 @@ export function loadPackage(
       challenge: v.challenge,
       carryOver: v.carryOver,
       socialFrom: v.socialFrom,
+      difficulty: v.difficulty,
       thoughts: mergeThoughts(read.pkg.thoughts, who.thoughts),
     },
   });

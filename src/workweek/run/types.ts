@@ -445,3 +445,9 @@ export interface PromptRoll {
   readonly percent: number;
   readonly won: boolean;
 }
+
+/** A person networked for the first time (SCR-2670). */
+export interface Networked {
+  readonly personId: string;
+  readonly name: string;
+}

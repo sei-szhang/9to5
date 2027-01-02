@@ -12,6 +12,7 @@ import { characterVoices } from "./hear-character";
 import { openPerkHelp } from "./PerkHelp";
 import { PerkShop, perksConfigOf } from "./PerkShop";
 import { pickRandomPlay } from "./random-play";
+import { collectionOpener } from "./Collections";
 import { characterCards, scenarioCards } from "./scenario-cards";
 import { RANDOM, ScenarioSelect } from "./ScenarioSelect";
 import { StyleName } from "./StyleName";
@@ -144,7 +145,8 @@ export function PlayLobby({
           lobby={cells}
           play={play}
           detailed={lobbyDetail.value === "detailed"}
-          found={new Map([...records].map(([id, p]) => [id, p.found]))}
+          collected={records}
+          onCollection={collectionOpener(storage, modals, styleChoice, setNote)}
           played={new Map([...records].map(([id, p]) => [id, totalPlayedMs(p)]))}
           badge={(row) => (
             <NameMarks row={row} first={row.id === startHere} record={records.get(row.id)} />

@@ -13,6 +13,7 @@ import {
   recordDay,
   recordEnding,
   recordFound,
+  recordNetworked,
   reprice,
   updateProgress,
   type WorldProgress,
@@ -87,6 +88,8 @@ export function runProgress(
   },
   /** The collectibles found by earlier runs. */
   found: readonly string[] = [],
+  /** The people earlier runs networked with. */
+  networked: readonly string[] = [],
 ): PlayProgress & { readonly settled: () => Promise<void> } {
   const { id, scenario, perks = [], offered = [], cap, character } = run;
   const who = character ? { character } : {};
@@ -114,6 +117,10 @@ export function runProgress(
         }),
     onFound: (item) => {
       write((p) => recordFound(p, item));
+    },
+    networked,
+    onNetworked: (person) => {
+      write((p) => recordNetworked(p, person));
     },
     onDayEnd: ({ day, dayEp, pp, bonus = 0, finished, noRecord, failed }) => {
       const at = new Date().toISOString();

@@ -673,7 +673,7 @@ export const CHARACTERS = [
       "female",
       "flat-f",
     ),
-    adjust: { social: { skill: 10, vibe: -5 } },
+    adjust: { social: { skill: 20, power: -10 } },
     thoughts: { break: ["Note the time. Five minutes.", "A clear head bakes better."] },
   },
   {
@@ -691,7 +691,7 @@ export const CHARACTERS = [
       "male",
       "cheery-m",
     ),
-    adjust: { social: { vibe: 10, skill: -5 } },
+    adjust: { social: { vibe: 20, rules: -10 } },
     thoughts: { break: ["Tea first. Then everyone.", "Back with a biscuit."] },
   },
   {
@@ -709,7 +709,7 @@ export const CHARACTERS = [
       "female",
       "surprise-f",
     ),
-    adjust: { reputation: 5, social: { rules: -10 } },
+    adjust: { reputation: 5, social: { rules: 20, power: 15, vibe: -10 } },
     thoughts: { break: ["Rules say no breaks. Rules are wrong.", "A turn round the yard."] },
   },
 ];

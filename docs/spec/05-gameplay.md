@@ -516,6 +516,17 @@ with its EP) and **Practice**.
   hour). Only NPCs on the player's floor do.
 - **Walking** (`walk`): doc 04. A click or chat stops a walker for 5 s, turned to the player.
   Walkers give way to the player for up to 3 s and use stairs and elevators.
+- **Networking** (SCR-2670), not in a Challenge and not before social interaction starts. Once an
+  NPC's panel has nothing left but Goodbye, a person with a `network` entry offers **Network
+  (Req. ■ ≥ n)**: a colored box per social capital asked, at least (≥) or at most (≤). It is locked
+  until every need is met by the social capital of that moment; while locked, a click anywhere still
+  leaves. Choosing it shows the person's line, and a heart left of their dots from then on. A
+  harder scenario asks further from zero: 3 more when medium, 6 when hard and 9 when extreme, except
+  of a neutral person. Networked people are the world's record, kept across runs like collectibles
+  and cleared by the same reset; they give nothing else. Auto play sets no records: Network is off
+  once it has been on. In the shipped story worlds no single run reaches everyone, and the
+  characters lean to different colors (+20 on one, −10 on another), so that it takes several runs
+  with different characters.
 - **Social capital:** four axes with their own colors: skill (clueless–capable), vibe
   (cold–friendly), power (deferential–dominant), rules (rebel–corporate). One
   award moves each by −10…+10. There are two sources, counted apart.
@@ -661,7 +672,7 @@ A found item is recorded at once in the world's records, across runs, scenarios 
 if the run is abandoned. The popup marks a first-ever find apart from a refind. The character
 sheet's Collectibles tab (only where the world has collectibles) shows each set with a bar and one place per item: a hint until it is found, then
 its picture and flavor text ("Found before" when not picked up in this run). The Play lobby's
-Collectibles column counts found of total. Resetting a world's collectibles (Settings > Data, for browser
+Network and Collectibles columns, its last two, count found of total and open a popup: everyone's face, name and personality (gray until networked, then lit and beaming), or the character sheet's Collectibles tab. Resetting a world's collectibles (Settings > Data, for browser
 progress) clears the record.
 
 **Discovery.** A room is discovered once the player has been in it. Discovering a room pays 1 EP,

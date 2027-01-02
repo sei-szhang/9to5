@@ -352,7 +352,14 @@ describe("Tutorial: Perks", () => {
       said.push(
         runCheat(text, {
           run: plain,
-          progress: { found: [], onFound: () => undefined, onDayEnd: never, fillEp: () => 7 },
+          progress: {
+            found: [],
+            onFound: () => undefined,
+            networked: [],
+            onNetworked: () => undefined,
+            onDayEnd: never,
+            fillEp: () => 7,
+          },
           endWeek: (day) => ends.push(day),
         }) ?? "",
       );

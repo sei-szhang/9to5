@@ -800,7 +800,7 @@ export const CHARACTERS = [
       "neutral",
       "flat-f",
     ),
-    adjust: { social: { skill: 10, vibe: -5 } },
+    adjust: { social: { skill: 20, power: -10 } },
     thoughts: { break: ["Break. Logged.", "Out for air, back with a fact."] },
   },
   {
@@ -818,7 +818,7 @@ export const CHARACTERS = [
       "female",
       "cheery-m",
     ),
-    adjust: { social: { vibe: 10, power: -5 } },
+    adjust: { social: { vibe: 20, rules: -10 } },
     thoughts: { break: ["A biscuit with Lil.", "Back in a tick."] },
   },
   {
@@ -836,7 +836,7 @@ export const CHARACTERS = [
       "male",
       "rough-m",
     ),
-    adjust: { reputation: 5, social: { skill: -5 } },
+    adjust: { reputation: 5, social: { rules: 20, power: 15, vibe: -10 } },
     thoughts: { break: ["Coffee. Strong.", "The paper will keep."] },
   },
 ];

@@ -172,6 +172,56 @@
             "minLength": 1,
             "maxLength": 240,
             "description": "How this person speaks in AI chat. Without it, the personality's label is used."
+          },
+          "network": {
+            "type": "object",
+            "description": "What it takes to network with this person: once every need is met, the player can network with them, and the world remembers it. Give a one-color person one need on their color, a two-color person one on each, and a neutral person any, with low values. Left out, they cannot be networked. A Challenge has no networking.",
+            "properties": {
+              "needs": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 2,
+                "description": "Each asks one social capital to be at least min or at most max (give exactly one). A harder scenario asks further from zero: 3 more when medium, 6 when hard, 9 when extreme, except of a neutral person.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "axis": {
+                      "enum": [
+                        "skill",
+                        "vibe",
+                        "power",
+                        "rules"
+                      ]
+                    },
+                    "min": {
+                      "type": "integer",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "max": {
+                      "type": "integer",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "axis"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "line": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "description": "What they say when networked: specific to this person, their personality and this world. Quotation marks are added by the game."
+              }
+            },
+            "required": [
+              "needs",
+              "line"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

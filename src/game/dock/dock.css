@@ -145,6 +145,24 @@
 .dock__pips {
   display: flex;
   gap: 4px;
+  align-items: center;
+}
+.dock__heart {
+  color: var(--color-heart, #d6336c);
+  line-height: 1;
+}
+.dock__needs,
+.dock__need {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  font-style: normal;
+}
+.dock__box {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 2px;
 }
 
 /* What an answer gained rises from the picture and fades. */

@@ -27,7 +27,7 @@ import { closeLocked } from "../close-lock";
 import { HelpApp } from "../HelpApp";
 import { type PlayScreenProps, type PlayWorkWeek, type Recap } from "./types";
 import { type useOverlayState } from "./overlays";
-import { useCollectibleRecord } from "./use-session";
+import { useWorldRecords } from "./use-session";
 import { playerCard } from "./hud";
 
 /**
@@ -42,7 +42,7 @@ export function usePlayWorkWeek(
 ): PlayWorkWeek {
   const held = props.held === true;
   const run = useWorkWeekRun(props.world, props.seed);
-  useCollectibleRecord(run, props.progress);
+  useWorldRecords(run, props.progress);
   const [modal, setModal] = useState<WorkWeekModal | undefined>(undefined);
   const [computer, setComputer] = usePausingComputer(
     session,

@@ -53,7 +53,8 @@
       "adjust": {
         "reputation": -5,
         "social": {
-          "vibe": 10
+          "vibe": 20,
+          "rules": -10
         }
       },
       "thoughts": {
@@ -87,8 +88,8 @@
       },
       "adjust": {
         "social": {
-          "skill": 15,
-          "vibe": -10
+          "skill": 20,
+          "power": -10
         }
       },
       "thoughts": {
@@ -125,8 +126,9 @@
       "adjust": {
         "reputation": 5,
         "social": {
-          "vibe": -5,
-          "skill": -10
+          "rules": 20,
+          "power": 15,
+          "vibe": -10
         }
       },
       "thoughts": {

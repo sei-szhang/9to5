@@ -382,7 +382,9 @@ try {
     throw new Error("the HUD does not show four social capital bars");
   }
   await shot("3f2-social-capital");
-  // After the work talk only Goodbye is left, and a click anywhere says it (SCR-2543).
+  // After the work talk only Goodbye and Network are left. The answers fall in a random order, so
+  // Network may be unlocked: then it is taken. A locked one still lets a click anywhere say Goodbye
+  // (SCR-2543, SCR-2670).
   await page
     .getByTestId("dock")
     .getByRole("button", { name: /Work talk/ })
@@ -391,8 +393,15 @@ try {
   await page.getByTestId("question-continue").click();
   await close.waitFor({ timeout: TIMEOUT });
   await shot("3f3-social-circles");
-  const choices = await page.getByTestId("dock").getByRole("button").allInnerTexts();
-  if (choices.length !== 1) throw new Error(`expected only Goodbye, saw ${choices.join(", ")}`);
+  const network = page.getByTestId("network");
+  if ((await network.getAttribute("aria-disabled")) !== "true") {
+    await network.click();
+    await page.getByTestId("networked").waitFor({ timeout: TIMEOUT });
+  }
+  const buttons = page.getByTestId("dock").getByRole("button");
+  const choices = await buttons.allInnerTexts();
+  const others = choices.filter((c) => !/Goodbye|Network/.test(c));
+  if (others.length > 0) throw new Error(`unexpected choices: ${others.join(", ")}`);
   await page.mouse.click(640, 120);
   await page.getByTestId("dock").waitFor({ state: "detached", timeout: TIMEOUT });
 

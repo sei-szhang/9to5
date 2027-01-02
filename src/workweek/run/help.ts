@@ -2,7 +2,7 @@ import { boostedProbability, pickEliminations, solveMost } from "../help";
 import { findLevel, gameScore, rulesOf, type Answers, type MinigameType } from "../minigames";
 import { type SudokuPuzzle } from "../types";
 import { type TaskAttempt, type TriviaState } from "./types";
-import { RunPeople } from "./people";
+import { RunNetwork } from "./network";
 import { sample } from "./shared";
 
 /** The place key of a task played at a place (SCR-570). */
@@ -30,7 +30,7 @@ function canBoost(percents: readonly number[]): boolean {
 }
 
 /** Hints (in data and code still "help"). */
-export abstract class RunHelp extends RunPeople {
+export abstract class RunHelp extends RunNetwork {
   /** The wrong answers a quiz question needs for a hint to do something. */
   private get hintNeeds(): number {
     return this.hasPerk("process-of-elimination") ? 1 : 2;

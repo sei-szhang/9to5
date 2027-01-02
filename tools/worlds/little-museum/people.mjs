@@ -671,7 +671,7 @@ export const CHARACTERS = [
       "male",
       "cheery-m",
     ),
-    adjust: { social: { vibe: 10, skill: -5 } },
+    adjust: { social: { vibe: 20, rules: -10 } },
     thoughts: { break: ["Back after a quick hello.", "Five minutes, then more bones."] },
   },
   {
@@ -689,7 +689,7 @@ export const CHARACTERS = [
       "female",
       "surprise-f",
     ),
-    adjust: { social: { skill: 10, power: -5 } },
+    adjust: { social: { skill: 20, power: -10 } },
     thoughts: { break: ["I will mark my place.", "Rest the eyes, then look again."] },
   },
   {
@@ -707,7 +707,7 @@ export const CHARACTERS = [
       "male",
       "profound-m",
     ),
-    adjust: { social: { rules: 10, vibe: -5 } },
+    adjust: { social: { rules: 20, power: 15, vibe: -10 } },
     thoughts: { break: ["Noted, dated, resumed shortly.", "A short and orderly pause."] },
   },
 ];

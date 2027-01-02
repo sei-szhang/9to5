@@ -42,7 +42,16 @@
         "gender": "female",
         "voice": "game-hello-energy-f"
       },
-      "manner": "Cheerful and chatty; remembers small things about everyone, shoes above all"
+      "manner": "Cheerful and chatty; remembers small things about everyone, shoes above all",
+      "network": {
+        "needs": [
+          {
+            "axis": "vibe",
+            "min": 22
+          }
+        ],
+        "line": "You've got a kind pair of shoes. Here's my home number, and the door code for when you forget your badge."
+      }
     },
     {
       "id": "bea",
@@ -62,7 +71,16 @@
         "gender": "neutral",
         "voice": "game-hello-soft-f"
       },
-      "manner": "Warm and practical; answers most problems with cake"
+      "manner": "Warm and practical; answers most problems with cake",
+      "network": {
+        "needs": [
+          {
+            "axis": "vibe",
+            "min": 26
+          }
+        ],
+        "line": "You're easy to have around. Standing invitation: cake, my kitchen table, any Sunday."
+      }
     },
     {
       "id": "otto",
@@ -82,7 +100,16 @@
         "gender": "male",
         "voice": "game-hello-rough-m"
       },
-      "manner": "Calm, precise and dry; gentle with machines, stern with deadlines"
+      "manner": "Calm, precise and dry; gentle with machines, stern with deadlines",
+      "network": {
+        "needs": [
+          {
+            "axis": "skill",
+            "min": 27
+          }
+        ],
+        "line": "You are gentle with the machine and honest about the deadline. My bench is open to you."
+      }
     },
     {
       "id": "gus",
@@ -102,7 +129,16 @@
         "gender": "male",
         "voice": "game-hello-profound-m"
       },
-      "manner": "Steady and courteous; proud of his route, his timing and his keys"
+      "manner": "Steady and courteous; proud of his route, his timing and his keys",
+      "network": {
+        "needs": [
+          {
+            "axis": "rules",
+            "min": 22
+          }
+        ],
+        "line": "You keep good time. There is one spare hook on my board, and it has your name on it now."
+      }
     },
     {
       "id": "ines",
@@ -122,7 +158,16 @@
         "gender": "neutral",
         "voice": "game-hello-energy-f"
       },
-      "manner": "Fast, vivid and sure of herself; has strong views on beaks"
+      "manner": "Fast, vivid and sure of herself; has strong views on beaks",
+      "network": {
+        "needs": [
+          {
+            "axis": "power",
+            "min": 27
+          }
+        ],
+        "line": "Finally, someone with an OPINION. I'm sending you every beak before anyone else sees it."
+      }
     },
     {
       "id": "marcus",
@@ -142,7 +187,16 @@
         "gender": "male",
         "voice": "game-hello-vibrant-m"
       },
-      "manner": "Big, generous and always selling; promises first and checks later"
+      "manner": "Big, generous and always selling; promises first and checks later",
+      "network": {
+        "needs": [
+          {
+            "axis": "power",
+            "min": 23
+          }
+        ],
+        "line": "You don't back down. Love it. You're coming to the trade show. I already told the papers."
+      }
     },
     {
       "id": "dot",
@@ -162,7 +216,16 @@
         "gender": "neutral",
         "voice": "game-hello-flat-f"
       },
-      "manner": "Quiet and exact; files everything by date, even the blurry ones"
+      "manner": "Quiet and exact; files everything by date, even the blurry ones",
+      "network": {
+        "needs": [
+          {
+            "axis": "rules",
+            "max": -14
+          }
+        ],
+        "line": "I took your picture. It is not blurry. I have written your number on the back of it."
+      }
     },
     {
       "id": "hana",
@@ -182,7 +245,16 @@
         "gender": "neutral",
         "voice": "game-hello-surprise-f"
       },
-      "manner": "Curious and exact; drops things for a living and takes notes"
+      "manner": "Curious and exact; drops things for a living and takes notes",
+      "network": {
+        "needs": [
+          {
+            "axis": "skill",
+            "min": 23
+          }
+        ],
+        "line": "You asked what broke and why, not who. Come and drop things with me on Fridays."
+      }
     },
     {
       "id": "winifred",
@@ -202,7 +274,16 @@
         "gender": "female",
         "voice": "game-hello-soft-f"
       },
-      "manner": "Eighty-four, amused and unhurried; hints rather than tells, and never gives the answer away"
+      "manner": "Eighty-four, amused and unhurried; hints rather than tells, and never gives the answer away",
+      "network": {
+        "needs": [
+          {
+            "axis": "rules",
+            "min": 26
+          }
+        ],
+        "line": "You look at the feet, don't you? I thought so. Call on me, dear. The kettle remembers."
+      }
     },
     {
       "id": "felix",
@@ -222,7 +303,16 @@
         "gender": "male",
         "voice": "game-hello-cheery-m"
       },
-      "manner": "Polite and precise; quotes old prices with affection"
+      "manner": "Polite and precise; quotes old prices with affection",
+      "network": {
+        "needs": [
+          {
+            "axis": "skill",
+            "max": -14
+          }
+        ],
+        "line": "A person who knows what they're doing. Rare as a two cent spring. Do write."
+      }
     },
     {
       "id": "sol",
@@ -242,7 +332,16 @@
         "gender": "neutral",
         "voice": "game-hello-cheery-m"
       },
-      "manner": "Quick and breezy; always two minutes ahead of the van"
+      "manner": "Quick and breezy; always two minutes ahead of the van",
+      "network": {
+        "needs": [
+          {
+            "axis": "power",
+            "max": -14
+          }
+        ],
+        "line": "You're quick and you let me lead. Hop in the van anytime. I'll save you the seat without boxes."
+      }
     },
     {
       "id": "rosa",
@@ -262,7 +361,16 @@
         "gender": "neutral",
         "voice": "game-hello-soft-f"
       },
-      "manner": "Kind and patient; answers every child’s letter by hand and quotes them"
+      "manner": "Kind and patient; answers every child’s letter by hand and quotes them",
+      "network": {
+        "needs": [
+          {
+            "axis": "vibe",
+            "max": -14
+          }
+        ],
+        "line": "You'd answer every letter too, wouldn't you? Here, my number. I answer every one of those as well."
+      }
     }
   ]
 }

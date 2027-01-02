@@ -76,7 +76,20 @@
     "gender": "male",
     "voice": "game-hello-profound-m"
    },
-   "manner": "Grand, warm, always posing, asks to be briefed from his good side"
+   "manner": "Grand, warm, always posing, asks to be briefed from his good side",
+   "network": {
+    "needs": [
+     {
+      "axis": "power",
+      "min": 13
+     },
+     {
+      "axis": "rules",
+      "min": 13
+     }
+    ],
+    "line": "A fellow professional who knows how a briefing goes! My signal watch, second channel. Flattering angles only."
+   }
   },
   {
    "id": "fizz",
@@ -96,7 +109,16 @@
     "gender": "female",
     "voice": "game-hello-surprise-f"
    },
-   "manner": "Precise and excitable, cares about the gadget far more than the user"
+   "manner": "Precise and excitable, cares about the gadget far more than the user",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 28
+     }
+    ],
+    "line": "You actually read the manual! Astonishing. You're on the prototype list. Wear goggles when I call."
+   }
   },
   {
    "id": "pip",
@@ -116,7 +138,20 @@
     "gender": "neutral",
     "voice": "game-hello-energy-f"
    },
-   "manner": "Eager and fast-talking, wants a promotion and a real mask"
+   "manner": "Eager and fast-talking, wants a promotion and a real mask",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 14
+     },
+     {
+      "axis": "power",
+      "min": 12
+     }
+    ],
+    "line": "You're cool and you like people? Sidekicks have a group chat. You're in. Don't tell Meridian."
+   }
   },
   {
    "id": "nan",
@@ -136,7 +171,20 @@
     "gender": "female",
     "voice": "game-hello-surprise-f"
    },
-   "manner": "Dry, exact, wants to know who is paying for the wall"
+   "manner": "Dry, exact, wants to know who is paying for the wall",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 13
+     },
+     {
+      "axis": "rules",
+      "min": 12
+     }
+    ],
+    "line": "Your receipts add up and so do you. Here is my extension. Calls are not billable. Yet."
+   }
   },
   {
    "id": "gust",
@@ -156,7 +204,16 @@
     "gender": "neutral",
     "voice": "game-hello-rough-m"
    },
-   "manner": "Impatient, clipped, already half gone, wants to know why it is not done"
+   "manner": "Impatient, clipped, already half gone, wants to know why it is not done",
+   "network": {
+    "needs": [
+     {
+      "axis": "power",
+      "min": 27
+     }
+    ],
+    "line": "You keep up. Barely. Saved you as a contact in zero point two seconds. Bye."
+   }
   },
   {
    "id": "marigold",
@@ -176,7 +233,16 @@
     "gender": "female",
     "voice": "game-hello-energy-f"
    },
-   "manner": "Sunny, remembers every birthday, feeds anyone who stands still"
+   "manner": "Sunny, remembers every birthday, feeds anyone who stands still",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 24
+     }
+    ],
+    "line": "Oh, I already wrote your birthday down! Now give me your number and I'll bring cake to it."
+   }
   },
   {
    "id": "stone",
@@ -195,7 +261,16 @@
     "gender": "male",
     "voice": "game-hello-profound-m"
    },
-   "manner": "Slow, literal, unshakeable, badges must be worn where they can be seen"
+   "manner": "Slow, literal, unshakeable, badges must be worn where they can be seen",
+   "network": {
+    "needs": [
+     {
+      "axis": "rules",
+      "min": 25
+     }
+    ],
+    "line": "Badge visible. Hours kept. Doors closed. You may have the number to the security desk. The real one."
+   }
   },
   {
    "id": "mothwing",
@@ -215,7 +290,20 @@
     "gender": "female",
     "voice": "game-hello-surprise-f"
    },
-   "manner": "Gentle and sly, remembers how it was in the old days, patches things up"
+   "manner": "Gentle and sly, remembers how it was in the old days, patches things up",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 12
+     },
+     {
+      "axis": "rules",
+      "min": 13
+     }
+    ],
+    "line": "You're kind about it when you follow the rules. That's rare. Come for tea; I'll tell you about the old days."
+   }
   }
  ]
 }

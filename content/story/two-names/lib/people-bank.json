@@ -76,7 +76,20 @@
     "gender": "male",
     "voice": "game-hello-profound-m"
    },
-   "manner": "Big gestures, warm, talks about the idea before the detail"
+   "manner": "Big gestures, warm, talks about the idea before the detail",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 13
+     },
+     {
+      "axis": "power",
+      "min": 13
+     }
+    ],
+    "line": "You walk in like you own half the door. I like it. Dinner with the big-idea people: you're invited."
+   }
   },
   {
    "id": "juniper",
@@ -96,7 +109,16 @@
     "gender": "female",
     "voice": "game-hello-energy-f"
    },
-   "manner": "Kind and quick, always has food, worries about who is sitting alone"
+   "manner": "Kind and quick, always has food, worries about who is sitting alone",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 24
+     }
+    ],
+    "line": "You noticed who was eating alone. That's my whole test. Here's my number; bring an appetite."
+   }
   },
   {
    "id": "pascal",
@@ -116,7 +138,16 @@
     "gender": "male",
     "voice": "game-hello-vibrant-m"
    },
-   "manner": "Fast and direct, counts days, hates a meeting with no decision"
+   "manner": "Fast and direct, counts days, hates a meeting with no decision",
+   "network": {
+    "needs": [
+     {
+      "axis": "power",
+      "min": 26
+     }
+    ],
+    "line": "You make decisions. Out loud. Put me in your phone under 'yes or no'."
+   }
   },
   {
    "id": "odunsi",
@@ -136,7 +167,16 @@
     "gender": "female",
     "voice": "game-hello-soft-f"
    },
-   "manner": "Precise and courteous, dry humor, likes things written down"
+   "manner": "Precise and courteous, dry humor, likes things written down",
+   "network": {
+    "needs": [
+     {
+      "axis": "rules",
+      "min": 26
+     }
+    ],
+    "line": "You write things down and you keep to them. My card. The old one, from before the merger."
+   }
   },
   {
    "id": "ren",
@@ -155,7 +195,20 @@
     "hairColor": "#1b1b1f",
     "gender": "neutral"
    },
-   "manner": "Quiet and exact, checks sums aloud, fair to a fault"
+   "manner": "Quiet and exact, checks sums aloud, fair to a fault",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 13
+     },
+     {
+      "axis": "rules",
+      "min": 12
+     }
+    ],
+    "line": "I checked your sums twice and your manners once. Both hold. You may message me after hours."
+   }
   },
   {
    "id": "sade",
@@ -175,7 +228,16 @@
     "gender": "female",
     "voice": "game-hello-flat-f"
    },
-   "manner": "Exact about scale, glue on their sleeves, short sentences"
+   "manner": "Exact about scale, glue on their sleeves, short sentences",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 27
+     }
+    ],
+    "line": "Your measurements are honest. Glue night is Thursday. Bring a steady hand."
+   }
   },
   {
    "id": "ambrose",
@@ -195,7 +257,20 @@
     "gender": "male",
     "voice": "game-hello-cheery-m"
    },
-   "manner": "Unhurried, has survived two mergers, keeps the peace with stationery"
+   "manner": "Unhurried, has survived two mergers, keeps the peace with stationery",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 12
+     },
+     {
+      "axis": "rules",
+      "min": 12
+     }
+    ],
+    "line": "You keep the peace and the stationery order. I have survived two mergers on people like you. Stay close."
+   }
   },
   {
    "id": "kit",
@@ -214,7 +289,20 @@
     "hairColor": "#e6e2da",
     "gender": "neutral"
    },
-   "manner": "Slow, wry and generous; answers a question with a building they once knew"
+   "manner": "Slow, wry and generous; answers a question with a building they once knew",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 13
+     },
+     {
+      "axis": "vibe",
+      "min": 12
+     }
+    ],
+    "line": "You listened to the whole story, and you understood the building in it. Visit me. I have more."
+   }
   }
  ]
 }

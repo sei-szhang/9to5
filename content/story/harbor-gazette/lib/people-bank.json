@@ -76,7 +76,20 @@
     "gender": "female",
     "voice": "game-hello-flat-f"
    },
-   "manner": "Short sentences, dry wit; wants the truth and wants it by five"
+   "manner": "Short sentences, dry wit; wants the truth and wants it by five",
+   "network": {
+    "needs": [
+     {
+      "axis": "power",
+      "min": 13
+     },
+     {
+      "axis": "rules",
+      "min": 12
+     }
+    ],
+    "line": "You hold your ground and you file on time. My home number. Use it if the press catches fire."
+   }
   },
   {
    "id": "osei",
@@ -96,7 +109,16 @@
     "gender": "male",
     "voice": "game-hello-profound-m"
    },
-   "manner": "Soft, exact, dates everything; likes a good question more than a good answer"
+   "manner": "Soft, exact, dates everything; likes a good question more than a good answer",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 27
+     }
+    ],
+    "line": "A good question, well dated. I have started a card on you in the archive. It is a compliment."
+   }
   },
   {
    "id": "vance",
@@ -116,7 +138,16 @@
     "gender": "male",
     "voice": "game-hello-cheery-m"
    },
-   "manner": "Loud, hopeful, sells everything; means well more often than it sounds"
+   "manner": "Loud, hopeful, sells everything; means well more often than it sounds",
+   "network": {
+    "needs": [
+     {
+      "axis": "power",
+      "min": 26
+     }
+    ],
+    "line": "Now that's a closer! Lunch, my treat, every second Friday. I'll bring the client, you bring the nerve."
+   }
   },
   {
    "id": "mina",
@@ -136,7 +167,20 @@
     "gender": "female",
     "voice": "game-hello-soft-f"
    },
-   "manner": "Calm and pointed; asks for the second source before the first is done"
+   "manner": "Calm and pointed; asks for the second source before the first is done",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 13
+     },
+     {
+      "axis": "rules",
+      "min": 13
+     }
+    ],
+    "line": "Two sources confirm you are careful. I will be your third. Here is how to reach me."
+   }
   },
   {
    "id": "joe",
@@ -155,7 +199,16 @@
     "gender": "male",
     "voice": "game-hello-rough-m"
    },
-   "manner": "Gruff and steady; the run starts on time or it does not start"
+   "manner": "Gruff and steady; the run starts on time or it does not start",
+   "network": {
+    "needs": [
+     {
+      "axis": "rules",
+      "min": 25
+     }
+    ],
+    "line": "You don't hold my press and you don't argue with my clock. Ring the night bell twice. I'll answer."
+   }
   },
   {
    "id": "lil",
@@ -175,7 +228,16 @@
     "gender": "female",
     "voice": "game-hello-surprise-f"
    },
-   "manner": "Warm, chatty, knows every regular; hears things before they happen"
+   "manner": "Warm, chatty, knows every regular; hears things before they happen",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 24
+     }
+    ],
+    "line": "You're one of my regulars now, pet. Whatever I hear at the stand, you'll hear second."
+   }
   },
   {
    "id": "harlan",
@@ -195,7 +257,20 @@
     "gender": "male",
     "voice": "game-hello-profound-m"
    },
-   "manner": "Courteous, measured, keeps a tally of favors and debts"
+   "manner": "Courteous, measured, keeps a tally of favors and debts",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 12
+     },
+     {
+      "axis": "power",
+      "min": 13
+     }
+    ],
+    "line": "Capable, and not shy of it. I keep a short list of people I owe a favor. Welcome to it."
+   }
   },
   {
    "id": "widow",
@@ -215,7 +290,20 @@
     "gender": "female",
     "voice": "game-hello-soft-f"
    },
-   "manner": "Slow, teasing, tests you before she trusts you"
+   "manner": "Slow, teasing, tests you before she trusts you",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 13
+     },
+     {
+      "axis": "vibe",
+      "min": 12
+     }
+    ],
+    "line": "You passed. No, I will not say what the test was. Write to me; I answer the ones who are clever and kind."
+   }
   }
  ]
 }

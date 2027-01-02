@@ -81,7 +81,20 @@
     "gender": "female",
     "voice": "game-hello-low"
    },
-   "manner": "Calm, exact, short sentences, counts in minutes, warm only when the board is clear"
+   "manner": "Calm, exact, short sentences, counts in minutes, warm only when the board is clear",
+   "network": {
+    "needs": [
+     {
+      "axis": "power",
+      "min": 13
+     },
+     {
+      "axis": "rules",
+      "min": 13
+     }
+    ],
+    "line": "You keep your head and the schedule. Tower frequency two. Use it sparingly. Good work."
+   }
   },
   {
    "id": "zip",
@@ -101,7 +114,16 @@
     "gender": "neutral",
     "voice": "game-hello-energy-f"
    },
-   "manner": "Fast, impatient, affectionate about the aircraft, talks in half sentences"
+   "manner": "Fast, impatient, affectionate about the aircraft, talks in half sentences",
+   "network": {
+    "needs": [
+     {
+      "axis": "power",
+      "min": 27
+     }
+    ],
+    "line": "You call it and you go. Love that. Text me, half sentences fine, I'll get it. Mostly."
+   }
   },
   {
    "id": "lumi",
@@ -121,7 +143,16 @@
     "gender": "female",
     "voice": "game-hello-soft-f"
    },
-   "manner": "Soft, generous, remembers orders and birthdays, worries about people skipping meals"
+   "manner": "Soft, generous, remembers orders and birthdays, worries about people skipping meals",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 25
+     }
+    ],
+    "line": "You remembered I hadn't eaten. Nobody does. There's always a seat and a small cup for you."
+   }
   },
   {
    "id": "gearhart",
@@ -141,7 +172,16 @@
     "gender": "male",
     "voice": "game-hello-rough-m"
    },
-   "manner": "Slow, precise, speaks to machines before people, counts torque in newton meters"
+   "manner": "Slow, precise, speaks to machines before people, counts torque in newton meters",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 28
+     }
+    ],
+    "line": "You asked about torque before you touched anything. Good. The hangar phone. Let it ring."
+   }
   },
   {
    "id": "sable",
@@ -161,7 +201,20 @@
     "gender": "male",
     "voice": "game-hello-mid"
    },
-   "manner": "Smooth, amused, keeps a ledger of favors, never raises the voice"
+   "manner": "Smooth, amused, keeps a ledger of favors, never raises the voice",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 13
+     },
+     {
+      "axis": "power",
+      "min": 12
+     }
+    ],
+    "line": "Sharp, and not afraid to use it. You're in the ledger now, darling. On the good page."
+   }
   },
   {
    "id": "tally",
@@ -181,7 +234,20 @@
     "gender": "female",
     "voice": "game-hello-high"
    },
-   "manner": "Precise, dry, delighted by a matching manifest, quotes section numbers"
+   "manner": "Precise, dry, delighted by a matching manifest, quotes section numbers",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 12
+     },
+     {
+      "axis": "rules",
+      "min": 13
+     }
+    ],
+    "line": "Section four, subsection two: trusted colleagues may have my direct line. You qualify. It matches."
+   }
   },
   {
    "id": "bo",
@@ -200,7 +266,20 @@
     "gender": "male",
     "voice": "game-hello-cheery-m"
    },
-   "manner": "Loud, loyal, nicknames everyone, counts the team before the bags"
+   "manner": "Loud, loyal, nicknames everyone, counts the team before the bags",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 14
+     },
+     {
+      "axis": "power",
+      "min": 13
+     }
+    ],
+    "line": "HEY, you're one of ours! Nickname pending. Crew chat, right now, no take-backs."
+   }
   },
   {
    "id": "yarrow",
@@ -220,7 +299,16 @@
     "gender": "female",
     "voice": "game-hello-soft-f"
    },
-   "manner": "Old, dry, has flown from here since the first week, knows everyone's gate"
+   "manner": "Old, dry, has flown from here since the first week, knows everyone's gate",
+   "network": {
+    "needs": [
+     {
+      "axis": "rules",
+      "min": 4
+     }
+    ],
+    "line": "You'll do. I give my gate-side number to one person a decade. Don't waste it."
+   }
   },
   {
    "id": "vesper",
@@ -240,7 +328,16 @@
     "gender": "neutral",
     "voice": "game-hello-mid"
    },
-   "manner": "Even, courteous, loves a queue, never hurries a word"
+   "manner": "Even, courteous, loves a queue, never hurries a word",
+   "network": {
+    "needs": [
+     {
+      "axis": "rules",
+      "min": 25
+     }
+    ],
+    "line": "You waited your turn and you kept to the line. I would be delighted to keep in touch. In order."
+   }
   }
  ]
 }

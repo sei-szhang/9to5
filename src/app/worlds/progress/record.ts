@@ -34,6 +34,8 @@ export interface WorldProgress {
   readonly banked?: BankedDays;
   /** Ids of the collectibles ever found, in any run (SCR-1071). */
   readonly found?: readonly string[];
+  /** Person ids ever networked, in any run (SCR-2670). */
+  readonly networked?: readonly string[];
   /** Scenarios whose week has been finished without auto play, by id (SCR-1511). */
   readonly beaten?: readonly string[];
   /** The perks bought and equipped (SCR-1291). */
@@ -107,6 +109,7 @@ const stringsOf = (raw: unknown): string[] =>
 function progressOf(d: Partial<WorldProgress>): WorldProgress {
   const banked = parseBanked(d.banked);
   const found = stringsOf(d.found);
+  const networked = stringsOf(d.networked);
   const perks = parsePerks(d.perks);
   const beaten = stringsOf(d.beaten);
   return {
@@ -117,6 +120,7 @@ function progressOf(d: Partial<WorldProgress>): WorldProgress {
     best: parseBest(d.best),
     ...(banked ? { banked } : {}),
     ...(found.length > 0 ? { found } : {}),
+    ...(networked.length > 0 ? { networked } : {}),
     ...(beaten.length > 0 ? { beaten } : {}),
     ...(typeof d.lastPlayed === "string" && d.lastPlayed ? { lastPlayed: d.lastPlayed } : {}),
   };

@@ -24,6 +24,20 @@ const COUNTED: readonly { readonly id: CountGroup; readonly label: string }[] = 
   { id: "library", label: "Library" },
 ];
 
+/** The two collections a world keeps across runs (SCR-2670, SCR-1071). */
+export type CollectionKind = "network" | "collectibles";
+
+const COLLECTION_LABEL: Readonly<Record<CollectionKind, string>> = {
+  network: "Network",
+  collectibles: "Collectibles",
+};
+
+/** What a world has collected so far. */
+export interface Collected {
+  readonly found?: readonly string[] | undefined;
+  readonly networked?: readonly string[] | undefined;
+}
+
 /**
  * Table of worlds (human feedback 13, 14): Blueprint, Manifest and Library (SCR-320, SCR-470).
  * The World Inspector ends a row in the two sizes and one actions cell; with `lobby` (the Play
@@ -44,8 +58,10 @@ export function WorldTable(props: {
   readonly badge?: (row: WorldSummary) => JSX.Element | null;
   /** Real time played per world, in milliseconds, for the lobby's Played column. */
   readonly played?: ReadonlyMap<string, number> | undefined;
-  /** Ids of the collectibles found per world, for the lobby's Collectibles column. */
-  readonly found?: ReadonlyMap<string, readonly string[] | undefined> | undefined;
+  /** What each world has collected, for the lobby's Network and Collectibles columns. */
+  readonly collected?: ReadonlyMap<string, Collected> | undefined;
+  /** Opens what a cell of those columns counts. */
+  readonly onCollection?: ((row: WorldSummary, what: CollectionKind) => void) | undefined;
   readonly caption?: string;
 }): JSX.Element {
   const { lobby } = props;
@@ -66,7 +82,6 @@ export function WorldTable(props: {
             <th scope="col">World</th>
             {parts ? <PartHeads storage={storage} /> : null}
             {lobby ? <NumHead>Played</NumHead> : null}
-            {lobby ? <NumHead>Collectibles</NumHead> : null}
             <LastHeads lobby={lobby !== undefined} />
           </tr>
         </thead>
@@ -85,9 +100,15 @@ export function WorldTable(props: {
                   {playedText(props.played?.get(row.id) ?? 0)}
                 </td>
               ) : null}
-              {lobby ? <FoundCell row={row} found={props.found?.get(row.id)} /> : null}
               {lobby ? (
-                lobby(row)
+                <>
+                  {lobby(row)}
+                  <CollectionCells
+                    row={row}
+                    got={props.collected?.get(row.id)}
+                    onOpen={props.onCollection}
+                  />
+                </>
               ) : (
                 <>
                   <td class="scn-table__num scn-num" data-label="Config Size (Lines)">
@@ -164,18 +185,62 @@ function NumHead(props: { readonly children: string; readonly title?: string }):
   );
 }
 
-/** Collectibles found over all runs, of those there are; N/A for a world without any. */
-function FoundCell(props: {
+/** A lobby row's Network and Collectibles cells. */
+function CollectionCells(props: {
   readonly row: WorldSummary;
-  readonly found: readonly string[] | undefined;
+  readonly got: Collected | undefined;
+  readonly onOpen: ((row: WorldSummary, what: CollectionKind) => void) | undefined;
 }): JSX.Element {
-  const all = props.row.collectibles;
-  const got = all.filter((id) => props.found?.includes(id)).length;
+  const { row, got, onOpen } = props;
   return (
-    <td class="scn-table__num scn-num scn-found" data-label="Collectibles">
-      {all.length === 0
-        ? "N/A"
-        : `${got === all.length ? "✓ " : ""}${String(got)} / ${String(all.length)}`}
+    <>
+      <CollectedCell
+        row={row}
+        what="network"
+        all={row.networkable}
+        got={got?.networked}
+        onOpen={onOpen}
+      />
+      <CollectedCell
+        row={row}
+        what="collectibles"
+        all={row.collectibles}
+        got={got?.found}
+        onOpen={onOpen}
+      />
+    </>
+  );
+}
+
+/** "2 / 8" of a collection, which opens it; "N/A" where the world has nothing to collect. */
+function CollectedCell(props: {
+  readonly row: WorldSummary;
+  readonly what: CollectionKind;
+  readonly all: readonly string[];
+  readonly got: readonly string[] | undefined;
+  readonly onOpen: ((row: WorldSummary, what: CollectionKind) => void) | undefined;
+}): JSX.Element {
+  const { row, what, all, onOpen } = props;
+  const got = all.filter((id) => props.got?.includes(id)).length;
+  const text = `${got === all.length ? "✓ " : ""}${String(got)} / ${String(all.length)}`;
+  const label = COLLECTION_LABEL[what];
+  return (
+    <td class="scn-table__num scn-num scn-found" data-label={label}>
+      {all.length === 0 ? (
+        "N/A"
+      ) : (
+        <button
+          type="button"
+          class="scn-link"
+          aria-label={`${label} of ${row.name}: ${String(got)} of ${String(all.length)}`}
+          data-testid={`open-${what}`}
+          onClick={() => {
+            onOpen?.(row, what);
+          }}
+        >
+          {text}
+        </button>
+      )}
     </td>
   );
 }
@@ -192,6 +257,8 @@ function LastHeads(props: { readonly lobby: boolean }): JSX.Element {
           EP
         </th>
         <th scope="col">Perks</th>
+        <NumHead>{COLLECTION_LABEL.network}</NumHead>
+        <NumHead>{COLLECTION_LABEL.collectibles}</NumHead>
       </>
     );
   return (

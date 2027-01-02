@@ -65,7 +65,20 @@
     "gender": "female",
     "voice": "game-hello-soft-f"
    },
-   "manner": "Slow, dry and fond; quotes the margin of the recipe book and expects you to have read it"
+   "manner": "Slow, dry and fond; quotes the margin of the recipe book and expects you to have read it",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 13
+     },
+     {
+      "axis": "vibe",
+      "min": 13
+     }
+    ],
+    "line": "You read the margins and you were polite about my handwriting. Here's where I keep the other recipe book."
+   }
   },
   {
    "id": "osric",
@@ -85,7 +98,16 @@
     "gender": "male",
     "voice": "game-hello-profound-m"
    },
-   "manner": "Precise and quiet, talks in weights and wind speeds, softens over a good question"
+   "manner": "Precise and quiet, talks in weights and wind speeds, softens over a good question",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 26
+     }
+    ],
+    "line": "A good question. Several, in fact. When the wind is right, come up and hear the sails. I'll send word."
+   }
   },
   {
    "id": "pim",
@@ -104,7 +126,16 @@
     "hairColor": "#1c120c",
     "gender": "neutral"
    },
-   "manner": "Always half gone already, counts minutes, says everything while lacing a boot"
+   "manner": "Always half gone already, counts minutes, says everything while lacing a boot",
+   "network": {
+    "needs": [
+     {
+      "axis": "power",
+      "min": 25
+     }
+    ],
+    "line": "You don't wait to be told. Whistle twice and I'll swing by. Nine minutes, eight if brave."
+   }
   },
   {
    "id": "hettie",
@@ -124,7 +155,16 @@
     "gender": "female",
     "voice": "game-hello-energy-f"
    },
-   "manner": "Warm and chatty, knows who has not eaten, feeds the news to anyone who stands still"
+   "manner": "Warm and chatty, knows who has not eaten, feeds the news to anyone who stands still",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 24
+     }
+    ],
+    "line": "Well, you're family now. Your name's on the slate, and nobody on it ever goes hungry."
+   }
   },
   {
    "id": "barnaby",
@@ -143,7 +183,16 @@
     "gender": "male",
     "voice": "game-hello-rough-m"
    },
-   "manner": "Grumbles kindly, logs every temperature and will not be hurried"
+   "manner": "Grumbles kindly, logs every temperature and will not be hurried",
+   "network": {
+    "needs": [
+     {
+      "axis": "rules",
+      "min": 25
+     }
+    ],
+    "line": "You logged the temperature. Unasked. Hmph. Knock at the oven door any morning you like."
+   }
   },
   {
    "id": "lark",
@@ -163,7 +212,20 @@
     "gender": "female",
     "voice": "game-hello-surprise-f"
    },
-   "manner": "Bright and ambitious, thinks in tiers, asks what you think and means it"
+   "manner": "Bright and ambitious, thinks in tiers, asks what you think and means it",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 13
+     },
+     {
+      "axis": "power",
+      "min": 13
+     }
+    ],
+    "line": "You think big and you say so. Let's enter the spring fair together. I've saved your number already."
+   }
   },
   {
    "id": "fennel",
@@ -182,7 +244,16 @@
     "hairColor": "#7a5a32",
     "gender": "neutral"
    },
-   "manner": "Unhurried, full of berries and rumors, speaks for the goose"
+   "manner": "Unhurried, full of berries and rumors, speaks for the goose",
+   "network": {
+    "needs": [
+     {
+      "axis": "rules",
+      "max": -4
+     }
+    ],
+    "line": "The goose likes you, so that settles it. Leave a note in the hollow stump. We'll find you."
+   }
   }
  ]
 }

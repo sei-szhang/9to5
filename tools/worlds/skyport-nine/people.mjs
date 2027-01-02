@@ -868,7 +868,7 @@ export const CHARACTERS = [
       "female",
       "low",
     ),
-    adjust: { social: { power: 10, vibe: -5 } },
+    adjust: { social: { power: 20, skill: -10 } },
     thoughts: { break: ["Even the tower rests.", "I'll call it a strategy pause."] },
   },
   {
@@ -887,7 +887,7 @@ export const CHARACTERS = [
       "female",
       "energy-f",
     ),
-    adjust: { social: { vibe: 10, rules: -5 } },
+    adjust: { social: { vibe: 10, rules: -15 } },
     thoughts: { break: ["Snack time, obviously.", "Who's got gossip?"] },
   },
   {
@@ -906,7 +906,7 @@ export const CHARACTERS = [
       "male",
       "rough-m",
     ),
-    adjust: { social: { rules: 10, skill: -5 } },
+    adjust: { social: { rules: 20, skill: 15, vibe: -10 } },
     thoughts: { break: ["Sit. Sip. Sign back in.", "Break, logged and dated."] },
   },
 ];

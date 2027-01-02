@@ -28,6 +28,7 @@
     "size-budget": "node tools/size-budget.mjs dist/9to5.html 100MB",
     "site-check": "node tools/site-check.mjs dist/web",
     "difficulty": "node tools/difficulty.mjs",
+    "difficulty:network": "node tools/network.mjs",
     "levels": "node tools/make-minigame-levels.mjs",
     "presets": "node tools/make-presets.mjs",
     "diagrams": "node tools/diagrams.mjs",

@@ -39,6 +39,15 @@
         "clothingColor": "#C46A39",
         "hair": true,
         "hairColor": "#2b1b12"
+      },
+      "network": {
+        "needs": [
+          {
+            "axis": "power",
+            "min": 5
+          }
+        ],
+        "line": "You asked, so I'll say yes. Here is my number. Use it like you mean it."
       }
     },
     {
@@ -56,6 +65,19 @@
         "clothingColor": "#4C78B8",
         "hair": false,
         "hairColor": "#000000"
+      },
+      "network": {
+        "needs": [
+          {
+            "axis": "skill",
+            "min": 5
+          },
+          {
+            "axis": "rules",
+            "max": -5
+          }
+        ],
+        "line": "You know your stuff and you don't mind bending it. Ping me after five."
       }
     },
     {
@@ -74,7 +96,16 @@
         "hair": true,
         "hairColor": "#d9b45a"
       },
-      "manner": "Warm and chatty, always offers tea"
+      "manner": "Warm and chatty, always offers tea",
+      "network": {
+        "needs": [
+          {
+            "axis": "vibe",
+            "min": 1
+          }
+        ],
+        "line": "Sure, why not. I like quiet people who ask nicely."
+      }
     }
   ]
 }

@@ -1,5 +1,5 @@
 import { assertNever } from "../core";
-import { dayCount, WEEKDAYS } from "./types";
+import { dayCount, WEEKDAYS, type Difficulty } from "./types";
 import type { PerkId } from "./perks";
 import { SOCIAL_AXIS_INFO, SOCIAL_MAX, SOCIAL_MIN, type SocialAxis } from "./social";
 import type {
@@ -48,6 +48,8 @@ export interface ScenarioRules {
   /** Set for a Challenge scenario (SCR-1630). */
   readonly challenge?: ChallengeRules | undefined;
   readonly carryOver?: CarryOver | undefined;
+  /** How hard the scenario is rated: harder ones ask more to network (SCR-2670). */
+  readonly difficulty?: Difficulty | undefined;
   /** The first day of social interaction; Monday when left out (SCR-2420). */
   readonly socialFrom?: (typeof WEEKDAYS)[number] | undefined;
   /** What the player thinks, when the characters file says (SCR-854). */

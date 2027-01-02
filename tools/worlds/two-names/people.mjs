@@ -766,7 +766,7 @@ export const CHARACTERS = [
       "female",
       "surprise-f",
     ),
-    adjust: { social: { rules: 10, vibe: -5 } },
+    adjust: { social: { rules: 20, vibe: -10 } },
     thoughts: { break: ["I will note where I stopped.", "Five minutes. Timed."] },
   },
   {
@@ -784,7 +784,7 @@ export const CHARACTERS = [
       "male",
       "rough-m",
     ),
-    adjust: { social: { vibe: 10, rules: -5 } },
+    adjust: { social: { vibe: 20, rules: -10 } },
     thoughts: { break: ["Snack. Then people.", "I will finish it with a friend nearby."] },
   },
   {
@@ -802,7 +802,7 @@ export const CHARACTERS = [
       "neutral",
       "",
     ),
-    adjust: { social: { power: 10, vibe: -5 } },
+    adjust: { social: { power: 20, skill: 15, vibe: -10 } },
     thoughts: { break: ["Regroup. Then decide.", "Back in a minute, with a plan."] },
   },
 ];

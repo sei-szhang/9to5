@@ -97,6 +97,10 @@ export interface PlayProgress {
   readonly found: readonly string[];
   /** One was found for the first time: kept at once, whatever becomes of the run. */
   readonly onFound: (id: string) => void;
+  /** The people earlier runs networked with (SCR-2670). */
+  readonly networked: readonly string[];
+  /** One was networked: kept at once, like a find. */
+  readonly onNetworked: (personId: string) => void;
   /** Fills the EP pool and returns its size; absent where the world sells no perks (/epm). */
   readonly fillEp?: (() => number) | undefined;
   /** `ms` more of real time was spent in the run. */

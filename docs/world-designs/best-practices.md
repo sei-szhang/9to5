@@ -249,8 +249,9 @@ this world and this scenario. Replace a general line; do not add more text.
 ## Characters and scenarios
 
 - **A character is a small strategic choice.** One is balanced; each of the others is ahead in one
-  thing and behind in another, by 5 to 15 points. That makes one objective easier and another
-  harder.
+  thing and behind in another. That makes one objective easier and another harder. In a story
+  world they lean +20 and −10 on social capital, so that each can network with different people
+  ([networking](story/story-worlds.md#networking-and-characters)).
 - **Every character must be able to win every scenario.** Check the hardest pair for each objective.
 - **All scenarios of a world go in its one design,** with a proposed one marked as proposed.
 - **Harder means more to do or a higher bar.** Higher PP goals use up free time. Higher Reputation

@@ -761,6 +761,15 @@ try {
   await page.getByRole("tab", { name: "Characters" }).click();
   await page.getByTestId("character-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
   await shot("5a3-character-editor");
+  // Decor opens on its sample room; a built-in world shows its buttons off (SCR-2600, SCR-2601).
+  await page.getByRole("tab", { name: "Library" }).click();
+  await page.getByRole("tab", { name: "Decor" }).click();
+  await page.getByTestId("room-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
+  const addFinish = page.getByRole("button", { name: "Add finish" });
+  if ((await addFinish.getAttribute("aria-disabled")) !== "true")
+    throw new Error("a built-in world's finishes can be added to");
+  await shot("5a3b-decor-editor");
+  await page.getByRole("tab", { name: "Manifest" }).click();
   await page.getByRole("tab", { name: "NPCs" }).click();
   await page
     .getByRole("group", { name: "Dependencies" })
@@ -820,7 +829,7 @@ try {
   await page.mouse.up();
   if (await save.first().isEnabled()) throw new Error("Discard did not clear the edit");
   await dirtyEdit();
-  await page.getByRole("link", { name: /World Inspector/ }).click();
+  await page.getByRole("link", { name: "Editor", exact: true }).click();
   await page.getByRole("dialog").getByText("Unsaved changes").waitFor({ timeout: TIMEOUT });
   await shot("5c-unsaved-changes");
   await page.getByRole("button", { name: "Stay and keep editing" }).click();
@@ -841,6 +850,7 @@ try {
   await page.locator(".fp-flash").waitFor({ timeout: TIMEOUT });
   await page.mouse.click(...inRoom);
   await page.getByRole("heading", { name: "Test in Play" }).waitFor({ timeout: TIMEOUT });
+  await page.getByText(/^Raw blueprint only\./).waitFor({ timeout: TIMEOUT });
   if ((await page.getByLabel("Filter start rooms").inputValue()) === "")
     throw new Error("the clicked room is not filtered in Test");
   // Leaving a run started here comes back to Test with the room still picked (SCR-1790).
@@ -849,6 +859,12 @@ try {
   await playFrom.click();
   await page.locator(".play canvas").first().waitFor({ timeout: TIMEOUT });
   await page.waitForTimeout(1500);
+  // A blueprint test's map teleports to any room, with no perk.
+  await page.keyboard.press("KeyM");
+  const testMap = page.locator("canvas.play__map-canvas");
+  await testMap.click();
+  await page.getByRole("button", { name: "Teleport", exact: true }).click();
+  await testMap.waitFor({ state: "detached", timeout: TIMEOUT });
   // Esc, X, X leaves: the menu, its Exit, then the same key again (SCR-2330).
   await page.keyboard.press("Escape");
   await page.keyboard.press("KeyX");
@@ -870,7 +886,7 @@ try {
 
   await begin("world editor objects");
   // A world with models: the built-in Full World Test's Objects preview (SCR-1790).
-  await page.getByRole("link", { name: /World Inspector/ }).click();
+  await page.getByRole("link", { name: "Editor", exact: true }).click();
   await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page
     .locator("tr", { hasText: "Full World Test" })
@@ -883,7 +899,7 @@ try {
   await page.getByTestId("glb-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
   await shot("5f-objects-preview");
   // Nothing unsaved now, so leaving asks nothing.
-  await page.getByRole("link", { name: /World Inspector/ }).click();
+  await page.getByRole("link", { name: "Editor", exact: true }).click();
   await page.getByRole("button", { name: "Create world" }).waitFor({ timeout: TIMEOUT });
   // Delete the world again so the run leaves nothing behind.
   await page.getByRole("button", { name: "User", exact: true }).click();

@@ -13,7 +13,7 @@ import {
 import type { BuildingSpec } from "../../core";
 import type { AppServices } from "../composition-root";
 import { downloadText } from "../download";
-import { playHref } from "../router";
+import { testHref } from "../router";
 import { saveSpec } from "./spec-store";
 import { validateFile, type FileVerdict } from "../worlds/validate-file";
 import { StartPicker, type StartRoom } from "./StartPicker";
@@ -294,11 +294,12 @@ export function BlueprintTest(props: {
     await saveSpec(services.storage, spec, props.text);
     if (!start) return;
     rememberTest({ buildingId: spec.id, worldId: props.worldId, pick });
-    location.hash = playHref(spec.id, start);
+    location.hash = testHref(spec.id, start);
   };
   return (
     <div class="fp-test">
       <h3>Test in Play</h3>
+      <p class="muted">Raw blueprint only. Play at the top uses all configs.</p>
       <StartPicker
         plan={plan}
         value={start}

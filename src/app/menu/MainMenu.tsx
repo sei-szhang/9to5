@@ -8,7 +8,6 @@ interface Destination {
   readonly route: Route;
   readonly name: string;
   readonly description: string;
-  readonly location: string;
   readonly glyph: JSX.Element;
 }
 
@@ -53,36 +52,31 @@ const DESTINATIONS: readonly Destination[] = [
   {
     route: "play",
     name: "Play",
-    description: "Pick a world from the table and play it.",
-    location: "All floors",
+    description: "Pick a world and play it.",
     glyph: GLYPHS.play,
   },
   {
     route: "plans",
-    name: "World Inspector",
-    description: "Inspect a world and check its blueprint.",
-    location: "Plan room",
+    name: "Editor",
+    description: "Inspect worlds or edit your own.",
     glyph: GLYPHS.plans,
   },
   {
     route: "manual",
     name: "Manual",
-    description: "How to play.",
-    location: "HR office",
+    description: "Learn how to play.",
     glyph: GLYPHS.manual,
   },
   {
     route: "settings",
     name: "Settings",
-    description: "LLM API and sound.",
-    location: "Facilities",
+    description: "Adjust the game to your liking.",
     glyph: GLYPHS.settings,
   },
   {
     route: "about",
     name: "About",
-    description: "Version, browser capabilities and diagnostics.",
-    location: "Front desk",
+    description: "See the version, credits and diagnostics.",
     glyph: GLYPHS.about,
   },
 ];
@@ -111,7 +105,6 @@ export function MainMenu(): JSX.Element {
                 </svg>
                 <span class="directory__name">{d.name}</span>
                 <span class="directory__description">{d.description}</span>
-                <span class="directory__location">{d.location}</span>
               </a>
             </li>
           ))}

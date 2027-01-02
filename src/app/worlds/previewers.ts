@@ -23,6 +23,7 @@ const PREVIEWERS: Readonly<Record<string, readonly Previewer[]>> = {
   ],
   [CHARACTERS_FORMAT]: VISUALIZE,
   "9to5-people-bank": VISUALIZE,
+  "9to5-decoration-bank": VISUALIZE,
   "9to5-furnishing-bank": PREVIEW,
   "9to5-image-bank": PREVIEW,
   "9to5-picture-layout": PREVIEW,

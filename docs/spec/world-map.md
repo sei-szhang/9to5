@@ -166,8 +166,8 @@ flowchart TD
 ```
 
 The dotted arrow is for talk and fetch tasks, which name people, rooms and objects that **NPCs**
-sets. In the editor, the **Dependencies** buttons next to **Validate JSON** open what the current
-tab uses, and **Used by** opens what uses it. **↗** marks a button that goes to another tab group.
+sets. In the editor, the **Dependencies** buttons under the file's name open what the current
+tab uses, and **Used by** opens what uses it. A button's color is the tab group it opens.
 
 ## Saving and playing
 

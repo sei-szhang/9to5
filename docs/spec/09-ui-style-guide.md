@@ -31,8 +31,8 @@ Themes follow the OS. Each status color has a soft background.
 
 **Section colors** are used wherever a world section shows: its editor tab, the **Dependencies**
 buttons (colored by the section they open), the world table headings, the map's headings and
-diagrams. Ink on top, never color alone: each place names the section, and a Dependencies button
-that leaves the current section ends with `↗`. Use the tokens `--color-blueprint`,
+diagrams. Ink on top, never color alone: each place names the section (a Dependencies button in
+its tooltip). Use the tokens `--color-blueprint`,
 `--color-manifest` and `--color-library`.
 
 - **Fonts:** headings `Bahnschrift, "DIN Alternate", "Segoe UI", system-ui`; body `system-ui`;

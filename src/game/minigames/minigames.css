@@ -15,6 +15,10 @@
   justify-content: space-between;
   gap: var(--space-2);
 }
+.mg__how {
+  margin: 0;
+  text-align: center;
+}
 .mg__head p,
 .mg__count,
 .mg__target {
@@ -49,6 +53,27 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+/* The most a play can multiply by: a gold tag that catches the light. */
+.mg__perfect {
+  display: inline-block;
+  margin-right: var(--space-2);
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(110deg, #f6c343 35%, #fffbe6 50%, #f6c343 65%) 0 0 / 250% 100%;
+  color: #3d2a00;
+  font-size: var(--text-xs);
+  font-style: normal;
+  white-space: nowrap;
+  animation: mg-shine 1.6s linear infinite;
+}
+@keyframes mg-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -66% 0;
+  }
 }
 .mg__result.is-win {
   background: #2e7d32;
@@ -558,6 +583,7 @@
   flex-shrink: 0;
   background: #37474f;
   border-radius: 8px;
+  touch-action: none;
   user-select: none;
 }
 .mg__slot {
@@ -579,7 +605,7 @@
   background: none;
   font: inherit;
   cursor: default;
-  touch-action: manipulation;
+  touch-action: none;
   transition:
     left 0.18s ease-in-out,
     top 0.18s ease-in-out;
@@ -594,6 +620,14 @@
   color: #111;
   font-size: 1.8rem;
   font-weight: 700;
+  transition: transform 0.18s ease-in-out;
+}
+/* A sheet under the finger follows it at once. */
+.mg__sheet-tile.is-pulled {
+  z-index: 1;
+}
+.mg__sheet-tile.is-pulled span {
+  transition: none;
 }
 .mg__sheet-tile.is-home span {
   background: #c8e6c9;
@@ -934,12 +968,6 @@
   }
 }
 
-/* A world's own words above a board (SCR-1053). */
-.mg-look {
-  margin: 0;
-  text-align: center;
-}
-
 /* The company's picture behind a board (SCR-1054): faint, under everything and out of the layout. */
 .mg-backed {
   position: relative;
@@ -973,9 +1001,11 @@
   }
 }
 
-/* The way out of an end screen (SCR-1901). */
+/* The buttons of an end screen (SCR-1901): one row, at the bottom of the window. */
 .mg__done {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  margin: var(--space-3) 0 0;
+  gap: var(--space-3);
+  order: 1;
 }

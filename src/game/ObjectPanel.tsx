@@ -2,7 +2,7 @@ import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { modelPortrait } from "../render";
 import { gameLabel, type ObjectOffer, type TaskAttempt, type WorkWeekRun } from "../workweek";
-import { Minigame } from "./minigames/Minigame";
+import { EndActions, Minigame } from "./minigames/Minigame";
 import { Panel, Sudoku } from "./WorkWeekPanels";
 import { Dock, type DockOption } from "./dock/Dock";
 import { useRun } from "./ww-hooks";
@@ -38,7 +38,7 @@ function stillShown(a: TaskAttempt | undefined): TaskAttempt | undefined {
 /** How often each object was opened, so it says its next line each time. */
 const opened = new Map<string, number>();
 
-/** Today's game and practice, under the object's picture or a finished game. */
+/** Today's game and practice, beside a finished game's Done. */
 function ObjectActions(props: {
   readonly run: WorkWeekRun;
   readonly offer: ObjectOffer;
@@ -48,7 +48,7 @@ function ObjectActions(props: {
   const { game, practice, ep } = offer;
   const id = offer.task.placementId;
   return (
-    <p class="ww-object__actions ww-bottom">
+    <>
       {offer.fresh && ep !== undefined ? (
         <button
           type="button"
@@ -83,7 +83,7 @@ function ObjectActions(props: {
       >
         Practice
       </button>
-    </p>
+    </>
   );
 }
 
@@ -175,8 +175,9 @@ function ObjectGame(props: {
         {gameLabel(task.activity.gameType)} ·{" "}
         {practicing ? "Practice, no reward" : shown.offer.task.difficulty}
       </p>
-      <ObjectBoard run={run} attempt={shown} />
-      {active ? null : <ObjectActions run={run} offer={offer} play={play} />}
+      <EndActions.Provider value={<ObjectActions run={run} offer={offer} play={play} />}>
+        <ObjectBoard run={run} attempt={shown} />
+      </EndActions.Provider>
     </Panel>
   );
 }

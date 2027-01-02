@@ -106,7 +106,7 @@ export function EditPane(
       onChange={(t) => {
         props.onChange(current, t);
       }}
-      extra={<GoTo links={props.links(current)} from={props.section} onGo={props.onGo} />}
+      links={<GoTo links={props.links(current)} from={props.section} onGo={props.onGo} />}
     />
   );
   if (levels === undefined) return file;
@@ -128,10 +128,10 @@ export function EditPane(
 }
 
 /**
- * "Dependencies:" with a button for each file the current one uses, and "Used by:" with one for
- * each file that uses it. Each opens that file's Edit tab.
+ * A "Dependencies" row with a button for each file the current one uses, and a "Used by" row with
+ * one for each file that uses it. Each opens that file's Edit tab.
  */
-function GoTo(props: {
+export function GoTo(props: {
   readonly links: readonly Link[];
   /** The section of the current element: a button that leaves it is marked. */
   readonly from: Section;
@@ -139,7 +139,7 @@ function GoTo(props: {
 }): JSX.Element | null {
   const group = (title: string, arrow: string, links: readonly Link[]): JSX.Element | null =>
     links.length === 0 ? null : (
-      <span class="scn-actions" role="group" aria-label={title}>
+      <div class="scn-actions scn-links" role="group" aria-label={title}>
         <span class="muted">
           {title} <span aria-hidden="true">{arrow}</span>
         </span>
@@ -154,10 +154,9 @@ function GoTo(props: {
             }}
           >
             {l.label}
-            {l.section === props.from ? null : <span aria-hidden="true"> ↗</span>}
           </button>
         ))}
-      </span>
+      </div>
     );
   return (
     <>

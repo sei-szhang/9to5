@@ -109,7 +109,7 @@ export function PlayLobby({
     <div class="screen play-lobby world-list">
       <p class="scn-actions">
         <a class="ui-button" href={hrefFor("plans")}>
-          Switch to World Inspector
+          Switch to Editor
         </a>
         <button
           type="button"
@@ -373,7 +373,7 @@ function PlayButton(props: {
 
 /**
  * A row's Completion cell, EP cell (the bank) and Perks cell (round-3 15 and 23, SCR-320).
- * Deleting and editing belong to the World Inspector.
+ * Deleting and editing belong to the Editor.
  */
 function RowCells(props: {
   readonly row: WorldSummary;

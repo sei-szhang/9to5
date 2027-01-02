@@ -1714,53 +1714,6 @@
   }
  ],
  "minigameLogo": true,
- "minigameText": [
-  {
-   "gameType": "spot-the-typo",
-   "title": "Stop press",
-   "line": "One wrong letter and it is in every house by seven."
-  },
-  {
-   "gameType": "meeting-memory",
-   "title": "Whose face",
-   "line": "Match the old faces to their twins."
-  },
-  {
-   "gameType": "sudoku-4x4",
-   "title": "Set the type",
-   "line": "Every row, column and block once."
-  },
-  {
-   "gameType": "inbox-sort",
-   "title": "Sort the copy",
-   "line": "What runs today, and what waits."
-  },
-  {
-   "gameType": "calendar-tetris",
-   "title": "Fit the page",
-   "line": "Every column has a place, and none overlap."
-  },
-  {
-   "gameType": "copier-jam",
-   "title": "Clear the folder",
-   "line": "It has eaten page three."
-  },
-  {
-   "gameType": "spreadsheet-sum",
-   "title": "Check the books",
-   "line": "Find the two figures that make the total."
-  },
-  {
-   "gameType": "stapler-timing",
-   "title": "Pull the lever",
-   "line": "Once, clean, on the mark."
-  },
-  {
-   "gameType": "coffee-run",
-   "title": "The lunch run",
-   "line": "Every desk, the right cup."
-  }
- ],
  "objectTasks": [
   {
    "placementId": "news-typewriter",

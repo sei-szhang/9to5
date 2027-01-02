@@ -8,6 +8,7 @@ import { useState } from "preact/hooks";
 import { AssetsTab } from "../AssetsTab";
 import { PeopleViewer } from "../visual/PeopleViewer";
 import { CharacterEditor } from "../visual/CharacterEditor";
+import { DecorViewer } from "../visual/DecorViewer";
 import { BuiltInPreviewTab } from "../PuzzlePreviewTab";
 import { SchemaView } from "../SchemaView";
 import { SoundAiPane } from "../SoundTabs";
@@ -134,6 +135,15 @@ export function FileTabs(
 
 const PEOPLE_BANK = "9to5-people-bank";
 
+/** The visual editor of an element that has one: Decor, People or else Characters. */
+function Visual(props: FilesProps & { readonly current: string; readonly format: string }) {
+  const { current, format } = props;
+  if (format === "9to5-decoration-bank")
+    return <DecorViewer key={current} {...props} file={current} />;
+  if (format === PEOPLE_BANK) return <PeopleViewer key={current} {...props} file={current} />;
+  return <CharacterEditor key={current} {...props} file={current} />;
+}
+
 /** The sub-tabs of one element: what can be done with its file and its binaries. */
 function subTabs(
   format: string | undefined,
@@ -207,10 +217,8 @@ function SubBody(
     <>
       {sub === "preview" && models ? (
         <AssetsTab assets={models.files} bank={text} />
-      ) : sub === "visual" && format === PEOPLE_BANK ? (
-        <PeopleViewer key={current} {...props} file={current} />
       ) : sub === "visual" ? (
-        <CharacterEditor key={current} {...props} file={current} />
+        <Visual {...props} current={current} format={format ?? ""} />
       ) : sub === "preview" && built !== undefined ? (
         <BuiltInPreviewTab key={current} gameType={built} texts={props.texts} />
       ) : sub === "preview" ? (

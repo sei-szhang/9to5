@@ -1928,53 +1928,6 @@
   }
  ],
  "minigameLogo": true,
- "minigameText": [
-  {
-   "gameType": "cable-connect",
-   "title": "Charge the pad",
-   "line": "Every lead to its own port, no crossings."
-  },
-  {
-   "gameType": "calendar-tetris",
-   "title": "Load the hold",
-   "line": "Everything aboard, nothing on top of the cake."
-  },
-  {
-   "gameType": "coffee-run",
-   "title": "Lounge orders",
-   "line": "Every cup right before the call."
-  },
-  {
-   "gameType": "spreadsheet-sum",
-   "title": "Balance the manifest",
-   "line": "Find the two numbers that make the total."
-  },
-  {
-   "gameType": "spot-the-typo",
-   "title": "Proofread the board",
-   "line": "One wrong letter sends people to the wrong pier."
-  },
-  {
-   "gameType": "inbox-sort",
-   "title": "Sort the calls",
-   "line": "Now, later, or never mind."
-  },
-  {
-   "gameType": "stapler-timing",
-   "title": "Quick turn",
-   "line": "Hit the window, not the door."
-  },
-  {
-   "gameType": "meeting-memory",
-   "title": "Faces and flights",
-   "line": "Pair each passenger with their seat."
-  },
-  {
-   "gameType": "copier-jam",
-   "title": "Belt jam",
-   "line": "Ease it out. Do not yank."
-  }
- ],
  "objectTasks": [
   {
    "placementId": "charging-bay",

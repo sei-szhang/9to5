@@ -30,7 +30,7 @@ const nan = (g: Playtest): string =>
 
 /** Answers Nan's social questions, each time with the answer that has the biggest stake down. */
 function answerDown(g: Playtest, id: string): void {
-  for (let i = 0; i < 3; i += 1) {
+  while (g.run.socialQuestion(id)) {
     const stakes = g.run.socialAnswerStakes(id)!;
     g.run.testSocial(id, stakes.indexOf(Math.min(...stakes)));
   }

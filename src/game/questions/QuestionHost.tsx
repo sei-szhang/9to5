@@ -1,7 +1,7 @@
 /**
  * The dialog of a timed question: a quiz question, a work talk, a social question or a meeting's
  * question. A clock runs while it is unanswered, and an answer is picked by chance when it ends.
- * Until then it cannot be closed, only abandoned.
+ * Until then it cannot be closed.
  */
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";

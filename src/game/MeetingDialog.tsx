@@ -1,9 +1,8 @@
 import { BelowMinimumLine } from "./BelowMinimumLine";
 import type { JSX } from "preact";
 import { Minigame } from "./minigames/Minigame";
-import { ConfirmPopup } from "./ConfirmPopup";
 import { MeetingTalk } from "./MeetingTalk";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useRef } from "preact/hooks";
 import { formatClock, minutesOf, type MeetingView, type WorkWeekRun } from "../workweek";
 import { isKey } from "./keybindings";
 import { rewardText } from "./Calendar";
@@ -30,16 +29,16 @@ export function JoinMeetingDialog(props: {
   readonly run: WorkWeekRun;
   readonly meetingId: string;
   readonly onJoin: () => void;
-  readonly onDecline: () => void;
+  readonly onNotNow: () => void;
 }): JSX.Element | null {
   useFocusReset();
-  const decline = useRef(props.onDecline);
-  decline.current = props.onDecline;
+  const notNow = useRef(props.onNotNow);
+  notNow.current = props.onNotNow;
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       if (!isKey(e, "cancel") || e.repeat) return;
       e.stopImmediatePropagation();
-      decline.current();
+      notNow.current();
     };
     window.addEventListener("keydown", onKey, { capture: true });
     return () => {
@@ -81,7 +80,7 @@ export function JoinMeetingDialog(props: {
               type="button"
               class="computer__button"
               data-testid="meeting-not-now"
-              onClick={props.onDecline}
+              onClick={props.onNotNow}
             >
               Not now
             </button>
@@ -119,9 +118,7 @@ function MeetingPrompt(props: {
             </span>
           )}
         </p>
-      ) : done ? (
-        <p class="ww-line">Abandoned.</p>
-      ) : (
+      ) : done ? null : (
         <p>
           <button
             type="button"
@@ -171,8 +168,7 @@ function MeetingStep(props: {
 
 /**
  * The meeting (round 3 item 29, #105): people talk in the interaction panel (SCR-2460), then the
- * chain of tasks and questions, one at a time, with a count. It has no Close: finish it, or
- * abandon it, which a pop-up asks about.
+ * chain of tasks and questions, one at a time, with a count. It has no way out but finishing it.
  */
 export function MeetingDialog(props: {
   readonly run: WorkWeekRun;
@@ -183,61 +179,24 @@ export function MeetingDialog(props: {
   const { run, meetingId } = props;
   useRun(run);
   useFocusReset();
-  const [leaving, setLeaving] = useState(false);
   const v = run.meetingView(meetingId);
   if (!v) return null;
   const { talk } = v;
-  const abandon = (
-    <button
-      type="button"
-      class="computer__button ui-button--danger"
-      data-testid="meeting-leave"
-      onClick={() => {
-        setLeaving(true);
-      }}
-    >
-      Abandon
-    </button>
-  );
-  const confirm = leaving ? (
-    <LeaveConfirm
-      onLeave={props.onLeave}
-      onStay={() => {
-        setLeaving(false);
-      }}
-    />
-  ) : null;
   if (talk) {
     const picture = run.files.scheduleBank.meetingImageId;
     return (
-      <>
-        <MeetingTalk
-          run={run}
-          title={v.meeting.title}
-          picture={picture === undefined ? undefined : props.images?.get(picture)}
-          line={talk}
-          held={leaving}
-          abandon={abandon}
-          onContinue={() => {
-            run.hearMeetingLine(meetingId);
-          }}
-        />
-        {confirm}
-      </>
+      <MeetingTalk
+        run={run}
+        title={v.meeting.title}
+        picture={picture === undefined ? undefined : props.images?.get(picture)}
+        line={talk}
+        onContinue={() => {
+          run.hearMeetingLine(meetingId);
+        }}
+      />
     );
   }
-  return (
-    <>
-      <MeetingWindow
-        run={run}
-        meetingId={meetingId}
-        view={v}
-        abandon={abandon}
-        onLeave={props.onLeave}
-      />
-      {confirm}
-    </>
-  );
+  return <MeetingWindow run={run} meetingId={meetingId} view={v} onLeave={props.onLeave} />;
 }
 
 /** The window of the step at hand. */
@@ -245,7 +204,6 @@ function MeetingWindow(props: {
   readonly run: WorkWeekRun;
   readonly meetingId: string;
   readonly view: MeetingView;
-  readonly abandon: JSX.Element;
   readonly onLeave: () => void;
 }): JSX.Element {
   const { run, meetingId, view: v } = props;
@@ -259,7 +217,6 @@ function MeetingWindow(props: {
       >
         <div class="computer__bar">
           <span>{v.meeting.title}</span>
-          <span class="computer__bar-actions">{props.abandon}</span>
         </div>
         <div class="ww-panel__body">
           <p class="ww-tasks__meta" data-testid="meeting-progress">
@@ -284,42 +241,6 @@ function MeetingWindow(props: {
           ) : null}
         </div>
       </div>
-    </div>
-  );
-}
-
-/** Asked in a pop-up over everything: finished rewards stay, the meeting cannot be rejoined. */
-function LeaveConfirm(props: {
-  readonly onLeave: () => void;
-  readonly onStay: () => void;
-}): JSX.Element {
-  const stay = useRef(props.onStay);
-  stay.current = props.onStay;
-  // Esc stays. The talk's panel hands it on itself; a task window has nobody else to.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (!isKey(e, "cancel") || e.repeat) return;
-      e.stopImmediatePropagation();
-      stay.current();
-    };
-    window.addEventListener("keydown", onKey, { capture: true });
-    return () => {
-      window.removeEventListener("keydown", onKey, { capture: true });
-    };
-  }, []);
-  return (
-    <div class="ww-meeting-confirm">
-      <ConfirmPopup
-        label="Confirm leaving"
-        confirm="Leave meeting"
-        cancel="Stay"
-        danger
-        testId="meeting-leave-confirm"
-        onConfirm={props.onLeave}
-        onCancel={props.onStay}
-      >
-        <strong>Leave the meeting?</strong> Finished tasks still pay. You cannot rejoin.
-      </ConfirmPopup>
     </div>
   );
 }

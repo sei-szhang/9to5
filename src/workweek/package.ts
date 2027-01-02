@@ -1,5 +1,5 @@
 import { upgradeAxisNames } from "./axis-names";
-import { STATION_APPS, type StartingPoint } from "./starting-point";
+import { type StartingPoint } from "./starting-point";
 import { z } from "zod";
 import { BOTTOMS, GENDERS, HEIGHTS, SIZES, STYLE_IDS, TOPS, WEEKDAY_KEYS } from "../core";
 import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective-schema";
@@ -208,7 +208,7 @@ const intro = z.strictObject({
 
 /** The rules of a Challenge scenario (SCR-1630): a pure test, with a few lives and no hints. */
 const challenge = z.strictObject({
-  /** Reputation a miss takes: a wrong or late answer, an unsolved minigame, or Abandon. */
+  /** Reputation a miss takes: a wrong or late answer, or an unsolved minigame. */
   missCost: z.number().int().min(1).max(100),
   /** Seconds to answer each quiz question; the word count decides outside a Challenge. */
   seconds: z.number().int().min(5).max(120),
@@ -432,10 +432,6 @@ export function splitCharacters(
 }
 
 const stationText = (max: number): z.ZodString => z.string().trim().min(1).max(max);
-const stationApp = z.strictObject({
-  name: stationText(24).optional().describe("The app's name."),
-  icon: stationText(8).optional().describe("The app's icon: one character or emoji."),
-});
 const startingPoint = z
   .strictObject({
     name: stationText(30)
@@ -443,26 +439,12 @@ const startingPoint = z
       .describe(
         'What the thing is called: a singular noun that reads well after "your" and "the", such as "order board". "computer" when left out.',
       ),
-    desktop: stationText(30)
-      .optional()
-      .describe('The title of its main screen; "Desktop" when left out.'),
     mark: stationText(8)
       .optional()
       .describe("One character or emoji shown over it and on the maps in place of the computer's."),
-    apps: z
-      .strictObject(
-        Object.fromEntries(STATION_APPS.map((id) => [id, stationApp.optional()])) as Record<
-          (typeof STATION_APPS)[number],
-          z.ZodOptional<typeof stationApp>
-        >,
-      )
-      .optional()
-      .describe(
-        'Names and icons of its apps ("ai" is the AI chat); an app left out keeps its usual ones.',
-      ),
   })
   .describe(
-    "The starting point a run starts beside, when it is not an ordinary computer. It changes words, icons and marks only; the object itself is the canStart workstation of the furnishing bank. The world's own texts should use the same words.",
+    "The starting point a run starts beside, when it is not an ordinary computer. It changes words and the mark only; the object itself is the canStart workstation of the furnishing bank. The world's own texts should use the same words.",
   );
 
 /** The zod schema of a `.world` file, version 3. */

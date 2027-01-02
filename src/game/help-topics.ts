@@ -3,7 +3,7 @@ import type { HelpTopic } from "./help-watch";
 /** One in-game help dialog: less than the Help! page says, in its words. */
 export interface HelpTip {
   readonly title: string;
-  /** May name the world's apps as `{tasks}`, `{me}` and so on; PC-only words are marked. */
+  /** May name the starting point as `{station}`; PC-only words are marked. */
   readonly lines: readonly string[];
   /** What the picture shows, for readers who do not see it. */
   readonly alt: string;
@@ -18,13 +18,13 @@ export const HELP_TIPS: Readonly<Record<HelpTopic, HelpTip>> = {
     title: "Your first task",
     lines: [
       "Do it on time.",
-      "A red ! on the Menu: a task waits in {tasks}<!--pc--> (key T)<!--/pc-->.",
+      "A red ! on the Menu: a task waits in Tasks<!--pc--> (key T)<!--/pc-->.",
     ],
     alt: "Today's objectives and the open task, under your character",
   },
   collectible: {
     title: "A collectible",
-    lines: ["See {me}, then Collectibles."],
+    lines: ["See Me, then Collectibles."],
     alt: "The Collectibles tab, with found and missing pieces",
   },
   ep: {

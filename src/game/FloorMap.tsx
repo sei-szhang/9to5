@@ -67,7 +67,6 @@ function MapKey({ session }: { readonly session: GameSession }): JSX.Element {
  * interest opens its info popup, whose commands walk there, across floors if needed (SCR-230).
  */
 export function FloorMap(props: FloorMapProps): JSX.Element {
-  const words = useStationWords();
   const { spec, session } = props;
   const [floorId, setFloorId] = useState(() => session.mapView().floorId);
   const [query, setQuery] = useState("");
@@ -98,12 +97,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
   useTestHook(canvas, transform);
 
   return (
-    <AppWindow
-      title={words.apps.map}
-      label="Building map"
-      class="app-window--map"
-      onClose={props.onClose}
-    >
+    <AppWindow title="Map" label="Building map" class="app-window--map" onClose={props.onClose}>
       <div class="play__map">
         <MapHeader
           building={spec.floors.find((f) => f.id === floorId)?.description ?? spec.name}

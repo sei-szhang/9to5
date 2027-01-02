@@ -173,15 +173,10 @@ export function PeoplePanel(props: {
   const [capital, setCapital] = useState<SocialAxis>();
   const shown = searchDirectory(filterByCapital(all, capital), query);
   return (
-    <div
-      class="computer"
-      role="dialog"
-      aria-modal="true"
-      aria-label={props.run.words.apps.directory}
-    >
+    <div class="computer" role="dialog" aria-modal="true" aria-label="Directory">
       <div class="computer__screen computer__screen--task ww-panel">
         <div class="computer__bar">
-          <span>{props.run.words.apps.directory}</span>
+          <span>Directory</span>
           <CloseButton onClose={props.onClose} />
         </div>
         <div class="ww-panel__body">

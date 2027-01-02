@@ -499,19 +499,7 @@ export const world = {
     style: "noir",
     startingPoint: {
       name: "copy desk",
-      desktop: "The Blotter",
       mark: "✎",
-      apps: {
-        inbox: { name: "The Wire", icon: "📰" },
-        help: { name: "Style Book", icon: "📕" },
-        ai: { name: "The Tipster", icon: "🕵️" },
-        map: { name: "Floor Plan", icon: "🗺️" },
-        tasks: { name: "Assignments", icon: "📌" },
-        calendar: { name: "Deadlines", icon: "⏰" },
-        directory: { name: "Contacts", icon: "📇" },
-        me: { name: "Press Card", icon: "🎫" },
-        leaveWork: { name: "Put to Bed", icon: "🌙" },
-      },
     },
   },
   building: {

@@ -79,9 +79,7 @@ A scenario with a `challenge` field (doc 04) is a test with a few lives, played 
 - **Quiz and minigame NPCs.** An NPC's task has no offer to accept and no deadline: the dialog
   (titled **Quiz** or **Minigame**) has **Start**, which asks the question or opens the minigame. A
   question gives `seconds`; a minigame keeps its level's own time limit.
-- **Misses.** A wrong answer, a timer that runs out (no answer is picked), a minigame not solved and
-  **Abandon** each take `missCost` Reputation, counted over the whole run. An abandoned task counts
-  as answered, so its room can still be finished.
+- **Misses.** A wrong answer, a timer that runs out (no answer is picked), and a minigame not solved each take `missCost` Reputation, counted over the whole run.
 - **None of:** perks, hints, auto play, the social test, the AI chat bonus, Leave Work.
 - **Fresh questions and levels.** Each attempt, **Try again** included, draws anew, and none comes
   twice in a run while the pool lasts. Answers come in a new order.
@@ -191,7 +189,7 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | People | Social Butterfly (`projecting-voice`) | 1 | Social capital never moves the wrong way: a loss counts as 0, or a gain on a color with a low goal |
 | People | People Greeter | 1 | The Directory lists everyone; **Go here** walks to an NPC the player has met |
 | People | Thick Skin | 2 | Reputation losses are halved, rounded up |
-| People | Networker | 3 | **Teleport** in the Directory jumps to an NPC the player has met, unless a lock is in the way; four scored social questions per NPC instead of three |
+| People | Networker | 3 | **Teleport** in the Directory jumps to an NPC the player has met, unless a lock is in the way; two scored social questions per NPC instead of one |
 
 Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference, one enabled without its earlier tiers is given back, and so is one the world no longer sells. A perk the game has removed is left out of a world file that still lists it. The saved pool is brought up to date this way as soon as the Play list shows it, and then held to the most the world can hold.
 
@@ -217,9 +215,9 @@ does not teleport.
 ## 3. The starting point
 
 The **starting point** is what a run starts beside and works from: a computer, unless the world says
-otherwise (`startingPoint` in its `.world`, doc 04). A world may give it its own object, name,
-desktop title, mark and app names and icons; the rules are the same, and every text that would say
-computer, or name an app, uses the world's words. This spec and pages about the game in general say
+otherwise (`startingPoint` in its `.world`, doc 04). A world may give it its own object, name
+and mark; the rules are the same, and every text that would say computer uses the world's word.
+The desktop, the apps and the Menu have the same names in every world. This spec and pages about the game in general say
 starting point (a blueprint's "start points" are another thing: where a run without one begins).
 The names below are a computer's.
 
@@ -253,10 +251,10 @@ the starting point; with Remote Work the icon opens the starting point directly.
 An **offer** comes from a scheduled email or from an NPC's entry for the day. It names a task in
 the bank, a deadline and shows title, type, difficulty (color plus text), EP, PP range, deadline,
 what it unlocks and, for a placed task, "Where". States: offered → active → completed (solved or
-not), abandoned or expired. Closing a panel keeps the attempt and its entries. Only trivia and
-minigame tasks have **Abandon**; talk and fetch tasks stay until done or 17:00. Expiry and
-abandonment pay nothing. To the player a task's status is Open, Done, Abandoned or Declined, where
-an expired one reads Abandoned (the offer in the Inbox says Expired).
+not) or expired. An offer cannot be declined and an accepted task cannot be abandoned: it is done,
+or it expires at its deadline or 17:00 and pays nothing. Closing a panel keeps the attempt and its
+entries. To the player a task's status is Open, Done or Expired; an expired one is no longer open
+in the task list (which can be filtered by these), the Inbox or the on-screen tracker.
 
 | Type | How it is done | Quality |
 |---|---|---|
@@ -269,13 +267,9 @@ an expired one reads Abandoned (the offer in the Inbox says Expired).
 - **Placed tasks** (`placeKey`): accepted as usual but played only after using that object, which
   shows a flag while the task is active.
 - **Repeatable minigames** (`repeatable`): the Inbox offer says **Play** and opens the game at once.
-  A finished (not abandoned) attempt offers **Play again** (on the offer and in its window) until the deadline and
+  A finished attempt offers **Play again** (on the offer and in its window) until the deadline and
   before 17:00, with a newly drawn puzzle and shuffle. Each play pays and counts again; while a
-  replay is open the task counts as not finished. **Abandon** ends the replays and says "Abandoned";
-  what was earned before is kept.
-- **Retry after Abandon** (`retryAfterAbandon`, a minigame): an abandoned attempt is taken back, so
-  the task is offered again (mail and NPC) with a new puzzle; an abandoned replay leaves
-  **Play again**. Not for a task taken in a meeting.
+  replay is open the task counts as not finished.
 - **Chains and epics:** a task with `requires` cannot be accepted until those are finished (any
   result). An epic groups tasks; it pays its reward once when all are finished. The list shows an
   epic heading with progress once one of its tasks was accepted, the others as "Locked" or "Open",
@@ -296,9 +290,10 @@ phone, under the two). The world stays in view and the clock is stopped. Number 
 take a choice, **Space** shows the whole line, **Esc** or the last button (**Goodbye**, **Step
 away** or **Continue**) leaves. The line appears one word at a time at the `game.textSpeed`
 setting; a long one scrolls inside the panel. A quiz, question or game started from the panel opens
-in a window above it, and the panel shrinks to a strip with the picture, the line and
-**Abandon**; closing that window brings the panel back. On a screen 30rem high or lower a
-full-height game hides the strip and keeps **Abandon** in its own window.
+in a window above it, and the panel shrinks to a strip with the picture and the line;
+closing that window brings the panel back. On a screen 30rem high or lower a full-height game
+hides the strip. A panel whose only choice is leaving (**Goodbye** and nothing else) also closes
+on a click or tap anywhere on the screen.
 The task list on screen stays up above the panel. A task on offer shows its name and what it pays
 (EP, PP range, unlocks); its other facts are in the Inbox and the task list. All choices look
 alike.
@@ -309,11 +304,10 @@ own on top of that one; closing it goes back to where the player was (the person
 task list, the meeting, the task window). Before a work talk that can change Reputation, the NPC's
 panel and the window say "Your reputation is on the line!"; one that cannot shows its EP instead. A quiz is asked one question at a time. While a question is
 unanswered a time bar runs and the window cannot be closed: Esc and the window hotkeys do nothing,
-and the only way out is **Abandon** (a hold button). The time is the question's `seconds` (5–120),
+and the only way out is to
+answer. The time is the question's `seconds` (5–120),
 else 10 s plus 0.4 s a word of question and answers, held within 15–60 s. When it ends, one of the
-answers still open is picked at random, and the window says so. Abandoning a quiz ends the task; a
-work talk is over for the day with no EP and no Reputation change; a social question counts toward
-the NPC's limit and scores nothing; a meeting goes on to its next step.
+answers still open is picked at random, and the window says so.
 
 A finished quiz ends on the minigames' result screen (§7), after the last explanation: performance
 and the rewards. If the panel of the person who gave it is open, their line answers how it went,
@@ -415,9 +409,7 @@ and **Submit**. **Play again** sits centered at the foot of the window.
 game runs and while its result shows, and the time bar never lies over a control.
 
 **Leaving.** Before **Start** the window can be closed. Once a game's clock runs it cannot: it is
-finished or abandoned. **Abandon** (a hold button) ends it for good; abandoning a replay keeps what
-was earned before and offers no further replay. A task with `retryAfterAbandon` (§4) can be taken
-again.
+played to the end, by solving it or running out of time.
 
 **What to do.** Every game shows one short instruction above its board, and no other words: a world
 cannot add a title or flavor text, and the interaction panel under a game stays blank.
@@ -431,7 +423,7 @@ with its EP) and **Practice**.
 
 - **Play** is today's rewarded game: one per object per day, at the day's difficulty. A finished
   game pays its EP (in full, like a task) and never PP or social capital. Closing before its clock
-  runs keeps it (**Resume**); **Abandon** or 17:00 uses it up. It is not a task: it never appears in the Inbox,
+  runs keeps it (**Resume**); 17:00 uses it up. It is not a task: it never appears in the Inbox,
   the task list, objectives or leaving work.
 - **Practice** is always there, as often as wanted, with a new level each time, at today's
   difficulty (else the last earlier one, else the first). It pays nothing, and a hint in it is free
@@ -487,7 +479,7 @@ with its EP) and **Practice**.
 - **Social capital:** four axes with their own colors: skill (clueless–capable), vibe
   (cold–friendly), power (deferential–dominant), rules (rebel–corporate). One
   award moves each by −10…+10. There are two sources, counted apart.
-  - **Get to know**, with or without an LLM: at most 3 per NPC per run, shown as
+  - **Get to know**, with or without an LLM: one per NPC per run (two with Networker), shown as
     gold circles under the NPC's portrait. It asks a three-answer timed question (§4), and the button goes once
     Under each answer, always on a line of its
     own, a strip in the four colors shows its chance of landing on each, and beside it the number at
@@ -595,8 +587,8 @@ and after closing a minigame midway. The lines come from the characters file
   allowed); all end by 16:30.
 - A meeting reaches the player by Inbox invitation, by an NPC's `meetingOffer`, or unannounced
   at `appearsAt` with a game-written invitation. It is on the Calendar only once **accepted**
-  (until it stops being starting); the invitation then disappears. **Declining** is final: the
-  invitation stays in the Inbox as "Declined." with no buttons.
+  (until it stops being starting); the invitation then disappears. An
+  invitation has only **Accept**; one left alone lapses.
 - Status: Not started, **Starting** (first 15 minutes), Started, Done. A "starting" notice has a
   **Details** button to the Calendar.
 - Calendar (C): Day view (one 9-to-5 column with a now line) and Week view (the days as columns), the details of
@@ -606,11 +598,11 @@ and after closing a minigame midway. The lines come from the characters file
   with the reason if locked).
 - **Join** from inside the room while starting; a dialog offers it, "Not now" puts the player
   outside and walking in asks again. No late joining, no penalty for missing.
-- A meeting cannot be closed, only **Abandon** (confirmed in a pop-up; keeps what was earned; no
-  rejoin).
+- A meeting cannot be closed or left: it runs to its end. If the day ends during one, what was
+  earned stays.
 - **Talk:** people speak one at a time in the interaction panel, with their portrait, and
   **Continue** is the only choice. A small window above, from the line where dialogs start down to
-  the panel, holds the world's meeting picture (`meetingImageId`, doc 04) and **Abandon**. Before
+  the panel, holds the world's meeting picture (`meetingImageId`, doc 04). Before
   the first step come the meeting's opening lines (`dialogue`); before any step, the sender's words
   about it (`briefing`: the email's sender or the NPC who offered it, else the first opening
   speaker who is an NPC).

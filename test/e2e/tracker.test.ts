@@ -48,7 +48,7 @@ describe("On-screen tracker (SCR-1030, SCR-1031)", () => {
       ),
     );
     expect(needsTasksWindow(g.run)).toBe(true);
-    for (const a of open) g.run.abandon(a.id);
+    g.run.advance(4, 17 * 60);
     expect(needsTasksWindow(g.run)).toBe(false);
   });
 
@@ -60,7 +60,7 @@ describe("On-screen tracker (SCR-1030, SCR-1031)", () => {
     }
     const [id] = newMeetingIds(g.run, new Set());
     expect(newMeetingIds(g.run, new Set([id!]))).not.toContain(id);
-    expect(g.run.respondToInvitation(id!, false)).toBe(true);
+    expect(g.run.acceptInvitation(id!)).toBe(true);
     expect(newMeetingIds(g.run, new Set())).not.toContain(id);
   });
 });

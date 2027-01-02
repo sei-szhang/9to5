@@ -28,7 +28,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "Your goal",
     lead: "Work 9 to 5 for up to five days, and score PP (productivity points).",
     points: [
-      "Do tasks from your {inbox} and from people, on time.",
+      "Do tasks from your Inbox and from people, on time.",
       "Talk to people to earn Reputation (how your work is seen) and social capital (your standing).",
       "At 5 PM you see how the day went, and then a new day starts.",
       "Miss a day's objectives and the run ends. Bonus goals are extra.",
@@ -67,13 +67,13 @@ export const HELP_PAGES: readonly HelpPage[] = [
   },
   {
     id: "tasks",
-    title: "{tasks}",
+    title: "Tasks",
     lead: "Quizzes, minigames, and errands, each with a deadline.",
     points: [
-      "A red ! on the Menu: a task waits in {tasks}<!--pc--> (key T)<!--/pc-->.",
+      "A red ! on the Menu: a task waits in Tasks<!--pc--> (key T)<!--/pc-->.",
       "Whoever gave you a task offers Start now.",
       "Stuck? Press the lightbulb for a hint. It is back in 4 hours.",
-      "Auto play in {tasks} plays for the objectives. Nothing is recorded.",
+      "Auto play in Tasks plays for the objectives. Nothing is recorded.",
       "Epics are task chains: finish one step to open the next.",
     ],
     diagram: "tasks",
@@ -84,7 +84,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     lead: "Click or tap a person to talk. To chat, use the Menu<!--pc--> or Enter<!--/pc-->.",
     points: [
       "Work talk: each bar shows how likely you gain (+) or lose (−) Reputation.",
-      "Questions are timed: no answer picks one at random. Abandon is the only way out.",
+      "Questions are timed: no answer picks one at random. Once asked, you must answer.",
       "Get to know: each answer shows its color odds and a gain or loss.",
       "Short of a goal? Meet the day's others, and then people offer favors.",
     ],
@@ -104,12 +104,12 @@ export const HELP_PAGES: readonly HelpPage[] = [
   },
   {
     id: "calendar",
-    title: "{calendar} and meetings",
-    lead: "Open the Menu, then {calendar}<!--pc--> (key C)<!--/pc-->.",
+    title: "Calendar and meetings",
+    lead: "Open the Menu, then Calendar<!--pc--> (key C)<!--/pc-->.",
     points: [
-      "Accept an invite ({inbox} or a person) to add a meeting. Meetings can overlap.",
+      "Accept an invite (Inbox or a person) to add a meeting. Meetings can overlap.",
       "Join by being in the room in the first 15 minutes. You can teleport to its door once.",
-      "You cannot close a meeting, only abandon it. You keep rewards for finished tasks.",
+      "A meeting cannot be closed or left: finish it.",
       "Meeting rooms have a purple calendar symbol on the maps.",
     ],
     diagram: "calendar",
@@ -131,7 +131,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     lead: "Look around: it pays.",
     points: [
       "In worlds with perks, new rooms and people pay EP.",
-      "Sparkling things are collectibles: see {me}, then Collectibles.",
+      "Sparkling things are collectibles: see Me, then Collectibles.",
       "Some objects offer a minigame: EP once a day, and then practice.",
     ],
     diagram: "explore",

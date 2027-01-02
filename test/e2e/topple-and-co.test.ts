@@ -17,7 +17,7 @@ describe("Topple & Co., played from Monday to Friday", () => {
     expect(Math.max(...bot.finished)).toBeLessThan(FIVE_PM);
     // Without a path: the lines everyone gets, and one for each capital the chats raised high.
     expect(bot.g.run.ending()?.title).toBe("An honest penguin");
-    expect(bot.g.run.ending()?.lines).toHaveLength(4);
+    expect(bot.g.run.ending()?.lines).toHaveLength(3);
   });
 
   it("fits every task, path and extra in the week, for all its points", () => {
@@ -63,19 +63,20 @@ describe("Topple & Co.'s objectives", () => {
   it.each(CHARACTERS)(
     "lets %s build Vibe and Skill by reading what Hosts and Experts ask",
     (character) => {
+      const gained = { vibe: 0, skill: 0 };
       for (let seed = 1; seed <= 4; seed += 1) {
         const g = new Playtest(toppleAndCo(character), { seed });
         g.skipTo(1, 9 * 60);
         const { run } = g;
-        const skill = run.social.skill;
+        const { vibe, skill } = run.social;
         for (const person of ["nell", "bea", "rosa", "otto", "hana", "felix"])
-          for (let talk = 0; talk < 3; talk += 1) {
-            answerSocial(run, `${person}-at-work`);
-          }
-        expect(run.social.vibe).toBeGreaterThanOrEqual(15);
-        // Vibe and Reputation make two goals; Skill climbs too, if not always to its own.
-        expect(run.social.skill - skill).toBeGreaterThanOrEqual(15);
+          answerSocial(run, `${person}-at-work`);
+        gained.vibe += run.social.vibe - vibe;
+        gained.skill += run.social.skill - skill;
       }
+      // One question each moves both; favors are the sure rest of the way (favors.test.ts).
+      expect(gained.vibe).toBeGreaterThan(0);
+      expect(gained.skill).toBeGreaterThan(0);
     },
   );
 });

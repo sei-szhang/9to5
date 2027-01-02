@@ -88,12 +88,8 @@ describe("In-game help for each first (SCR-2480)", () => {
     expect(watch.check()).toEqual(["objective"]);
   });
 
-  it("names the world's own apps", () => {
-    const words = { name: "desk", apps: { tasks: "Jobs", me: "Badge" } };
+  it("fills every token", () => {
     const said = Object.values(HELP_TIPS).flatMap((tip) => tip.lines);
-    const filled = said.map((line) => fillStation(line, words as never));
-    expect(filled.join(" ")).toContain("Jobs");
-    expect(filled.join(" ")).toContain("Badge");
-    expect(filled.join(" ")).not.toContain("{");
+    expect(said.map((line) => fillStation(line)).join(" ")).not.toContain("{");
   });
 });

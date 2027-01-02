@@ -17,7 +17,7 @@ describe("Calendar and meetings (SCR-290, SCR-291)", () => {
     expect(g.run.badge("mira-at-office")).toBe("task");
 
     g.skipTo(MON, 10 * 60);
-    expect(g.run.respondToMeetingOffer("mira-at-office", true)).toBe(true);
+    expect(g.run.acceptMeetingOffer("mira-at-office")).toBe(true);
     const [entry] = g.calendar(MON);
     expect(entry?.meeting.title).toBe("Team stand-up");
     expect(entry?.status).toBe("not-started");
@@ -58,7 +58,7 @@ describe("Calendar and meetings (SCR-290, SCR-291)", () => {
     const invite = g.run.inbox.filter((m) => m.meetingId !== undefined);
     expect(invite.map((m) => m.meetingId)).toContain("wed-planning");
     expect(g.calendar()).toEqual([]);
-    expect(g.run.respondToInvitation("wed-planning", true)).toBe(true);
+    expect(g.run.acceptInvitation("wed-planning")).toBe(true);
     const wed = g.calendar(WED);
     expect(wed.map((e) => e.meeting.id)).toEqual(["wed-planning"]);
     expect(wed[0]?.meeting.reward).toEqual({ ep: 8, ppMin: -5, ppMax: 20 });
@@ -84,8 +84,8 @@ describe("Tutorial: Meetings preset", () => {
     const g = new Playtest(load.world);
     g.skipTo(MON, 9 * 60 + 5);
     expect(g.calendar(MON)).toEqual([]);
-    expect(g.run.respondToInvitation("mon-sync", true)).toBe(true);
-    expect(g.run.respondToMeetingOffer("devon-at-office", true)).toBe(true);
+    expect(g.run.acceptInvitation("mon-sync")).toBe(true);
+    expect(g.run.acceptMeetingOffer("devon-at-office")).toBe(true);
     const day = g.calendar(MON);
     expect(day.map((e) => e.meeting.id)).toEqual(["mon-sync", "mon-huddle"]);
     // 9:25 is under both.

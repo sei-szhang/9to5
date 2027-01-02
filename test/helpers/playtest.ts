@@ -809,7 +809,7 @@ export class Playtest {
     else this.playSudoku(v.step.attempt.id);
   }
 
-  /** Finishes or abandons the meeting: out of the room, and the clock at its end. */
+  /** Leaves a meeting: out of the room, and the clock at its end. */
   leaveMeeting(meetingId: string): void {
     const m = this.run.leaveMeeting(meetingId);
     if (!m) return;

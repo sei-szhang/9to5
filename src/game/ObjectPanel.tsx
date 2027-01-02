@@ -30,7 +30,7 @@ function Portrait(props: {
   );
 }
 
-/** An abandoned or timed-out game leaves its board for the menu. */
+/** A timed-out game leaves its board for the menu. */
 function stillShown(a: TaskAttempt | undefined): TaskAttempt | undefined {
   return a?.status === "active" || a?.status === "completed" ? a : undefined;
 }
@@ -154,7 +154,6 @@ function ObjectGame(props: {
   const { run, offer, shown, play } = props;
   const { task, game } = offer;
   const practicing = shown.id !== game?.id;
-  const active = shown.status === "active";
   return (
     <Panel
       title={task.name}
@@ -163,13 +162,6 @@ function ObjectGame(props: {
       }}
       theme="task"
       full
-      onAbandon={
-        active
-          ? () => {
-              run.abandon(shown.id);
-            }
-          : undefined
-      }
     >
       <p class="ww-tasks__meta">
         {gameLabel(task.activity.gameType)} ·{" "}

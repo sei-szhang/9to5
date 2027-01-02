@@ -1,4 +1,3 @@
-import { calendarWord } from "../starting-point";
 import {
   dayReport,
   goalNames,
@@ -256,7 +255,7 @@ export abstract class RunPerks extends RunMeetings {
       return {
         ok: false,
         reason: "unknown",
-        message: `That meeting is not on your ${calendarWord(this.words)}.`,
+        message: "That meeting is not on your calendar.",
       };
     const st = this.meetingStates.get(id);
     if (st?.teleported)

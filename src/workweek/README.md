@@ -23,7 +23,7 @@ appVersion })` reads the `.world` package (`package.ts`, SCR-050) and loads one 
   footprints cannot change it. The renderer draws them from the world, not as boxes.
 - **Run** (`run.ts` and one file per feature in `run/`, Work Week 1.1): `WorkWeekRun(files, seed)`; call `advance(day, minute)` as
   the clock moves (returns new mail). Offers, attempts, NPC `badge`/`view`/`nextAmbient`,
-  `answerPrompt`, `confirmTalk`, trivia `answer`, Sudoku `setBoard`/`submitSudoku`, `abandon`.
+  `answerPrompt`, `confirmTalk`, trivia `answer`, Sudoku `setBoard`/`submitSudoku`.
   `subscribe` notifies the UI after each change. Every draw uses `hashString(seed:event)`.
 - **Tests**: `npx vitest run --project unit test/workweek` loads the bundled example and checks
   the rejections listed in docs/spec/10-quality-testing-ci.md ("Ingest", "Furnishings");

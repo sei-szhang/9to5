@@ -12,46 +12,7 @@
  "style": "pixel",
  "startingPoint": {
   "name": "terminal",
-  "desktop": "Main Menu",
-  "mark": "▶",
-  "apps": {
-   "inbox": {
-    "name": "Memos",
-    "icon": "💾"
-   },
-   "help": {
-    "name": "README",
-    "icon": "📄"
-   },
-   "ai": {
-    "name": "Oracle",
-    "icon": "🔮"
-   },
-   "map": {
-    "name": "Level Map",
-    "icon": "🗺️"
-   },
-   "tasks": {
-    "name": "Bug List",
-    "icon": "🐛"
-   },
-   "calendar": {
-    "name": "Ship Dates",
-    "icon": "📅"
-   },
-   "directory": {
-    "name": "Credits",
-    "icon": "⭐"
-   },
-   "me": {
-    "name": "Player One",
-    "icon": "🕹️"
-   },
-   "leaveWork": {
-    "name": "Power Off",
-    "icon": "⏻"
-   }
-  }
+  "mark": "▶"
  },
  "blueprint": "bp/blueprint.json",
  "library": {

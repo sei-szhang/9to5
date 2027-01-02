@@ -11,7 +11,7 @@ import {
 const STATUS_OPTIONS: readonly [StatusFilter, string][] = [
   ["open", "Open"],
   ["completed", "Done"],
-  ["abandoned", "Abandoned"],
+  ["expired", "Expired"],
   ["all", "All"],
 ];
 

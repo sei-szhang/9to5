@@ -84,7 +84,7 @@ export function InboxApp({
   );
 }
 
-/** The meeting an invitation points to, with Accept and Decline until it can no longer be taken. */
+/** The meeting an invitation points to, with Accept until it can no longer be taken. */
 function MailInvite(props: {
   readonly run: WorkWeekRun;
   readonly meetingId: string;
@@ -92,10 +92,6 @@ function MailInvite(props: {
   const { run, meetingId } = props;
   const entry = run.meetingEntry(meetingId);
   return entry ? (
-    <InviteCard
-      run={run}
-      entry={entry}
-      onRespond={(accept) => run.respondToInvitation(meetingId, accept)}
-    />
+    <InviteCard run={run} entry={entry} onAccept={() => run.acceptInvitation(meetingId)} />
   ) : null;
 }

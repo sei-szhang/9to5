@@ -104,13 +104,11 @@ describe("minigames (SCR-500)", () => {
     expect(g.run.canReplay(a?.id ?? "")).toBe(false);
   });
 
-  it("keeps progress while the panel is closed, and abandoning pays nothing", () => {
+  it("keeps progress while the panel is closed", () => {
     const g = onFriday();
     const a = g.accept("offer-inbox-sort");
     g.run.setGameProgress(a?.id ?? "", { answers: [true] });
     expect(a?.game?.progress).toEqual({ answers: [true] });
-    g.run.abandon(a?.id ?? "");
-    expect(g.playGame(a?.id ?? "")).toBeUndefined();
   });
 
   it("pays part for a partly right answer", () => {
@@ -120,42 +118,6 @@ describe("minigames (SCR-500)", () => {
     const answer = level ? rulesOf("spreadsheet-sum").solve(level) : [];
     expect(g.run.submitGame(a?.id ?? "", (answer as number[][]).slice(0, 2))).toBe("done");
     expect(a?.quality).toBeCloseTo(2 / 3);
-  });
-
-  it("offers no more tries once a game is abandoned (SCR-810)", () => {
-    const g = onFriday();
-    const first = g.accept("offer-copier-jam");
-    g.run.abandon(first?.id ?? "");
-    expect(g.run.canReplay(first?.id ?? "")).toBe(false);
-    // Abandoning a replay keeps what the first play earned, and ends the replays.
-    const a = g.accept("offer-meeting-memory");
-    g.playGame(a?.id ?? "");
-    const pp = g.run.pp;
-    g.run.replay(a?.id ?? "");
-    g.run.abandon(a?.id ?? "");
-    expect(g.run.attempts.get(a?.id ?? "")?.status).toBe("completed");
-    expect(g.run.canReplay(a?.id ?? "")).toBe(false);
-    expect(g.run.pp).toBe(pp);
-  });
-
-  it("offers a task that may be retried again after Abandon (SCR-1551)", () => {
-    const g = onFriday();
-    const first = g.accept("offer-stapler-timing");
-    const id = first?.id ?? "";
-    g.run.abandon(id);
-    expect(g.run.attempts.get(id)).toBeUndefined();
-    expect(g.run.canAccept(id)).toBe(true);
-    const again = g.accept("offer-stapler-timing");
-    expect(again?.game?.seed).not.toBe(first?.game?.seed);
-    expect(g.playGame(id)).toBe("solved");
-    // A replay given up keeps what was earned, says so, and can be played again.
-    const pp = g.run.pp;
-    g.run.replay(id);
-    g.run.abandon(id);
-    expect(g.run.attempts.get(id)).toMatchObject({ status: "completed", gaveUp: true });
-    expect(g.run.pp).toBe(pp);
-    expect(g.run.canReplay(id)).toBe(true);
-    expect(g.run.replay(id)?.gaveUp).toBeUndefined();
   });
 
   it("takes PP off a slow solve, but still counts it as solved (SCR-810)", () => {
@@ -284,17 +246,5 @@ describe("Tutorial: Minigames", () => {
       expect(a?.offer.task.activity, type).toMatchObject({ gameType: type, repeatable: true });
       expect(win(g, world, a?.id ?? ""), type).toBe("solved");
     }
-  });
-
-  it("offers an abandoned game again from the dialog (SCR-1551)", () => {
-    const g = new Playtest(world);
-    const npc = npcFor(world, "copier-jam");
-    g.walkToNpc(npc);
-    const a = g.run.accept(g.talkTo(npc)?.offer?.id ?? "");
-    expect(g.run.startableFrom(npc)).toEqual([a]);
-    g.run.abandon(a?.id ?? "");
-    expect(g.run.startableFrom(npc)).toEqual([]);
-    expect(g.talkTo(npc)?.offer?.id).toBe(a?.id);
-    expect(g.run.accept(a?.id ?? "")?.status).toBe("active");
   });
 });

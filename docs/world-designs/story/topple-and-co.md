@@ -685,7 +685,7 @@ Starts at Reputation 40, minimum 0. The highest goals ask Reputation 50, Skill 5
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
 | Work talks         | Reputation +3 to +14 on a hit, −10 to −1 on a miss, at 35 to 90 %                                                        | 10 offered                       |
 | Meeting questions  | Reputation +7 (45 %) or −5; +4 (70 %) or −2; +3 (90 %) or −1. A few: +12 (75 %) or −4; +10 (80 %) or −4; +8 (90 %) or −2 | up to 3 asked                    |
-| Social questions   | one color, −10 to +10                                                                                                    | up to 36 (3 each from 12 people) |
+| Social questions   | one color, −10 to +10                                                                                                    | up to 12 (1 each from 12 people) |
 | AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                                 | once a day per person            |
 | Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                                                          | repeatable, from 10 people       |
 
@@ -699,7 +699,7 @@ Starts at Reputation 40, minimum 0. The highest goals ask Reputation 45, Skill �
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
 | Work talks         | Reputation +3 to +12 on a hit, −8 to −1 on a miss, at 45 to 90 %                                                         | 10 offered                       |
 | Meeting questions  | Reputation +12 (85 %) or −4; +10 (70 %) or −6; +8 (45 %) or −8. A few: +6 (65 %) or −3; +5 (80 %) or −2; +5 (80 %) or −2 | up to 2 asked                    |
-| Social questions   | one color, −10 to +10                                                                                                    | up to 36 (3 each from 12 people) |
+| Social questions   | one color, −10 to +10                                                                                                    | up to 12 (1 each from 12 people) |
 | AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                                 | once a day per person            |
 | Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                                                          | repeatable, from 10 people       |
 
@@ -713,7 +713,7 @@ Starts at Reputation 45, minimum 0. No goal asks for Reputation or a color.
 | ------------------ | ------------------------------------------------------------ | -------------------------------- |
 | Work talks         | Reputation +7 (45 %) or −4; +5 (65 %) or −3; +3 (90 %) or −1 | 13 offered                       |
 | Meeting questions  | Reputation +6 (80 %) or −2; +6 (80 %) or −2; +6 (80 %) or −2 | up to 1 asked                    |
-| Social questions   | one color, −10 to +10                                        | up to 36 (3 each from 12 people) |
+| Social questions   | one color, −10 to +10                                        | up to 12 (1 each from 12 people) |
 | AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)     | once a day per person            |
 | Favors (sure)      | Reputation +5, +6 to each of the giver's colors              | none, as no goal asks for either |
 

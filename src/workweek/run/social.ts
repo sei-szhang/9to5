@@ -61,14 +61,11 @@ export abstract class RunSocial extends RunState {
   // --- Social capital (round-3 item 37, SCR-090) ---
 
   /**
-   * "Test social interaction" awards NPC `npcId` has given this run (0..3: the circles
+   * "Test social interaction" awards NPC `npcId` has given this run (the circles
    * over their head). AI chat awards do not count here (SCR-671).
    */
   socialCount(npcId: string): number {
-    const answered = this.socialAwards.filter(
-      (a) => a.npcId === npcId && a.source === "test",
-    ).length;
-    return answered + (this.socialSkips.get(npcId) ?? 0);
+    return this.socialAwards.filter((a) => a.npcId === npcId && a.source === "test").length;
   }
 
   /** Scored social questions per NPC in a run: one more with Networker. */

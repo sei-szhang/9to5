@@ -163,12 +163,14 @@ function invite(t: Talk): DockOption[] {
   const { run, view, npcId } = t;
   const entry = view.meetingOffer;
   if (!entry || !run.canAcceptMeeting(entry.meeting.id)) return [];
-  return [true, false].map((accept) => ({
-    label: accept ? "Accept meeting" : "Decline meeting",
-    onPick: () => {
-      run.respondToMeetingOffer(npcId, accept);
+  return [
+    {
+      label: "Accept meeting",
+      onPick: () => {
+        run.acceptMeetingOffer(npcId);
+      },
     },
-  }));
+  ];
 }
 
 /** A social question, while this NPC still has one (SCR-160). */

@@ -1,5 +1,3 @@
-import { useStationWords } from "./station-words";
-import { calendarWord } from "../workweek";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import {
@@ -147,7 +145,6 @@ const ATTENDANCE_TEXT = {
   none: "Missed",
   joined: "In the meeting",
   attended: "Attended",
-  abandoned: "Left early",
 } as const;
 
 /** Name, status, day and time, room, tasks, rewards and, once on the calendar, how it went. */
@@ -203,48 +200,30 @@ export function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Elem
 }
 
 /**
- * A meeting offered in the Inbox or by an NPC: its details with Accept and
- * Decline, or why it can no longer be accepted (SCR-290). Accepted ones move to the calendar.
+ * A meeting offered in the Inbox: its details with Accept, or why it can no longer be accepted
+ * (SCR-290). Accepted ones move to the calendar.
  */
 export function InviteCard(props: {
   readonly run: WorkWeekRun;
   readonly entry: CalendarEntry;
-  readonly onRespond: (accept: boolean) => void;
+  readonly onAccept: () => void;
 }): JSX.Element {
-  const words = useStationWords();
-  const { run, entry, onRespond } = props;
+  const { run, entry, onAccept } = props;
   const open = run.canAcceptMeeting(entry.meeting.id);
   return (
     <div class="ww-offer ww-cal__card" data-meeting={entry.meeting.id}>
       <MeetingFacts entry={entry} />
       {open ? (
         <div class="ww-cal__actions">
-          <button
-            type="button"
-            class="computer__button ww-offer__accept"
-            onClick={() => {
-              onRespond(true);
-            }}
-          >
+          <button type="button" class="computer__button ww-offer__accept" onClick={onAccept}>
             Accept
-          </button>
-          <button
-            type="button"
-            class="computer__button"
-            onClick={() => {
-              onRespond(false);
-            }}
-          >
-            Decline
           </button>
         </div>
       ) : (
         <p class="ww-offer__status">
           {entry.state.rsvp === "accepted"
-            ? `On your ${calendarWord(words)}.`
-            : entry.state.rsvp === "declined"
-              ? "Declined."
-              : "This meeting can no longer be accepted."}
+            ? "On your calendar."
+            : "This meeting can no longer be accepted."}
         </p>
       )}
     </div>
@@ -292,7 +271,6 @@ function CalendarBar(props: {
   readonly setView: (v: "day" | "week") => void;
   readonly onClose: () => void;
 }): JSX.Element {
-  const words = useStationWords();
   const viewButton = (v: "day" | "week", label: string): JSX.Element => (
     <button
       type="button"
@@ -307,7 +285,7 @@ function CalendarBar(props: {
   );
   return (
     <div class="computer__bar">
-      <span>{words.apps.calendar}</span>
+      <span>Calendar</span>
       <span class="computer__bar-actions">
         {viewButton("day", "Day")}
         {viewButton("week", "Week")}
@@ -417,7 +395,7 @@ export function CalendarPanel(props: {
   const [selected, setPicked] = useSelection(shown, focused);
   const selectedIds = new Set(selected.map((e) => e.meeting.id));
   return (
-    <div class="computer" role="dialog" aria-modal="true" aria-label={run.words.apps.calendar}>
+    <div class="computer" role="dialog" aria-modal="true" aria-label="Calendar">
       <div class="computer__screen computer__screen--task ww-panel ww-cal">
         <CalendarBar view={view} setView={setView} onClose={props.onClose} />
         <div class="ww-panel__body">
@@ -437,8 +415,8 @@ export function CalendarPanel(props: {
               {shown.length === 0 ? (
                 <p class="computer__note">
                   {view === "day"
-                    ? `No meetings on your ${calendarWord(run.words)} for this day.`
-                    : `No meetings on your ${calendarWord(run.words)} yet. Accept invitations in your ${run.words.apps.inbox} or from NPCs.`}
+                    ? "No meetings on your calendar for this day."
+                    : "No meetings on your calendar yet. Accept invitations in your Inbox or from NPCs."}
                 </p>
               ) : null}
               {selected.map((e) => (

@@ -16,9 +16,7 @@ export function answerSocial(run: WorkWeekRun, npcId: string): void {
     (odds, i) => (stakes[i] ?? 0) * colors.reduce((n, a) => n + odds[a], 0),
   );
   const best = Math.max(...worth);
-  // Nothing to win: backs out, which costs nothing but the question.
-  if (best > 0) run.testSocial(npcId, worth.indexOf(best));
-  else run.abandonSocial(npcId);
+  run.testSocial(npcId, worth.indexOf(best));
 }
 
 /** The bundled Topple & Co., loaded once per character. Treat the result as read-only. */
@@ -200,7 +198,7 @@ export class ToppleAndCoBot {
 
   /** Accepts a meeting invitation (from the mail or an NPC). */
   invite(id: string): void {
-    this.expectTrue(this.g.run.respondToInvitation(id, true), `accept ${id}`);
+    this.expectTrue(this.g.run.acceptInvitation(id), `accept ${id}`);
   }
 
   /** Walks into the meeting room, joins and plays every step. */
@@ -290,7 +288,7 @@ export class ToppleAndCoBot {
       this.talk("nell");
     }
     this.play("sample-upstairs");
-    this.expectTrue(this.g.run.respondToMeetingOffer("ines-at-work", true), "Ines invites");
+    this.expectTrue(this.g.run.acceptMeetingOffer("ines-at-work"), "Ines invites");
     if (this.has("dream")) {
       this.ask("ines", "dream-2");
       this.play("dream-2");

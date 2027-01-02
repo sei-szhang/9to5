@@ -1,5 +1,4 @@
 import type { WorkWeekRun } from "../../workweek";
-import { COMPUTER_WORDS } from "../../workweek";
 import { InboxApp } from "../tasks/InboxApp";
 import { LeaveWorkApp } from "../LeaveWork";
 import type { ComputerApp } from "../ComputerScreen";
@@ -23,11 +22,10 @@ export function workWeekApps(
   onPlay: (attemptId: string) => void,
 ): ComputerApp[] {
   const blocked = leaveBlocked(run);
-  const words = run?.words ?? COMPUTER_WORDS;
   const leaveWork: ComputerApp = {
     id: "leave-work",
-    label: words.apps.leaveWork,
-    icon: words.icons.leaveWork ?? "⌂",
+    label: "Leave Work",
+    icon: "⌂",
     last: true,
     blocked,
     badge: blocked === undefined ? 1 : 0,
@@ -37,8 +35,8 @@ export function workWeekApps(
   return [
     {
       id: "inbox",
-      label: words.apps.inbox,
-      icon: words.icons.inbox ?? "✉",
+      label: "Inbox",
+      icon: "✉",
       badge: run.unread(),
       render: () => <InboxApp run={run} onPlay={onPlay} />,
     },

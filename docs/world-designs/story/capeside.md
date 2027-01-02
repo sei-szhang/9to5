@@ -122,19 +122,6 @@ Footprint 20 × 15 m.
 The hero hotline stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
 
 - **Object:** hero hotline: a domed console with a big red handset, blinking lamps and a little cape on its hook.
-- **Its desktop is called:** The Switchboard.
-
-| Usual name | Name in this world |
-| ---------- | ------------------ |
-| Inbox      | Distress Calls     |
-| Help!      | Hero Manual        |
-| AI Chat    | Sidekick           |
-| Map        | Base Map           |
-| Tasks      | Missions           |
-| Calendar   | Patrols            |
-| Directory  | Hero Files         |
-| Me         | Alter Ego          |
-| Leave Work | Hang Cape          |
 
 ## Things to find and play
 
@@ -262,13 +249,13 @@ Where each comes from, scenario by scenario. The shared rules and perks are in
 
 Starts at Reputation 40, minimum 10. The highest goals ask Reputation 64, Skill 19.
 
-| Source             | What one gives                                                                             | In this week                    |
-| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | 20 offered                      |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+| Source             | What one gives                                                                             | In this week                   |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------ |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | 20 offered                     |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | up to 5 asked                  |
+| Social questions   | one color, −10 to +10                                                                      | up to 8 (1 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people      |
 
 Favors for this week's colors: Skill from Dr., Nan.
 
@@ -276,13 +263,13 @@ Favors for this week's colors: Skill from Dr., Nan.
 
 Starts at Reputation 30, minimum 20. The highest goals ask Reputation 49, Vibe 17, Rules 17.
 
-| Source             | What one gives                                                                             | In this week                    |
-| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | 20 offered                      |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+| Source             | What one gives                                                                             | In this week                   |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------ |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | 20 offered                     |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                  |
+| Social questions   | one color, −10 to +10                                                                      | up to 8 (1 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people      |
 
 Favors for this week's colors: Vibe from Tuck, Marigold, Mothwing; Rules from Captain, Nan, Stone, Mothwing.
 
@@ -290,13 +277,13 @@ Favors for this week's colors: Vibe from Tuck, Marigold, Mothwing; Rules from Ca
 
 Starts at Reputation 30, minimum 20. The highest goals ask Reputation 48, Skill −17 or lower, Vibe 17.
 
-| Source             | What one gives                                                                                              | In this week                    |
-| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | 21 offered                      |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                                       | up to 24 (3 each from 8 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 8 people       |
+| Source             | What one gives                                                                                              | In this week                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | 21 offered                     |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | up to 5 asked                  |
+| Social questions   | one color, −10 to +10                                                                                       | up to 8 (1 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 8 people      |
 
 Favors for this week's colors: Skill down from Dr., Nan; Vibe from Tuck, Marigold, Mothwing.
 

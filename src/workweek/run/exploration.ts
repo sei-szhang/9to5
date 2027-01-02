@@ -202,24 +202,6 @@ export abstract class RunExploration extends RunReputation {
     return this.files.peopleBank.people.find((p) => p.id === c?.personId)?.name ?? npcId;
   }
 
-  /**
-   * A Challenge's Abandon: each question left is a miss, and the task still counts as answered, so
-   * that its room can be finished (SCR-1630).
-   */
-  protected giveUp(a: TaskAttempt): void {
-    let right = 0;
-    for (const q of a.trivia?.questions ?? []) {
-      const given = a.trivia?.answers[q.id];
-      if (given === q.correctChoiceId) right += 1;
-      if (!a.trivia || given !== undefined) continue;
-      a.trivia.answers[q.id] = "";
-      this.miss();
-    }
-    if (!a.trivia) this.miss();
-    this.drop(a);
-    this.finish(a, a.trivia ? right / a.trivia.questions.length : 0, "failed");
-  }
-
   /** True once picture `id` has been looked at. */
   pictureSeen(id: string): boolean {
     return this.seenPictures.has(id);

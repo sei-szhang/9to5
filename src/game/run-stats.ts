@@ -1,4 +1,3 @@
-import { APP_NAMES } from "../workweek";
 import { SOCIAL_AXES, SOCIAL_AXIS_INFO, type WorkWeekRun } from "../workweek";
 
 /** Days in the run: Monday to Friday (docs/spec/05-gameplay.md). */
@@ -171,13 +170,7 @@ export function scorecardRows(
         "Tasks accepted",
         (d) => attempts.filter((a) => dayOf(a.acceptedAt) === d).length,
       ),
-      row(
-        "mail",
-        run.words.apps.inbox === APP_NAMES.inbox
-          ? "Emails received"
-          : `${run.words.apps.inbox} received`,
-        (d) => run.inbox.filter((m) => m.day === d).length,
-      ),
+      row("mail", "Emails received", (d) => run.inbox.filter((m) => m.day === d).length),
       row("people", "People talked to", (d) => stats.of(d).people.length),
     );
   }
@@ -185,11 +178,7 @@ export function scorecardRows(
     row("distance", "Distance walked", (d) => Math.round(stats.of(d).distanceM), { unit: "m" }),
     row("rooms", "Rooms visited", (d) => stats.of(d).rooms.length),
     row("floors", "Floor changes", (d) => stats.of(d).floorChanges),
-    row(
-      "ai",
-      run && run.words.apps.ai !== APP_NAMES.ai ? `${run.words.apps.ai} messages` : "AI messages",
-      (d) => stats.of(d).aiMessages,
-    ),
+    row("ai", "AI messages", (d) => stats.of(d).aiMessages),
   );
   if (run) {
     for (const axis of SOCIAL_AXES)

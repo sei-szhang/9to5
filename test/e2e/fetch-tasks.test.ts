@@ -34,7 +34,7 @@ function acceptParcel(g: Playtest): string {
   return attempt?.id ?? "";
 }
 
-/** Fetch tasks (SCR-190, issue #94): accept, pick up, carry, turn in; drop on expiry; no abandoning (SCR-1780). */
+/** Fetch tasks (SCR-190, issue #94): accept, pick up, carry, turn in; drop on expiry. */
 describe("Fetch tasks", () => {
   const s = world();
 
@@ -101,17 +101,6 @@ describe("Fetch tasks", () => {
     expect(g.run.inventory[1]?.minute).toBeGreaterThanOrEqual(
       g.run.inventory[0]?.minute ?? Infinity,
     );
-  });
-
-  it("cannot be abandoned, so the item stays in hand", () => {
-    const g = new Playtest(s);
-    const id = acceptParcel(g);
-    g.walkToPickup(PICKUP);
-    g.pickUp(PICKUP);
-    expect(g.run.canAbandon(id)).toBe(false);
-    g.run.abandon(id);
-    expect(g.tasks("active").map((a) => a.id)).toEqual([id]);
-    expect(g.run.carried().map((a) => a.id)).toEqual([id]);
   });
 
   it("an expired task drops the item", () => {

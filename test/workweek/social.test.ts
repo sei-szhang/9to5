@@ -143,7 +143,7 @@ describe("Social capital model (SCR-090)", () => {
 describe("Social capital in a run", () => {
   it("asks seeded questions; each answer rolls a color by its odds and moves it by its stake, then stops", () => {
     const run = new WorkWeekRun(files(), 7);
-    const awards = [0, 1, 2].map((i) => {
+    const awards = Array.from({ length: SOCIAL_AWARD_CAP }, (_, i) => {
       const asked = run.socialQuestion(DEVON);
       expect(asked?.landsAs.slice().sort()).toEqual(["good", "okay", "poor"]);
       const odds = run.socialAnswerOdds(DEVON)?.[i];

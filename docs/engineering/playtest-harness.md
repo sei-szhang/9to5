@@ -24,12 +24,12 @@ const g = new Playtest(demoWorld(), { seed: 7 }); // one fresh playthrough per t
 | Walking | `walkTo(floorId, point)` (any floor, takes stairs and elevators), `walkToRoom(floorId, roomId)`, `walkToComputer()`, `walkToNpc(id)`; each returns true on arrival |
 | Interacting | `canTalkTo(id)`, `talkTo(id)` (NPC panel data, only within reach), `canUseComputer()`, `useComputer()` (Inbox, only within reach) |
 | Fetch | `walkToPickup(id)`, `pickUp(id)`; hand over with `g.run.turnIn(npcId)`; stepping reports rooms entered |
-| Tasks | `accept(offerId)`, `answerTrivia(attemptId, correct?)`, `playSudoku(attemptId, solve?)`, `playGame(attemptId, solve?)` (the other minigames); anything else is on `g.run` (`WorkWeekRun`: `confirmTalk`, `answerPrompt`, `abandon`, `badge`, `offers`, `attempts`) |
+| Tasks | `accept(offerId)`, `answerTrivia(attemptId, correct?)`, `playSudoku(attemptId, solve?)`, `playGame(attemptId, solve?)` (the other minigames); anything else is on `g.run` (`WorkWeekRun`: `confirmTalk`, `answerPrompt`, `badge`, `offers`, `attempts`) |
 | Reading state | `state()` (floor, room, position, day, minute, clock label, unread mail, discovered rooms, active and completed tasks, reputation, open doors), `tasks(status?)`, `discovered(floor, room)`, `roomId()`, `npc(id)` (live room, position, facing, walking, paused), `notifications` (mail and reward toasts), `events` (the history behind the Notifications and Updates tabs, stamped with the week minute) |
 | First person | `setFirstPerson(on)`, `holdFirstPerson({ forward, strafe, turn }, seconds)` (W/S, Q/E, A/D as the Play screen steps them), `stepFirstPerson(input, dt)`, `startWalk(point)` (click-walk without waiting), `g.fp` (heading and look-around); see `test/e2e/first-person.test.ts` |
 | Access | `interact(connectorId)` (use stairs or an elevator), `chooseFloor(floorId)`, `notices` (refusals and other notices), `lockMarkers(floorId)` (padlocks on the maps), `access` on `g.run`; see `test/e2e/access-preset.test.ts` |
 | Map popups | `mapSources(floorId)` for `mapPoiAt` and `mapInfo` ; run a popup command with `walkTo(command.floorId, command.target)`; see `test/e2e/map-popups.test.ts`. Usable items have their own symbol  and overhead mark ; see `test/e2e/usable-items.test.ts` |
-| Meetings | `calendar(day?)` (known meetings with status, state, room, task count), `teleportToMeeting(id)` (the Calendar's teleport: undefined on success, else the refusal text); on `g.run`: `meetings`, `respondToInvitation`, `statusOf`, `onMeetingStatus`, `meetingTasks`, `setAttendance`; see `test/e2e/meetings-calendar.test.ts`. Joining : `joinPrompt`, `joinMeeting()`, `declineMeeting()`, `finishMeetingStep(id)`, `leaveMeeting(id)`, with `g.run.meetingView` / `answerMeetingPrompt` / `nextMeetingStep`; see `test/e2e/meeting-flow.test.ts` |
+| Meetings | `calendar(day?)` (known meetings with status, state, room, task count), `teleportToMeeting(id)` (the Calendar's teleport: undefined on success, else the refusal text); on `g.run`: `meetings`, `acceptInvitation`, `statusOf`, `onMeetingStatus`, `meetingTasks`, `setAttendance`; see `test/e2e/meetings-calendar.test.ts`. Joining : `joinPrompt`, `joinMeeting()`, `declineMeeting()`, `finishMeetingStep(id)`, `leaveMeeting(id)`, with `g.run.meetingView` / `answerMeetingPrompt` / `nextMeetingStep`; see `test/e2e/meeting-flow.test.ts` |
 | Escape hatches | `g.sim` (the simulation), `g.run`, `g.discovery`, `g.scene` (NPC spots, starting point) |
 
 Tests live in `test/e2e/` and run with the unit tests (`npm test`, CI). The Full World Test script
@@ -44,7 +44,7 @@ is `test/e2e/full-world-test.test.ts`, and the whole week, Monday to Friday with
   and use it from both the screen and `Playtest`, so the test cannot drift from the game.
 - **New task or minigame:** accept it (`g.accept(offerId)`), play it through `g.run` or a small
   helper next to `playSudoku`, then assert `g.tasks("completed")`, the reward notification in
-  `g.notifications`, and the reputation in `g.state()`. Cover failing and abandoning, too.
+  `g.notifications`, and the reputation in `g.state()`. Cover failing, too.
 - **New schedule or mail:** `g.skipTo(day, minute)` and assert `g.notifications`, `g.run.offers`.
 - **New map symbol, door or room rule:** walk there and assert `g.discovered(...)`, `g.state()`.
 - Keep each test about one behavior, start every test with a fresh `Playtest`, and compare

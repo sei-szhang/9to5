@@ -59,10 +59,8 @@ export abstract class RunTasks extends RunObjects {
     if (!offer || !this.canAccept(offerId)) return undefined;
     offer.status = "accepted";
     const a = offer.task.activity;
-    // A task taken back after Abandon draws a new puzzle.
-    const seed = offer.abandoned ? `${offerId}:again-${String(offer.abandoned)}` : offerId;
-    const rng = this.rng(`select:${seed}`);
-    const puzzle = a.type === "minigame" ? this.pickPuzzle(offer.task, seed, rng) : {};
+    const rng = this.rng(`select:${offerId}`);
+    const puzzle = a.type === "minigame" ? this.pickPuzzle(offer.task, offerId, rng) : {};
     const attempt: TaskAttempt = {
       id: offerId,
       offer,
@@ -87,7 +85,6 @@ export abstract class RunTasks extends RunObjects {
     return (
       !!a &&
       a.status === "completed" &&
-      !a.closed &&
       act?.type === "minigame" &&
       act.repeatable === true &&
       this.today().minute < DAY_END &&
@@ -100,10 +97,6 @@ export abstract class RunTasks extends RunObjects {
     const last = this.attempts.get(attemptId);
     if (!last || !this.canReplay(attemptId)) return undefined;
     const plays = (last.plays ?? 0) + 1;
-    // One play back is enough to return to.
-    const previous = { ...last };
-    delete previous.previous;
-    delete previous.gaveUp;
     const seedId = `${attemptId}:${String(plays)}`;
     const attempt: TaskAttempt = {
       id: attemptId,
@@ -111,7 +104,6 @@ export abstract class RunTasks extends RunObjects {
       status: "active",
       acceptedAt: this.now,
       plays,
-      previous,
       ...this.pickPuzzle(last.offer.task, seedId, this.rng(`select:${seedId}`)),
     };
     this.attempts.set(attemptId, attempt);
@@ -329,40 +321,5 @@ export abstract class RunTasks extends RunObjects {
     const used = seconds ? elapsed / seconds : 0;
     this.finish(a, quality, solved ? "solved" : "failed", gameScore(quality, used));
     return solved ? "solved" : "failed";
-  }
-
-  /** Only quizzes and minigames can be given up, so no other task can lock a run (SCR-1780). */
-  canAbandon(attemptId: string): boolean {
-    const a = this.attemptOf(attemptId);
-    const type = a?.offer.task.activity.type;
-    return a?.status === "active" && (type === "trivia" || type === "minigame");
-  }
-
-  /** Explicitly abandons an attempt: no reward. */
-  abandon(attemptId: string): void {
-    const a = this.attemptOf(attemptId);
-    if (!a || !this.canAbandon(attemptId)) return;
-    if (this.challenge && a.offer.source !== "object") {
-      this.giveUp(a);
-      return;
-    }
-    this.drop(a);
-    const act = a.offer.task.activity;
-    const retry = act.type === "minigame" && act.retryAfterAbandon === true;
-    const offer = this.offers.get(attemptId);
-    // A replay given up leaves the task as it was finished before; only a task that may be taken
-    // back (SCR-1551) offers another try.
-    if (a.previous)
-      this.attempts.set(attemptId, {
-        ...a.previous,
-        gaveUp: true,
-        ...(retry ? {} : { closed: true }),
-      });
-    else if (retry && offer?.status === "accepted") {
-      offer.status = "open";
-      offer.abandoned = (offer.abandoned ?? 0) + 1;
-      this.attempts.delete(attemptId);
-    } else a.status = "abandoned";
-    this.changed();
   }
 }

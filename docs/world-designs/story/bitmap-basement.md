@@ -93,19 +93,6 @@ Footprint 44 × 32 m.
 The terminal stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
 
 - **Object:** terminal: a chunky beige computer of the 1980s with a green screen, floppy disks and a sticker on its side.
-- **Its desktop is called:** Main Menu.
-
-| Usual name | Name in this world |
-| ---------- | ------------------ |
-| Inbox      | Memos              |
-| Help!      | README             |
-| AI Chat    | Oracle             |
-| Map        | Level Map          |
-| Tasks      | Bug List           |
-| Calendar   | Ship Dates         |
-| Directory  | Credits            |
-| Me         | Player One         |
-| Leave Work | Power Off          |
 
 ## Things to find and play
 
@@ -149,8 +136,8 @@ Art, music and code each want the last four kilobytes.
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------------- |
 | **Mon: Claims** | Hear Nova (talk, Nova)<br>Hear Lumen (talk, Lumen)<br>Hear Hex (talk, Hex)<br>Sort the memos (Inbox Sort)<br>Chart the memory (Spreadsheet Sum)                                             |                                                | Lunch (Coffee Run, Daisy Wheel)<br>Borrow chairs (fetch, Tape)<br>Count sprites (Meeting Memory)<br>Take orders (Meeting Memory) [Peace Pizza]<br>Pick sixteen (Mini Sudoku) [Palette]<br>Find three (Inbox Sort) [Bug Bounty]<br>Read the rules (quiz) [Fine Print]                                                                                 |       | 36 PP                                                                       |
 | **Tue: Trades** | Try the small font (Spot the Typo)<br>Compress the theme (Stapler Timing, Nova)<br>Repack the art (Calendar Tetris, Lumen)<br>Patch the loader (Cable Connect, Hex)<br>Carry proofs (fetch) | Budget fight, 10:30, Meeting room, Vic invites | Tea round (Coffee Run)<br>Record it (Stapler Timing) [Demo Tape]<br>Read the code (Spot the Typo) [Refactor]<br>Back it up (Copier Jam, Tape) [Night Shift]                                                                                                                                                                                          |       | 54 PP, Reputation 38                                                        |
-| **Wed: Deals**  | Offer a swap (talk, Lumen)<br>Verify the savings (Mini Sudoku)<br>Check the credits (Spot the Typo, Daisy Wheel)<br>Fetch the mockup (fetch, Tape)<br>Build the demo (Cable Connect)        | Demo, 15:00, Test arcade, Parity invites       | Vote buttons (Stapler Timing)<br>Plan the table (Calendar Tetris) [Peace Pizza]<br>Label it (Spot the Typo) [Demo Tape]<br>Test them (Meeting Memory) [Palette]<br>Untangle it (Cable Connect) [Refactor]<br>Reproduce (Stapler Timing) [Bug Bounty]<br>Check the tapes (Meeting Memory) [Night Shift]<br>Fix the label (Spot the Typo) [Fine Print] |       | 55 PP, Reputation 38, one of vibe 8 or power 8                              |
-| **Thu: Ruling** | Final fit (Calendar Tetris, Hex)<br>Proof the box (Spot the Typo)<br>Ship the files (fetch)<br>Call the factory (talk, The Factory)                                                         | The ruling, 13:00, Meeting room, Vic invites   | Celebrate (talk, Nova)<br>Deliver (fetch) [Peace Pizza]<br>Send it (fetch) [Demo Tape]<br>Sign (talk) [Palette]<br>Show it off (talk) [Refactor]<br>File (Spreadsheet Sum) [Bug Bounty]<br>Shelve them (fetch) [Night Shift]<br>Confirm (talk) [Fine Print]                                                                                          |       | 55 PP, Reputation 42, one of vibe 13 or power 13, finish “Call the factory” |
+| **Wed: Deals**  | Offer a swap (talk, Lumen)<br>Verify the savings (Mini Sudoku)<br>Check the credits (Spot the Typo, Daisy Wheel)<br>Fetch the mockup (fetch, Tape)<br>Build the demo (Cable Connect)        | Demo, 15:00, Test arcade, Parity invites       | Vote buttons (Stapler Timing)<br>Plan the table (Calendar Tetris) [Peace Pizza]<br>Label it (Spot the Typo) [Demo Tape]<br>Test them (Meeting Memory) [Palette]<br>Untangle it (Cable Connect) [Refactor]<br>Reproduce (Stapler Timing) [Bug Bounty]<br>Check the tapes (Meeting Memory) [Night Shift]<br>Fix the label (Spot the Typo) [Fine Print] |       | 55 PP, Reputation 38, one of vibe 6 or power 6                              |
+| **Thu: Ruling** | Final fit (Calendar Tetris, Hex)<br>Proof the box (Spot the Typo)<br>Ship the files (fetch)<br>Call the factory (talk, The Factory)                                                         | The ruling, 13:00, Meeting room, Vic invites   | Celebrate (talk, Nova)<br>Deliver (fetch) [Peace Pizza]<br>Send it (fetch) [Demo Tape]<br>Sign (talk) [Palette]<br>Show it off (talk) [Refactor]<br>File (Spreadsheet Sum) [Bug Bounty]<br>Shelve them (fetch) [Night Shift]<br>Confirm (talk) [Fine Print]                                                                                          |       | 55 PP, Reputation 42, one of vibe 10 or power 10, finish “Call the factory” |
 
 **Paths** (each an epic of three steps; the marker in the table says which): Peace Pizza, with Daisy Wheel; Demo Tape, with Nova; Palette, with Lumen; Refactor, with Hex; Bug Bounty, with Parity; Night Shift, with Tape; Fine Print, with The Factory.
 
@@ -225,7 +212,7 @@ The week is minigames against deadlines, many of them repeatable. There is littl
 | Scenario             | Level   | Target idle / passes, average player | Measured idle / passes, average player | Careless passes (target) | Perfect player passes |
 | -------------------- | ------- | ------------------------------------ | -------------------------------------- | ------------------------ | --------------------- |
 | Going Gold           | Hard    | 36 to 43 % / 50 to 80 %              | 40 % / 79 %                            | 8 % (under 20)           | 100 %                 |
-| The Box Art War      | Hard    | 36 to 43 % / 50 to 80 %              | 42 % / 71 %                            | 17 % (under 20)          | 100 %                 |
+| The Box Art War      | Hard    | 36 to 43 % / 50 to 80 %              | 33 % / 60 % (10 seeds)                 | 15 % (under 20)          | 100 %                 |
 | The Cursed Cartridge | Extreme | 22 to 29 % / 25 to 50 %              | 28 % / 42 %                            | 0 % (near 0)             | 100 %                 |
 
 <!-- standing:begin (written by test/e2e/standing-docs.test.ts) -->
@@ -239,27 +226,27 @@ Where each comes from, scenario by scenario. The shared rules and perks are in
 
 Starts at Reputation 30, minimum 20. The highest goals ask Reputation 43, Skill 12, Rules 12.
 
-| Source             | What one gives                                                                             | In this week                    |
-| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 15 offered                      |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 3 asked                   |
-| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+| Source             | What one gives                                                                             | In this week                   |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------ |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 15 offered                     |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 3 asked                  |
+| Social questions   | one color, −10 to +10                                                                      | up to 8 (1 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people      |
 
 Favors for this week's colors: Skill from Hex, Lumen, Parity; Rules from Parity, The.
 
 ### Ep. 2: The Box Art War (hard)
 
-Starts at Reputation 30, minimum 20. The highest goals ask Reputation 42, Vibe 13, Power −13 or lower.
+Starts at Reputation 30, minimum 20. The highest goals ask Reputation 42, Vibe 10, Power −10 or lower.
 
-| Source             | What one gives                                                                                              | In this week                    |
-| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                                                | 20 offered                      |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | up to 3 asked                   |
-| Social questions   | one color, −10 to +10                                                                                       | up to 24 (3 each from 8 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 8 people       |
+| Source             | What one gives                                                                                              | In this week                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                                                | 20 offered                     |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | up to 3 asked                  |
+| Social questions   | one color, −10 to +10                                                                                       | up to 8 (1 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 8 people      |
 
 Favors for this week's colors: Vibe from Nova, Daisy; Power down from Vic, Nova, Lumen.
 
@@ -267,13 +254,13 @@ Favors for this week's colors: Vibe from Nova, Daisy; Power down from Vic, Nova,
 
 Starts at Reputation 27, minimum 22. The highest goals ask Reputation 56, Skill 2, Rules 12.
 
-| Source             | What one gives                                                                             | In this week                    |
-| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 18 offered                      |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 3 asked                   |
-| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+| Source             | What one gives                                                                             | In this week                   |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------ |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 18 offered                     |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 3 asked                  |
+| Social questions   | one color, −10 to +10                                                                      | up to 8 (1 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people      |
 
 Favors for this week's colors: Skill from Hex, Lumen, Parity; Rules from Parity, The.
 

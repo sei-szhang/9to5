@@ -8,7 +8,7 @@ import { TextSpeedContext } from "./dock/Speech";
 import { type HudState } from "./session/types";
 import { useSounds } from "./sound/hooks";
 import { aiContext } from "./ai-chat";
-import { AssistBanner } from "./AssistBanner";
+import { BottomBar } from "./play-screen/bottom";
 import { StartMenu } from "./StartMenu";
 import { AssistContext } from "./AssistBar";
 import { PortraitStyle } from "./portrait-style";
@@ -29,7 +29,7 @@ import { Dialogs, Picker, useApplySettings } from "./play-screen/settings";
 import { DayAndComputer, usePlayWorkWeek } from "./play-screen/computer";
 import { useRecap } from "./play-screen/recap";
 import { useGameHelp } from "./play-screen/help";
-import { Corner, Hud, LoadingScreen, PlayerHud, Popups } from "./play-screen/hud";
+import { Corner, LoadingScreen, PlayerHud, Popups } from "./play-screen/hud";
 import { PlayChat, chatBlocked, countedChat } from "./play-screen/chat";
 
 /**
@@ -69,7 +69,6 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         session={session}
         covered={o.startOpen || windowOpen(o, recap, ww, hud)}
       />
-      <Hud hud={hud} autoPlaying={assist.active} session={session} />
       <PlayerHud hud={hud} world={props.world} ww={ww} o={o} session={session} />
       <Popups spec={props.spec} session={session.current} {...o} />
       <PlayChat
@@ -89,7 +88,6 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         chat={countedChat(props.chat, recap.countAi)}
         ww={ww}
         paused={o.paused || props.held === true}
-        menuOpen={(o.bigMap || o.sheetOpen || o.exitOpen) && !o.paused}
         popupOpen={o.popupOpen}
         session={session}
         recap={recap}
@@ -101,7 +99,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       {hud?.warp ? <div key={hud.warp} class="play__warp" aria-hidden="true" /> : null}
       <Picker hud={hud} paused={o.paused} session={session} />
-      <AssistBanner assist={assist} />
+      <BottomBar hud={hud} assist={assist} ww={ww} session={session} overlays={o} />
       <StartMenu entries={entries} open={o.startOpen} onOpenChange={o.setStartOpen} />
       <Dialogs
         props={props}

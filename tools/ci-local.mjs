@@ -13,6 +13,7 @@ const JOBS = [
   ["build", "npm run build"],
   ["size_budget", "npm run size-budget"],
   ["build_web", "npm run build:web"],
+  ["site_check", "npm run site-check"],
 ];
 
 const results = [];

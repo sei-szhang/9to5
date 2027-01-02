@@ -93,6 +93,16 @@ Interfaces in `core/ports`, with in-memory fakes in tests:
 worlds (`content/tutorial/`, `content/story/`, `content/challenge/`) inlined. `npm run serve` serves it on `localhost:5173`; `npm run dev` is the
 hot-reload server (it ignores `content/user/`). Workers are classic scripts from blob URLs.
 
+There are two builds of the same source (SCR-2550):
+
+- **Local** (`npm run build`): the single file, for double-clicking. It has no size limit below the
+  100 MB budget.
+- **Hosted** (`npm run build:web`, `dist/web/`): a small `index.html` with its script and styles,
+  and everything else as files under `assets/`, downloaded when needed. Names carry a hash of the
+  content, and `_headers` tells a host that reads it to keep them for good. No file is over 25 MB
+  (`npm run site-check`, in CI), and the single file is not part of it. Any static host can serve
+  the folder, under any path.
+
 ## 7. Cross-cutting
 
 | Concern | Approach |
@@ -102,4 +112,4 @@ hot-reload server (it ignores `content/user/`). Workers are classic scripts from
 | Logging | Ring buffer with levels, shown and exported from About and from Settings → Log. LLM calls at debug level. No per-frame logging. |
 | CSP | `default-src 'none'`; inline and blob scripts and styles; `img-src` and `media-src` data and blob; `font-src` data (the styles' fonts); `connect-src` also `http:`/`https:` for the player's LLM endpoint. |
 | Models | Every GLB goes through one loader that reads only the file's own data (`data:` and `blob:`), never the network (SCR-1360). |
-| Web version | `vite build --mode web` (GitHub Pages only): sound files over 200 KB are in `audio/` beside the page, with names that stay the same between publishes, and are downloaded when wanted; `media-src` adds `'self'`. The single file is unchanged (SCR-1280). |
+| Hosted version | The page holds a catalog of the shipped worlds: each one's list row, each scenario's max PP, and the few files the Play list reads. Opening a world (Play's scenario popup, Play, the editor) downloads its file list, models and pictures; songs, effects and greetings when they are wanted; the built-in models a world names before it is drawn. A failed download is tried three times and then says so; reloading tries again. CSP: only files of the page's own site, no inline script (SCR-2550). |

@@ -1,5 +1,5 @@
 import type { PersonSound } from "../core";
-import { soundPlan } from "../game";
+import { songSource, soundPlan } from "../game";
 import { dirOf, type AudioBank, type SoundLayout } from "../workweek";
 
 /**
@@ -31,8 +31,14 @@ export function bankClips(
   return out;
 }
 
-/** The bytes to play; a random voice is picked anew each time. */
-export function voiceBytes(request: VoiceRequest, random: () => number): Uint8Array | undefined {
+/**
+ * What to play: the clip's bytes, or its address where it is a file beside the page (the hosted
+ * version, SCR-2550). A random voice is picked anew each time.
+ */
+export function voiceSound(
+  request: VoiceRequest,
+  random: () => number,
+): Uint8Array | string | undefined {
   const { person, own = new Map<string, Uint8Array>(), layout } = request;
   const npcs = new Map(person.personId === undefined ? [] : [[person.personId, person]]);
   const plan = soundPlan(layout, own, { npcs, player: person });
@@ -40,7 +46,7 @@ export function voiceBytes(request: VoiceRequest, random: () => number): Uint8Ar
     person.personId === undefined
       ? plan.playerVoice(random)
       : plan.voiceOf(person.personId, random);
-  return id === undefined ? undefined : plan.clips.get(id);
+  return id === undefined ? undefined : (plan.clips.get(id) ?? plan.songOf(id));
 }
 
 let playing: { readonly audio: HTMLAudioElement; readonly url: string } | undefined;
@@ -48,16 +54,17 @@ let playing: { readonly audio: HTMLAudioElement; readonly url: string } | undefi
 /** Stops the voice that plays. */
 export function stopVoice(): void {
   playing?.audio.pause();
-  if (playing) URL.revokeObjectURL(playing.url);
+  if (playing?.url.startsWith("blob:")) URL.revokeObjectURL(playing.url);
   playing = undefined;
 }
 
 /** Plays a person's greeting in place of the one that plays. */
 export function playVoice(request: VoiceRequest): void {
   stopVoice();
-  const bytes = voiceBytes(request, () => (performance.now() % 997) / 997);
-  if (!bytes || typeof Audio === "undefined") return;
-  const url = URL.createObjectURL(new Blob([bytes.slice()]));
+  const sound = voiceSound(request, () => (performance.now() % 997) / 997);
+  if (!sound || typeof Audio === "undefined") return;
+  const url =
+    typeof sound === "string" ? songSource(sound) : URL.createObjectURL(new Blob([sound.slice()]));
   const audio = new Audio(url);
   audio.volume = request.volume ?? 1;
   playing = { audio, url };

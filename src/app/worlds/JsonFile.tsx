@@ -85,6 +85,8 @@ export function JsonFile(props: {
 export function FileActions(props: {
   readonly label: string;
   readonly dirty: boolean;
+  /** Why both are off whatever was edited, such as a read-only world. */
+  readonly why?: string | undefined;
   readonly onSave: () => void;
   readonly onDiscard: () => void;
 }): JSX.Element {
@@ -93,12 +95,15 @@ export function FileActions(props: {
       <button
         type="button"
         class="ui-button ui-button--primary"
-        {...off(!props.dirty && "No changes to save.")}
+        {...off(props.why ?? (!props.dirty && "No changes to save."))}
         onClick={props.onSave}
       >
         Save
       </button>
-      <HoldButton why={!props.dirty && "No changes to discard."} onHold={props.onDiscard}>
+      <HoldButton
+        why={props.why ?? (!props.dirty && "No changes to discard.")}
+        onHold={props.onDiscard}
+      >
         Discard changes
       </HoldButton>
     </>

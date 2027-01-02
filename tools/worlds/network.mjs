@@ -16,7 +16,7 @@ export const NETWORK = {
     ),
     nova: who(
       "You're loud in the right key. I keep a channel for people I can hum at: you're on it now.",
-      { vibe: 14, power: 12 },
+      { vibe: 13, power: 11 },
     ),
     hex: who(
       "You count correctly. I have one joke per week and a list of who gets it. You are now number three.",
@@ -53,7 +53,7 @@ export const NETWORK = {
     ),
     pip: who(
       "You're cool and you like people? Sidekicks have a group chat. You're in. Don't tell Meridian.",
-      { vibe: 14, power: 12 },
+      { vibe: 13, power: 11 },
     ),
     nan: who(
       "Your receipts add up and so do you. Here is my extension. Calls are not billable. Yet.",
@@ -120,7 +120,7 @@ export const NETWORK = {
     ),
     celeste: who(
       "You sparkle AND you ask for the donation. We're doing galas together. I've already typed you in.",
-      { vibe: 14, power: 12 },
+      { vibe: 13, power: 11 },
     ),
     dov: who(
       "You're good company for a night shift. Here's my number. I tell the ghost stories after ten.",

@@ -13,6 +13,7 @@ export const S2 = {
   title: "Lead Reporter",
   episode: "Ep. 2: Extra! Extra!",
   difficulty: "extreme",
+  networkStep: 11,
   gameDifficulty: "extreme",
   objectDifficulty: ["hard", "hard", "hard", "hard", "hard"],
   minReputation: 22,

@@ -15,6 +15,7 @@ export const S1 = {
   title: "Support Technician",
   episode: "Ep. 1: Gadget Monday",
   difficulty: "medium",
+  networkStep: 0,
   gameDifficulty: "medium",
   objectDifficulty: ["medium", "medium", "medium", "medium", "medium"],
   minReputation: 10,

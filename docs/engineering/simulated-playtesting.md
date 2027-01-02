@@ -137,7 +137,8 @@ the character's social capital, answers every social question to push one capita
 takes the favors the day's social goals need. Runs are then picked greedily, each the character and
 push that adds the most people. Check that **Best single run** is below **People** in every
 scenario, that **Never** says none, and that harder scenarios do not take fewer runs than easy ones
-by much. AI chat is left out; it makes networking easier.
+by much; where one does, set its `networkStep` (doc 05). AI chat is left out; it makes
+networking easier.
 
 ## What it cannot tell
 

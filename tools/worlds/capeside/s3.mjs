@@ -16,6 +16,7 @@ export const S3 = {
   title: "Onboarding Lead",
   episode: "Ep. 3: The Villain's Intern",
   difficulty: "hard",
+  networkStep: 9,
   gameDifficulty: "medium",
   objectDifficulty: ["medium", "medium", "hard", "hard", "hard"],
   minReputation: 20,

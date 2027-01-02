@@ -65,6 +65,7 @@ export function writeScenarios({ world, write, head, spot }) {
       character: world.characters[0].id,
       startRoom: spot.at(world.startRoom),
       difficulty: s.difficulty,
+      ...(s.networkStep === undefined ? {} : { networkStep: s.networkStep }),
       start: s.start,
       minReputation: s.minReputation,
       objectives: objectivesOf(world, s),

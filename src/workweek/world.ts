@@ -468,6 +468,7 @@ export function loadPackage(
       carryOver: v.carryOver,
       socialFrom: v.socialFrom,
       difficulty: v.difficulty,
+      networkStep: v.networkStep,
       thoughts: mergeThoughts(read.pkg.thoughts, who.thoughts),
     },
   });

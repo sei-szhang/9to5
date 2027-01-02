@@ -1,5 +1,6 @@
 ## SCR-2671: Characters lean harder on social capital
 
-So that different characters are needed to network with everyone, each of a story world's four
-characters starts +20 on one social capital and −10 on another, each color once up and once down
-(before: +10 and −5, and one character with none). Reputation adjustments are unchanged.
+So that different characters are needed to network with everyone, the three other characters of a
+story world start +20 on one social capital and −10 on another (before: +10 and −5), and one of
+them +15 on the capital none of the others leads in. The first character stays balanced.
+Reputation adjustments are unchanged.

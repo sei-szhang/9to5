@@ -116,8 +116,8 @@ of them:
 
 Everyone in a story world can be networked with (doc 05, Networking). A one-color person asks about
 25 of their color (or at most −14, for someone who likes the low end), a two-color person about 12
-of each, and a neutral person very little. Each of the four characters starts +20 on one color and
-−10 on another, each color once each way, so the characters reach different people. The needs are in
+of each, and a neutral person very little. The first character is balanced; the other three start +20 on one color and
+−10 on another, one of them also +15 on the fourth color, so the characters reach different people. The needs are in
 `tools/worlds/network.mjs`; check them with `npm run difficulty:network`.
 
 ## Plenty to do, and perks for 100 %

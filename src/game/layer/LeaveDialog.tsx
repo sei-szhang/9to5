@@ -12,10 +12,9 @@ export function LeaveDialog(props: {
   readonly onLeaveWork: () => void;
   readonly onClose: () => void;
 }): JSX.Element {
-  const title = props.run.words.apps.leaveWork;
   return (
     <AppKeys onClose={props.onClose}>
-      <AppWindow title={title} label={title} class="" onClose={props.onClose}>
+      <AppWindow title="Leave Work" label="Leave Work" class="" onClose={props.onClose}>
         <div class="computer__app-body">
           <LeaveWorkApp
             run={props.run}

@@ -1,3 +1,4 @@
+import { assertNever } from "../../core";
 import { signal, type ReadonlySignal } from "@preact/signals";
 import type { AppServices } from "../composition-root";
 import type { SpikeId, SpikeResult } from "./spike-types";
@@ -65,6 +66,7 @@ export class SpikeRunner {
       case "sp4":
         return runSp4();
     }
+    return assertNever(id);
   }
 }
 

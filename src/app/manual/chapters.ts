@@ -1,4 +1,5 @@
 import { fillStation, GENERAL_WORDS } from "../../workweek";
+import { directiveName } from "./directive";
 import manual from "../../../docs/manual/user-manual.md?raw";
 import { CONTROLS, controlsKind, forDevice, helpPages, type ControlsKind } from "../../game";
 
@@ -38,9 +39,10 @@ export function parseChapters(source: string, kind: ControlsKind = "mouse"): rea
       const [head = "", ...rest] = part.split(/\r?\n/);
       const title = head.trim();
       const text = rest.join("\n");
-      const shared = [...text.matchAll(/^<!-- (\S+) -->/gm)].map((m) =>
-        sharedText(m[1] ?? "", kind),
-      );
+      const shared = rest.flatMap((line) => {
+        const name = directiveName(line);
+        return name === undefined ? [] : [sharedText(name, kind)];
+      });
       const search = [title, text, ...shared].join(" ").replace(/[*`|]/g, "").toLowerCase();
       return { id: slug(title), title, text, search };
     });

@@ -1,5 +1,6 @@
 import { signal } from "@preact/signals";
 import type { StoragePort } from "../../core";
+import { randomUnit } from "../../platform";
 import { epCap, offeredPerks, tierOpen, type PerksConfig } from "../../workweek";
 import { userRoot, type DirEntry } from "./user-folder";
 
@@ -547,10 +548,10 @@ export async function dropOldCheckpoints(storage: StoragePort): Promise<void> {
   }
 }
 
-/** Picks a scenario at random for "Random scenario" (`rnd` is 0 to 1, from the browser's crypto). */
+/** Picks a scenario at random for "Random scenario" (`rnd` is 0 to 1). */
 export function randomScenario(
   ids: readonly string[],
-  rnd: () => number = () => (crypto.getRandomValues(new Uint32Array(1))[0] ?? 0) / 2 ** 32,
+  rnd: () => number = randomUnit,
 ): string | undefined {
   return ids[Math.floor(rnd() * ids.length)];
 }

@@ -258,7 +258,7 @@ const collectibles = {
       "Larkin keeps it near the big desk.",
       "Larkin's first: a roof, a bench, and nobody rained on.",
       "larkin-office",
-      [60, 80],
+      [62, 95],
     ],
     [
       "bakery-counter",
@@ -266,7 +266,7 @@ const collectibles = {
       "Where Larkin's side cooks.",
       "Low enough for a child to choose a bun.",
       "larkin-kitchen",
-      [85, 30],
+      [90, 32],
     ],
     [
       "bat-house",
@@ -274,7 +274,7 @@ const collectibles = {
       "Among the glue and the card.",
       "Odunsi's smallest project. Every bat moved in.",
       "model-shop",
-      [50, 55],
+      [26, 60],
     ],
     [
       "school-steps",
@@ -282,7 +282,7 @@ const collectibles = {
       "Under a beanbag's eye.",
       "Shallow steps, so that small legs could run them.",
       "larkin-meeting",
-      [20, 80],
+      [20, 95],
     ],
     [
       "chapel-roof",
@@ -290,7 +290,7 @@ const collectibles = {
       "Wynn keeps it where Wynn sits.",
       "Three winters of slate, drawn on a train ticket.",
       "library",
-      [55, 30],
+      [92, 30],
     ],
     [
       "leaking-pool",
@@ -314,7 +314,7 @@ const collectibles = {
       "Behind the neatest desk.",
       "Dated, signed by both, and slightly stained with tea.",
       "odunsi-office",
-      [20, 75],
+      [20, 95],
     ],
   ],
 };

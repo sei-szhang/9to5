@@ -4,6 +4,7 @@
  */
 import { packageName, readPackage, scenarioMaxPp } from "../../workweek";
 import type { Shelf, WorldSummary } from "./analyze";
+import { worldClips, type WorldClip } from "./audio-library";
 import { parseJson, summarize } from "./summary";
 
 /** One world's part of the catalog. */
@@ -12,6 +13,8 @@ export interface CatalogEntry {
   /** Paths of the files the lists read. */
   readonly light: readonly string[];
   readonly maxPp: Readonly<Record<string, number>>;
+  /** The world's own sounds, for the Studio (SCR-2611). */
+  readonly sounds: readonly WorldClip[];
 }
 
 /** The catalog entry of a world, from the text of its JSON files. */
@@ -28,7 +31,8 @@ export function catalogEntry(
   const light = new Set<string>();
   const file = (name: string): unknown => files.get(name);
   const maxPp: Record<string, number> = {};
-  if (packageFile === undefined) return { summary, light: [], maxPp };
+  const sounds = worldClips(files);
+  if (packageFile === undefined) return { summary, light: [], maxPp, sounds };
   light.add(packageFile);
   const pkg = readPackage(packageFile, file(packageFile), (name) => {
     if (files.has(name)) light.add(name);
@@ -40,5 +44,5 @@ export function catalogEntry(
     const max = pkg ? scenarioMaxPp(pkg, scenario, file) : undefined;
     if (max !== undefined) maxPp[scenario.id] = max;
   }
-  return { summary, light: [...light], maxPp };
+  return { summary, light: [...light], maxPp, sounds };
 }

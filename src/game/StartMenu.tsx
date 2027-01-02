@@ -63,7 +63,7 @@ export function StartMenu(props: {
   const open = props.open;
   const setOpen = props.onOpenChange;
   useEffect(() => {
-    if (!open) return;
+    if (!open) return undefined;
     const onKey = (e: KeyboardEvent): void => {
       if (!isKey(e, "cancel")) return;
       e.stopImmediatePropagation();

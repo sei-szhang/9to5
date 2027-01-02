@@ -20,6 +20,7 @@ import { type SetBadges, useBadges } from "./badges";
 import type { WorkWeekModal } from "./modal";
 import { type WorkWeekNotify, useNotifications } from "./use-notifications";
 import { useTasksHotkey } from "./hotkeys";
+import { LeaveDialog } from "./LeaveDialog";
 import { useJoinPrompt } from "./use-join-prompt";
 import { useBelowMinimum, useAutoEnd } from "./use-day-end";
 import { TaskListPanel } from "../tasks/TaskListPanel";
@@ -80,50 +81,48 @@ export function WorkWeekLayer(props: {
     setModal(undefined);
   };
   return (
-    <>
-      <MinigameLooks.Provider value={minigameLooks(run, props.images)}>
-        <PausedContext.Provider value={props.paused}>
-          <div class={props.paused ? "ww-inert" : undefined}>
-            <NpcDialog run={run} modal={modal} setModal={setModal} />
-            {modal?.t === "task" ? (
-              <TaskPanel
-                run={run}
-                attemptId={modal.id}
-                atPlace={modal.atPlace === true}
-                onClose={() => {
-                  setModal(modal.from === undefined ? undefined : { t: "npc", id: modal.from });
-                }}
-              />
-            ) : null}
-            <ThingPanels
+    <MinigameLooks.Provider value={minigameLooks(run, props.images)}>
+      <PausedContext.Provider value={props.paused}>
+        <div class={props.paused ? "ww-inert" : undefined}>
+          <NpcDialog run={run} modal={modal} setModal={setModal} />
+          {modal?.t === "task" ? (
+            <TaskPanel
               run={run}
-              modal={modal}
-              images={props.images}
-              objectModel={props.objectModel}
+              attemptId={modal.id}
+              atPlace={modal.atPlace === true}
+              onClose={() => {
+                setModal(modal.from === undefined ? undefined : { t: "npc", id: modal.from });
+              }}
+            />
+          ) : null}
+          <ThingPanels
+            run={run}
+            modal={modal}
+            images={props.images}
+            objectModel={props.objectModel}
+            onClose={close}
+          />
+          {modal?.t === "calendar" ? (
+            <CalendarPanel
+              key={modal.meetingId ?? ""}
+              run={run}
+              focus={modal.meetingId}
               onClose={close}
+              onTeleport={props.onTeleport}
             />
-            {modal?.t === "calendar" ? (
-              <CalendarPanel
-                key={modal.meetingId ?? ""}
-                run={run}
-                focus={modal.meetingId}
-                onClose={close}
-                onTeleport={props.onTeleport}
-              />
-            ) : null}
-            <MeetingDialogs
-              run={run}
-              modal={modal}
-              images={props.images}
-              setModal={setModal}
-              onNotNow={props.onStepOutOfMeeting}
-              onLeave={props.onLeaveMeeting}
-            />
-            <TopPanels run={run} modal={modal} setModal={setModal} directory={props.directory} />
-          </div>
-        </PausedContext.Provider>
-      </MinigameLooks.Provider>
-    </>
+          ) : null}
+          <MeetingDialogs
+            run={run}
+            modal={modal}
+            images={props.images}
+            setModal={setModal}
+            onNotNow={props.onStepOutOfMeeting}
+            onLeave={props.onLeaveMeeting}
+          />
+          <TopPanels {...props} />
+        </div>
+      </PausedContext.Provider>
+    </MinigameLooks.Provider>
   );
 }
 
@@ -204,10 +203,21 @@ function NpcDialog(props: {
 }
 
 /** The panels that lie over the rest: the lists, then a timed question over whatever asked it. */
-function TopPanels(props: Parameters<typeof ListPanels>[0]): JSX.Element {
+function TopPanels(
+  props: Parameters<typeof ListPanels>[0] & { readonly onAutoEnd: () => void },
+): JSX.Element {
   return (
     <>
       <ListPanels {...props} />
+      {props.modal?.t === "leave" ? (
+        <LeaveDialog
+          run={props.run}
+          onLeaveWork={props.onAutoEnd}
+          onClose={() => {
+            props.setModal(undefined);
+          }}
+        />
+      ) : null}
       <QuestionHost run={props.run} />
     </>
   );

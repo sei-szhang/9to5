@@ -1,3 +1,4 @@
+import { assertNever } from "../../core";
 import { signal } from "@preact/signals";
 import { parseJson, type WorldFolder } from "./bundled";
 
@@ -369,4 +370,5 @@ export function storageLabel(state: UserFolderState): string {
     case "browser":
       return "Saving in this browser";
   }
+  return assertNever(state);
 }

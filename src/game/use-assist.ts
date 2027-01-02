@@ -79,7 +79,7 @@ function useWeekPlan(world: World | undefined, seed: number) {
   const plan = useRef<WeekPlan | undefined>(undefined);
   useEffect(() => {
     plan.current = undefined;
-    if (!world) return;
+    if (!world) return undefined;
     const work = planWeek(world, seed);
     let timer = setTimeout(function slice() {
       const next = work.next();
@@ -140,7 +140,7 @@ function useAutoPlay(
   const [doing, setDoing] = useState(IDLE);
   useEffect(() => {
     const s = session.current;
-    if (!active || !run || !world || !props.scene || !s) return;
+    if (!active || !run || !world || !props.scene || !s) return undefined;
     const minute = (): number => screen.current.minute ?? 0;
     const clock = new ClockRun(minute, (to) => {
       s.advanceClockTo(to);

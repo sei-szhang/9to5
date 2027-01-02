@@ -348,7 +348,7 @@ const collectibles = {
       "Somebody at the front keeps it.",
       "Eight pixels tall and very brave.",
       "front",
-      [85, 80],
+      [85, 95],
     ],
     [
       "square-dragon",
@@ -356,7 +356,7 @@ const collectibles = {
       "The founder has a printout.",
       "Drawn before anyone could draw round.",
       "founder",
-      [20, 80],
+      [20, 95],
     ],
     [
       "toothed-key",
@@ -372,7 +372,7 @@ const collectibles = {
       "Where the colors live.",
       "Same sixteen pixels, painted white.",
       "art",
-      [50, 75],
+      [38, 96],
     ],
     [
       "unused-boss",
@@ -388,7 +388,7 @@ const collectibles = {
       "Among the empty boxes.",
       "Sits, sits, sits.",
       "manual",
-      [75, 25],
+      [75, 5],
     ],
     [
       "debug-skull",
@@ -396,7 +396,7 @@ const collectibles = {
       "Follow the humming.",
       "Shows only when something is very wrong.",
       "server",
-      [30, 40],
+      [12, 34],
     ],
     [
       "ending-star",
@@ -404,7 +404,7 @@ const collectibles = {
       "Where the games are tested.",
       "Nobody has seen it in play. Until now.",
       "arcade",
-      [50, 85],
+      [50, 96],
     ],
   ],
 };

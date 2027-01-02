@@ -1,4 +1,5 @@
 import type { ComponentChildren, JSX } from "preact";
+import { directiveName } from "./directive";
 
 /** How a page's special parts are drawn. */
 export interface MarkdownExtras {
@@ -32,7 +33,6 @@ const cells = (line: string): string[] =>
 type Block = readonly [ComponentChildren, number];
 
 const IMAGE = /^!\[([^\]]*)\]\(([^)]+)\)$/;
-const DIRECTIVE = /^<!-- (\S+) -->$/;
 const LIST = /^(- |\d+\. )/;
 const SPECIAL = /^(```|#|\||- |\d+\. |!\[|<!--)/;
 
@@ -132,8 +132,9 @@ function extraBlock(
   }
   const image = IMAGE.exec(line);
   if (image) return [<div key={key}>{extras.image?.(image[2] ?? "", image[1] ?? "")}</div>, at + 1];
-  const directive = DIRECTIVE.exec(line);
-  if (directive) return [<div key={key}>{extras.directive?.(directive[1] ?? "")}</div>, at + 1];
+  const directive = directiveName(line);
+  if (directive !== undefined)
+    return [<div key={key}>{extras.directive?.(directive)}</div>, at + 1];
   return undefined;
 }
 

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   hrefFor,
+  soundsHref,
+  soundsViewOf,
   parseLocation,
   playHref,
   playStartOf,
@@ -62,5 +64,15 @@ describe("blueprint tests", () => {
     expect(playTestOf(href)).toBe(true);
     expect(playStartOf(href)).toEqual(start);
     expect(playTestOf(playHref("plan-a", start))).toBe(false);
+  });
+});
+
+describe("the Studio's links (SCR-2611)", () => {
+  it("open a world in the editor on its sounds", () => {
+    const href = soundsHref("preset/topple-and-co");
+    expect(parseLocation(href)).toEqual({ route: "plans", param: "preset/topple-and-co" });
+    expect(soundsViewOf(href)).toBe(true);
+    expect(soundsViewOf(hrefFor("plans", "preset/topple-and-co"))).toBe(false);
+    expect(parseLocation(hrefFor("studio")).route).toBe("studio");
   });
 });

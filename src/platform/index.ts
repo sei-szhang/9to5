@@ -1,5 +1,6 @@
 /** Public API of `platform`: browser adapters implementing core ports (doc 02 §3). */
 export { SystemClock } from "./clock";
+export { randomUnit } from "./random";
 export { OpenAiLlmClient, type LlmConnection } from "./llm-openai";
 export { IdbStorage } from "./storage-idb";
 export { MemoryStorage } from "./storage-memory";

@@ -199,7 +199,7 @@ function withProgress(
 function useRunLeaveGuard(services: AppServices, running: boolean): boolean {
   const [asking, setAsking] = useState(false);
   useEffect(() => {
-    if (!running) return;
+    if (!running) return undefined;
     navGuard.set({
       dirty: () => true,
       keepHistory: true,

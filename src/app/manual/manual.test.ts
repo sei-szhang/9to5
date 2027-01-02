@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { HELP_PAGES } from "../../game/help-pages";
 import { CHAPTERS, chaptersFor } from "./chapters";
+import { directiveName } from "./directive";
 
 const source = readFileSync("docs/manual/user-manual.md", "utf8");
 /** The diagrams are shared with the page for world makers, which the app does not show. */
@@ -14,7 +15,10 @@ describe("the user manual", () => {
   });
 
   it("includes the Help! pages and the controls", () => {
-    const names = [...source.matchAll(/^<!-- (\S+) -->/gm)].map((m) => m[1]).sort();
+    const names = source
+      .split(/\r?\n/)
+      .flatMap((line) => directiveName(line) ?? [])
+      .sort();
     // The chapters on the screen, the controls and talking say in full what those pages say.
     const own = ["screen", "talk", "controls"];
     const pages = HELP_PAGES.filter((p) => !own.includes(p.id));

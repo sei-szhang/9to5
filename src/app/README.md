@@ -12,6 +12,8 @@ Shell, routing, screens and the composition root. Area: **Shell**.
   kept in the storage blob store.
 - **Build info**: `build-info.ts` (`BUILD`, `buildLabel`) from Vite defines `__APP_VERSION__`,
   `__BUILD_HASH__`, `__BUILD_DATE__` (build time in UTC; "dev" and "" without git, D-080).
+- **Studio**: `studio/` (`#/studio`, SCR-2611) lists every world's sounds beside the World Editor's
+  audio player. `ui-sound.ts` plays an interface sound outside a run.
 - **Worlds**: `worlds/` (SCR-036, SCR-042). `analyze.ts` works out present/missing elements
   from a world's files; `meta.ts` reads the `.world` metadata; `bundled.ts` has the
   shipped folders (`preset/<name>`; files keyed by path, SCR-050), from `shipped.ts` (in the single

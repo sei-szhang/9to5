@@ -271,6 +271,48 @@ function splash() {
   return out;
 }
 
+// A perk in the Perks window (SCR-2610): enabled and disabled are notes, up and down; equipped and
+// unequipped are a buckle, on and off.
+
+/** A bright run upwards that ends on a ringing chord. */
+function perkEnable() {
+  return tune(0.9, [
+    [0, up(2), 0.45, 0.07],
+    [0.07, up(9), 0.45, 0.07],
+    [0.14, up(14), 0.55, 0.2],
+    [0.14, up(18), 0.3, 0.2],
+  ]);
+}
+
+/** Two muted notes downwards over a low bump: it is put away. */
+function perkDisable() {
+  const out = tune(0.6, [
+    [0, up(2), 0.5, 0.07],
+    [0.12, up(-5), 0.5, 0.11],
+  ]);
+  add(out, 0.12, 0.2, (t) => 0.5 * sine(110 - 150 * t, t) * pluck(t, 0.004, 0.05));
+  return out;
+}
+
+/** A buckle closing: a rising rustle, a hard click and one high ping. */
+function perkEquip() {
+  const out = buffer(0.5);
+  const rise = { from: 700, to: 2600, q: 1.4, gain: 0.5, seed: 81, env: (t) => swell(t, 0.09) };
+  hiss(out, 0.005, 0.09, rise);
+  knock(out, 0.095, 380, 0.9, 82);
+  note(out, 0.12, up(19), 0.35, 0.09);
+  return out;
+}
+
+/** The buckle opening: a softer, lower click, then the rustle falls away. */
+function perkUnequip() {
+  const out = buffer(0.4);
+  knock(out, 0.005, 250, 0.9, 83);
+  const fall = { from: 2000, to: 500, q: 1.4, gain: 0.7, seed: 84, env: (t) => swell(t, 0.16) };
+  hiss(out, 0.05, 0.16, fall);
+  return out;
+}
+
 /** Name to [sound, peak]. */
 const SOUNDS = {
   "app-open": [doubleClick(), 0.35],
@@ -325,6 +367,10 @@ const SOUNDS = {
     0.28,
   ],
   splash: [splash(), 0.3],
+  "perk-enable": [perkEnable(), 0.35],
+  "perk-disable": [perkDisable(), 0.3],
+  "perk-equip": [perkEquip(), 0.4],
+  "perk-unequip": [perkUnequip(), 0.35],
   door: [door(1, 1), 0.5],
   "door-2": [door(1.18, 5), 0.45],
   "door-locked": [locked(), 0.5],

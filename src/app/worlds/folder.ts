@@ -1,4 +1,8 @@
 import type { Shelf, WorldSummary } from "./analyze";
+import type { WorldClip } from "./audio-library";
+
+/** A sound of a shipped world as the hosted catalog holds it: with the address of its file. */
+export type CatalogSound = WorldClip & { readonly url?: string | undefined };
 
 /**
  * A world folder: its id (`preset/<name>` for a shipped one, or `user/<name>`) and its files by
@@ -29,5 +33,6 @@ export interface WorldFolder {
   readonly catalog?: {
     readonly summary: WorldSummary;
     readonly maxPp: Readonly<Record<string, number>>;
+    readonly sounds: readonly CatalogSound[];
   };
 }

@@ -106,7 +106,7 @@ export function useSounds(
     player?.setVolumes(volumes);
   }, [player, volumes.muted, volumes.music, volumes.effects, volumes.voices]);
   useEffect(() => {
-    if (!player) return;
+    if (!player) return undefined;
     const off = attachPlayer(player);
     if (navigator.webdriver) (globalThis as Record<string, unknown>).__nineToFiveSounds = player;
     return () => {
@@ -115,7 +115,7 @@ export function useSounds(
     };
   }, [player]);
   useEffect(() => {
-    if (!player || !run) return;
+    if (!player || !run) return undefined;
     return runSounds(run, (cue) => {
       player.cue(cue);
     });

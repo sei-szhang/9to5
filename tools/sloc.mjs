@@ -1,19 +1,21 @@
-// Source lines of code: lines that hold code, not counting blank lines or comments.
-// Uses the TypeScript scanner (already a dev dependency), so strings and template literals that
-// contain "//" or "/*" are not mistaken for comments. No cloc needed.
+// Size of the code: total lines and source lines (SLOC: lines that hold code, not counting blank
+// lines or comments), by area, language, folder and file, over every file git tracks. Uses the
+// TypeScript scanner (already a dev dependency), so strings and template literals that contain
+// "//" or "/*" are not mistaken for comments. No cloc needed.
 //
-//   node tools/sloc.mjs            table by area and by src module
-//   node tools/sloc.mjs --json     the same numbers as JSON
-import { readFileSync, readdirSync } from "node:fs";
-import { join, relative, resolve, sep } from "node:path";
+//   node tools/sloc.mjs            areas, languages, folders and the largest files
+//   node tools/sloc.mjs --files    the same, with every file
+//   node tools/sloc.mjs --json     every number as JSON
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import { areaOf } from "./areas.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const SCRIPT_EXT = [".ts", ".tsx", ".js", ".mjs", ".cjs"];
-const STYLE_EXT = [".css"];
-const SKIP_DIRS = new Set(["node_modules", "dist", "coverage", "test-output", "vendor", ".git"]);
-const IS_TEST = /\.(test|perf\.test|bench)\.tsx?$/;
+const LARGEST_SHOWN = 25;
+const FOLDER_DEPTH = 3;
 
 /** Tokens after which a "/" starts a regular expression rather than a division. */
 const REGEX_CAN_FOLLOW = new Set([
@@ -99,66 +101,129 @@ export function countStyleSloc(text) {
     .filter((line) => line.trim() !== "").length;
 }
 
-function* walk(dir) {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.isDirectory()) {
-      if (!SKIP_DIRS.has(entry.name)) yield* walk(join(dir, entry.name));
-    } else yield join(dir, entry.name);
-  }
+const countHashSloc = (text) =>
+  text.split("\n").filter((line) => line.trim() !== "" && !line.trim().startsWith("#")).length;
+
+/** Non-blank lines outside `<!-- -->` comments. */
+const countMarkupSloc = (text) =>
+  text
+    .replace(/<!--[\s\S]*?(--!?>|$)/g, (c) => c.replace(/[^\n]/g, ""))
+    .split("\n")
+    .filter((line) => line.trim() !== "").length;
+
+const countPlainSloc = (text) => text.split("\n").filter((line) => line.trim() !== "").length;
+
+/** Each language's file endings, kind ("code", "data" or "docs") and way of counting. */
+const LANGUAGES = [
+  ["TypeScript", [".ts", ".mts"], "code", countScriptSloc],
+  ["TSX", [".tsx"], "code", countScriptSloc],
+  ["JavaScript", [".js", ".mjs", ".cjs"], "code", countScriptSloc],
+  ["CSS", [".css"], "code", countStyleSloc],
+  ["HTML", [".html"], "code", countMarkupSloc],
+  ["Shell", [".sh"], "code", countHashSloc],
+  ["YAML", [".yml", ".yaml"], "code", countHashSloc],
+  ["Python", [".py"], "code", countHashSloc],
+  ["JSON", [".json", ".world"], "data", countPlainSloc],
+  ["SVG", [".svg"], "data", countMarkupSloc],
+  ["Markdown", [".md"], "docs", countMarkupSloc],
+  ["Mermaid", [".mmd"], "docs", countPlainSloc],
+];
+
+/** One file's counts; undefined for a file that is not text we count (pictures, sound, models). */
+export function measureFile(path, text) {
+  const found = LANGUAGES.find(([, endings]) => endings.some((e) => path.endsWith(e)));
+  if (!found) return undefined;
+  const [language, , kind, count] = found;
+  const lines = text === "" ? 0 : text.split("\n").length - (text.endsWith("\n") ? 1 : 0);
+  return { path, area: areaOf(path), language, kind, lines, sloc: count(text) };
 }
 
-function classify(rel) {
-  const parts = rel.split(sep);
-  const isTest = parts[0] === "test" || IS_TEST.test(rel);
-  if (parts[0] === "src") return { area: isTest ? "tests" : "app", module: parts[1] };
-  if (parts[0] === "test") return { area: "tests", module: undefined };
-  if (parts[0] === "tools" || parts[0] === "scripts") return { area: "tools", module: undefined };
-  return undefined;
+const sum = (rows) =>
+  rows.reduce((a, r) => ({ files: a.files + 1, lines: a.lines + r.lines, sloc: a.sloc + r.sloc }), {
+    files: 0,
+    lines: 0,
+    sloc: 0,
+  });
+
+/** Rows added up under each name `keysOf` gives them, the largest first. */
+function grouped(rows, keysOf) {
+  const groups = new Map();
+  for (const row of rows)
+    for (const key of keysOf(row)) {
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(row);
+    }
+  return [...groups]
+    .map(([name, list]) => ({ name, ...sum(list) }))
+    .sort((a, b) => b.sloc - a.sloc || a.name.localeCompare(b.name));
+}
+
+/** Every folder above a file, so a folder's numbers include its subfolders. */
+const foldersOf = (path) => {
+  const parts = path.split("/").slice(0, -1);
+  return parts.length ? parts.map((_, i) => parts.slice(0, i + 1).join("/")) : ["."];
+};
+
+/**
+ * All the numbers of a list of measured files. Areas, folders and files cover code only; data
+ * (JSON, pictures as SVG) and documents appear in the languages, with their kind.
+ */
+export function summarizeSloc(rows) {
+  const code = rows.filter((r) => r.kind === "code");
+  return {
+    total: sum(code),
+    areas: grouped(code, (r) => [r.area]),
+    languages: grouped(rows, (r) => [r.language]).map((l) => ({
+      ...l,
+      kind: rows.find((r) => r.language === l.name).kind,
+    })),
+    folders: grouped(code, (r) => foldersOf(r.path)).sort((a, b) => a.name.localeCompare(b.name)),
+    files: [...code].sort((a, b) => b.sloc - a.sloc || a.path.localeCompare(b.path)),
+  };
+}
+
+/** The numbers as fixed-width tables. */
+export function formatSloc(summary, { allFiles = false } = {}) {
+  const table = (title, rows, label) => {
+    const width = Math.max(title.length, ...rows.map((r) => label(r).length)) + 2;
+    const line = (name, a, b, c) =>
+      `${name.padEnd(width)}${String(a).padStart(7)}${String(b).padStart(9)}${String(c).padStart(9)}`;
+    return [
+      "",
+      line(title, "Files", "Lines", "SLOC"),
+      ...rows.map((r) => line(label(r), r.files ?? 1, r.lines, r.sloc)),
+    ];
+  };
+  const folders = summary.folders.filter((f) => f.name.split("/").length <= FOLDER_DEPTH);
+  const files = allFiles ? summary.files : summary.files.slice(0, LARGEST_SHOWN);
+  return [
+    "Lines: every line. SLOC: lines of code, excluding blank lines and comments.",
+    ...table(
+      "Code by area",
+      [...summary.areas, { name: "Total", ...summary.total }],
+      (r) => r.name,
+    ),
+    ...table("Language", summary.languages, (r) => `${r.name} (${r.kind})`),
+    ...table("Code by folder", folders, (r) => r.name),
+    ...table(allFiles ? "Every code file" : "Largest code files", files, (r) => r.path),
+  ].join("\n");
+}
+
+/** Measures every file git tracks under `root`. */
+export function measureRepo(root = ROOT) {
+  return execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" })
+    .split("\0")
+    .filter(Boolean)
+    .flatMap((path) => measureFile(path, readFileSync(join(root, path), "utf8")) ?? []);
 }
 
 function main() {
-  const totals = {
-    app: { files: 0, sloc: 0 },
-    tests: { files: 0, sloc: 0 },
-    tools: { files: 0, sloc: 0 },
-  };
-  const modules = {};
-  for (const top of ["src", "test", "tools"]) {
-    for (const file of walk(join(ROOT, top))) {
-      const rel = relative(ROOT, file);
-      const isScript = SCRIPT_EXT.some((e) => rel.endsWith(e));
-      const isStyle = STYLE_EXT.some((e) => rel.endsWith(e));
-      const where = classify(rel);
-      if ((!isScript && !isStyle) || !where) continue;
-      const text = readFileSync(file, "utf8");
-      const sloc = isScript ? countScriptSloc(text) : countStyleSloc(text);
-      totals[where.area].files++;
-      totals[where.area].sloc += sloc;
-      if (where.module) {
-        const m = (modules[where.module] ??= { app: 0, tests: 0 });
-        m[where.area] += sloc;
-      }
-    }
-  }
-  if (process.argv.includes("--json")) {
-    console.log(JSON.stringify({ totals, modules }, null, 2));
-    return;
-  }
-  const pad = (s, n) => String(s).padEnd(n);
-  const num = (s, n) => String(s).padStart(n);
-  console.log("SLOC: lines of code, excluding blank lines and comments\n");
-  console.log(`${pad("Area", 22)}${num("Files", 7)}${num("SLOC", 9)}`);
-  const label = { app: "App code (src)", tests: "Tests", tools: "Build and CI tools" };
-  for (const [area, t] of Object.entries(totals))
-    console.log(`${pad(label[area], 22)}${num(t.files, 7)}${num(t.sloc, 9)}`);
-  const all = Object.values(totals).reduce(
-    (a, t) => ({ files: a.files + t.files, sloc: a.sloc + t.sloc }),
-    { files: 0, sloc: 0 },
+  const summary = summarizeSloc(measureRepo());
+  console.log(
+    process.argv.includes("--json")
+      ? JSON.stringify(summary, null, 2)
+      : formatSloc(summary, { allFiles: process.argv.includes("--files") }),
   );
-  console.log(`${pad("Total", 22)}${num(all.files, 7)}${num(all.sloc, 9)}\n`);
-  console.log(`${pad("src module", 22)}${num("App", 7)}${num("Tests", 9)}`);
-  for (const [name, m] of Object.entries(modules).sort())
-    console.log(`${pad(name, 22)}${num(m.app, 7)}${num(m.tests, 9)}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

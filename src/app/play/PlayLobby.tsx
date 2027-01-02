@@ -102,7 +102,7 @@ export function PlayLobby({
   };
   useStorageNews(setNote, bump, { storage, modals });
   const cells = (row: WorldSummary): JSX.Element => (
-    <RowCells row={row} storage={storage} modals={modals} />
+    <RowCells row={row} storage={storage} modals={modals} volumes={volumes} />
   );
   const play = (row: WorldSummary): JSX.Element => <PlayButton row={row} onPlay={chooseScenario} />;
   return (
@@ -313,12 +313,13 @@ function perksPopup(props: {
   readonly storage: StoragePort;
   readonly modals: ModalStore;
   readonly onSaved: (next: WorldProgress) => void;
+  readonly volumes: () => Volumes;
 }): {
   readonly perks: PerksConfig | undefined;
   readonly cap: number | undefined;
   readonly openPerks: () => void;
 } {
-  const { row, storage, modals } = props;
+  const { row, storage, modals, volumes } = props;
   const folder = folderById(row.id);
   const pkg = folder ? packageOf(folder) : undefined;
   const perks = perksConfigOf(pkg, (name) => folder?.files.get(name));
@@ -331,6 +332,7 @@ function perksPopup(props: {
         dismissResult: false,
         render: () => (
           <PerkShop
+            volumes={volumes}
             config={perks}
             startingPoint={pkg?.startingPoint}
             progress={settlePool(latest, perks)}
@@ -379,8 +381,9 @@ function RowCells(props: {
   readonly row: WorldSummary;
   readonly storage: StoragePort;
   readonly modals: ModalStore;
+  readonly volumes: () => Volumes;
 }): JSX.Element {
-  const { row, storage, modals } = props;
+  const { row, storage, modals, volumes } = props;
   const scenarios = row.scenarios;
   const [progress, setProgress] = useState(emptyProgress());
   useEffect(() => {
@@ -393,7 +396,13 @@ function RowCells(props: {
       live = false;
     };
   }, [row.id, scenarios.length]);
-  const { perks, cap, openPerks } = perksPopup({ row, storage, modals, onSaved: setProgress });
+  const { perks, cap, openPerks } = perksPopup({
+    row,
+    storage,
+    modals,
+    volumes,
+    onSaved: setProgress,
+  });
   const done = worldCompletion(maxPpOf(row.id), progress);
   // Read as the Perks popup reads it: gone perks and old prices given back, the pool in its limit.
   const pool = settlePool(progress, perks);

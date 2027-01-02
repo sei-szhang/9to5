@@ -14,3 +14,9 @@ export function summarizeSbom(sbom: object): { total: number; runtime: string[] 
 export function summarizeSarif(
   documents: object[],
 ): { level: string; ruleId: string; where: string; message: string }[];
+/** Totals, per-module rows and the least covered files of Vitest's coverage summary. */
+export function summarizeCoverage(summary: object): {
+  total: string[];
+  modules: string[][];
+  least: (string | number)[][];
+};

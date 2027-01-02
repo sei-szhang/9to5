@@ -1,7 +1,7 @@
 import { stationWords, type StartingPoint } from "../../workweek";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
-import { PerkTree } from "../../game";
+import { PerkTree, type UiSound, type Volumes } from "../../game";
 import { HelpMark, off } from "../../ui";
 import {
   epCap,
@@ -21,6 +21,7 @@ import {
   toggleEquip,
   type WorldProgress,
 } from "../worlds";
+import { playUiSound } from "../ui-sound";
 
 /**
  * The perks element of a scenario, when it sells perks; without a scenario, of the first one that
@@ -60,11 +61,14 @@ export function PerkShop(props: {
   readonly onChange: (next: WorldProgress) => void;
   /** Opens the help page; it gets the most EP the pool holds. */
   readonly onHelp: (max: number) => void;
+  /** Settings' volumes, for the perk sounds (SCR-2610). */
+  readonly volumes: () => Volumes;
 }): JSX.Element {
   const offered = offeredPerks(props.config, stationWords(props.startingPoint));
   // A pool saved before tiers asked for the earlier ones gives those perks back (SCR-1961).
   const [progress, setProgress] = useState(() => reprice(props.progress, offered));
-  const apply = (next: WorldProgress): void => {
+  const apply = (next: WorldProgress, sound: UiSound): void => {
+    playUiSound(sound, props.volumes());
     setProgress(next);
     props.onChange(next);
   };
@@ -83,7 +87,7 @@ export function PerkShop(props: {
               class="ui-button"
               title="Enable every perk"
               onClick={() => {
-                apply(buyAllPerks(progress, offered));
+                apply(buyAllPerks(progress, offered), "perk-enable");
               }}
             >
               + All
@@ -95,7 +99,7 @@ export function PerkShop(props: {
             title="Disable every perk"
             {...off(owned.size === 0 && "No perk is enabled.")}
             onClick={() => {
-              apply(refundAllPerks(progress));
+              apply(refundAllPerks(progress), "perk-disable");
             }}
           >
             - All
@@ -114,14 +118,15 @@ export function PerkShop(props: {
           ep: progress.ep,
           equipped: new Set(progress.perks?.equipped),
           onBuy: (p) => {
-            apply(buyPerk(progress, p.id, p.cost));
+            apply(buyPerk(progress, p.id, p.cost), "perk-enable");
           },
           onRefund: (p) => {
             // The later tiers that needed it go with it.
-            apply(reprice(refundPerk(progress, p.id), offered));
+            apply(reprice(refundPerk(progress, p.id), offered), "perk-disable");
           },
           onEquip: (p) => {
-            apply(equip(progress, p, offered));
+            const wasOn = progress.perks?.equipped.includes(p.id) === true;
+            apply(equip(progress, p, offered), wasOn ? "perk-unequip" : "perk-equip");
           },
         }}
       />

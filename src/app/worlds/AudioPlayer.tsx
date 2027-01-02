@@ -2,7 +2,7 @@
  * Library → Audio → Preview (SCR-820, SCR-2150): a media player. Every sound is listed in one
  * panel and the player's keys are in another.
  */
-import { type JSX } from "preact";
+import { type ComponentChildren, type JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { builtinBytes, BUILTIN_URLS, isSongUrl, songSize, UI_SOUNDS } from "../../game";
 import { ICONS } from "../menu/MiniPlayer";
@@ -99,7 +99,12 @@ function Key(props: {
 }
 
 /** What is chosen: its title, maker, where the world plays it, and its file. */
-function NowPlaying({ track }: { readonly track: Track | undefined }): JSX.Element {
+function NowPlaying(props: {
+  readonly track: Track | undefined;
+  /** False in the Studio, which names no file. */
+  readonly files: boolean;
+}): JSX.Element {
+  const { track } = props;
   if (!track) {
     return (
       <div class="audio-now">
@@ -110,9 +115,12 @@ function NowPlaying({ track }: { readonly track: Track | undefined }): JSX.Eleme
   return (
     <div class="audio-now">
       <strong class="audio-now__title">{track.label}</strong>
+      {track.world ? <span>{track.world}</span> : null}
       {track.credit ? <span>by {track.credit}</span> : null}
       {track.uses.length > 0 ? <span>Used for: {track.uses.join("; ")}</span> : null}
-      <code class="muted">{track.shelf.startsWith("world") ? track.file : track.id}</code>
+      {props.files ? (
+        <code class="muted">{track.shelf.startsWith("world") ? track.file : track.id}</code>
+      ) : null}
     </div>
   );
 }
@@ -197,11 +205,19 @@ function Toggles({ player }: { readonly player: Player }) {
 }
 
 /** The player's panel: the chosen sound, where it has got to, and the keys. */
-function Deck({ player, empty }: { readonly player: Player; readonly empty: boolean }) {
+export function Deck({
+  player,
+  empty,
+  files = true,
+}: {
+  readonly player: Player;
+  readonly empty: boolean;
+  readonly files?: boolean;
+}): JSX.Element {
   const { track, at, length } = player;
   return (
     <section class="audio-deck" aria-label="Player">
-      <NowPlaying track={track} />
+      <NowPlaying track={track} files={files} />
       <div class="audio-seek">
         <span>{formatClock(at)}</span>
         <input
@@ -226,15 +242,36 @@ function Deck({ player, empty }: { readonly player: Player; readonly empty: bool
   );
 }
 
-/** One sound of the list; pressing it plays it, or pauses it while it plays. */
-function Row({ track, player }: { readonly track: Track; readonly player: Player }): JSX.Element {
+/** What the row shows at its end: how long the clip plays and how big its file is. */
+function Measures({ track }: { readonly track: Track }): JSX.Element {
   const { sound } = track;
   const length = useLength(track.file, sound);
+  const size = typeof sound === "string" ? songSize(sound) : sound?.byteLength;
+  return (
+    <span class="audio-row__size muted">
+      <span>{sound ? (length === undefined ? "…" : `${formatLength(length)} s`) : "–"}</span>
+      <span>{size === undefined ? "–" : `${formatKB(size)} KB`}</span>
+    </span>
+  );
+}
+
+/** One sound of the list; pressing it plays it, or pauses it while it plays. */
+export function Row(props: {
+  readonly track: Track;
+  readonly player: Player;
+  /** False in the Studio: measuring a clip would load its file (SCR-2611). */
+  readonly measured?: boolean;
+  /** A link beside the row. */
+  readonly children?: ComponentChildren;
+}): JSX.Element {
+  const { track, player, measured = true } = props;
+  const { sound } = track;
   const chosen = player.track?.key === track.key;
   const on = chosen && player.playing;
-  const size = typeof sound === "string" ? songSize(sound) : sound?.byteLength;
   const uses = track.uses.filter((use) => use !== track.label);
-  const about = [track.credit && `by ${track.credit}`, uses.join("; ")].filter(Boolean);
+  const about = [track.world, track.credit && `by ${track.credit}`, uses.join("; ")].filter(
+    Boolean,
+  );
   return (
     <li>
       <button
@@ -254,11 +291,9 @@ function Row({ track, player }: { readonly track: Track; readonly player: Player
           {about.length > 0 ? <span class="muted">{about.join(" · ")}</span> : null}
           {sound ? null : <span class="scn-detail__missing">File missing</span>}
         </span>
-        <span class="audio-row__size muted">
-          <span>{sound ? (length === undefined ? "…" : `${formatLength(length)} s`) : "–"}</span>
-          <span>{size === undefined ? "–" : `${formatKB(size)} KB`}</span>
-        </span>
+        {measured ? <Measures track={track} /> : null}
       </button>
+      {props.children}
     </li>
   );
 }

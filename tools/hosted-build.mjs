@@ -57,7 +57,7 @@ function packWorld({ name, shelf, describe, emit }) {
     }
   }
   const id = `preset/${name}`;
-  const { summary, light, maxPp } = describe(id, shelf, files, bytes);
+  const { summary, light, maxPp, sounds } = describe(id, shelf, files, bytes);
   const pack = Buffer.from(JSON.stringify({ files, assets, songs }));
   return {
     id,
@@ -65,6 +65,8 @@ function packWorld({ name, shelf, describe, emit }) {
     bytes,
     summary,
     maxPp,
+    // Where each of its sounds is, so that the Studio needs no download to list them (SCR-2611).
+    sounds: sounds.map((clip) => ({ ...clip, url: songs[clip.path] })),
     light: Object.fromEntries(light.map((path) => [path, files[path]])),
     pack: `./${emit(`world-${name}.json`, pack)}`,
   };

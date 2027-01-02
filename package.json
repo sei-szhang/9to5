@@ -24,7 +24,6 @@
     "test": "vitest run --project unit",
     "test:coverage": "vitest run --project unit --coverage",
     "test:perf": "vitest run --project perf",
-    "loc": "node tools/loc.mjs",
     "sloc": "node tools/sloc.mjs",
     "size-budget": "node tools/size-budget.mjs dist/9to5.html 100MB",
     "site-check": "node tools/site-check.mjs dist/web",

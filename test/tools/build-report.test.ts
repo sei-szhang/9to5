@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { summarizeJunit, summarizeSarif, summarizeSbom } from "../../tools/build-report.mjs";
+import {
+  summarizeCoverage,
+  summarizeJunit,
+  summarizeSarif,
+  summarizeSbom,
+} from "../../tools/build-report.mjs";
 
 describe("build report", () => {
   it("totals a JUnit file and names only the failed cases", () => {
@@ -49,5 +54,34 @@ describe("build report", () => {
       { level: "error", where: "a.ts:4" },
       { level: "note", where: "?:?" },
     ]);
+  });
+});
+
+describe("summarizeCoverage", () => {
+  const counts = (covered: number, total: number) => ({
+    covered,
+    total,
+    pct: (100 * covered) / total,
+  });
+  const file = (covered: number, total: number) => ({
+    lines: counts(covered, total),
+    statements: counts(covered, total),
+    branches: counts(covered, total),
+    functions: counts(covered, total),
+  });
+
+  it("adds files up by module and lists the least covered", () => {
+    const s = summarizeCoverage({
+      total: file(60, 100),
+      "/home/ci/9to5/src/game/a.ts": file(10, 50),
+      "/home/ci/9to5/src/game/b.ts": file(40, 40),
+      "/home/ci/9to5/src/core/c.ts": file(10, 10),
+    });
+    expect(s.total).toEqual(["60.0%", "60.0%", "60.0%", "60.0%"]);
+    expect(s.modules.map((m) => m.slice(0, 2))).toEqual([
+      ["src/core", "100.0%"],
+      ["src/game", "55.6%"],
+    ]);
+    expect(s.least.map((r) => r[0])).toEqual(["src/game/a.ts", "src/game/b.ts"]);
   });
 });

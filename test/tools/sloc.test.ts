@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { countScriptSloc, countStyleSloc } from "../../tools/sloc.mjs";
+import {
+  countScriptSloc,
+  countStyleSloc,
+  formatSloc,
+  measureFile,
+  summarizeSloc,
+} from "../../tools/sloc.mjs";
 
 describe("SLOC counter", () => {
   it("skips blank lines and line, block and doc comments", () => {
@@ -37,5 +43,27 @@ describe("SLOC counter", () => {
 
   it("counts CSS without comments and blank lines", () => {
     expect(countStyleSloc("/* a\n b */\n.x {\n\n  color: red; /* c */\n}\n")).toBe(3);
+  });
+});
+
+describe("summarizeSloc", () => {
+  const rows = [
+    measureFile("src/a/b/one.ts", "// note\nexport const x = 1;\n\n"),
+    measureFile("src/a/one.test.ts", "const y = 2;\n"),
+    measureFile("docs/readme.md", "# Title\n<!-- hidden -->\nText\n"),
+    measureFile("scripts/run.sh", "#!/bin/sh\necho hi"),
+  ].map((r) => r!);
+
+  it("counts code by area and folder, and every language", () => {
+    const s = summarizeSloc(rows);
+    expect(s.total).toEqual({ files: 3, lines: 6, sloc: 3 });
+    expect(s.areas.map((a) => a.name).sort()).toEqual(["app", "tests", "tools"]);
+    expect(s.folders.find((f) => f.name === "src/a")).toMatchObject({ files: 2, sloc: 2 });
+    expect(s.languages.find((l) => l.name === "Markdown")).toMatchObject({ kind: "docs", sloc: 2 });
+    expect(formatSloc(s, { allFiles: true })).toContain("src/a/b/one.ts");
+  });
+
+  it("leaves pictures and other binary files out", () => {
+    expect(measureFile("docs/a.png", "")).toBeUndefined();
   });
 });

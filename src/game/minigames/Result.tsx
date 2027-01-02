@@ -14,7 +14,7 @@ export function useResultDue(active: boolean, onScreen: boolean): boolean {
   useEffect(() => {
     if (active || !onScreen) {
       setDue(false);
-      return;
+      return undefined;
     }
     const timer = setTimeout(() => {
       setDue(true);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { defaultSettings } from "../../core";
-import { orderTabs, restoreTab } from "./SettingsScreen";
+import { orderTabs } from "./SettingsForm";
+import { restoreTab } from "./restore";
 
 describe("restoreTab (Restore defaults)", () => {
   const changed = () => {

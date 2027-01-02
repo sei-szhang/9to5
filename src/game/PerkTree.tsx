@@ -10,7 +10,6 @@ import {
 } from "../workweek";
 import { PerkIcon } from "./PerkIcon";
 import { PerkTip } from "./PerkTip";
-import "./perks.css";
 import { off } from "../ui";
 
 /** Buying and equipping, in the lobby's Customize popup. */

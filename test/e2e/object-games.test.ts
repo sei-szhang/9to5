@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { itemMarks, MINIGAME_TYPES, rulesOf } from "../../src/workweek";
 import { builtinProp } from "../../src/game/props";
 import { minigameLooks } from "../../src/game/minigames/looks";
-import { rewardNotice } from "../../src/game/WorkWeekLayer";
+import { rewardNotice } from "../../src/game/layer/reward-notices";
 import { glbJson } from "../../src/workweek/glb";
 import { fixtureWorld } from "../helpers/test-world";
 import { Playtest } from "../helpers/playtest";

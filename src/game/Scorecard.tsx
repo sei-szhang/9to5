@@ -5,7 +5,6 @@ import { Button } from "../ui";
 import type { DayReport, WorkWeekRun } from "../workweek";
 import { ObjectiveList } from "./Objectives";
 import { DayTally } from "./DayTally";
-import "./tally.css";
 import type { DiscoveryState } from "./discovery";
 import {
   bankingText,

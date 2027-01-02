@@ -1,0 +1,88 @@
+/* Pictures, objects and remote work. */
+
+/* A picture looked at up close (SCR-550). */
+.ww-picture {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+}
+.ww-picture__image {
+  width: min(32rem, 100%);
+  max-height: 50vh;
+  object-fit: contain;
+}
+
+.ww-place {
+  font-weight: 600;
+}
+
+.ww-leave ul {
+  padding-left: 1.2rem;
+}
+
+.scorecard__ending {
+  text-align: left;
+  border-left: 4px solid currentColor;
+  padding-left: 0.75rem;
+}
+
+/* The answer that lost the run (SCR-1450). */
+.ww-below {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+/* An object with a task of its own (SCR-1052). */
+.ww-object__portrait {
+  width: 6rem;
+  height: 6rem;
+  flex: none;
+}
+
+/* Play again and Practice: centered, at the foot of the window (SCR-1552). */
+.ww-bottom {
+  display: flex;
+  justify-content: center;
+  margin: auto 0 0;
+  padding-top: var(--space-3);
+}
+.ww-panel__body:has(> .ww-bottom) {
+  display: flex;
+  flex-direction: column;
+}
+
+.ww-object__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Remote work: the icon is a button (SCR-1401). */
+.mailicon--open {
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Notices stay at the top while a question is asked and let presses through, so none of them
+   covers an answer (SCR-2421). */
+.app:has(.play .ww-question) .ui-toasts {
+  top: var(--space-4);
+  bottom: auto;
+  pointer-events: none;
+}
+.app:has(.play .ww-question) .ui-toasts button {
+  pointer-events: auto;
+}
+
+.ww-question__who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+/* A Sudoku not yet started has only its button, centered like every game's. */
+.ww-sudoku-wrap > .mg__start {
+  align-self: center;
+}

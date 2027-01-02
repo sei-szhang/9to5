@@ -1,4 +1,3 @@
-import "./minigames.css";
 import type { JSX } from "preact";
 import { createContext } from "preact";
 import { useContext, useEffect, useRef, useState } from "preact/hooks";

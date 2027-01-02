@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { ChatController, runSocial, type ChatPerson } from "../../src/game/chat";
 import { barFraction } from "../../src/game/StatBar";
-import { npcBadges } from "../../src/game/WorkWeekLayer";
+import { npcBadges } from "../../src/game/layer/badges";
 import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN, zeroScores } from "../../src/workweek";
 import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";

@@ -1,0 +1,125 @@
+/* The full-floor map and its popups. */
+
+/* Full-floor map (issue #23, SCR-022). */
+.play__map {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  min-height: 0;
+  padding: var(--space-3) var(--space-4);
+}
+.play__map-head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.play__map-head .play__map-floors {
+  width: auto;
+  max-width: 16rem;
+}
+.play__map-search {
+  flex: 1 1 12rem;
+  max-width: 20rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  font: inherit;
+}
+.play__map-body {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  min-height: 0;
+}
+.play__map-frame {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.play__map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-md);
+  background: #14171b;
+  cursor: pointer;
+  /* Drags and pinches move the map, not the page. */
+  touch-action: none;
+}
+/* Info popup of a point of interest (SCR-230); placed beside the point by MapPopup. */
+.play__map-popup {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: min(260px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+}
+@media (max-width: 640px) {
+  .play__map-popup {
+    inset: auto 0 0 !important;
+    width: 100%;
+    max-height: 50%;
+  }
+  .play__map-popup[data-dock="top"] {
+    inset: 0 0 auto !important;
+  }
+}
+.play__map-results {
+  flex: 0 0 16rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.play__map-results button {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.play__map-results button:hover,
+.play__map-results button:focus-visible {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+.play__map-results button:hover .play__map-floor,
+.play__map-results button:focus-visible .play__map-floor {
+  color: inherit;
+}
+.play__map-floor,
+.play__map-none {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+.play__map-none {
+  padding: var(--space-2) var(--space-3);
+}
+.play__floor-locked {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.play__map-canvas--unvisited {
+  cursor: default;
+}

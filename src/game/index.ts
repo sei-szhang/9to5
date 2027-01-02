@@ -1,4 +1,5 @@
 /** Play mode (doc 08): session wiring and the Play screen. */
+import "./game.css";
 export { LoadingScreen } from "./play-screen/hud";
 export { CONTROLS } from "./play-screen/settings";
 export { PlayScreen } from "./PlayScreen";

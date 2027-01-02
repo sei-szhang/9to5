@@ -10,7 +10,7 @@ import { rewardText } from "./Calendar";
 import { askQuestion } from "./ask";
 import { signed } from "./words";
 import { Sudoku, UnlockLine, Quiz } from "./WorkWeekPanels";
-import { attemptStatus } from "./WorkWeekUi";
+import { attemptStatus } from "./tasks/task-text";
 import { releaseFocus, useRun } from "./ww-hooks";
 
 /**

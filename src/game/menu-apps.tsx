@@ -13,7 +13,7 @@ import { PeoplePanel } from "./PeoplePanel";
 import type { PeopleSource } from "./people";
 import type { RunStats } from "./run-stats";
 import type { GameSession } from "./session";
-import { TaskListPanel } from "./WorkWeekLayer";
+import { TaskListPanel } from "./tasks/TaskListPanel";
 import { TaskPanel } from "./WorkWeekPanels";
 
 /** What the menu's windows need when they are opened from the computer. */

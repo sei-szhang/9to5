@@ -1,0 +1,124 @@
+/* The Menu and the log window. */
+
+/* Start menu: the Menu button with its launcher above it. */
+.play__start {
+  position: absolute;
+  bottom: var(--space-4);
+  left: var(--space-4);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+.play__start-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-1);
+  min-width: 11rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.25);
+}
+.play__start-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.play__start-item:hover:not(:disabled),
+.play__start-item:focus-visible {
+  background: var(--color-accent);
+  color: #fff;
+}
+.play__start-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Log window. */
+.logwin__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.logwin {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.logwin__lines {
+  height: 40vh;
+  overflow: auto;
+  padding: var(--space-2);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  font: var(--text-xs) var(--font-mono);
+}
+.logwin__line {
+  display: flex;
+  gap: var(--space-2);
+  white-space: pre-wrap;
+}
+.logwin__time,
+.logwin__source {
+  color: var(--color-ink-muted);
+  flex: none;
+}
+.logwin__level {
+  flex: none;
+  width: 4.5ch;
+  font-weight: 600;
+}
+.logwin__line--warn .logwin__level {
+  color: #b45309;
+}
+.logwin__line--error .logwin__level {
+  color: #b91c1c;
+}
+/*
+ * The floating joystick of first person (SCR-2470): translucent, centered where the thumb landed.
+ * It appears at once and fades quickly; the touches go through to the view.
+ */
+.play__stick {
+  --size: calc(120px * var(--ui-joystick, 1));
+  position: fixed;
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgb(255 255 255 / 0.55);
+  border-radius: 50%;
+  background: rgb(20 24 30 / 0.22);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease-out,
+    visibility 0s linear 0.25s;
+  z-index: 5;
+}
+.play__stick--on {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+.play__stick-knob {
+  width: calc(var(--size) * 0.45);
+  height: calc(var(--size) * 0.45);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}

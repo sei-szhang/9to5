@@ -3,7 +3,6 @@ import { needText, type WorkWeekRun } from "../workweek";
 import { ObjectiveBar } from "./ObjectiveBar";
 import { trackerGoals, trackerTasks, type TrackerTask } from "./tracker-model";
 import { useRun } from "./ww-hooks";
-import "./tracker.css";
 
 const MARKS: Readonly<Record<TrackerTask["kind"], string>> = { epic: "★", task: "◇" };
 

@@ -1,15 +1,11 @@
 import { COMPUTER_WORDS, type StationWords } from "../../workweek";
 import { useTeleportAsk, type TeleportAsk } from "../TeleportConfirm";
 import { type GameSession } from "../session";
-import {
-  WorkWeekLayer,
-  isMeetingModal,
-  isMenuModal,
-  type WorkWeekModal,
-  type WorkWeekNotify,
-  useWorkWeekRun,
-  workWeekApps,
-} from "../WorkWeekLayer";
+import { WorkWeekLayer } from "../layer/WorkWeekLayer";
+import { isMeetingModal, isMenuModal, type WorkWeekModal } from "../layer/modal";
+import { type WorkWeekNotify } from "../layer/use-notifications";
+import { useWorkWeekRun } from "../layer/run";
+import { workWeekApps } from "../layer/apps";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { type PeopleSource } from "../people";
 import { type BuildingSpec } from "../../core";

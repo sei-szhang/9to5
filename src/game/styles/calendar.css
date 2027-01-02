@@ -1,0 +1,206 @@
+/* The calendar, and requirement bars. */
+
+/* Calendar (round 3 item 27, SCR-140) */
+.ww-cal__days {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+.ww-cal__day {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  font: 600 var(--text-sm) / 1.4 var(--font-sign);
+  cursor: pointer;
+}
+.ww-cal__day.is-on {
+  background: var(--color-accent-soft);
+  color: var(--color-button-ink);
+}
+.ww-cal__day.is-today,
+.ww-cal__label.is-today {
+  font-weight: 700;
+}
+/* Days are columns; the picked meetings' details sit at the right (SCR-1782). */
+.ww-panel.ww-cal {
+  width: min(58rem, 96%);
+}
+.ww-cal__split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(12rem, 2fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+.ww-cal__grid {
+  display: grid;
+  grid-template-columns: 1.5rem repeat(var(--ww-cal-days, 1), minmax(0, 1fr));
+  grid-template-rows: auto 24rem;
+  gap: var(--space-2) var(--space-1);
+  padding-bottom: 0.5rem;
+}
+.ww-cal__label {
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.ww-cal__scale {
+  position: relative;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+.ww-cal__scale span {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+}
+.ww-cal__strip {
+  position: relative;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.ww-cal__hour {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--color-line);
+}
+@media (max-width: 40rem) {
+  .ww-cal__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ww-cal__block {
+  position: absolute;
+  overflow: hidden;
+  padding: 1px 3px;
+  border: 1px solid rgb(0 0 0 / 0.25);
+  border-radius: 4px;
+  background: #7e57c2;
+  color: #fff;
+  font-size: var(--text-sm);
+  line-height: 1.15;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.ww-cal__block.is-starting {
+  background: #f9a825;
+  color: #1b2433;
+}
+.ww-cal__block.is-started {
+  background: #5e35b1;
+}
+.ww-cal__block.is-done {
+  opacity: 0.45;
+}
+.ww-cal__block.is-selected {
+  outline: 2px solid var(--color-ink);
+}
+.ww-cal__now {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  height: 2px;
+  margin-top: -1px;
+  background: #e53935;
+  pointer-events: none;
+}
+.ww-cal__status {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.ww-cal__status.is-starting {
+  color: var(--color-warn);
+}
+.ww-cal__status.is-done {
+  color: var(--color-ink-muted);
+}
+.ww-cal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+/* At the foot of a window they stay in view while the rest scrolls (SCR-1952). */
+.ww-panel__body > :is(.ww-cal__actions, .ww-object__actions):last-child {
+  position: sticky;
+  bottom: 0;
+  background: var(--color-surface);
+}
+.computer__button.ww-cal__teleport {
+  background: #f9a825;
+  color: #1b2433;
+}
+.ww-cal__teleport:disabled {
+  opacity: 0.5;
+}
+.ww-cal__heading {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-md, 1rem);
+}
+.ww-cal .computer__button.is-on {
+  background: var(--color-line);
+  font-weight: 700;
+}
+
+/* NPC dialog: personality and the Reputation requirement bar (SCR-302). */
+.ww-person__kind {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+.ww-repgate {
+  margin: var(--space-3) 0;
+  font-size: var(--text-sm);
+}
+.ww-repgate__title {
+  margin: 0 0 4px;
+}
+.ww-repgate__met {
+  color: var(--color-ok);
+  font-weight: 700;
+}
+.ww-repgate__unmet {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+.ww-repgate__marks {
+  position: relative;
+  height: 1.4em;
+}
+.ww-repgate__label {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.ww-repgate__track {
+  position: relative;
+  height: 14px;
+  border: 1px solid var(--color-ink-muted);
+  border-radius: 4px;
+  background: var(--color-surface-sunken);
+}
+.ww-repgate__zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #4caf50;
+}
+.ww-repgate__tick {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--color-ink);
+}
+.ww-repgate__tick--you {
+  background: #1565c0;
+}
+/* The chosen Day or Week button sits on the colored title bar. */
+.ww-cal .computer__bar .computer__button.is-on {
+  background: #fff;
+  color: #1b1f27;
+}

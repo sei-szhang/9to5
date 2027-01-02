@@ -1,6 +1,3 @@
-import "../play.css";
-import "../workweek.css";
-import "./minigames.css";
 import type { JSX } from "preact";
 import { useContext, useEffect, useMemo, useState } from "preact/hooks";
 import { Rng } from "../../core";

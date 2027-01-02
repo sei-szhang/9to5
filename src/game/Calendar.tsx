@@ -405,7 +405,7 @@ export function CalendarPanel(props: {
   const { run } = props;
   useRun(run);
   // Like the task list, the calendar has no key trap of its own: C and Esc close it through the
-  // Work Week layer's hotkey (WorkWeekLayer `useTasksHotkey`). With a trap that swallows every key,
+  // Work Week layer's hotkey (`useTasksHotkey` in layer/hotkeys.ts). With a trap that swallows every key,
   // the first key press right after closing was lost on CI's Chrome (G did not open Settings).
   const today = Math.min(run.dayCount - 1, Math.floor(run.now / 1440));
   const nowMinute = run.now % 1440;

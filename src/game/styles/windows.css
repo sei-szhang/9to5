@@ -1,0 +1,265 @@
+/* The frame of every window and the desktop. */
+
+/* A timed question lies over the window it was asked from. */
+.computer.ww-question {
+  z-index: 31;
+}
+.computer {
+  position: absolute;
+  inset: 0;
+  /* Above the chat window and the HUD, so its buttons are never covered. */
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.55);
+}
+.computer__screen {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 92%);
+  height: min(480px, 80%);
+  overflow: hidden;
+  border: 10px solid #2b2f36;
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
+}
+/* The Map and Me windows: the frame of the others around a body in the theme's colors. */
+.computer__screen.app-window {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.computer__screen.app-window--map {
+  width: min(1400px, 96%);
+  height: 92%;
+}
+/* The close button stays one line high, whatever the title bar holds. */
+.computer__bar .ui-close {
+  align-self: center;
+  width: 2rem;
+  height: 2rem;
+}
+.computer__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  background: #1f4e79;
+  font-weight: 700;
+  color: #fff;
+}
+.computer__bar-actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: var(--space-2);
+}
+/* Buttons on the colored title bar stay light (white dialog bodies, SCR-301). */
+.computer__bar .computer__button:not(.ui-button--danger, .ui-button--go, .ui-button--help) {
+  border-color: rgb(255 255 255 / 0.6);
+  background: rgb(255 255 255 / 0.15);
+  color: #fff;
+}
+.computer__wallpaper {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  isolation: isolate;
+}
+/* The company's picture, faint enough to leave the icons and their names clear. */
+.computer__logo {
+  position: absolute;
+  bottom: var(--space-3);
+  left: 50%;
+  z-index: -1;
+  width: min(45%, 14rem);
+  max-height: 55%;
+  object-fit: contain;
+  opacity: 0.16;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.computer__divider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+.computer__app-sub {
+  font-size: var(--text-xs);
+  line-height: 1.2;
+}
+.computer__desktop {
+  overflow: auto;
+  display: flex;
+  flex-wrap: wrap;
+  /* Three rows of apps fit a short screen: close rows, roomy columns. */
+  gap: var(--space-1) var(--space-4);
+  align-content: flex-start;
+  padding: var(--space-3) var(--space-5);
+}
+.computer__app {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  width: 88px;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.computer__app:hover:not(:disabled, [aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+}
+.computer__app:disabled,
+.computer__app[aria-disabled="true"] {
+  color: var(--color-ink-muted);
+  cursor: not-allowed;
+}
+/* A short screen: smaller icons, so all three rows of the desktop show. */
+@media (max-height: 700px) {
+  .computer__desktop .computer__app {
+    padding: 2px var(--space-2);
+  }
+  .computer__desktop .computer__app-icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-height: 450px) {
+  .computer__desktop {
+    padding-block: var(--space-1);
+  }
+  .computer__desktop .computer__app-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 1.1rem;
+  }
+}
+.computer__app:disabled .computer__app-icon,
+.computer__app[aria-disabled="true"] .computer__app-icon {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+.computer__app-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #7e57c2;
+  font-weight: 800;
+  color: #fff;
+}
+.computer__note {
+  width: 100%;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+.computer__chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+}
+.computer__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-3);
+}
+.computer__messages .computer__note {
+  color: var(--color-ink-muted);
+}
+.computer__msg {
+  max-width: 80%;
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  white-space: pre-wrap;
+}
+.computer__msg--user {
+  margin-left: auto;
+  background: #2f80ed;
+  color: #fff;
+}
+.computer__msg--assistant {
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+}
+.computer__error {
+  color: var(--color-danger);
+}
+.computer__input {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-top: 1px solid var(--color-line);
+}
+.computer__input .ui-input {
+  flex: 1;
+}
+.computer__input .computer__button {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+.play__loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: #1e2127;
+  color: #fff;
+  z-index: 20;
+}
+.play__loading-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+.play__loading-bar {
+  width: min(24rem, 70vw);
+  height: 0.6rem;
+  background: #3a3f48;
+  border-radius: 0.3rem;
+  overflow: hidden;
+}
+.play__loading-fill {
+  height: 100%;
+  background: #7c5cff;
+  transition: width 0.2s;
+}
+.play__loading-label {
+  margin: 0;
+  color: #c9ccd3;
+  font-size: 0.9rem;
+}
+
+/* Distinct windows (playtest feedback 5): the computer is blue, a person warm, a task green. */
+.computer__screen--computer {
+  border-color: #1b2f45;
+}
+.computer__screen--person {
+  border-color: #5a3a1e;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.computer__screen--person .computer__bar {
+  background: #8a4b2a;
+}
+.computer__screen--task {
+  border-color: #1e4a2b;
+}
+.computer__screen--task .computer__bar {
+  background: #1f5c3a;
+}

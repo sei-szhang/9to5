@@ -1,5 +1,4 @@
 import type { JSX } from "preact";
-import "./collect.css";
 
 /** "label ▮▮▮▯ 3 / 4": how much of a set or a floor is done. */
 export function CountBar(props: {

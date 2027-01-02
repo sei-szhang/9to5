@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { runProgress } from "../../src/app/play/run-progress";
 import { isUnlocked, loadProgress } from "../../src/app/worlds/progress";
-import { leaveBlocked, workWeekApps } from "../../src/game/WorkWeekLayer";
+import { leaveBlocked, workWeekApps } from "../../src/game/layer/apps";
 import { MemoryStorage } from "../../src/platform/storage-memory";
 import { itemMarks, loadPackage } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";

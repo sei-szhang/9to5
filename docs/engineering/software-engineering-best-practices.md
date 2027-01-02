@@ -201,8 +201,8 @@ flowchart LR
 | Test report and coverage | Merges the shards and enforces the coverage thresholds |
 | Build and smoke test | Builds the game and the web version, checks the size budget and plays both in a browser. A change to documents alone skips the browser runs ([`docs-only.mjs`](../../tools/docs-only.mjs)) |
 | Lint, test, build | The one required check: green only when the four jobs above pass |
-| CodeQL analysis | Static analysis; reports and never blocks |
-| Build report | Test results, software bill of materials and analysis results in one download |
+| CodeQL analysis | Security and code quality findings, and code metrics; reports and never blocks |
+| Build report | Tests, coverage, code size, code metrics, software bill of materials and findings in one download |
 | Deploy preview | Publishes the newest main to the [live preview](https://sei-szhang.github.io/9to5/), when Pages is turned on |
 
 Related: [quality, testing and CI](../spec/10-quality-testing-ci.md) (the rules),

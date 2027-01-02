@@ -1,12 +1,17 @@
-// Rolls the unit test results, the SBOM and the static analysis results of a main build into
-// report.md (also the run summary) and report.html. Usage: node tools/build-report.mjs <dir>,
-// where <dir> holds tests/junit.xml, sbom.cdx.json and static-analysis/*.sarif. Exits 1 when
-// one of the three is missing, after writing the report.
+// Rolls the unit test results, coverage, code size, CodeQL metrics, the SBOM and the static
+// analysis results of a main build into report.md (also the run summary) and report.html.
+// Usage: node tools/build-report.mjs <dir>, where <dir> holds tests/junit.xml,
+// tests/coverage/coverage-summary.json, tests/test-output/sloc.json, metrics/summary.json,
+// sbom.cdx.json and static-analysis/*.sarif. Exits 1 when one of them is missing, after writing
+// the report.
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const MAX_ROWS = 50;
+/** Files smaller than this are left out of the "least covered" list. */
+const SMALL_FILE_LINES = 30;
+const LEAST_COVERED = 20;
 
 const unescapeXml = (text) =>
   text
@@ -73,9 +78,175 @@ export function summarizeSarif(documents) {
   return findings.sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level));
 }
 
+const COVERAGE_KINDS = ["lines", "statements", "branches", "functions"];
+
+const percent = (covered, total) => (total ? `${((100 * covered) / total).toFixed(1)}%` : "-");
+
+/**
+ * Totals, per-module and least covered files of Vitest's coverage-summary.json, whose keys are
+ * "total" and each file's path.
+ */
+export function summarizeCoverage(summary) {
+  const files = Object.entries(summary)
+    .filter(([path]) => path !== "total")
+    .map(([path, data]) => ({
+      path: path.replace(/\\/g, "/").replace(/^.*?\/src\//, "src/"),
+      data,
+    }));
+  const modules = new Map();
+  for (const { path, data } of files) {
+    const name = path.split("/").slice(0, 2).join("/");
+    const sums = modules.get(name) ?? COVERAGE_KINDS.map(() => [0, 0]);
+    COVERAGE_KINDS.forEach((kind, i) => {
+      sums[i][0] += data[kind].covered;
+      sums[i][1] += data[kind].total;
+    });
+    modules.set(name, sums);
+  }
+  return {
+    total: COVERAGE_KINDS.map((kind) =>
+      percent(summary.total[kind].covered, summary.total[kind].total),
+    ),
+    modules: [...modules]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, sums]) => [name, ...sums.map(([c, t]) => percent(c, t))]),
+    least: files
+      .filter((f) => f.data.lines.total >= SMALL_FILE_LINES)
+      .sort(
+        (a, b) => a.data.lines.pct - b.data.lines.pct || b.data.lines.total - a.data.lines.total,
+      )
+      .slice(0, LEAST_COVERED)
+      .map((f) => [f.path, percent(f.data.lines.covered, f.data.lines.total), f.data.lines.total]),
+  };
+}
+
+const missing = ["Not available: see the run's log."];
+
+function coverageSections(coverage) {
+  if (!coverage) return [{ title: "Coverage", lines: missing }];
+  const [lines, statements, branches, functions] = coverage.total;
+  const head = ["Module", "Lines", "Statements", "Branches", "Functions"];
+  return [
+    {
+      title: "Coverage",
+      lines: [
+        `Lines ${lines}, statements ${statements}, branches ${branches}, functions ${functions}.`,
+        "Every file: tests/coverage/index.html.",
+      ],
+      table: { head, rows: coverage.modules },
+    },
+    {
+      title: "Least covered files",
+      lines: [`Files of ${SMALL_FILE_LINES} lines or more.`],
+      table: { head: ["File", "Lines covered", "Lines"], rows: coverage.least },
+    },
+  ];
+}
+
+function sizeSections(size) {
+  if (!size) return [{ title: "Size", lines: missing }];
+  const counts = (rows, name) => rows.map((r) => [name(r), r.files ?? 1, r.lines, r.sloc]);
+  const head = (first) => [first, "Files", "Lines", "SLOC"];
+  const total = size.total;
+  return [
+    {
+      title: "Size",
+      lines: [
+        `Code: ${total.files} files, ${total.lines} lines, ${total.sloc} SLOC.`,
+        "SLOC leaves out blank lines and comments. Every folder and file: tests/test-output/.",
+      ],
+      table: { head: head("Area"), rows: counts(size.areas, (r) => r.name) },
+    },
+    {
+      title: "Size by language",
+      lines: [],
+      table: {
+        head: head("Language"),
+        rows: counts(size.languages, (r) => `${r.name} (${r.kind})`),
+      },
+    },
+    {
+      title: "Size by folder",
+      lines: [],
+      table: {
+        head: head("Folder"),
+        rows: counts(
+          size.folders.filter((f) => f.name.split("/").length <= 2),
+          (r) => r.name,
+        ),
+      },
+    },
+    {
+      title: "Largest files",
+      lines: [],
+      table: { head: head("File"), rows: counts(size.files.slice(0, MAX_ROWS), (r) => r.path) },
+    },
+  ];
+}
+
+function metricSections(metrics) {
+  if (!metrics) return [{ title: "Code metrics (CodeQL)", lines: missing }];
+  const t = metrics.total;
+  const head = (first) => [
+    first,
+    "Functions",
+    "Complexity",
+    "Average",
+    `Over ${metrics.limit}`,
+    "Statements",
+    "Comment lines",
+    "Tests",
+  ];
+  const row = (r) => [
+    r.name,
+    r.functions,
+    r.complexity,
+    r.averageComplexity,
+    r.overLimit,
+    r.statements,
+    r.comments,
+    r.tests,
+  ];
+  const ranked = (title, rows) => ({
+    title,
+    lines: [],
+    table: {
+      head: ["File", "Line", "Complexity", "Lines of code"],
+      rows: rows.map((f) => [f.path, f.line, f.complexity, f.lines]),
+    },
+  });
+  return [
+    {
+      title: "Code metrics (CodeQL)",
+      lines: [
+        `${t.functions} functions with a total cyclomatic complexity of ${t.complexity}, ` +
+          `${t.averageComplexity} on average; ${t.overLimit} are over ${metrics.limit}.`,
+        `${t.statements} statements, ${t.comments} comment lines, ${t.tests} tests.`,
+        "CodeQL also counts every step that can fail inside a try, so it reads higher than ESLint.",
+        "Every file, function and dependency: metrics/*.csv.",
+      ],
+      table: { head: head("Area"), rows: metrics.areas.map(row) },
+    },
+    {
+      title: "Complexity by folder",
+      lines: [],
+      table: { head: head("Folder"), rows: metrics.folders.map(row) },
+    },
+    ranked("Most complex functions", metrics.mostComplex),
+    ranked("Longest functions", metrics.longest),
+    {
+      title: "Dependencies used by the code",
+      lines: [],
+      table: {
+        head: ["Package", "Version", "Files", "Uses"],
+        rows: metrics.packages.map((p) => [p.name, p.version, p.files, p.uses]),
+      },
+    },
+  ];
+}
+
 /** The report as a list of sections, each with a heading, lines of text and an optional table. */
-export function buildSections({ tests, sbom, findings }) {
-  const missing = ["Not available: see the run's log."];
+export function buildSections({ tests, coverage, size, metrics, sbom, findings }) {
   const testSection = {
     title: "Unit tests",
     lines: tests
@@ -111,7 +282,14 @@ export function buildSections({ tests, sbom, findings }) {
         }
       : undefined,
   };
-  return [testSection, sbomSection, analysisSection];
+  return [
+    testSection,
+    ...coverageSections(coverage),
+    ...sizeSections(size),
+    ...metricSections(metrics),
+    sbomSection,
+    analysisSection,
+  ];
 }
 
 const escapeHtml = (text) =>
@@ -167,7 +345,12 @@ export function toHtml(title, sections) {
 
 function main(dir) {
   const read = (file) => (existsSync(file) ? readFileSync(file, "utf8") : undefined);
+  const json = (...path) => {
+    const text = read(join(dir, ...path));
+    return text ? JSON.parse(text) : undefined;
+  };
   const junit = read(join(dir, "tests", "junit.xml"));
+  const coverage = json("tests", "coverage", "coverage-summary.json");
   const sbom = read(join(dir, "sbom.cdx.json"));
   const sarifDir = join(dir, "static-analysis");
   const sarif = existsSync(sarifDir)
@@ -175,6 +358,9 @@ function main(dir) {
     : [];
   const inputs = {
     tests: junit ? summarizeJunit(junit) : undefined,
+    coverage: coverage ? summarizeCoverage(coverage) : undefined,
+    size: json("tests", "test-output", "sloc.json"),
+    metrics: json("metrics", "summary.json"),
     sbom: sbom ? summarizeSbom(JSON.parse(sbom)) : undefined,
     findings: sarif.length
       ? summarizeSarif(sarif.map((name) => JSON.parse(read(join(sarifDir, name)))))

@@ -10,5 +10,5 @@
     "src/app/worlds/catalog-entry.ts"
   ],
   "project": ["src/**/*.{ts,tsx}", "test/**/*.ts", "tools/**/*.{mjs,js,ts}"],
-  "ignoreBinaries": ["cloc", "ffmpeg"]
+  "ignoreBinaries": ["ffmpeg"]
 }

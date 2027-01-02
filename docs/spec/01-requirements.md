@@ -101,7 +101,7 @@ worlds and contributions, not license terms.
 | FR-MTG-01 | Meetings are drawn per day from authored candidates with the run seed, and may overlap. |
 | FR-MTG-02 | Only accepted meetings are on the Calendar (Day and Week views). One teleport per meeting while it is starting. |
 | FR-MTG-03 | Join from inside the room during the first 15 minutes. No late joining. |
-| FR-MTG-04 | The meeting dialog cannot be closed, only abandoned. The clock stops, then jumps to the meeting's end. |
+| FR-MTG-04 | The meeting dialog cannot be closed or left. The clock stops, then jumps to the meeting's end. |
 
 ### 4.6 Worlds and authoring (SCN): formats in doc 04, screens in doc 06
 

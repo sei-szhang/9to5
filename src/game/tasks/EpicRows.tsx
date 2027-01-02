@@ -113,7 +113,11 @@ function UpcomingRow(props: {
         <div class="ww-table__task">
           <strong>{t.title}</strong>
           <span class="ww-tasks__meta">
-            {state === "locked" ? `Requires ${waitingFor.join(", ")}` : `${next}.`}
+            {state === "expired"
+              ? null
+              : state === "locked"
+                ? `Requires ${waitingFor.join(", ")}`
+                : `${next}.`}
           </span>
         </div>
       </th>
@@ -123,7 +127,7 @@ function UpcomingRow(props: {
       </td>
       {props.paysEp ? <td class="ww-table__num">{t.reward.ep}</td> : null}
       <td class="ww-table__num">{t.reward.ppMax}</td>
-      <td>Open</td>
+      <td>{state === "expired" ? "Expired" : "Open"}</td>
       <td />
     </tr>
   );

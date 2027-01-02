@@ -11,9 +11,6 @@ import {
   type StartValues,
   type ScenariosRead,
 } from "../../../workweek";
-import { FileActions } from "../JsonFile";
-import { validateFile } from "../validate-file";
-import { Verdict } from "../Verdict";
 import {
   addCharacter,
   characterTitle,
@@ -35,20 +32,21 @@ import {
 import { CharacterPreview } from "./CharacterPreview";
 import { VoiceFields, type VoiceSources } from "./VoiceFields";
 import { OffsetField } from "./fields";
-import { IdField, LooksFields, PersonList } from "./person-fields";
+import {
+  EditorActions,
+  IdField,
+  ItemList,
+  TextField,
+  useInvalid,
+  type EditorProps,
+} from "./editor-parts";
+import { LooksFields, personEntries } from "./person-fields";
 
 /** What the visual editor needs of the world's draft. */
-export interface CharacterEditorProps {
-  readonly file: string;
-  readonly texts: ReadonlyMap<string, string>;
+export interface CharacterEditorProps extends EditorProps {
   readonly metaFile: string;
-  readonly readOnly: boolean;
   readonly images?: VoiceSources["images"];
   readonly formatOf: (name: string) => string | undefined;
-  readonly dirtyIn: (names: readonly string[]) => string[];
-  readonly onChange: (name: string, text: string) => void;
-  readonly onSaveMany: (names: readonly string[]) => void;
-  readonly onDiscardMany: (names: readonly string[]) => void;
 }
 
 /** The name of the world's scenarios file. */
@@ -56,31 +54,14 @@ function scenariosName(props: CharacterEditorProps): string | undefined {
   return [...props.texts.keys()].find((n) => props.formatOf(n) === "9to5-scenarios");
 }
 
-/** Save and Discard of everything the editor changes: the characters, and what names them. */
-function EditorActions(props: CharacterEditorProps): JSX.Element | null {
-  if (props.readOnly) return null;
+/** The other files the editor changes: what names the characters. */
+function alsoSaved(props: CharacterEditorProps): string[] {
   const scenarios = scenariosName(props);
-  const names = [props.file, ...(scenarios === undefined ? [] : [scenarios])];
+  const names = scenarios === undefined ? [] : [scenarios];
   // The .world belongs here only when this editor has just named the characters file in it.
   const meta = parseObject(props.texts.get(props.metaFile));
   if (meta?.characters === props.file) names.push(props.metaFile);
-  const dirty = props.dirtyIn(names);
-  const others = dirty.filter((n) => n !== props.file);
-  return (
-    <div class="fp-actions">
-      <FileActions
-        label={props.file}
-        dirty={dirty.length > 0}
-        onSave={() => {
-          props.onSaveMany(dirty);
-        }}
-        onDiscard={() => {
-          props.onDiscardMany(dirty);
-        }}
-      />
-      {others.length > 0 ? <span class="muted">Also covers {others.join(" and ")}.</span> : null}
-    </div>
-  );
+  return names;
 }
 
 /** Shown while there is no characters file: move them out of an older scenarios file, or start one. */
@@ -222,30 +203,24 @@ function CharacterForm(props: {
   const { character, disabled } = props;
   return (
     <div class="vis-form">
-      <label class="vis-field">
-        <span class="vis-field__label">First name</span>
-        <input
-          type="text"
-          maxLength={NAME_PART_MAX}
-          value={character.firstName ?? ""}
-          disabled={disabled}
-          onInput={(e) => {
-            props.onChange({ ...character, firstName: e.currentTarget.value });
-          }}
-        />
-      </label>
-      <label class="vis-field">
-        <span class="vis-field__label">Last name</span>
-        <input
-          type="text"
-          maxLength={NAME_PART_MAX}
-          value={character.lastName ?? ""}
-          disabled={disabled}
-          onInput={(e) => {
-            props.onChange(withLastName(character, e.currentTarget.value));
-          }}
-        />
-      </label>
+      <TextField
+        label="First name"
+        max={NAME_PART_MAX}
+        value={character.firstName}
+        disabled={disabled}
+        onInput={(v) => {
+          props.onChange({ ...character, firstName: v });
+        }}
+      />
+      <TextField
+        label="Last name"
+        max={NAME_PART_MAX}
+        value={character.lastName}
+        disabled={disabled}
+        onInput={(v) => {
+          props.onChange(withLastName(character, v));
+        }}
+      />
       <IdField
         key={character.id}
         id={character.id ?? ""}
@@ -274,15 +249,6 @@ function CharacterForm(props: {
   );
 }
 
-/** The problems of the file as it is now, when it has any. */
-function useInvalid(file: string, text: string | undefined): JSX.Element | null {
-  const verdict = useMemo(
-    () => (text === undefined ? undefined : validateFile(file, text, "9to5-characters")),
-    [file, text],
-  );
-  return verdict && !verdict.ok ? <Verdict verdict={verdict} /> : null;
-}
-
 /**
  * The Visualize tab of the characters file (SCR-700, the first visual editor of issue #152): the
  * picked character turning in 3D beside every one of its fields. Each change is written into the
@@ -291,7 +257,7 @@ function useInvalid(file: string, text: string | undefined): JSX.Element | null 
 export function CharacterEditor(props: CharacterEditorProps): JSX.Element {
   const text = props.texts.get(props.file);
   const doc = useMemo(() => parseCharactersDoc(text), [text]);
-  const invalid = useInvalid(props.file, text);
+  const invalid = useInvalid(props.file, text, "9to5-characters");
   const [picked, setPicked] = useState(0);
   if (text === undefined) return <NoFile {...props} />;
   const index = Math.min(picked, (doc?.characters.length ?? 0) - 1);
@@ -301,7 +267,7 @@ export function CharacterEditor(props: CharacterEditorProps): JSX.Element {
       <div class="scn-pane">
         <p>Fix the file in Edit to see the characters.</p>
         {invalid}
-        <EditorActions {...props} />
+        <EditorActions {...props} also={alsoSaved(props)} />
       </div>
     );
   }
@@ -317,12 +283,14 @@ export function CharacterEditor(props: CharacterEditorProps): JSX.Element {
   };
   return (
     <div class="scn-pane">
-      <EditorActions {...props} />
+      <EditorActions {...props} also={alsoSaved(props)} />
       {invalid}
-      <PersonList
+      <ItemList
         label="Characters"
         addLabel="Add character"
-        entries={doc.characters.map((a) => ({ look: a.person, title: characterTitle(a) }))}
+        entries={personEntries(
+          doc.characters.map((a) => ({ look: a.person, title: characterTitle(a) })),
+        )}
         index={index}
         readOnly={props.readOnly}
         keep={doc.characters.length < 2 ? "A world needs at least one character." : undefined}

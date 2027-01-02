@@ -29,7 +29,7 @@ function inRoom(minute: number): Playtest {
   const m = g.run.meeting("mon-sync");
   if (!m) throw new Error("no mon-sync");
   g.skipTo(MON, Math.min(minute, 9 * 60 + 2));
-  expect(g.run.respondToInvitation("mon-sync", true)).toBe(true);
+  expect(g.run.acceptInvitation("mon-sync")).toBe(true);
   g.skipTo(MON, minute);
   expect(g.walkToRoom(m.floorId, m.spaceId)).toBe(true);
   return g;
@@ -92,29 +92,12 @@ describe("Joining a meeting (round 3 items 28 and 29, #104, #105)", () => {
     expect(g.run.canJoin("mon-sync")).toBe(false);
   });
 
-  it("abandoning keeps the finished task's reward and the meeting cannot be rejoined", () => {
-    const g = inRoom(9 * 60 + 12);
-    expect(g.joinMeeting()).toBe(true);
-    g.finishMeetingStep("mon-sync");
-    expect(g.run.nextMeetingStep("mon-sync")).toBe(true);
-    g.leaveMeeting("mon-sync");
-    expect(g.run.meetingState("mon-sync").attendance).toBe("abandoned");
-    // The meeting's own notification, with its total rewards (SCR-304).
-    expect(g.notifications.at(-1)?.text).toMatch(
-      /^Meeting left early: .* Rewards: \+\d+ EP, [+−]\d+ PP/,
-    );
-    expect(g.run.ep - g.run.discoveryEp).toBe(4);
-    expect(g.tasks("abandoned")).toHaveLength(1);
-    expect(g.state().minute).toBe(9 * 60 + 30);
-    expect(g.run.meetingView("mon-sync")).toBeUndefined();
-  });
-
   it("runs a minigame in the pop-up huddle", () => {
     const g = new Playtest(paying(meetingsPreset()), { seed: 1 });
     const m = g.run.meeting("mon-huddle");
     if (!m) throw new Error("no huddle");
     g.skipTo(MON, 9 * 60 + 21);
-    expect(g.run.respondToMeetingOffer("devon-at-office", true)).toBe(true);
+    expect(g.run.acceptMeetingOffer("devon-at-office")).toBe(true);
     expect(g.teleportToMeeting(m.id)).toBeUndefined();
     expect(g.walkToRoom(m.floorId, m.spaceId)).toBe(true);
     expect(g.joinMeeting()).toBe(true);

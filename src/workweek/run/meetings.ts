@@ -68,7 +68,7 @@ export abstract class RunMeetings extends RunTasks {
       attendance: "none",
     };
     const paid = this.earnings.filter((x) => x.source.startsWith(`meeting:${m.id}/`));
-    const over = state.attendance === "attended" || state.attendance === "abandoned";
+    const over = state.attendance === "attended";
     return {
       meeting: m,
       paysEp: this.earnsEp,
@@ -125,33 +125,31 @@ export abstract class RunMeetings extends RunTasks {
   }
 
   /**
-   * Answers a meeting invitation from the Inbox; false when there is nothing to answer. Accepting
-   * puts it on the calendar and takes the invitation out of the Inbox.
+   * Accepts a meeting invitation from the Inbox; false when there is nothing to accept. It goes on
+   * the calendar and the invitation leaves the Inbox.
    */
-  respondToInvitation(id: string, accept: boolean): boolean {
+  acceptInvitation(id: string): boolean {
     const m = this.meeting(id);
     if (!m || !this.invited(m)) return false;
-    const from = this.inbox.find((x) => x.meetingId === id)?.sender ?? this.words.apps.calendar;
-    return this.respond(id, accept, from);
+    const from = this.inbox.find((x) => x.meetingId === id)?.sender ?? "Calendar";
+    return this.respond(id, from);
   }
 
   /** The same for the meeting an NPC offers today (SCR-290). */
-  respondToMeetingOffer(npcId: string, accept: boolean): boolean {
+  acceptMeetingOffer(npcId: string): boolean {
     const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     const m = c ? this.npcMeeting(c) : undefined;
     if (!c || !m) return false;
-    return this.respond(m.id, accept, this.personOf(c).person?.name ?? c.id);
+    return this.respond(m.id, this.personOf(c).person?.name ?? c.id);
   }
 
-  private respond(id: string, accept: boolean, from: string): boolean {
+  private respond(id: string, from: string): boolean {
     if (!this.canAcceptMeeting(id)) return false;
     const st = this.meetingState(id);
-    st.rsvp = accept ? "accepted" : "declined";
-    if (accept) {
-      st.acceptedAt = this.now;
-      st.acceptedFrom = from;
-      this.clearInvitations(id);
-    }
+    st.rsvp = "accepted";
+    st.acceptedAt = this.now;
+    st.acceptedFrom = from;
+    this.clearInvitations(id);
     this.changed();
     return true;
   }
@@ -254,7 +252,7 @@ export abstract class RunMeetings extends RunTasks {
     const odds: Record<string, number> = {};
     for (const c of prompt.choices)
       odds[c.id] = Math.round(boostedProbability(c.reward.percent / 100, flow.boost ?? 0) * 100);
-    const stepDone = result !== undefined || flow.skipped === prompt.id;
+    const stepDone = result !== undefined;
     return {
       ...base,
       talk: stepDone ? undefined : this.talkOf(m, st),
@@ -276,7 +274,7 @@ export abstract class RunMeetings extends RunTasks {
     const step = st.flow?.step ?? 0;
     const id = m.taskIds[step] ?? m.promptIds[step - m.taskIds.length] ?? "";
     const text = m.briefing[id];
-    const from = st.acceptedFrom ?? this.words.apps.calendar;
+    const from = st.acceptedFrom ?? "Calendar";
     const cast: Speaker[] = this.files.setup.npcPlacements.map((c) => ({
       npcId: c.id,
       name: this.personOf(c).person?.name ?? c.id,
@@ -372,16 +370,18 @@ export abstract class RunMeetings extends RunTasks {
   }
 
   /**
-   * Ends the player's attendance: "attended" after the last step is finished, else "abandoned".
-   * Rewards of finished tasks are kept either way; an unfinished one pays nothing. The caller
-   * then moves the player out and the clock to the meeting's end. Returns the meeting.
+   * Ends the player's attendance: after the last step, or when the day ends in the middle of the
+   * meeting. The caller then moves the player out and the clock to the meeting's end. Returns the
+   * meeting.
    */
   leaveMeeting(id: string): Meeting | undefined {
     const v = this.meetingView(id);
     if (!v) return undefined;
-    if (v.step.kind === "task") this.abandon(v.step.attempt.id);
+    if (v.step.kind === "task" && v.step.attempt.status === "active") {
+      this.attempts.delete(v.step.attempt.id);
+    }
     const attended = v.stepDone && v.index + 1 === v.total;
-    this.setAttendance(id, attended ? "attended" : "abandoned");
+    this.setAttendance(id, "attended");
     const done = this.meetingTotals(v.meeting, attended);
     for (const fn of this.meetingDoneListeners) fn(done);
     return v.meeting;
@@ -400,7 +400,7 @@ export abstract class RunMeetings extends RunTasks {
     };
   }
 
-  /** Records attendance (the meeting flow: joined, abandoned, attended). */
+  /** Records attendance (the meeting flow: joined, attended). */
   setAttendance(id: string, attendance: MeetingState["attendance"]): void {
     if (!this.meeting(id)) return;
     this.meetingState(id).attendance = attendance;

@@ -193,14 +193,13 @@ on Friday. Perk prices and the most EP a pool holds (the price of every perk) ar
 
 ## Starting points
 
-Each new world has its own starting point in place of the computer: its own object, a name for its
-desktop and a name for every app, the AI one included. Each world file lists them. The player uses it
-exactly as the computer, so the rules are unchanged. Topple & Co. keeps its computer.
+Each new world has its own starting point in place of the computer: its own object, with its own
+name and mark. The player uses it exactly as the computer, so the rules are unchanged, and the
+desktop, the apps and the Menu have the same names in every world. Topple & Co. keeps its computer.
 
-- Text in a world uses its own names: mails, hints, tips and dialogue never say computer, desktop,
-  inbox or app where the world has another word.
+- Text in a world uses its own name for the object: mails, hints, tips and dialogue never say
+  computer where the world has another word.
 - Manuals and shared docs, which speak of all worlds, say **starting point**.
-- App names stay short enough to fit under an icon on a phone.
 
 ## Building a world
 
@@ -229,5 +228,5 @@ exactly as the computer, so the rules are unchanged. Topple & Co. keeps its comp
   ([best practices](../best-practices.md#the-building)).
 - **Music:** each world has its own song in `lib/audio/`, listed in its audio bank and made by
   `tools/make-world-music.mjs`. A rebuild keeps the songs.
-- **A world's own starting point** is `startingPoint` in the `.world` (doc 04): its object, desktop,
-  mark and app names.
+- **A world's own starting point** is `startingPoint` in the `.world` (doc 04): its object's name and
+  mark.

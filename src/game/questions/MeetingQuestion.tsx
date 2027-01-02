@@ -28,19 +28,7 @@ export function MeetingQuestion({ run, id, onClose }: ViewProps): JSX.Element | 
     });
   };
   return (
-    <Frame
-      title={start.meeting.title}
-      theme="task"
-      onClose={result ? onClose : undefined}
-      onAbandon={
-        slide.rolled
-          ? undefined
-          : () => {
-              run.abandonMeetingPrompt(id);
-              onClose();
-            }
-      }
-    >
+    <Frame title={start.meeting.title} theme="task" onClose={result ? onClose : undefined}>
       <Asked
         question={prompt.question}
         seconds={promptSeconds(prompt)}

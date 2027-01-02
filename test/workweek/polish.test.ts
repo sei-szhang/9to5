@@ -108,12 +108,12 @@ describe("task list details, filters and sort (SCR-035)", () => {
     for (const o of quiz) run.accept(o.id);
     const all = [...run.attempts.values()];
     expect(all.length).toBeGreaterThan(1);
-    const first = all.find((a) => run.canAbandon(a.id));
+    const first = all.find((a) => a.trivia !== undefined);
     expect(first).toBeDefined();
     if (!first) return;
-    run.abandon(first.id);
+    first.status = "expired";
     const f = (p: Partial<TaskFilters>): TaskFilters => ({ ...NO_FILTERS, ...p });
-    expect(arrangeTasks(all, f({ status: "abandoned" }), "due")).toEqual([first]);
+    expect(arrangeTasks(all, f({ status: "expired" }), "due")).toEqual([first]);
     expect(arrangeTasks(all, f({ status: "open" }), "due")).not.toContain(first);
     const t = first.offer.task.activity.type;
     expect(

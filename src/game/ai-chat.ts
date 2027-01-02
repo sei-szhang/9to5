@@ -1,5 +1,5 @@
 import type { LlmMessage } from "../core";
-import { APP_NAMES, formatDeadline, stationWords, type World, type WorkWeekRun } from "../workweek";
+import { formatDeadline, stationWords, type World, type WorkWeekRun } from "../workweek";
 import { assistantMessages, type GameStateContext, type OfficeContext } from "./llm-context";
 
 /** Last events given to the assistant. */
@@ -24,11 +24,10 @@ export interface AiContext {
 export function officeContext(world: World | undefined, minute: number | undefined): OfficeContext {
   const p = world?.scenario?.player;
   const words = stationWords(world?.files.startingPoint);
-  const own = words.renamed || words.apps.ai !== APP_NAMES.ai;
   return {
     minute,
     player: p ? { name: p.name, title: p.title } : undefined,
-    ...(own ? { station: { name: words.name, ai: words.apps.ai } } : {}),
+    ...(words.renamed ? { station: words.name } : {}),
   };
 }
 

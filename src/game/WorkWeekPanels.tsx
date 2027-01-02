@@ -20,7 +20,7 @@ import { useBacking } from "./minigames/looks";
 import { HintButton } from "./HintButton";
 import { PausedContext, useModalKeys, useRun } from "./ww-hooks";
 import { attemptStatus } from "./tasks/task-text";
-import { CloseButton, HoldButton } from "../ui";
+import { CloseButton } from "../ui";
 
 /** What a finished task did to the locks its reward names (SCR-331). */
 export function UnlockLine(props: {
@@ -43,8 +43,6 @@ export function Panel(props: {
   readonly onClose: () => void;
   readonly children: ComponentChildren;
   readonly actions?: JSX.Element | null;
-  /** Gives up what is under way; shown in the interaction panel's strip when one is open. */
-  readonly onAbandon?: (() => void) | undefined;
   /** Look of the window: a person talking, or a task. */
   readonly theme: "person" | "task";
   /** Fills the window (minigames). */
@@ -52,7 +50,7 @@ export function Panel(props: {
 }): JSX.Element {
   useModalKeys(props.onClose);
   const locked = useCloseLocked();
-  const inStrip = useStage(props.onAbandon);
+  useStage();
   return (
     <div class="computer" role="dialog" aria-modal="true" aria-label={props.title}>
       <div
@@ -62,11 +60,6 @@ export function Panel(props: {
           <span>{props.title}</span>
           <span class="computer__bar-actions">
             {props.actions}
-            {props.onAbandon && !inStrip ? (
-              <HoldButton class="computer__button ui-button--danger" onHold={props.onAbandon}>
-                Abandon
-              </HoldButton>
-            ) : null}
             {locked ? null : <CloseButton onClose={props.onClose} />}
           </span>
         </div>
@@ -81,7 +74,7 @@ export function Panel(props: {
 /** Where a task stands; a finished game says it on its own result screen. */
 function AttemptStatusLine({ attempt: a }: { readonly attempt: TaskAttempt }): JSX.Element | null {
   const own = (a.game ?? a.sudoku) && a.status === "completed";
-  return a.gaveUp === true || own ? null : <p class="ww-tasks__meta">{attemptStatus(a)}</p>;
+  return own ? null : <p class="ww-tasks__meta">{attemptStatus(a)}</p>;
 }
 
 /** The button that plays a repeatable game once more, when the task has one. */
@@ -126,7 +119,7 @@ function TaskBody(props: {
   );
 }
 
-/** A quiz or Sudoku task (WW1.1-04). Closing keeps it active; Abandon ends it. */
+/** A quiz or Sudoku task (WW1.1-04). Closing keeps it active. */
 export function TaskPanel(props: {
   readonly run: WorkWeekRun;
   readonly attemptId: string;
@@ -139,19 +132,11 @@ export function TaskPanel(props: {
   const a = run.attempts.get(props.attemptId);
   if (!a) return null;
   const goTo = props.atPlace === true ? undefined : run.placeToGo(a);
-  const abandon = run.canAbandon(a.id)
-    ? (): void => {
-        run.abandon(a.id);
-        // Taken back (SCR-1551): there is no attempt left to show.
-        if (!run.attempts.has(a.id)) props.onClose();
-      }
-    : undefined;
   const again = playAgain(run, a.id);
   return (
     <Panel
       title={a.offer.task.title}
       onClose={props.onClose}
-      onAbandon={abandon}
       full={goTo === undefined && (!!a.sudoku || !!a.game)}
       theme="task"
     >

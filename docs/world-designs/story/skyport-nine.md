@@ -55,19 +55,6 @@ enlarged.
 The dispatch pylon stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
 
 - **Object:** dispatch pylon: a slim glowing post that throws a holographic board above a ring-shaped counter.
-- **Its desktop is called:** Tower Console.
-
-| Usual name | Name in this world |
-| ---------- | ------------------ |
-| Inbox      | Calls              |
-| Help!      | Flight Rules       |
-| AI Chat    | Co-pilot           |
-| Map        | Deck Chart         |
-| Tasks      | Manifest           |
-| Calendar   | Departures         |
-| Directory  | Crew               |
-| Me         | Crew Pass          |
-| Leave Work | Clock Off          |
 
 ## Things to find and play
 
@@ -224,13 +211,13 @@ Where each comes from, scenario by scenario. The shared rules and perks are in
 
 Starts at Reputation 27, minimum 22. The highest goals ask Reputation 58, Power 16, Rules 7.
 
-| Source             | What one gives                                                                             | In this week                    |
-| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 19 offered                      |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                      | up to 27 (3 each from 9 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 9 people       |
+| Source             | What one gives                                                                             | In this week                   |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------ |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 19 offered                     |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                  |
+| Social questions   | one color, −10 to +10                                                                      | up to 9 (1 each from 9 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 9 people      |
 
 Favors for this week's colors: Power from Chief, Zip, Sable, Bo; Rules from Chief, Tally, Vesper.
 
@@ -238,13 +225,13 @@ Favors for this week's colors: Power from Chief, Zip, Sable, Bo; Rules from Chie
 
 Starts at Reputation 27, minimum 22. The highest goals ask Reputation 56, Skill 17, Vibe 9.
 
-| Source             | What one gives                                                                             | In this week                    |
-| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 19 offered                      |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                      | up to 27 (3 each from 9 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 9 people       |
+| Source             | What one gives                                                                             | In this week                   |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------ |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 19 offered                     |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                  |
+| Social questions   | one color, −10 to +10                                                                      | up to 9 (1 each from 9 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 9 people      |
 
 Favors for this week's colors: Skill from Gearhart, Sable, Tally; Vibe from Lumi, Bo.
 
@@ -252,13 +239,13 @@ Favors for this week's colors: Skill from Gearhart, Sable, Tally; Vibe from Lumi
 
 Starts at Reputation 27, minimum 22. The highest goals ask Reputation 55, Vibe −11 or lower.
 
-| Source             | What one gives                                                                                              | In this week                    |
-| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                                                | 15 offered                      |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                                       | up to 27 (3 each from 9 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 9 people       |
+| Source             | What one gives                                                                                              | In this week                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                                                | 15 offered                     |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | up to 5 asked                  |
+| Social questions   | one color, −10 to +10                                                                                       | up to 9 (1 each from 9 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 9 people      |
 
 Favors for this week's colors: Vibe down from Lumi, Bo.
 

@@ -292,12 +292,12 @@
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 8
+       "min": 6
       },
       {
        "kind": "social-low",
        "axis": "power",
-       "max": -8
+       "max": -6
       }
      ],
      "pick": 3,
@@ -336,12 +336,12 @@
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 13
+       "min": 10
       },
       {
        "kind": "social-low",
        "axis": "power",
-       "max": -13
+       "max": -10
       },
       {
        "kind": "task",

@@ -1,7 +1,6 @@
 // The words of the notifications about mail, rewards and finds.
 import type { WorkWeekRun } from "../../workweek";
 import {
-  APP_NAMES,
   basePp,
   type TalkDone,
   type TaskAttempt,
@@ -107,12 +106,7 @@ export function epicNotice(e: EpicDefinition, pays = true): string {
   return `Epic complete: ${e.name}.${reward}`;
 }
 
-/** "New mail: …", or the world's own name for its Inbox. */
-export function mailNotice(
-  run: WorkWeekRun,
-  fresh: readonly { readonly subject: string }[],
-): string {
-  const { inbox } = run.words.apps;
-  const from = inbox === APP_NAMES.inbox ? "mail" : `in ${inbox}`;
-  return `New ${from}: ${fresh.map((m) => m.subject).join(", ")}`;
+/** "New mail: …" */
+export function mailNotice(fresh: readonly { readonly subject: string }[]): string {
+  return `New mail: ${fresh.map((m) => m.subject).join(", ")}`;
 }

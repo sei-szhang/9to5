@@ -108,7 +108,7 @@ describe("access state of a run (SCR-201, SCR-202)", () => {
     const other = newRun();
     other.advance(0, 540);
     other.accept("mon-trivia");
-    other.abandon("mon-trivia");
+    other.advance(4, 17 * 60);
     expect(other.access.isLocked("f2-floor")).toBe(true);
   });
 

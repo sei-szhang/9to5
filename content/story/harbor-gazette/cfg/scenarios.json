@@ -273,6 +273,7 @@
     "spaceId": "f1-mail"
    },
    "difficulty": "extreme",
+   "networkStep": 11,
    "start": {
     "reputation": 27
    },
@@ -542,6 +543,7 @@
     "spaceId": "f1-mail"
    },
    "difficulty": "extreme",
+   "networkStep": 11,
    "start": {
     "reputation": 27
    },

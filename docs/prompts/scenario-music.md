@@ -1,8 +1,8 @@
 # Music for each scenario
 
 Prompts for the music of the eight [story worlds](../world-designs/story/story-worlds.md). Each world has
-one **whole world** prompt, for a single track that fits all three of its stories, and one prompt per
-scenario if you want them to have their own. Start with the whole world.
+one **whole world** prompt, which covers the world and its three scenarios, and one prompt per
+scenario. Start with the whole world.
 
 **How to use:** copy one box (each has a copy button) and paste it into any AI that makes audio.
 Every box works on its own. If the AI can listen to an upload, attach the world's first track when
@@ -39,8 +39,7 @@ own building, people and story, told in three scenarios.
 THE WORLD: A small toy company that has made toys by hand since 1962. Its star
 is Wobbert, a wind-up penguin whose box says "Falls down. Gets up."
 
-SCENARIOS: Three stories in the same building, played in order. This one
-track plays under all of them.
+SCENARIOS: Three stories in the same building, played in order.
 1. "Launch Week" (you are the Launch Assistant): The wind-up penguin launches
    on Friday, then turns out to fall down and stay down. A first week of
    finding out why: curious, welcoming, a little clumsy.
@@ -265,8 +264,7 @@ THE WORLD: A bakery in an old windmill in a valley village: a picture-book
 place, warm, floury and a little absurd, where a goose has opinions and the
 family recipe book has notes from four generations.
 
-SCENARIOS: Three stories in the same building, played in order. This one
-track plays under all of them.
+SCENARIOS: Three stories in the same building, played in order.
 1. "Fair Week" (you are the New Apprentice): The valley fair wants a cake
    taller than the door. Sunny, bustling, proud.
 2. "The Runaway Starter" (you are the Night Baker): The hundred-year-old
@@ -490,8 +488,7 @@ own building, people and story, told in three scenarios.
 THE WORLD: A small town museum that feels like a pop-up paper theater: quiet,
 curious and fond, full of objects with grand histories and small ones.
 
-SCENARIOS: Three stories in the same building, played in order. This one
-track plays under all of them.
+SCENARIOS: Three stories in the same building, played in order.
 1. "The Dinosaur Room" (you are the Junior Curator): The town's one dinosaur
    arrives in eleven crates with no instructions. Wide-eyed, comic, a little
    grand.
@@ -716,8 +713,7 @@ THE WORLD: Two small architecture studios merge onto one floor. One works from
 whiteboards and hugs, the other from binders and agendas. A gentle comedy of
 manners where both sides are right about something.
 
-SCENARIOS: Three stories in the same building, played in order. This one
-track plays under all of them.
+SCENARIOS: Three stories in the same building, played in order.
 1. "Two Kitchens" (you are the Integration Coordinator): Two studios move onto
    one floor and argue about software, chairs and kitchens before choosing a
    name. Polite, awkward, funny, slowly thawing.
@@ -939,8 +935,7 @@ THE WORLD: The help desk of a superhero headquarters, where capes snag in the
 printer and the heroes are very sensitive about it. Bright, silly and
 affectionate; nobody gets hurt.
 
-SCENARIOS: Three stories in the same building, played in order. This one
-track plays under all of them.
+SCENARIOS: Three stories in the same building, played in order.
 1. "Gadget Monday" (you are the Support Technician): It is the week of the
    city parade and nothing with a plug is behaving. Cheeky, bouncy, hands-on.
 2. "Secret Identities" (you are the Records Clerk): A reporter is in the
@@ -1156,8 +1151,7 @@ THE WORLD: It is 1987. A tiny game studio in a basement must send its
 cartridge to the factory, and the last level does not end. Everyone is tired
 and delighted.
 
-SCENARIOS: Three stories in the same building, played in order. This one
-track plays under all of them.
+SCENARIOS: Three stories in the same building, played in order.
 1. "Going Gold" (you are the Playtester): The last level loops forever and the
    game is due at the factory. A hopeful adventure with a ticking deadline.
 2. "The Box Art War" (you are the Producer): Art, music and code all want the
@@ -1376,8 +1370,7 @@ own building, people and story, told in three scenarios.
 THE WORLD: A hundred-year-old city newspaper preparing its Centennial Edition:
 dry, smoky and humane, with a mystery no worse than a kept secret.
 
-SCENARIOS: Three stories in the same building, played in order. This one
-track plays under all of them.
+SCENARIOS: Three stories in the same building, played in order.
 1. "Stop the Press" (you are the Temporary Copy Editor): The lead story about
    the paper's mysterious benefactor is a rumor. Rainy, watchful, inquisitive.
 2. "Extra! Extra!" (you are the Lead Reporter): A rival blog calls the
@@ -1595,8 +1588,7 @@ THE WORLD: A rooftop terminal for flying taxis in a neon city, in its busiest
 week, with a polite announcer system that is wrong about once an hour. Bright,
 brisk and kind; delays are the only danger.
 
-SCENARIOS: Three stories in the same building, played in order. This one
-track plays under all of them.
+SCENARIOS: Three stories in the same building, played in order.
 1. "Festival Rush" (you are the Dispatcher): A festival brings three times the
    passengers to a rooftop terminal. Neon celebration, very busy but never
    panicked.

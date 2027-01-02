@@ -4,6 +4,11 @@ Enough to rebuild an interface that looks like 9to5. Exact values are in `src/ui
 `src/game/styles/`, `src/game/compact.css` and `src/app/app.css`. Screenshots are in
 [`ui/`](ui).
 
+**Contents:** [1. Character](#1-character) · [2. Tokens](#2-tokens) ·
+[3. Components](#3-components) · [4. Play screen](#4-play-screen) ·
+[5. Windows in play](#5-windows-in-play) · [6. Phones and scale](#6-phones-and-scale) ·
+[7. Writing](#7-writing) · [8. Logo](#8-logo)
+
 ## 1. Character
 
 Two looks. **Menus and editors** read like an office directory on plan paper: white, thin rules,
@@ -98,8 +103,7 @@ is listed in `tools/pictures.mjs`.
 ![Scenario popup](ui/scenario-popup.jpg)
 
 The main menu is the logo (§8) at the top left, then a large "Nine **to** Five" wordmark ("to" in accent) over a dark directory board
-(`#23272d`): one row per destination with a round purple icon, name, description and a room-like
-location label. The QR code sits at the top right with the repository link under it. The version
+(`#23272d`): one row per destination with a round purple icon, name and description. The QR code sits at the top right with the repository link under it. The version
 bar stays at the bottom of the window.
 
 ## 4. Play screen

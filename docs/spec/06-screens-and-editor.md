@@ -2,6 +2,11 @@
 
 The non-play screens. Their look is in doc 09; the Play screen's HUD and windows are in doc 09 §4.
 
+**Contents:** [1. Main menu, About, Manual](#1-main-menu-about-manual) ·
+[2. Settings](#2-settings) · [3. Play lobby](#3-play-lobby) ·
+[4. Editor (the list of worlds)](#4-editor-the-list-of-worlds) ·
+[5. World Editor](#5-world-editor) · [6. Create from AI](#6-create-from-ai)
+
 ## 1. Main menu, About, Manual
 
 Opening the game at the main menu first shows a welcome screen: the name over a picture of the Topple
@@ -71,13 +76,14 @@ Daily objectives have one tab per day, the first day open, as bars from the char
 The character sheet and the windows of a run are in doc 05.
 
 Story worlds are listed from the lowest total difficulty to the highest (the scenarios' ratings
-added up, easy 1 to extreme 4), here and in the World Inspector; ties go by name. In the lobby the first of
+added up, easy 1 to extreme 4), here and in the Editor's list; ties go by name. In the lobby the first of
 them, the easiest, shows **Start here!** beside its name, and each shows the name of the style it is
 made in (Lifelike when it names none), before any New or Updated mark. **Played** is the real time spent in the world's runs, all scenarios together,
 as `5h39m` (`39m` under an hour, "–" before any). It counts while a run is on screen, menus and
 pauses included, and not while the tab is hidden.
 
-The table is **Simple** (Play, world, Played, Collectibles, Completion, EP, Perks) or **Detailed** (source,
+The table is **Simple** (Play, world, Played, Completion, EP, Perks, Network, Collectibles; the last
+two count what has been collected and open it, [05 §12](05-gameplay.md#12-collectibles-and-discovery)) or **Detailed** (source,
 storage, floors, days and the world's parts as well); it opens Simple. **Play** is the first column,
 beside the world's name and description (on a phone too), and it, **Random play** (at the far right above the table) and **Start as** are green.
 Each picker has a Random choice; Random play opens with both on Random. The button reads **Start as
@@ -86,7 +92,7 @@ Each picker has a Random choice; Random play opens with both on Random. The butt
 PP and its percent, never the max; the info button (hover or tap) lists the furthest day, the date,
 the character and the perks, leaving out what an older save lacks. **EP** has its own column, a bold number.
 **Source** is Tutorial, Story, Challenge or User. While the list shows a user world, a **Storage** column says
-**Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the World Inspector and is kept
+**Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the Editor's list and is kept
 while the page is open, so moving between the two, or back from a world, keeps it. **Perks** has a **Customize**
 button for a world with perks (else "–"), with a red **!** after its text while the banked EP can
 enable a perk there and then (earlier tiers included) and a tier has no perk equipped. It opens the
@@ -155,7 +161,7 @@ each room offers **Teleport**, with no perk or wait. **Play** in the editor's he
   has no `.world`, or one that does not name it; the version message points to the button.
 - A box above the tabs shows the `.world`; name, description, author and source are editable, as
   are the default **Style** ([07 §10](07-world-rendering-camera.md)) and the starting point's words,
-  mark and app names and icons ([04](04-world-format.md)).
+  and mark ([04](04-world-format.md)).
 - Tabs **Blueprint**, **Manifest**, **Library**, **Create from AI**. The three section tabs carry
   the section colors (doc 09). Every manifest and library
   format has a sub-tab, also when the world has no file for it (saving content then creates the

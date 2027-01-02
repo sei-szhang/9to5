@@ -1,5 +1,9 @@
 # 02 — Architecture
 
+**Contents:** [1. Overview](#1-overview) · [2. Technology](#2-technology) ·
+[3. Modules](#3-modules) · [4. Ports](#4-ports) · [5. Runtime](#5-runtime) ·
+[6. Delivery](#6-delivery) · [7. Cross-cutting](#7-cross-cutting)
+
 ## 1. Overview
 
 A static, client-only TypeScript app built into one HTML file, structured as ports and adapters.

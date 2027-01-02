@@ -2,6 +2,12 @@
 
 Two checks play the game beyond unit tests. Neither changes game behavior.
 
+**Contents:**
+[1. Headless playtest (`test/helpers/playtest.ts`)](#1-headless-playtest-testhelpersplaytestts) ·
+[2. Browser smoke test (`tools/smoke.mjs`, `npm run smoke`)](#2-browser-smoke-test-toolssmokemjs-npm-run-smoke) ·
+[Load test (`tools/load-test.mjs`, `npm run load-test`)](#load-test-toolsload-testmjs-npm-run-load-test) ·
+[Timeouts](#timeouts)
+
 ## 1. Headless playtest (`test/helpers/playtest.ts`)
 
 `Playtest` plays a Work Week world the way a person would, with no rendering and no DOM. It
@@ -50,7 +56,7 @@ is `test/e2e/full-world-test.test.ts`, and the whole week, Monday to Friday with
 - Keep each test about one behavior, start every test with a fresh `Playtest`, and compare
   results with `toEqual` on `g.state()` fields rather than on rendered text.
 
-- **New feature the player must learn:** add a page to `HELP_PAGES` in `src/game/help-pages.ts` (and a Mermaid diagram in `src/game/diagrams/`, rendered with `npm run diagrams`, when a picture helps). `test/e2e/intro-help.test.ts` lists the expected page ids; update it.
+- **New feature the player must learn:** add a line (or a page) to `HELP_PAGES` in `src/game/help-pages.ts` (and a Mermaid diagram in `src/game/diagrams/`, rendered with `npm run diagrams`, when a picture helps). `test/e2e/intro-help.test.ts` lists the expected page ids; update it.
   Then describe it in the user manual, `docs/manual/user-manual.md` : the short version goes
   on the Help! page, the detail in the manual. A new Help! page needs its `<!-- help:<id> -->` line there.
 

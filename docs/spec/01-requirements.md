@@ -1,5 +1,11 @@
 # 01 — Requirements
 
+**Contents:** [1. Product](#1-product) · [2. Goals](#2-goals) ·
+[3. Operating environment](#3-operating-environment) ·
+[4. Functional requirements](#4-functional-requirements) ·
+[5. Non-functional requirements](#5-non-functional-requirements) · [6. Acceptance](#6-acceptance) ·
+[7. Diagnostics spikes](#7-diagnostics-spikes)
+
 ## 1. Product
 
 Nine to Five (9to5) is a browser game played in an office building. The player is an employee
@@ -57,7 +63,7 @@ worlds and contributions, not license terms.
 
 | ID | Requirement |
 |---|---|
-| FR-PLY-01 | A table of worlds: name and description, source, location (local file or browser cache), floors, **Blueprint** (present or missing), **Manifest** and **Library** (have/possible elements), Play, Completion (%, [05 §2](05-gameplay.md)), EP bank, settings (reset scores), real time played. Story worlds are listed easiest first, each with its style's icon. On narrow screens each row is a card. |
+| FR-PLY-01 | A table of worlds: name and description, source, location (local file or browser cache), floors, **Blueprint** (present or missing), **Manifest** and **Library** (have/possible elements), Play, Completion (%, [05 §2](05-gameplay.md)), EP bank, settings (reset scores), real time played, people networked and collectibles found (each opens what it counts). Story worlds are listed easiest first, each with its style's icon. On narrow screens each row is a card. |
 | FR-PLY-02 | Filters **All**, **Tutorial**, **Story** (default), **Challenge**, **User**. The folder decides: `content/tutorial/`, `content/story/`, `content/challenge/` or the player's own `content/user/`. |
 | FR-PLY-03 | **New** marks a world never played; **Updated** marks one whose `modified` is later than the last play. |
 | FR-PLY-04 | **Play** opens a start popup with a character picker and a scenario picker, each with a random choice only where there is more than one to pick from (title, start room, record, difficulty, then background, goal and role, starting values of the pair and each day's objectives as bars). **Random play** picks a random world with scenarios from the filtered list and opens its popup on "Random scenario" (or the only open scenario). A `?scenario=` link starts directly. A blueprint-only world starts directly and is walkable. |

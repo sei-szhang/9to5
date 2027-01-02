@@ -5,6 +5,7 @@
 import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { withContents } from "./toc.mjs";
 
 const HISTORY = join(fileURLToPath(new URL("..", import.meta.url)), "docs/history");
 const ENTRIES = join(HISTORY, "entries");
@@ -19,8 +20,14 @@ for (const [prefix, log] of [
     .sort((a, b) => a.number - b.number);
   if (files.length === 0) continue;
   const path = join(HISTORY, log);
-  const added = files.map((f) => readFileSync(join(ENTRIES, f.name), "utf8").trim());
-  writeFileSync(path, `${[readFileSync(path, "utf8").trimEnd(), ...added].join("\n\n")}\n`);
+  // A link from an entry starts one folder deeper than the log does.
+  const added = files.map((f) =>
+    readFileSync(join(ENTRIES, f.name), "utf8").trim().replaceAll("](../../", "](../"),
+  );
+  writeFileSync(
+    path,
+    withContents(`${[readFileSync(path, "utf8").trimEnd(), ...added].join("\n\n")}\n`),
+  );
   for (const f of files) rmSync(join(ENTRIES, f.name));
   console.log(`${log}: ${String(files.length)} added`);
 }

@@ -3,6 +3,11 @@
 What Nine to Five is trying to be, what inspired it and where it could go. This page is about the
 why. The exact rules are in [the gameplay spec](../spec/05-gameplay.md).
 
+**Contents:** [What it is](#what-it-is) · [Who it is for](#who-it-is-for) ·
+[Where it started](#where-it-started) · [What it borrows](#what-it-borrows) ·
+[Design rules](#design-rules) · [What is not there yet](#what-is-not-there-yet) ·
+[Where it could go](#where-it-could-go) · [How to help](#how-to-help)
+
 ## What it is
 
 A game about a work week in an office. You take tasks from your starting point (a computer in many worlds) and from NPCs, play
@@ -96,7 +101,7 @@ These have come out of playing it. A change that breaks one needs a good reason.
 Ideas, not promises.
 
 - **More Challenge worlds:** other quiz subjects, and minigames in place of questions. The
-  [first one](../world-designs/challenge/video-game-trivia.md) is about video games.
+  [first one](../world-designs/challenge/challenge-worlds.md#video-game-1) is about video games.
 - **More episodes** that continue a world's story, and scenarios that open for the ending you reached.
 - **Visual editors** for every kind of file, so that a world can be made without reading JSON.
 - **More worlds** in other workplaces or in places that are not workplaces at all: a school, a

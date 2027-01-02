@@ -15,6 +15,12 @@ the sound.
 
 [Topple & Co.](#topple--co) · [The Millwheel Bakery](#the-millwheel-bakery) · [The Little Museum](#the-little-museum) · [Two Names on the Door](#two-names-on-the-door) · [Capeside Support](#capeside-support) · [Bitmap Basement](#bitmap-basement) · [The Harbor Gazette](#the-harbor-gazette) · [Skyport Nine](#skyport-nine) · [Follow-up songs](#follow-up-songs)
 
+**Contents:** [Topple & Co.](#topple--co) · [The Millwheel Bakery](#the-millwheel-bakery) ·
+[The Little Museum](#the-little-museum) · [Two Names on the Door](#two-names-on-the-door) ·
+[Capeside Support](#capeside-support) · [Bitmap Basement](#bitmap-basement) ·
+[The Harbor Gazette](#the-harbor-gazette) · [Skyport Nine](#skyport-nine) ·
+[Follow-up songs](#follow-up-songs)
+
 ## Topple & Co.
 
 Every world now has a song. Topple's three episodes each play their own (Wind-up Waltz, Friday's

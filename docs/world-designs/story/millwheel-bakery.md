@@ -6,6 +6,16 @@
 - **Difficulty:** Easy, Easy, Medium.
 - **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
 
+**Contents:** [The idea](#the-idea) · [Characters](#characters) · [People](#people) ·
+[Building](#building) · [What sets it apart](#what-sets-it-apart) ·
+[Starting point](#starting-point) · [Things to find and play](#things-to-find-and-play) ·
+[Scenario 1: Fair Week (Easy)](#scenario-1-fair-week-easy) ·
+[Scenario 2: The Runaway Starter (Easy)](#scenario-2-the-runaway-starter-easy) ·
+[Scenario 3: Three Weddings (Medium)](#scenario-3-three-weddings-medium) · [Task mix](#task-mix) ·
+[Target numbers](#target-numbers) · [As built](#as-built) · [Measured](#measured) ·
+[Reputation and social capital](#reputation-and-social-capital) ·
+[The look of each week](#the-look-of-each-week) · [Music brief](#music-brief)
+
 ## The idea
 
 Three days before the valley fair, the bakery in the old windmill has more orders than oven. The mill turns when it likes, and the family recipe book has notes from four generations in its margins. You learn the book, feed the ovens and get the cakes down the hill.

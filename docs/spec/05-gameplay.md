@@ -2,13 +2,15 @@
 
 What happens in a run. The files that configure it are in doc 04; the screens are in docs 06 and 09.
 
-**Contents:** [1 A run](#1-a-run) · [2 Scores](#2-scores) · [3 The starting point](#3-the-starting-point) ·
-[4 Tasks](#4-tasks) · [5 Hints](#5-hints) · [6 Access and places](#6-objectives-access-and-places) ·
-[7 Minigames](#7-minigames) · [8 NPCs](#8-npcs) ·
-[9 Objectives and endings](#9-daily-objectives-leaving-work-endings) ·
-[10 Marks and notices](#10-marks-and-notices) · [11 Meetings](#11-meetings) ·
-[12 Collectibles](#12-collectibles-and-discovery) · [13 Auto play and hints](#13-auto-play-and-hints) ·
-[14 Character sheet](#14-character-sheet) · [15 Music and sound](#15-music-and-sound)
+**Contents:** [1. A run](#1-a-run) · [2. Scores](#2-scores) ·
+[3. The starting point](#3-the-starting-point) · [4. Tasks](#4-tasks) · [5. Hints](#5-hints) ·
+[6. Objectives, access and places](#6-objectives-access-and-places) · [7. Minigames](#7-minigames) ·
+[8. NPCs](#8-npcs) ·
+[9. Daily objectives, leaving work, endings](#9-daily-objectives-leaving-work-endings) ·
+[10. Marks and notices](#10-marks-and-notices) · [11. Meetings](#11-meetings) ·
+[12. Collectibles and discovery](#12-collectibles-and-discovery) ·
+[13. Auto play and hints](#13-auto-play-and-hints) · [14. Character sheet](#14-character-sheet) ·
+[15. Music and sound](#15-music-and-sound)
 
 ## 1. A run
 

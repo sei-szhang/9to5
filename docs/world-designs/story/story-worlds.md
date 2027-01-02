@@ -6,6 +6,14 @@ endings, targets and music, and relies on the rules here. Approved by the human 
 **Keep this folder tidy:** one Markdown file per story, plus this page. No drawings, images or other
 loose files: put a plan in its story's file as text or a table, and update that file in place.
 
+**Contents:** [The set](#the-set) · [Sizes](#sizes) · [Difficulty levels](#difficulty-levels) ·
+[Reputation and social capital](#reputation-and-social-capital) ·
+[Plenty to do, and perks for 100 %](#plenty-to-do-and-perks-for-100-) ·
+[How to read a world file](#how-to-read-a-world-file) ·
+[Keep the worlds different](#keep-the-worlds-different) · [Bonus goals](#bonus-goals) ·
+[Starting points](#starting-points) · [Building a world](#building-a-world) ·
+[Game support](#game-support)
+
 ## The set
 
 One world per rendering style, three scenarios each. A world's scenarios share one building, so

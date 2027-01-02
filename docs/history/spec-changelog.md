@@ -5,6 +5,92 @@ tables at the end of each version list every commit, oldest first. Behavior deta
 in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 [decisions-log.md](decisions-log.md) (D).
 
+**Contents:** [2.9 (2027-01-02)](#29-2027-01-02) · [2.8 (2026-12-27)](#28-2026-12-27) ·
+[2.6 (2026-12-27)](#26-2026-12-27) · [2.5 (2026-12-27)](#25-2026-12-27) ·
+[2.4 (2026-12-27)](#24-2026-12-27) · [2.3 (2026-12-26)](#23-2026-12-26) ·
+[2.2 (2026-12-24)](#22-2026-12-24) · [2.1 (2026-12-23)](#21-2026-12-23) ·
+[2.0 (2026-12-22)](#20-2026-12-22) ·
+[1.2 (2026-12-15, commit `64c5935`, #25)](#12-2026-12-15-commit-64c5935-25) ·
+[1.1 — 2026-12-14](#11--2026-12-14)
+
+## 2.9 (2027-01-02)
+
+The documents and pictures brought up to date with the waves of 12-28, 12-29 and 01-01, and the
+folders tidied: a `README.md` in each, a table of contents in every page with sections, the decision
+records, audio briefs, rebuild briefs and Challenge designs each on one page, and the log entries
+folded into the logs.
+
+### Changes since 2.8
+
+- Nothing once started can be abandoned and nothing can be declined; late tasks expire; one social
+  question per person (SCR-2540 to 2544).
+- Networking with coworkers, and Network and Collectibles columns in Play (SCR-2670, 2671).
+- Emotes, your own body in first person, and people who stroll (SCR-2660 to 2663).
+- Each scenario has its own look; doors to outside are for leaving work; collectibles lie by walls
+  (SCR-2590 to 2593, 2650).
+- Challenge trophy rooms, where PP counts only by a trophy (SCR-2640 to 2642); the Minigames 1
+  Challenge (SCR-2390).
+- The Editor menu, a visual Decor editor and the Studio (SCR-2560, 2561, 2600, 2601, 2611).
+- The hosted version as separate files (SCR-2550).
+- Help! and the manual rewritten for new players, with a tips page and install steps.
+- In-game help, controls per device and rules from the first playtests (SCR-2360 to 2510).
+
+### Commits after 2.8
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| bc4e0bb | 2026-12-28 | #448 | Time runs in menus, Play list marks and a leave-early notice | SCR-2360 to 2363 |
+| a48a808 | 2026-12-28 | #450 | Remove the Hold the Door perk; robot button matches the hint button | SCR-2370, D-2410 |
+| 887a533 | 2026-12-28 | #451 | Survive a crash while the office loads on a phone | SCR-2380, D-2420 |
+| 0b73def | 2026-12-28 | #452 | Add the minigame Challenge world, Minigames 1 | SCR-2390, D-2430 |
+| 5d22534 | 2026-12-28 | #453 | Docs: tracker workflow, roles, status and CI diagrams |  |
+| 449f21f | 2026-12-28 | #454 | Hold phone page zoom, restore settings tabs, closer camera | SCR-2430 to 2432, D-2470 |
+| 115f7e4 | 2026-12-28 | #455 | Make help clear for new players | SCR-2410, D-2450 |
+| f01d750 | 2026-12-28 | #456 | Social and task cues from the first outside playtest | SCR-2420 to 2423 |
+| 14fc57c | 2026-12-28 | #457 | Retake help pictures and update wording after the first playtest wave |  |
+| 73321a2 | 2026-12-28 | #460 | Meetings: people talk in the interaction panel, under a meeting picture | SCR-2460, D-2500 |
+| eb24b47 | 2026-12-28 | #459 | Auto play runs the clock while it waits | SCR-2450, 2451 |
+| d82d628 | 2026-12-28 | #458 | Controls per device, Customize waits for EP, full reset, Play first | SCR-2440 to 2442 |
+| 4f00292 | 2026-12-29 | #462 | Floating joystick on phones; no shortcut keys there | SCR-2470, 2471 |
+| 8048f59 | 2026-12-29 | #461 | World dialogs talk about their own week and what you have done | SCR-2510, D-2550 |
+| f1481cf | 2026-12-29 | #463 | Use things only from their own room, and fix collectibles, directory, mail popup and objective text | SCR-2490 to 2495, D-2530 |
+| c9c0a4e | 2026-12-29 | #464 | Joystick sideways steps sideways | SCR-2472 |
+| a6cd7f5 | 2026-12-29 | #465 | In-game help: a setting, and a dialog for each first of a run | SCR-2480, D-2520 |
+| f5839f3 | 2026-12-29 | #466 | Make the story worlds larger than Topple and fix the Millwheel stairs | SCR-2500, D-2540 |
+| 3bdd271 | 2026-12-29 | #467 | Raise bonus EP and ask more scenarios for low social capital | SCR-2501, D-2541 |
+| 362a94c | 2026-12-29 | #468 | Manual, spec and pictures after the 12-29 feedback wave |  |
+| 3ebc2b7 | 2027-01-02 | #469 | Refactor before the next features: one file per window, shared floors, no unused code | D-2570 to 2573 |
+| f8d3458 | 2027-01-02 | #470 | Hosted version as separate files, single file kept for local use | SCR-2550, D-2590 |
+| 4f06e42 | 2027-01-02 | #472 | Editor and main menu: rename, menu text, blueprint test teleport, dependency rows | SCR-2560, 2561 |
+| b3b4f6e | 2027-01-02 | #473 | Harder Coffee Run, swipeable sheets and clearer minigame windows | SCR-2570 to 2572, D-2610 |
+| 69a1476 | 2027-01-02 | #474 | Add the visual Decor editor | SCR-2600, 2601, D-2640 |
+| a6bc984 | 2027-01-02 | #475 | Remove abandoning and declining, show expired tasks, one social question per person, same app names everywhere | SCR-2540 to 2544, D-2580 |
+| 24dd14e | 2027-01-02 | #471 | Keep the time bar bottom center; start days standing; rewards fly on phones | SCR-2580 to 2582 |
+| 1aead49 | 2027-01-02 | #476 | Doors out for leaving work, clearer locked doors, hidden collectibles (points 1, 2, 48) | SCR-2590 to 2593, D-2630 |
+| e215c32 | 2027-01-02 | #477 | Fix code findings, count lines in full, and report CodeQL metrics | SCR-2620, 2621, D-2660 |
+| ca8d546 | 2027-01-02 | #479 | Add a Studio for music and sounds, and perk sounds | SCR-2610, 2611, D-2650 |
+| fcaf880 | 2027-01-02 | #480 | Let each scenario change finishes, furnishings and pictures | SCR-2650 |
+| e8bcc71 | 2027-01-02 | #482 | Split the six most tangled functions (R11) | D-2661 |
+| 75452c3 | 2027-01-02 | #481 | Add trophy rooms to Challenge worlds | SCR-2640 to 2642, D-2680 |
+| 8d12de9 | 2027-01-02 | #483 | Add emotes and show your own body in first person | SCR-2660 to 2662 |
+| 2a65b27 | 2027-01-02 | #478 | Clean up the task window, dialogs, marks and tooltips | SCR-2630 to 2633, D-2670 |
+| bf5b494 | 2027-01-02 | #484 | Give each week of Two Names on the Door its own look |  |
+| a1e5d1e | 2027-01-02 | #485 | Split saved progress into files by concern (R10) |  |
+| 71045dc | 2027-01-02 | #487 | Add game and world context to the music prompts | D-2720 |
+| 33f8cb8 | 2027-01-02 | #486 | Give each week of six more story worlds its own look |  |
+| c25b77b | 2027-01-02 | #488 | Add a follow-up prompt for more songs per world | D-2721 |
+| 5f0f8d1 | 2027-01-02 | #491 | Ask for one song per follow-up music prompt | D-2721 |
+| c463d56 | 2027-01-02 | #489 | People in story worlds walk from object to object | SCR-2663 |
+| 578153c | 2027-01-02 | #490 | Give Topple & Co.'s second and third weeks their own look |  |
+| a81dba9 | 2027-01-02 | #493 | Move follow-up music prompts to one section and add Song N | D-2721 |
+| bd7c9bd | 2027-01-02 | #495 | Keep the Song N prompt independent of songs 1 to 3 |  |
+| acd6f8d | 2027-01-02 | #494 | Lay every minigame out in one centered column | SCR-2574 |
+| a7423c5 | 2027-01-02 | #492 | Add networking with coworkers and Network and Collectibles columns | SCR-2670, 2671, D-2710 |
+| ff3cb1d | 2027-01-02 | #496 | Test the live play session; Networker lands beside the person | D-2730 |
+| e8de381 | 2027-01-02 | #497 | Split the large rule files into folders (R10) | D-2711 |
+| 6475cc5 | 2027-01-02 | #498 | Test the renderer, sound, offers, object use and loading; higher coverage minimums | D-2731 |
+| d683831 | 2027-01-02 | #499 | A scenario sets how far networking needs move | SCR-2672 |
+
 ## 2.8 (2026-12-27)
 
 The documents and pictures brought up to date with the feedback and polish waves after 2.7.

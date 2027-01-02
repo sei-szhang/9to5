@@ -11,6 +11,10 @@
 
 Build one shared map view first, then drag and drop for Furnishings, then the full 3D editor.
 
+**Contents:** [Suggested order](#suggested-order) · [Shared pieces](#shared-pieces) ·
+[Furnishings](#furnishings) · [Other elements on the map](#other-elements-on-the-map) ·
+[Elements in time](#elements-in-time) · [Content banks and settings](#content-banks-and-settings)
+
 ## Suggested order
 
 Value means time saved and mistakes avoided for someone making a world. Effort: **S** one screen

@@ -1,6 +1,6 @@
 import { useStationWords } from "./station-words";
 import { fillStation } from "../workweek";
-import type { ComponentChildren, JSX } from "preact";
+import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { Button, ZoomImage } from "../ui";
 import accessSvg from "./diagrams/access.svg";
@@ -8,12 +8,19 @@ import calendarSvg from "./diagrams/calendar.svg";
 import flowSvg from "./diagrams/flow.svg";
 import pointsSvg from "./diagrams/points.svg";
 import tasksSvg from "./diagrams/tasks.svg";
+import tipsShot from "../../docs/manual/screenshots/map.webp";
 import exploreShot from "../../docs/manual/screenshots/object.webp";
 import marksShot from "../../docs/manual/screenshots/marks.webp";
 import screenShot from "../../docs/manual/screenshots/screen.webp";
 import talkShot from "../../docs/manual/screenshots/npc.webp";
 import { controlsKind } from "./device-text";
-import { helpPages, pageAfter, type HelpDiagram, type HelpPage } from "./help-pages";
+import {
+  helpPages,
+  pageAfter,
+  type HelpDiagram,
+  type HelpPage,
+  type HelpPoint,
+} from "./help-pages";
 
 /**
  * One picture per {@link HelpDiagram}: a flow rendered from `diagrams/*.mmd` (`npm run diagrams`),
@@ -31,6 +38,7 @@ export const HELP_DIAGRAMS: Readonly<
   calendar: { src: calendarSvg, alt: "A meeting: not started, starting, started, done" },
   access: { src: accessSvg, alt: "A locked door unlocks at a set time or by a task" },
   explore: { src: exploreShot, alt: "An object offering a minigame", shot: true },
+  tips: { src: tipsShot, alt: "The full map with the popup of the stairs", shot: true },
 };
 
 /** The Help! app: a short manual with Back and Next (round 3b item 7). */
@@ -53,11 +61,7 @@ export function HelpApp(props: { readonly pages?: readonly HelpPage[] }): JSX.El
         alt={fill(diagram.alt)}
         button
       />
-      <Points class="help__points" numbered={page.numbered}>
-        {page.points.map((p) => (
-          <li key={p}>{fill(p)}</li>
-        ))}
-      </Points>
+      <Points class="help__points" numbered={page.numbered} points={page.points} fill={fill} />
       {/* The first page has no Back and the last no Next; their places stay. */}
       <div class="help__nav">
         {i === 0 ? (
@@ -96,8 +100,27 @@ export function HelpApp(props: { readonly pages?: readonly HelpPage[] }): JSX.El
 export function Points(props: {
   readonly class?: string;
   readonly numbered: boolean | undefined;
-  readonly children: ComponentChildren;
+  readonly points: readonly HelpPoint[];
+  readonly fill: (text: string) => string;
 }): JSX.Element {
   const List = props.numbered ? "ol" : "ul";
-  return <List class={props.class}>{props.children}</List>;
+  const { fill } = props;
+  return (
+    <List class={props.class}>
+      {props.points.map((point) =>
+        typeof point === "string" ? (
+          <li key={point}>{fill(point)}</li>
+        ) : (
+          <li key={point.text}>
+            {fill(point.text)}
+            <ul>
+              {point.sub.map((line) => (
+                <li key={line}>{fill(line)}</li>
+              ))}
+            </ul>
+          </li>
+        ),
+      )}
+    </List>
+  );
 }

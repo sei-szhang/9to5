@@ -1,7 +1,14 @@
 import { fillStation, GENERAL_WORDS } from "../../workweek";
 import { directiveName } from "./directive";
 import manual from "../../../docs/manual/user-manual.md?raw";
-import { CONTROLS, controlsKind, forDevice, helpPages, type ControlsKind } from "../../game";
+import {
+  CONTROLS,
+  controlsKind,
+  forDevice,
+  helpPages,
+  pointLines,
+  type ControlsKind,
+} from "../../game";
 
 /** One `##` chapter of the user manual. */
 export interface Chapter {
@@ -24,7 +31,12 @@ const slug = (title: string): string =>
 function sharedText(name: string, kind: ControlsKind): string {
   if (name === "controls") return fillStation(CONTROLS[kind].flat().join(" "), GENERAL_WORDS);
   const page = helpPages(kind).find((p) => `help:${p.id}` === name);
-  return page ? fillStation([page.title, page.lead, ...page.points].join(" "), GENERAL_WORDS) : "";
+  return page
+    ? fillStation(
+        [page.title, page.lead, ...page.points.flatMap(pointLines)].join(" "),
+        GENERAL_WORDS,
+      )
+    : "";
 }
 
 /**

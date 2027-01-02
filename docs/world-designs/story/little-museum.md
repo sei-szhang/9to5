@@ -5,6 +5,16 @@
 - **Difficulty:** Easy, Medium, Medium.
 - **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
 
+**Contents:** [The idea](#the-idea) · [Characters](#characters) · [People](#people) ·
+[Building](#building) · [What sets it apart](#what-sets-it-apart) ·
+[Starting point](#starting-point) · [Things to find and play](#things-to-find-and-play) ·
+[Scenario 1: The Dinosaur Room (Easy)](#scenario-1-the-dinosaur-room-easy) ·
+[Scenario 2: The Borrowed Collection (Medium)](#scenario-2-the-borrowed-collection-medium) ·
+[Scenario 3: The Shuffled Labels (Medium)](#scenario-3-the-shuffled-labels-medium) ·
+[Task mix](#task-mix) · [Target numbers](#target-numbers) · [Measured](#measured) ·
+[Reputation and social capital](#reputation-and-social-capital) ·
+[The look of each week](#the-look-of-each-week) · [Music brief](#music-brief)
+
 ## The idea
 
 A town museum opens a new exhibition on Friday. Half the crates are unopened, the floor plan has coffee on it and somebody has shuffled the labels. You carry things to where they belong and learn what they are on the way.

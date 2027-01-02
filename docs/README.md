@@ -5,10 +5,21 @@ NPCs, meetings and short minigames, ending in a score. The building and every pi
 content are data files that an AI can write, so the app is an engine and a **world** is the
 game. It ships as one HTML file that runs offline.
 
-This page links every document in this folder. The specification is **version 2.8** (2026-12-27)
+This page links every document in this folder. The specification is **version 2.9** (2027-01-02)
 and is meant to be enough to build the whole application again.
 
+**Contents:** [Start here](#start-here) · [Specification (`spec/`)](#specification-spec) ·
+[Architecture (`architecture/`)](#architecture-architecture) ·
+[Engineering (`engineering/`)](#engineering-engineering) · [Data file formats](#data-file-formats) ·
+[Vision (`vision/`)](#vision-vision) ·
+[World designs (`world-designs/`)](#world-designs-world-designs) ·
+[Briefs for other AIs (`prompts/`)](#briefs-for-other-ais-prompts) ·
+[History (`history/`)](#history-history) · [Conventions](#conventions)
+
 ## Start here
+
+The manuals: [manual/](manual/README.md), with its [diagrams](manual/diagrams/README.md) and
+[screenshots](manual/screenshots/README.md).
 
 | To | Read |
 | --- | --- |
@@ -22,6 +33,9 @@ and is meant to be enough to build the whole application again.
 ## Specification (`spec/`)
 
 Read in this order.
+
+What the folder holds: [spec/](spec/README.md).
+Its pictures: [spec/ui/](spec/ui/README.md).
 
 | Document | Covers |
 | --- | --- |
@@ -40,6 +54,8 @@ Read in this order.
 
 ## Architecture (`architecture/`)
 
+What the folder holds: [architecture/](architecture/README.md).
+
 [Module map](architecture/modules.md): where the code of each module is.
 [Rendering styles](architecture/rendering-styles.md): the selectable looks of the world and play
 screen, how they are built and what they leave out.
@@ -47,26 +63,11 @@ screen, how they are built and what they leave out.
 looks, and what was decided.
 [Visual editors](architecture/visual-editors.md): the approved plan for editing world files visually.
 
-Decision records:
-
-| Record | Decision |
-| --- | --- |
-| [ADR-001](architecture/adr/ADR-001-typescript-static-web-app.md) | TypeScript static web app, no server |
-| [ADR-002](architecture/adr/ADR-002-single-file-delivery.md) | Single-file HTML delivery |
-| [ADR-003](architecture/adr/ADR-003-threejs.md) | Three.js for rendering |
-| [ADR-004](architecture/adr/ADR-004-preact-ui.md) | Preact + signals for UI |
-| [ADR-005](architecture/adr/ADR-005-ports-and-adapters.md) | Ports and adapters with enforced module boundaries |
-| [ADR-006](architecture/adr/ADR-006-occupancy-grid-world-model.md) | Occupancy-grid-centric world model |
-| [ADR-007](architecture/adr/ADR-007-deterministic-fixed-step-simulation.md) | Deterministic fixed-step simulation |
-| [ADR-008](architecture/adr/ADR-008-engine-mechanics-llm-flavor.md) | The engine defines mechanics; the LLM only talks and scores manner |
-| [ADR-010](architecture/adr/ADR-010-synthetic-golden-fixtures.md) | Synthetic data only; real plans never in the repository |
-| [ADR-011](architecture/adr/ADR-011-isometric-camera-cutaway.md) | Isometric-style camera with see-through walls, plus first person |
-| [ADR-015](architecture/adr/ADR-015-time-model.md) | The office clock stops while reading and deciding |
-| [ADR-016](architecture/adr/ADR-016-dev-tooling-additions.md) | Additional dev-only tooling (playwright-core, globals) |
-| [ADR-017](architecture/adr/ADR-017-blueprint-input.md) | Buildings come from an AI-authored blueprint file |
-| [ADR-018](architecture/adr/ADR-018-worlds-as-data.md) | All gameplay content is data; 9to5 is an engine |
+[Decision records](architecture/decisions.md): why the main technical choices were made.
 
 ## Engineering (`engineering/`)
+
+What the folder holds: [engineering/](engineering/README.md).
 
 | Document | Covers |
 | --- | --- |
@@ -80,15 +81,20 @@ Decision records:
 | --- | --- |
 | [Blueprint spec](blueprint-spec/README.md) | The building file: JSON Schema, example and how to use them |
 | [Blueprint authoring handoff](blueprint-spec/authoring-handoff.md) | The contract an AI follows to write a building file |
-| [schemas/](schemas) | JSON Schemas of every world file |
+| [schemas/](schemas/README.md) | JSON Schemas of every world file |
 
 ## Vision (`vision/`)
+
+What the folder holds: [vision/](vision/README.md).
 
 | Document | Covers |
 | --- | --- |
 | [Game vision](vision/game-vision.md) | Who it is for, what inspired it, design rules, gaps and ideas |
 
 ## World designs (`world-designs/`)
+
+What the folder holds: [world-designs/](world-designs/README.md).
+By folder: [story/](world-designs/story/README.md) and [challenge/](world-designs/challenge/README.md).
 
 | Document | Covers |
 | --- | --- |
@@ -107,11 +113,11 @@ Decision records:
 | [Opening Night](world-designs/story/opening-night.md) | Draft: a theater's first week of a new play |
 | [Storm Lodge](world-designs/story/storm-lodge.md) | Draft: a mountain rescue base in a storm |
 | [Challenge worlds](world-designs/challenge/challenge-worlds.md) | What all Challenge worlds share |
-| [Video Game 1](world-designs/challenge/video-game-trivia.md)               | The design of the first Challenge world |
-| [Sports 1](world-designs/challenge/sports-1.md) | The design of a sports trivia Challenge |
-| [Cinema 1](world-designs/challenge/cinema-1.md) | The design of a movie trivia Challenge |
-| [Culinary 1](world-designs/challenge/culinary-1.md) | The design of a food and drink trivia Challenge |
-| [Minigames 1](world-designs/challenge/minigames-1.md) | The design of the minigame Challenge |
+| [Video Game 1](world-designs/challenge/challenge-worlds.md#video-game-1)               | The design of the first Challenge world |
+| [Sports 1](world-designs/challenge/challenge-worlds.md#sports-1) | The design of a sports trivia Challenge |
+| [Cinema 1](world-designs/challenge/challenge-worlds.md#cinema-1) | The design of a movie trivia Challenge |
+| [Culinary 1](world-designs/challenge/challenge-worlds.md#culinary-1) | The design of a food and drink trivia Challenge |
+| [Minigames 1](world-designs/challenge/challenge-worlds.md#minigames-1) | The design of the minigame Challenge |
 | [Writing a Challenge world](world-designs/challenge-brief.md) | The brief Create from AI adds for a Challenge |
 
 ## Briefs for other AIs (`prompts/`)
@@ -119,14 +125,13 @@ Decision records:
 | Document | Covers |
 | --- | --- |
 | [Index of briefs](prompts/README.md) | Every text written for another AI, including those inside the code |
-| [Implementation kickoff](prompts/implementation-kickoff.md) | Rebuilding the app from this folder |
-| [Model comparison rubric](prompts/model-comparison-rubric.md) | Scoring what different models build |
-| [Main menu music](prompts/main-menu-music.md) | Brief for the menu tracks |
-| [Topple & Co. music](prompts/topple-and-co-music.md) | Brief for the Topple & Co. theme |
-| [Greeting voices](prompts/greeting-voices.md) | Brief for more wordless greetings |
+| [Rebuilding 9to5](prompts/rebuild.md) | The kickoff prompt for another model, and how to score the results |
+| [Audio briefs](prompts/audio.md) | The menu music, the Topple & Co. theme and greeting voices |
 | [World music](prompts/scenario-music.md) | Music prompts for each story world |
 
 ## History (`history/`)
+
+What the folder holds: [history/](history/README.md).
 
 Records of how the project got here. They are not part of the specification.
 

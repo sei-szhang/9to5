@@ -40,7 +40,11 @@ describe("the user manual", () => {
     const used = [...source.matchAll(/^!\[[^\]]+\]\(screenshots\/([\w-]+\.webp)\)$/gm)].map(
       (m) => m[1] ?? "",
     );
-    expect([...used].sort()).toEqual(readdirSync("docs/manual/screenshots").sort());
+    expect([...used].sort()).toEqual(
+      readdirSync("docs/manual/screenshots")
+        .filter((f) => f.endsWith(".webp"))
+        .sort(),
+    );
   });
 
   it("finds shared text by search", () => {

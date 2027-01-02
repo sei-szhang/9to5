@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { atStation, onStation, STATION_USE_M } from "../../src/game/computer";
 import { FIRST_TIME_HINT, OWN_FIRST_TIME_HINT } from "../../src/game/intro";
 import { sessionScene } from "../../src/game/workweek-scene";
-import { HELP_PAGES } from "../../src/game/help-pages";
+import { HELP_PAGES, pointLines } from "../../src/game/help-pages";
 import {
   checkReferences,
   fillStation,
@@ -57,7 +57,7 @@ describe("a world's own starting point", () => {
     expect(remote?.text).toBe("Use your order board from anywhere.");
     expect(remote?.icon).toBe("🔔");
 
-    const help = HELP_PAGES.flatMap((p) => [p.title, p.lead, ...p.points])
+    const help = HELP_PAGES.flatMap((p) => [p.title, p.lead, ...p.points.flatMap(pointLines)])
       .map((t) => fillStation(t, words))
       .join(" ");
     expect(help).toContain("🔔 your order board");

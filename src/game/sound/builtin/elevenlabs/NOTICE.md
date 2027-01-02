@@ -8,6 +8,9 @@ free plan. ElevenLabs' [terms](https://elevenlabs.io/terms-of-use) apply to them
 [non-commercial use only](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform)
 and asks for credit to elevenlabs.io, which must stay with the clips.
 
+**Contents:** [Removing them](#removing-them) ·
+[Where else the clips are](#where-else-the-clips-are)
+
 ## Removing them
 
 Delete this folder and build again. The game keeps working: greetings are then text only, unless a

@@ -160,6 +160,169 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 | D-400 | 2026-12-22 | Details of SCR-340 to SCR-342. | (1) The inventory log also records drops, so an item cannot vanish from it silently. (2) The room in the log is the last one the player entered. (3) On upright phones narrower than 30rem the player block does not grow past 100% UI scale, because it would cover the minimap. (4) Opening the sheet with H closes an open task or calendar window, which abandons nothing. | Smallest behaviour that fits the request and the phone layout. |
 | D-350 | 2026-12-22 | Defaults for SCR-290/291 where the feedback was silent. | (1) A meeting nothing offers gets an Inbox invitation at `appearsAt` or 09:00. (2) Delete is permanent and asks once in place. (3) Declined invitations can still be accepted while open. (4) Accepted overlapping meetings are all allowed; the player attends one at a time, and a shared room offers the one asked about least. | Keeps old scenarios playable and avoids new blocking rules. |
 
+**Contents:**
+
+- [D-480: Maps no longer draw blueprint points of interest](#d-480-maps-no-longer-draw-blueprint-points-of-interest)
+- [D-490: What the People directory shows](#d-490-what-the-people-directory-shows)
+- [D-510: Details of walking between floors (SCR-450)](#d-510-details-of-walking-between-floors-scr-450)
+- [D-560: How the scenario lists work (SCR-510)](#d-560-how-the-scenario-lists-work-scr-510)
+- [D-570: How the build report is made (SCR-520)](#d-570-how-the-build-report-is-made-scr-520)
+- [D-590: Variant popup details (SCR-540)](#d-590-variant-popup-details-scr-540)
+- [D-580: Where the objective settings live](#d-580-where-the-objective-settings-live)
+- [D-581: Details of judging a day (SCR-531)](#d-581-details-of-judging-a-day-scr-531)
+- [D-610: Quest mark details (SCR-560)](#d-610-quest-mark-details-scr-560)
+- [D-600: How pictures are placed](#d-600-how-pictures-are-placed)
+- [D-582: The new social award limit](#d-582-the-new-social-award-limit)
+- [D-620: Details of places, going home and endings (SCR-570 to 572)](#d-620-details-of-places-going-home-and-endings-scr-570-to-572)
+- [D-630: Fewer CI failure emails](#d-630-fewer-ci-failure-emails)
+- [D-650: Shipped scenarios keep the preset/ id](#d-650-shipped-scenarios-keep-the-preset-id)
+- [D-690: "Start now" covers tasks from that coworker only](#d-690-start-now-covers-tasks-from-that-coworker-only)
+- [D-660: What the spec 2.0 rewrite leaves out](#d-660-what-the-spec-20-rewrite-leaves-out)
+- [D-670: Avatar choices the request did not spell out](#d-670-avatar-choices-the-request-did-not-spell-out)
+- [D-710: The Full Scenario Test samples a PNG picture](#d-710-the-full-scenario-test-samples-a-png-picture)
+- [D-711: Known gap, a furnishing's `modelKey` is not drawn](#d-711-known-gap-a-furnishings-modelkey-is-not-drawn)
+- [D-720: Details of personality types and the daily AI chat (SCR-670, SCR-671)](#d-720-details-of-personality-types-and-the-daily-ai-chat-scr-670-scr-671)
+- [D-740: The easy Coffee Run level (SCR-692)](#d-740-the-easy-coffee-run-level-scr-692)
+- [D-750: Choices in the visual avatar editor (SCR-700, SCR-701)](#d-750-choices-in-the-visual-avatar-editor-scr-700-scr-701)
+- [D-760: Choices while building Launch Week](#d-760-choices-while-building-launch-week)
+- [D-780: Settings preview details](#d-780-settings-preview-details)
+- [D-800: Details of the eleven types (SCR-750)](#d-800-details-of-the-eleven-types-scr-750)
+- [D-770: Minigames as a dependency of Manifest elements](#d-770-minigames-as-a-dependency-of-manifest-elements)
+- [D-810: How the shared levels are made and graded (SCR-760)](#d-810-how-the-shared-levels-are-made-and-graded-scr-760)
+- [D-820: Faster floor building (SCR-770)](#d-820-faster-floor-building-scr-770)
+- [D-870: How sounds play](#d-870-how-sounds-play)
+- [D-871: Built-in audio files](#d-871-built-in-audio-files)
+- [D-910: The inspector and editor are not scaled on phones](#d-910-the-inspector-and-editor-are-not-scaled-on-phones)
+- [D-840: Day tabs and the objectives heading (SCR-790, SCR-792)](#d-840-day-tabs-and-the-objectives-heading-scr-790-scr-792)
+- [D-920: How old capital names are read (SCR-870)](#d-920-how-old-capital-names-are-read-scr-870)
+- [D-921: The range of an AI chat (SCR-873)](#d-921-the-range-of-an-ai-chat-scr-873)
+- [D-900: Choices in SCR-850 and SCR-852](#d-900-choices-in-scr-850-and-scr-852)
+- [D-860: Scoring details (SCR-810)](#d-860-scoring-details-scr-810)
+- [D-930: Closing a game stops its clock (SCR-880)](#d-930-closing-a-game-stops-its-clock-scr-880)
+- [D-890: How the size columns are counted](#d-890-how-the-size-columns-are-counted)
+- [D-901: Details of thought bubbles (SCR-854)](#d-901-details-of-thought-bubbles-scr-854)
+- [D-950: What a focused test scenario still carries (SCR-900)](#d-950-what-a-focused-test-scenario-still-carries-scr-900)
+- [D-960: Greeting voices closer together](#d-960-greeting-voices-closer-together)
+- [D-980: Preparing Wind-up Waltz (SCR-930)](#d-980-preparing-wind-up-waltz-scr-930)
+- [D-990: How the use rules are worded](#d-990-how-the-use-rules-are-worded)
+- [D-1000: The clock keeps clear of the mail line](#d-1000-the-clock-keeps-clear-of-the-mail-line)
+- [D-1030: Color names](#d-1030-color-names)
+- [D-1031: A random avatar's objective bars](#d-1031-a-random-avatars-objective-bars)
+- [D-1020: Details of the door, stairs and walking feedback](#d-1020-details-of-the-door-stairs-and-walking-feedback)
+- [D-1040: Which buttons are held](#d-1040-which-buttons-are-held)
+- [D-1041: The editor on a dark screen](#d-1041-the-editor-on-a-dark-screen)
+- [D-1010: How iOS text sizes are held](#d-1010-how-ios-text-sizes-are-held)
+- [D-1090: What counts as a task goal on the maps](#d-1090-what-counts-as-a-task-goal-on-the-maps)
+- [D-1100: Defaults for object games](#d-1100-defaults-for-object-games)
+- [D-1050: The desktop's apps reuse the Menu's windows](#d-1050-the-desktops-apps-reuse-the-menus-windows)
+- [D-1060: The first-task door also opens when its offer lapses](#d-1060-the-first-task-door-also-opens-when-its-offer-lapses)
+- [D-1120: Choices made for collectibles and discovery](#d-1120-choices-made-for-collectibles-and-discovery)
+- [D-1130: The refresh after the feature wave](#d-1130-the-refresh-after-the-feature-wave)
+- [D-1150: What counts as work for an objective](#d-1150-what-counts-as-work-for-an-objective)
+- [D-1160: When coworkers greet each other](#d-1160-when-coworkers-greet-each-other)
+- [D-1190: One mesh per moving part](#d-1190-one-mesh-per-moving-part)
+- [D-1230: Every commit on main gets its own CI run](#d-1230-every-commit-on-main-gets-its-own-ci-run)
+- [D-1260: Genders and voices of the shipped people](#d-1260-genders-and-voices-of-the-shipped-people)
+- [D-1280: The smoke test checks the game speed in the built game](#d-1280-the-smoke-test-checks-the-game-speed-in-the-built-game)
+- [D-1340: How the first perks fit the run](#d-1340-how-the-first-perks-fit-the-run)
+- [D-1350: How the movement, map and people perks fit the run](#d-1350-how-the-movement-map-and-people-perks-fit-the-run)
+- [D-1390: Which unused code went](#d-1390-which-unused-code-went)
+- [D-1391: The rest of the leftovers went too, except suite-v2](#d-1391-the-rest-of-the-leftovers-went-too-except-suite-v2)
+- [D-1420: How the docs folder is arranged](#d-1420-how-the-docs-folder-is-arranged)
+- [D-1430: The welcome pictures are stored renders](#d-1430-the-welcome-pictures-are-stored-renders)
+- [D-1450: Scenario folders are parsed and checked once](#d-1450-scenario-folders-are-parsed-and-checked-once)
+- [D-1440: Refunds, a full pool and Remote Work](#d-1440-refunds-a-full-pool-and-remote-work)
+- [D-1480: One file per new log entry](#d-1480-one-file-per-new-log-entry)
+- [D-1481: One list of the pictures that show the game](#d-1481-one-list-of-the-pictures-that-show-the-game)
+- [D-1500: Minimum Reputation: edge cases the request left open](#d-1500-minimum-reputation-edge-cases-the-request-left-open)
+- [D-1520: Details of the player's face](#d-1520-details-of-the-players-face)
+- [D-1560: Details of ending multipliers and variant unlocks](#d-1560-details-of-ending-multipliers-and-variant-unlocks)
+- [D-1580: choices made in the rename](#d-1580-choices-made-in-the-rename)
+- [D-1590: Details of the question timers](#d-1590-details-of-the-question-timers)
+- [D-1620: quiz questions may use public facts about public figures](#d-1620-quiz-questions-may-use-public-facts-about-public-figures)
+- [D-1640: A phone's map zooms rather than rotating](#d-1640-a-phones-map-zooms-rather-than-rotating)
+- [D-1646: The clock's width is measured, not styled](#d-1646-the-clocks-width-is-measured-not-styled)
+- [D-1660: what the NPC rename leaves as "colleague"](#d-1660-what-the-npc-rename-leaves-as-colleague)
+- [D-1680: Choices made while building the first Challenge](#d-1680-choices-made-while-building-the-first-challenge)
+- [D-1720: Three misses a run in every Trivia Challenge scenario](#d-1720-three-misses-a-run-in-every-trivia-challenge-scenario)
+- [D-1760: CI skips the browser tests when only documents change](#d-1760-ci-skips-the-browser-tests-when-only-documents-change)
+- [D-1770: The largest files are split by feature and unused code is removed](#d-1770-the-largest-files-are-split-by-feature-and-unused-code-is-removed)
+- [D-1800: readings of the hint and perk feedback](#d-1800-readings-of-the-hint-and-perk-feedback)
+- [D-1810: Readings used for feedback batch 4](#d-1810-readings-used-for-feedback-batch-4)
+- [D-1820: how batch 5 feedback was read](#d-1820-how-batch-5-feedback-was-read)
+- [D-1840: the sound list names only files that are there](#d-1840-the-sound-list-names-only-files-that-are-there)
+- [D-1860: the main menu on short windows](#d-1860-the-main-menu-on-short-windows)
+- [D-1920: choices made building the interaction panel](#d-1920-choices-made-building-the-interaction-panel)
+- [D-1980: A backfired work talk sounds like a miss](#d-1980-a-backfired-work-talk-sounds-like-a-miss)
+- [D-2010: Copying a world reads and writes its files at once](#d-2010-copying-a-world-reads-and-writes-its-files-at-once)
+- [D-2040: "Starting point" is the neutral word](#d-2040-starting-point-is-the-neutral-word)
+- [D-2030: Hard and extreme idle times need no new rule](#d-2030-hard-and-extreme-idle-times-need-no-new-rule)
+- [D-2031: Eight story worlds need no speed or size work, and reuse built-in music](#d-2031-eight-story-worlds-need-no-speed-or-size-work-and-reuse-built-in-music)
+- [D-2060: Where Ep. 3 of Topple & Co. differs from its plan](#d-2060-where-ep-3-of-topple--co-differs-from-its-plan)
+- [D-2070: Two Names on the Door's goals and meetings are tuned from the design's starting values](#d-2070-two-names-on-the-doors-goals-and-meetings-are-tuned-from-the-designs-starting-values)
+- [D-2071: Where Two Names on the Door differs from its design](#d-2071-where-two-names-on-the-door-differs-from-its-design)
+- [D-2072: The hard week needs perks for 100 % Completion through late errands](#d-2072-the-hard-week-needs-perks-for-100--completion-through-late-errands)
+- [D-2080: What The Little Museum changes from its design](#d-2080-what-the-little-museum-changes-from-its-design)
+- [D-2090: The Millwheel Bakery's building differs from its table where the stair needed it](#d-2090-the-millwheel-bakerys-building-differs-from-its-table-where-the-stair-needed-it)
+- [D-2091: The Millwheel Bakery's medium week asks for more points and the easy ones open a room early](#d-2091-the-millwheel-bakerys-medium-week-asks-for-more-points-and-the-easy-ones-open-a-room-early)
+- [D-2092: Three Weddings has a meeting a day](#d-2092-three-weddings-has-a-meeting-a-day)
+- [D-2100: Capeside's building and the builder](#d-2100-capesides-building-and-the-builder)
+- [D-2101: Capeside's tuning](#d-2101-capesides-tuning)
+- [D-2110: Bitmap Basement's plan differs from the design table](#d-2110-bitmap-basements-plan-differs-from-the-design-table)
+- [D-2111: Bitmap Basement's goals are raised from the design's starting values](#d-2111-bitmap-basements-goals-are-raised-from-the-designs-starting-values)
+- [D-2112: One late delivery a day makes 100 % Completion need perks](#d-2112-one-late-delivery-a-day-makes-100--completion-need-perks)
+- [D-2113: Bitmap Basement is retuned into its idle and pass targets](#d-2113-bitmap-basement-is-retuned-into-its-idle-and-pass-targets)
+- [D-2120: What The Harbor Gazette changes from its design](#d-2120-what-the-harbor-gazette-changes-from-its-design)
+- [D-2140: One wall builder for story worlds](#d-2140-one-wall-builder-for-story-worlds)
+- [D-2141: Two Names week 3 and Capeside week 2 retuned](#d-2141-two-names-week-3-and-capeside-week-2-retuned)
+- [D-2150: One music prompt per scenario, in one page](#d-2150-one-music-prompt-per-scenario-in-one-page)
+- [D-2160: Skyport Nine stair rooms and passages](#d-2160-skyport-nine-stair-rooms-and-passages)
+- [D-2180: World songs are written as code](#d-2180-world-songs-are-written-as-code)
+- [D-2190: How the editor's audio player steps through sounds](#d-2190-how-the-editors-audio-player-steps-through-sounds)
+- [D-2220: What counts as time played](#d-2220-what-counts-as-time-played)
+- [D-2240: A world without its own minigame levels is not missing a file](#d-2240-a-world-without-its-own-minigame-levels-is-not-missing-a-file)
+- [D-2250: story world pictures are drawn in their world's art style](#d-2250-story-world-pictures-are-drawn-in-their-worlds-art-style)
+- [D-2260: The goodbye belongs to the headline](#d-2260-the-goodbye-belongs-to-the-headline)
+- [D-2290: How a favor is shaped](#d-2290-how-a-favor-is-shaped)
+- [D-2310: What "the other goals are met" means](#d-2310-what-the-other-goals-are-met-means)
+- [D-2320: "New best" is the scenario's best PP](#d-2320-new-best-is-the-scenarios-best-pp)
+- [D-2330: Daylight choices](#d-2330-daylight-choices)
+- [D-2340: Reward effects watch the values, not the events](#d-2340-reward-effects-watch-the-values-not-the-events)
+- [D-2360: Performance choices](#d-2360-performance-choices)
+- [D-2370: The Play column's heading is left-aligned](#d-2370-the-play-columns-heading-is-left-aligned)
+- [D-2380: How low goals are shaped](#d-2380-how-low-goals-are-shaped)
+- [D-2410: Retired perk ids are listed in the code](#d-2410-retired-perk-ids-are-listed-in-the-code)
+- [D-2420: What was done without reproducing the iPhone crash](#d-2420-what-was-done-without-reproducing-the-iphone-crash)
+- [D-2430: Choices made for Minigames 1](#d-2430-choices-made-for-minigames-1)
+- [D-2450: Details of the first-play controls and the new help](#d-2450-details-of-the-first-play-controls-and-the-new-help)
+- [D-2470: page zoom is held in three layers, and lifted once zoomed](#d-2470-page-zoom-is-held-in-three-layers-and-lifted-once-zoomed)
+- [D-2500: One meeting picture per world, named by the schedule bank](#d-2500-one-meeting-picture-per-world-named-by-the-schedule-bank)
+- [D-2520: What counts as a first for in-game help](#d-2520-what-counts-as-a-first-for-in-game-help)
+- [D-2530: "Same room" means the blueprint's room](#d-2530-same-room-means-the-blueprints-room)
+- [D-2540: Worlds are scaled by the builder](#d-2540-worlds-are-scaled-by-the-builder)
+- [D-2541: One table of bonus EP, set by the builder](#d-2541-one-table-of-bonus-ep-set-by-the-builder)
+- [D-2550: Story worlds write their lines per scenario](#d-2550-story-worlds-write-their-lines-per-scenario)
+- [D-2570: Floors are built once and shared between loads](#d-2570-floors-are-built-once-and-shared-between-loads)
+- [D-2571: Unused code fails CI, and coverage counts the screens](#d-2571-unused-code-fails-ci-and-coverage-counts-the-screens)
+- [D-2572: the world builder is one file per part, and worlds share their helpers](#d-2572-the-world-builder-is-one-file-per-part-and-worlds-share-their-helpers)
+- [D-2573: one file per window, and one list of the game's styles](#d-2573-one-file-per-window-and-one-list-of-the-games-styles)
+- [D-2580: Choices made while removing abandoning and extra social questions](#d-2580-choices-made-while-removing-abandoning-and-extra-social-questions)
+- [D-2590: How the hosted version is split](#d-2590-how-the-hosted-version-is-split)
+- [D-2610: Sliding sheets, and one row of end buttons](#d-2610-sliding-sheets-and-one-row-of-end-buttons)
+- [D-2630: Doors out are known by what they connect](#d-2630-doors-out-are-known-by-what-they-connect)
+- [D-2640: The visual editors share their parts](#d-2640-the-visual-editors-share-their-parts)
+- [D-2650: The Studio's list is made at build time in the hosted version](#d-2650-the-studios-list-is-made-at-build-time-in-the-hosted-version)
+- [D-2660: How the CodeQL findings were fixed](#d-2660-how-the-codeql-findings-were-fixed)
+- [D-2661: The six most tangled functions, split (R11)](#d-2661-the-six-most-tangled-functions-split-r11)
+- [D-2670: How idle time is counted](#d-2670-how-idle-time-is-counted)
+- [D-2680: The trophy's choice does not close with Esc](#d-2680-the-trophys-choice-does-not-close-with-esc)
+- [D-2710: How networking needs are set and measured](#d-2710-how-networking-needs-are-set-and-measured)
+- [D-2720: Music prompts name the game, the world and its scenarios](#d-2720-music-prompts-name-the-game-the-world-and-its-scenarios)
+- [D-2721: Music prompts are per world, with follow-ups for more songs](#d-2721-music-prompts-are-per-world-with-follow-ups-for-more-songs)
+- [D-2730: Networker's teleport lands beside the person, not on them](#d-2730-networkers-teleport-lands-beside-the-person-not-on-them)
+- [D-2711: The large rule files are folders](#d-2711-the-large-rule-files-are-folders)
+- [D-2731: The play and drawing code is tested in Node](#d-2731-the-play-and-drawing-code-is-tested-in-node)
+
 ## D-480: Maps no longer draw blueprint points of interest
 - The purple dots on the maps were the blueprint's `pois` (information, seating, water, bicycle and so on). They are not 3D objects (SCR-031) and cannot be used, so the maps now draw only the player's computer among them.
 
@@ -1116,3 +1279,270 @@ run does not stamp itself day after day.
 - A second favor text, so the errand reads as the act that costs the color; it pays like the first.
 - Social Butterfly blocks gains, not losses, on a color with a low goal.
 - A hint turns the biggest gain into a loss with a person who has a low-goal color and no high one.
+
+## D-2410: Retired perk ids are listed in the code
+
+- Date: 2026-12-28
+- A removed perk's id goes in `RETIRED_PERKS` (`src/workweek/perks.ts`), which drops it from a world
+  file before the schema check. Accepting any unknown id instead would have hidden typos. Saved
+  pools need no list: whatever the world does not sell is given back.
+
+## D-2420: What was done without reproducing the iPhone crash
+
+- Date: 2026-12-28
+- Context: there is no iPhone or WebKit to test on. The error page means that the page's process
+  ended; why is not known. Memory is the likely reason, not a proven one.
+- Measured, on a phone emulated in Chromium: textures and buffers fall from 51 to 19 MB (Culinary 1)
+  and from 83 to 55 MB (The Little Museum) at their peak on High. The page's own process, at about
+  400 to 600 MB, did not change noticeably.
+- Decision: Low, not Medium, after a crash: a phone browser reloads a page once and gives up after the
+  second crash. The setting itself changes, so Settings shows what is in force and the player can
+  change it back.
+- Decision: a page that was hidden or closed when it ended does not count as crashed.
+
+## D-2430: Choices made for Minigames 1
+
+- Date: 2026-12-28
+- Context: the backlog item left open what a miss is, how PP is scored and whether speed counts.
+- Decision: (1) A miss is a game not fully solved (timed out or partly right) or abandoned, as a
+  wrong answer is in the trivia worlds. (2) A solved game pays up to 10 PP. (3) Speed counts as in
+  every other minigame: all of it within half the time limit, half at the limit. (4) Three Lives and
+  Sudden Death, as the trivia worlds. (5) Twelve paths on four floors: the nine minigames, Sudoku
+  4×4 and 6×6 as paths of their own, and a mixed path, The Gauntlet, in the twelfth place. (6) Each
+  path is three rooms of three, easy to extreme.
+- Change any of these in `tools/worlds/minigames-1/build.mjs` or the scenarios file.
+
+## D-2450: Details of the first-play controls and the new help
+
+- Date: 2026-12-28
+- Decision: the overlay shows once per world (per user's progress), not on every first day; it is
+  drawn in the game (not a screenshot), so it cannot go out of date.
+- Decision: EP is "experience points" and PP "productivity points", as the vision document calls
+  them. Help! says "people" where it said "NPCs".
+- Decision: the manual's copy of the Help! pages now fills in the starting-point words (it showed
+  `{inbox}` and similar).
+
+## D-2470: page zoom is held in three layers, and lifted once zoomed
+
+No single setting works everywhere: iPhone Safari ignores `user-scalable=no` for pinches. So the
+viewport tag, `touch-action: pan-x pan-y` on the root, and cancelled `gesturestart`,
+`gesturechange` and two-finger `touchmove` events on touch devices all apply. While
+`visualViewport.scale` is above 1 the last two step aside, or a zoomed player could never pinch
+back. Checked with real touch events in Chromium's phone emulation; not on WebKit or a real iPhone.
+
+## D-2500: One meeting picture per world, named by the schedule bank
+
+The schedule bank has an optional `meetingImageId`, a picture of its image bank, shown for every
+meeting of the world. Pictures of built worlds are drawn by `tools/worlds/meeting-art.mjs` from the
+world's room and people; hand-written worlds get theirs from `tools/worlds/meeting-extras.mjs`.
+Speakers need no new field: a `dialogue` speaker is matched to an NPC by name. A speaker who is no
+NPC (a visitor) is shown with a plain portrait. The noir studio gave two shapes one gradient name at
+times, which painted faces like shirts; names are now counted.
+
+## D-2520: What counts as a first for in-game help
+
+A gain and a loss are one first, for Reputation and for social capital. An objective counts when it
+turns met during a day, not when the day starts with it met. Firsts that happen under auto play or
+with the setting off are not shown later. Going back to Monday starts a new run, so its controls
+and firsts show again; a later day's save does not. The pictures are crops of the game taken by
+`tools/screenshots.mjs`, with a ring round the part meant and sample scores written in.
+
+## D-2530: "Same room" means the blueprint's room
+
+The rule of SCR-2490 compares the room under the player with the room of the thing, not a line of
+sight: two halves of an open area that the blueprint draws as two rooms are two rooms. Every shipped
+world keeps a place to stand for everything (`test/presets/reach-in-room.test.ts`).
+
+## D-2540: Worlds are scaled by the builder
+
+The kit scales a world's plan by its `scale` factor instead of each plan being redrawn. Furniture
+keeps its size and moves with its wall or group, so rooms gain space without pulling a table from its
+chairs.
+
+## D-2541: One table of bonus EP, set by the builder
+
+The kit sets every bonus goal's EP from the scenario's level, so a world says what its bonus asks and
+not what it pays. Topple & Co. is written by hand and follows the same easy range.
+
+## D-2550: Story worlds write their lines per scenario
+
+Each built world has `tools/worlds/<name>/lines.mjs`: greetings, small talk, one work talk and one
+social question of each person for each scenario. The builder puts them in pools and questions kept
+to that scenario (`scenarios`), in place of the shared ones, so each scenario asks as many questions
+as before, with the same odds and the same kind of best answer. Topple & Co. is written by hand and
+got its lines directly. A test (`test/presets/story-lines.test.ts`) checks that an `after` task
+belongs to its scenario and that greetings fit a speech bubble.
+
+## D-2570: Floors are built once and shared between loads
+
+Every load of a world built its floors again, which was most of a load and over half of a scripted-play
+test. `FloorModelCache` now takes a floor from a shared store when the floor in game meters, the
+building around it, the levels and the config are all equal (compared as text, so a changed door or
+obstacle always builds again). Models are never changed after they are built. The store keeps the 12
+used last, so the editor and phones do not pile them up. The unit tests run in little over half the
+time. Found on the way: the load test stopped at the "Basic controls" window of a first run; it now
+closes it.
+
+## D-2571: Unused code fails CI, and coverage counts the screens
+
+`npm run unused` (knip, a dev dependency) fails on a file, export or package nothing uses, and a test fails on a
+style class no screen uses. Removed with it: functions only their own tests called, 10 style classes
+and the `export` of about 230 names used in one file. Coverage left out the screens (`.tsx`) and the
+WebGL files (D-009, D-037), which hid how little of them is tested; now every source file counts, and
+each module has a minimum that only goes up.
+
+## D-2572: the world builder is one file per part, and worlds share their helpers
+
+- Date: 2027-01-02
+- Decision: `tools/worlds/kit.mjs` was one file of 958 lines around one long function. It is now a
+  short list of steps, with each step in `tools/worlds/kit/`. The helpers that several worlds had
+  copied (`mail`, `talk`, `quiz`, `wall` and others) are in `tools/worlds/parts.mjs`, and a blueprint
+  of several floors is put together in `kit/blueprint.mjs` instead of in three worlds. ESLint holds
+  the builder to the same complexity and length limits as the game; the files that only draw shapes
+  are exempt.
+- Reason: a new world started as a copy of an old one, helpers and all, so a fix in one world never
+  reached the others.
+- Check: all seven story worlds were built again and every file in `content/` came out the same.
+
+## D-2573: one file per window, and one list of the game's styles
+
+- Date: 2027-01-02
+- Decision: the four largest screen files (`WorkWeekLayer.tsx`, `WorkWeekUi.tsx`,
+  `QuestionDialog.tsx` and `SettingsScreen.tsx`, about 3,100 lines) are now the folders `game/layer/`,
+  `game/tasks/`, `game/questions/` and `app/settings/`, with one file per window or section.
+  `play.css` and `workweek.css` are the files of `game/styles/`. `game/game.css` lists every style of
+  the game in order, and components no longer import their own.
+- Reason: most features touched the same few files, so parallel work kept colliding there. The
+  order of the styles used to follow from which component happened to load first: moving a component
+  could change which of two equal rules won.
+- Check: code was moved as it was, and the stylesheet in the built game is the same, byte for byte.
+
+## D-2580: Choices made while removing abandoning and extra social questions
+
+- Date: 2027-01-02
+- Topple & Co's four social ending lines need 15 instead of 25, since a run now asks a third as
+  many social questions.
+- **Not now** stays on the join-meeting prompt: it postpones joining and declines nothing.
+- A meeting is left only by the day ending, which keeps what was earned.
+- The Box Art War's vibe and power goals drop from 8 and 13 to 6 and 10. With one question per
+  person the average simulated player passed 43 % of weeks, below the Hard band; now 60 %.
+
+## D-2590: How the hosted version is split
+
+- Date: 2027-01-02
+
+- One script and one stylesheet, not split by screen: together about 0.7 MB compressed, and a split
+  would add downloads that can fail in the middle of a visit.
+- File names carry a content hash, so a host may cache them for good. A page left open across a new
+  publish can fail to download an old file; it then says to reload. (SCR-1280 kept song names stable
+  for this; the catalog, songs and worlds now change together.)
+- One file list per world, made at build time by the game's own code, and a catalog in the script, so
+  that the Play and Inspector lists need no download.
+- The drawings in the picture banks are not simplified: rounding their paths saved 0.4% of the
+  single file and changed pixels visibly.
+
+## D-2610: Sliding sheets, and one row of end buttons
+
+- Copier Jam takes a tap or a swipe on a sheet. The sheet follows the pointer and goes home when let
+  go past 30 % of the way.
+- **Done**, **Practice**, **Play** and **Play again** share one row at the bottom of a game's window,
+  handed to the end screen through a context (`EndActions`).
+- "Perfect score" stands beside the PP multiplier, so it shows only where the multiplier does: not
+  after practice or where a game pays no PP.
+
+## D-2630: Doors out are known by what they connect
+
+- A door is a way out when its blueprint connection names `outside` (`leadsOutside` in the
+  BuildingSpec). No new connection kind.
+- Its lock is held by `AccessState.watchExits`, apart from the Access locks: it shuts again each
+  morning and holds no room back from the softlock checks.
+- A Challenge has no day to leave, so its ways out stay shut.
+
+## D-2640: The visual editors share their parts
+
+Refactoring R12. `visual/editor-parts.tsx` holds Save and Discard, the file's problems, the text and
+id fields and the list with Add, Duplicate and Delete; `visual/stage.tsx` holds the 3D canvas of the
+figure, model and room previews. A new visual editor uses both.
+
+## D-2650: The Studio's list is made at build time in the hosted version
+
+A world's pack names its sounds, but downloading it brings its models and pictures too, and the
+Studio would fetch every world. So the build puts each world's sound list and file addresses in the
+catalog (`catalog-entry.ts`), and the Studio reads that. Rows show no length or size there: measuring
+a clip loads its file. The player shows the length once a sound plays.
+
+## D-2660: How the CodeQL findings were fixed
+
+- "Random play" and "Random scenario" use `randomUnit` in `platform`: nothing depends on the pick
+  being secret, so the cryptographic source and its rounding are gone.
+- The manual's `<!-- name -->` lines are read as text (`app/manual/directive.ts`), not with a pattern
+  that looks like a filter for HTML comments.
+- A function that ends in a `switch` over every case now ends with `assertNever` (`core`): the
+  compiler still rejects a missing case, and no path returns nothing by accident.
+
+## D-2661: The six most tangled functions, split (R11)
+
+Moving a world to `content/user/`, reading saved progress, sending and scoring a chat message, and
+the AI connection's request and completion calls each became smaller functions. No behavior change.
+
+## D-2670: How idle time is counted
+
+Idle time is counted from the simulated seconds of each frame, so it is a share of the clock that
+ran, whatever the day's length or game speed. Windows that stop the clock are activities and count in
+neither part; Menu windows let it run and count as standing still. A jump of the clock (a meeting's
+end, auto play's waits) counts in neither part.
+
+## D-2680: The trophy's choice does not close with Esc
+
+Dialogs close with Esc elsewhere. While a trophy can be given up, Esc does nothing: closing without
+choosing would let a run keep the trophy for later without giving anything up.
+
+## D-2710: How networking needs are set and measured
+
+Needs are written per person, not per scenario, so that a person reads the same in every week. A
+harder scenario adds a fixed step by its `difficulty` (0, 3, 6, 9). Favors are left as they were:
+offered only while a day's goal is short, so they cannot be farmed to reach a need, which is above
+the goals. `npm run difficulty:network` models runs from the game's own social rules, without
+walking and without AI chat, which is optional and can push a capital much further.
+
+The ≤ needs mean the person likes the low end (someone who lets them lead, say). The
+world data is in `tools/worlds/network.mjs`; Topple & Co. has no builder, so
+`tools/add-network.mjs` writes its part.
+
+## D-2720: Music prompts name the game, the world and its scenarios
+
+Every box in `docs/prompts/scenario-music.md` now says what the game is and which world it is for,
+and each whole-world box summarizes its three scenarios. This replaces keeping the whole-world boxes
+to sound only, which was done after one music AI refused some prompts. The page says which parts to
+delete if that happens again.
+
+## D-2721: Music prompts are per world, with follow-ups for more songs
+
+`docs/prompts/scenario-music.md` no longer has a prompt for each scenario. It ends with follow-ups for
+Song 2, Song 3 and Song N that work for every world (a music AI makes one song at a time), so a world
+can have any number of variations that are not tied to its scenarios. The file keeps its name, so
+links to it still work.
+
+## D-2730: Networker's teleport lands beside the person, not on them
+
+The teleport aimed at the person's approach point, which for a walker, and for anyone without a
+stored one, is where they stand: the player landed inside them and did not turn to them. It now
+picks the spot a walk up to them would end at, on their floor (SCR-1750 already says "beside").
+Found by the session tests added for the refactoring's R9.
+
+## D-2711: The large rule files are folders
+
+Refactoring R10: `geometry.ts`, `package.ts`, `autoplay.ts`, `access-check.ts`, `minigames/rules.ts`,
+`office.ts` and `progress.ts` are each a folder with an `index.ts` that keeps the old public names,
+so no importer changed. The code moved as it was; there is no change in behavior.
+
+## D-2731: The play and drawing code is tested in Node
+
+R9 of the refactoring plan. Stand-ins for the canvas, the page, WebGL and Web Audio
+(`test/helpers/`) let the play session and the 3D renderer run in unit tests. The loading steps,
+the held music and the lost 3D view moved from `use-session.ts` to `play-screen/loading.ts` so that
+they can be tested without a screen. Nothing about how the game plays changes.
+
+The minimum line coverage of each module and of the whole rose to what these tests reach. Screen
+components (`.tsx`) are still run only by the browser smoke test: unit tests have no page to draw
+them in.

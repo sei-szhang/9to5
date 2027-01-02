@@ -2,6 +2,13 @@
 
 Tunables are in `src/world/config.ts`, `src/render/camera-math.ts` and `src/render/palette.ts`.
 
+**Contents:** [1. Floor model](#1-floor-model) · [2. World scale](#2-world-scale) ·
+[3. Geometry](#3-geometry) · [4. Characters and marks](#4-characters-and-marks) ·
+[5. Camera](#5-camera) · [6. Windows and pictures](#6-windows-and-pictures) ·
+[7. See-through walls](#7-see-through-walls) · [8. Maps](#8-maps) ·
+[9. Performance](#9-performance) · [10. Rendering styles](#10-rendering-styles) ·
+[11. Light through the day](#11-light-through-the-day)
+
 ## 1. Floor model
 
 Built floors are shared by everything on the page that loads the same floor (`world/cache.ts`): loading a

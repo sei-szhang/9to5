@@ -5,6 +5,11 @@
 - **For:** players who have finished a first world. Difficulty Medium.
 - **Folder, when built:** `content/story/night-shift/`.
 
+**Contents:** [The idea](#the-idea) · [The building](#the-building) · [People](#people) ·
+[The week](#the-week) · [New gameplay: station readings](#new-gameplay-station-readings) ·
+[Other interactions](#other-interactions) · [Scenarios by crisis](#scenarios-by-crisis) ·
+[How it differs](#how-it-differs) · [Questions for review](#questions-for-review)
+
 ## The idea
 
 Tern Relay is a small space station that passes messages between ships and home. A crew of nine

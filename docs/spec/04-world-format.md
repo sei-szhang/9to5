@@ -6,10 +6,12 @@ ranges; this document gives the meaning and the cross-file rules. The building f
 [`blueprint-spec/`](../blueprint-spec/README.md). For a diagram of how the files depend on each other
 see [`world-map.md`](world-map.md) (the World Editor shows it behind its Help button).
 
-**Contents:** [Words](#words-we-use) · [Layout](#layout) · [Package](#the-world-file) ·
+**Contents:** [Words we use](#words-we-use) · [Layout](#layout) ·
+[Names every file carries](#names-every-file-carries) · [The `.world` file](#the-world-file) ·
 [Manifest elements](#manifest-elements) · [Library elements](#library-elements) ·
-[Rules across files](#rules-across-files) · [Writing a world](#how-to-write-a-world) ·
-[For an AI](#for-an-ai-writing-a-world) · [Coverage](#the-full-world-test-and-its-coverage) ·
+[Rules across files](#rules-across-files) · [How to write a world](#how-to-write-a-world) ·
+[For an AI writing a world](#for-an-ai-writing-a-world) ·
+[The Full World Test and its coverage](#the-full-world-test-and-its-coverage) ·
 [Tutorial worlds](#tutorial-worlds)
 
 ## Words we use

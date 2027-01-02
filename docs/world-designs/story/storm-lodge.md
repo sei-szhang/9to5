@@ -5,6 +5,11 @@
 - **For:** players who like choosing what matters most. Difficulty Medium to Hard.
 - **Folder, when built:** `content/story/storm-lodge/`.
 
+**Contents:** [The idea](#the-idea) · [The site](#the-site) · [People](#people) ·
+[The week](#the-week) · [New gameplay](#new-gameplay) · [Other interactions](#other-interactions) ·
+[Scenarios by weather](#scenarios-by-weather) · [How it differs](#how-it-differs) ·
+[Questions for review](#questions-for-review)
+
 ## The idea
 
 Fernpass Lodge is the base of a volunteer mountain rescue team. A five day storm arrives. Walkers

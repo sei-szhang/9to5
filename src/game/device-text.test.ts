@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { chaptersFor } from "../app/manual/chapters";
 import { forDevice } from "./device-text";
-import { helpPages } from "./help-pages";
+import { helpPages, pointLines } from "./help-pages";
 import { CONTROLS } from "./play-screen/settings";
 
 /** Words only a PC player needs, and words only a phone player needs. */
@@ -11,7 +11,7 @@ const PHONE = /\b(tap|pinch|joystick|swipe|touchscreen)\b/i;
 
 const helpText = (kind: "mouse" | "touch"): string =>
   helpPages(kind)
-    .flatMap((p) => [p.lead, ...p.points])
+    .flatMap((p) => [p.lead, ...p.points.flatMap(pointLines)])
     .join("\n");
 
 /** The manual's own text; the page for both is GitHub's. */

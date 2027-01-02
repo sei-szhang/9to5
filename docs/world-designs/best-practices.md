@@ -6,6 +6,31 @@ it. It grows after each world: see [Lessons per world](#lessons-per-world) at th
 
 The numbers here are starting points that worked. Change them when the world needs it.
 
+**Contents:**
+
+- [Where to put your effort](#where-to-put-your-effort)
+- [Work in this order](#work-in-this-order)
+- [Story](#story)
+- [The first day and the pace](#the-first-day-and-the-pace)
+- [The building](#the-building)
+- [People](#people)
+- [Doors and movement](#doors-and-movement)
+- [Thoughts and music](#thoughts-and-music)
+- [Work talks and choices](#work-talks-and-choices)
+- [Lines of this week](#lines-of-this-week)
+- [Quizzes](#quizzes)
+- [Minigames](#minigames)
+- [Objectives and points](#objectives-and-points)
+- [Characters and scenarios](#characters-and-scenarios)
+- [Locks and paths](#locks-and-paths)
+- [The ending](#the-ending)
+- [Measure how hard it is](#measure-how-hard-it-is)
+- [Tuning a week](#tuning-a-week)
+- [Hard and extreme weeks: making 100 % need perks](#hard-and-extreme-weeks-making-100--need-perks)
+- [Before you hand it over](#before-you-hand-it-over)
+- [Lessons per world](#lessons-per-world)
+- [A look for each scenario](#a-look-for-each-scenario)
+
 ## Where to put your effort
 
 Players remember the story, the people and the moments that surprised them. Spend most of your effort

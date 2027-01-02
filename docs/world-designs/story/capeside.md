@@ -5,6 +5,17 @@
 - **Difficulty:** Medium, Hard, Hard.
 - **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
 
+**Contents:** [The idea](#the-idea) · [Characters](#characters) · [People](#people) ·
+[Building](#building) · [What sets it apart](#what-sets-it-apart) ·
+[Starting point](#starting-point) · [Things to find and play](#things-to-find-and-play) ·
+[Scenario 1: Gadget Monday (Medium)](#scenario-1-gadget-monday-medium) ·
+[Scenario 2: Secret Identities (Hard)](#scenario-2-secret-identities-hard) ·
+[Scenario 3: The Villain's Intern (Hard)](#scenario-3-the-villains-intern-hard) ·
+[Meetings, errands and locks](#meetings-errands-and-locks) · [Task mix](#task-mix) ·
+[Target numbers](#target-numbers) ·
+[Reputation and social capital](#reputation-and-social-capital) ·
+[The look of each week](#the-look-of-each-week) · [Music brief](#music-brief)
+
 ## The idea
 
 Somebody has to run the help desk at a superhero headquarters. Capes snag in the printer, the shrink ray is stuck on small and the heroes are very sensitive about it. You fix the gear where it breaks and keep its owners calm.

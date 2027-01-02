@@ -3,6 +3,11 @@
 Both come from one planner, `src/workweek/autoplay/`. A hint is auto play's next step, said
 instead of done. Neither needs anything from the world's author.
 
+**Contents:** [What the planner knows](#what-the-planner-knows) ·
+[What it aims for](#what-it-aims-for) · [How it picks a step](#how-it-picks-a-step) ·
+[Random results](#random-results) · [The plan made while loading](#the-plan-made-while-loading) ·
+[Auto play](#auto-play) · [Hints](#hints) · [What it cannot do](#what-it-cannot-do)
+
 ## What the planner knows
 
 The run (mail, offers, tasks, meetings, locks, objectives, Reputation and social capital), the

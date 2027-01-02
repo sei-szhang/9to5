@@ -7,6 +7,22 @@ code; one human set the direction, approved designs and playtested.
 **The interesting part is less the game than how it was built.** This page lists the practices the
 project used, where to see each one, and what is new when AI does the work.
 
+**Contents:** [The short version](#the-short-version) · [At a glance](#at-a-glance) ·
+[Who does what](#who-does-what) · [Requests from users](#requests-from-users) · [Stages](#stages) ·
+[1. Design before code](#1-design-before-code) ·
+[2. Trace every decision](#2-trace-every-decision) ·
+[3. Architecture the build enforces](#3-architecture-the-build-enforces) ·
+[4. Test in layers](#4-test-in-layers) ·
+[5. One gate for every change](#5-one-gate-for-every-change) ·
+[6. Plan for parallel work](#6-plan-for-parallel-work) ·
+[7. Use it responsibly](#7-use-it-responsibly) · [8. Security](#8-security) ·
+[A coordinator and specialist threads](#a-coordinator-and-specialist-threads) ·
+[Designing together in a living document](#designing-together-in-a-living-document) ·
+[AI as the content author, not only the coder](#ai-as-the-content-author-not-only-the-coder) ·
+[Music and voices from other AIs, sound effects from code](#music-and-voices-from-other-ais-sound-effects-from-code) ·
+[Documents that brief other AIs](#documents-that-brief-other-ais) ·
+[Spending tokens with care](#spending-tokens-with-care)
+
 ## The short version
 
 **[From idea to verified](#from-idea-to-verified):** the whole workflow, its statuses and the entry
@@ -229,7 +245,7 @@ check turns up gets its own row †.
 
 - The project started from a written [specification](../README.md): numbered requirements,
   architecture, data formats, a [UI style guide](../spec/09-ui-style-guide.md) and
-  [decision records](../architecture/adr/).
+  [decision records](../architecture/decisions.md).
 - Large or cross-cutting changes wait for the human to approve a design.
 - Each story world has an [approved design](../world-designs/README.md) before it is built.
 - The spec was later rewritten from the finished code, so that it is meant to be enough to build the
@@ -393,8 +409,8 @@ A comment that changes a design costs far less than a rework of finished content
 
 ## Music and voices from other AIs, sound effects from code
 
-- Claude wrote descriptions of the music it wanted, for the [main menu](../prompts/main-menu-music.md)
-  and for [Topple & Co.](../prompts/topple-and-co-music.md). ChatGPT and Gemini composed the tracks, and the
+- Claude wrote descriptions of the music it wanted, for the [main menu](../prompts/audio.md#main-menu-music)
+  and for [Topple & Co.](../prompts/audio.md#topple--co-music). ChatGPT and Gemini composed the tracks, and the
   app credits them.
 - Claude later wrote two more menu tracks to the same brief, as [a script](../../tools/make-music.mjs):
   one for strings and wood, one for electric and metal instruments. They are credited the same way.
@@ -421,9 +437,9 @@ Create from AI instructions and the best practices against the schemas.
 | [World design best practices](../world-designs/best-practices.md) | Any AI, or a person | Ships in the package. No world in the repository was written from it yet |
 | [Blueprint spec and authoring handoff](../blueprint-spec/README.md) | Any AI that reads floor plans | Replaced the image importer |
 | [Sound file prompts](../../src/app/worlds/sound-list.ts) | Any audio AI | Built into the Audio element |
-| [Main menu music brief](../prompts/main-menu-music.md) | Any audio AI | Clock In, First Light, Coffee Before the Elevator and The Door Ajar by **ChatGPT**; Desk Bell Routine, Before the First Cup, Ink and Morning Light and Arrival at Desk Four by **Gemini**; Paper Trail and Window Seat by **Claude** |
-| [Topple & Co. music brief](../prompts/topple-and-co-music.md) | Any audio AI | Wind-up Waltz by **Gemini** |
-| [Implementation kickoff](../prompts/implementation-kickoff.md) and [comparison rubric](../prompts/model-comparison-rubric.md) | A model that rebuilds the game | Not run against the current specification |
+| [Main menu music brief](../prompts/audio.md#main-menu-music) | Any audio AI | Clock In, First Light, Coffee Before the Elevator and The Door Ajar by **ChatGPT**; Desk Bell Routine, Before the First Cup, Ink and Morning Light and Arrival at Desk Four by **Gemini**; Paper Trail and Window Seat by **Claude** |
+| [Topple & Co. music brief](../prompts/audio.md#topple--co-music) | Any audio AI | Wind-up Waltz by **Gemini** |
+| [Implementation kickoff](../prompts/rebuild.md#implementation-kickoff) and [comparison rubric](../prompts/rebuild.md#model-comparison-rubric) | A model that rebuilds the game | Not run against the current specification |
 
 Credit also goes the other way. **ChatGPT** made a suite of synthetic floor plans with their expected
 results ([`fixtures/suite-v2`](../../fixtures/suite-v2/README.md)), which tested the image importer until
@@ -446,7 +462,7 @@ No savings were measured, so these are practices, not results.
 
 | What happened | What changed |
 | --- | --- |
-| Reading floor plans from images took many rounds of tuning and stayed fragile | The image importer was removed. An AI now writes a structured [building file](../architecture/adr/ADR-017-blueprint-input.md) that the game validates |
+| Reading floor plans from images took many rounds of tuning and stayed fragile | The image importer was removed. An AI now writes a structured [building file](../architecture/decisions.md#adr-017-buildings-come-from-an-ai-authored-blueprint-file) that the game validates |
 | Long-lived role threads (implementation, design, CI, review, product owner) got expensive | Cut to fewer roles, then module owners, then a small thread per task |
 | Token use climbed fast in the first days | Scope was cut to the essentials, then grown again |
 | Parallel threads took the same log numbers | Number blocks and a fixed merge order |

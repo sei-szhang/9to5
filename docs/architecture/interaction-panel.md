@@ -3,6 +3,9 @@
 How talking to people and using objects looks. This is the design as built (SCR-1880 to 1882 and
 1900 to 1902, 2026-12-26). The behavior is specified in [05 §4](../spec/05-gameplay.md).
 
+**Contents:** [Why](#why) · [Layout](#layout) · [Decisions](#decisions) ·
+[Not covered](#not-covered)
+
 ## Why
 
 The first version opened large windows with all their text at once, which covered the office and

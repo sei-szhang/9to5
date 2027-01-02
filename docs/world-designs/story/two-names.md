@@ -6,6 +6,16 @@
 - **Difficulty:** Medium, Medium, Hard.
 - **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
 
+**Contents:** [The idea](#the-idea) · [Characters](#characters) · [People](#people) ·
+[Building](#building) · [What sets it apart](#what-sets-it-apart) ·
+[Starting point](#starting-point) · [Things to find and play](#things-to-find-and-play) ·
+[Scenario 1: Two Kitchens (Medium)](#scenario-1-two-kitchens-medium) ·
+[Scenario 2: The First Project (Medium)](#scenario-2-the-first-project-medium) ·
+[Scenario 3: One Year On (Hard)](#scenario-3-one-year-on-hard) · [Task mix](#task-mix) ·
+[The look of each week](#the-look-of-each-week) · [Target numbers](#target-numbers) ·
+[As built](#as-built) · [Reputation and social capital](#reputation-and-social-capital) ·
+[Music brief](#music-brief)
+
 ## The idea
 
 Two small architecture studios, Larkin and Odunsi, merge onto one floor. One works from whiteboards and hugs, the other from binders and agendas. You are the only person both sides will talk to.

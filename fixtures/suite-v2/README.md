@@ -10,6 +10,10 @@ Use `regression-controls/` to isolate failures on the compact synthetic floor. T
 
 Check door endpoints and traversal as well as room counts. Report which synthetic fixture and object failed, and whether the discrepancy occurred during extraction or in the playable world.
 
+**Contents:** [Full-floor extension](#full-floor-extension) ·
+[Opening and room-size extension](#opening-and-room-size-extension) ·
+[Stair and concourse extension](#stair-and-concourse-extension)
+
 ## Full-floor extension
 
 Start with `full-floor-guide.md` for the eleven larger and scale-matched inputs, their expected counts and the suggested run order. The first three suites contain 26 raster test inputs.

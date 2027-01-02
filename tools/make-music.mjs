@@ -1,5 +1,5 @@
 // Makes Claude's two main menu tracks from code (SCR-1170), after the brief in
-// docs/prompts/main-menu-music.md, so they can be tuned and made again. Needs ffmpeg.
+// docs/prompts/audio.md, so they can be tuned and made again. Needs ffmpeg.
 // Usage: node tools/make-music.mjs
 //
 // "Paper Trail" is all strings and wood (felt piano, pizzicato, muted guitar, upright bass,

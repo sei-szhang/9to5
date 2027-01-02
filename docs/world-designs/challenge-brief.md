@@ -3,6 +3,8 @@
 Read this only when the world asked for is a **Challenge**: a short test with a few lives and no
 help, instead of a week in an office. It goes on top of the best practices and the schemas.
 
+**Contents:** [Shape](#shape) · [Questions](#questions)
+
 ## Shape
 
 - One day (`days` is 1). A start room with a door to each of up to four **paths** (a "+" on the

@@ -33,7 +33,7 @@ export function Tracker(props: {
           state={g.met ? "met" : report?.limits.includes(g) ? "missed" : undefined}
         />
       ))}
-      {tasks.length > 0 ? <span class="tracker__head">{run.words.apps.tasks}</span> : null}
+      {tasks.length > 0 ? <span class="tracker__head">Tasks</span> : null}
       {tasks.map((t) => (
         <span key={t.key} class={`tracker__task is-${t.kind}${t.nested ? " is-nested" : ""}`}>
           <span aria-hidden="true">{MARKS[t.kind]}</span>

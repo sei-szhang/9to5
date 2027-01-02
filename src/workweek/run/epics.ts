@@ -1,4 +1,4 @@
-import { APP_NAMES, fillStation } from "../starting-point";
+import { fillStation } from "../starting-point";
 import { WEEKDAYS, type EpicDefinition, type TaskDefinition } from "../types";
 import { deadlineMinute, formatClock, minutesOf, weekMinute } from "../time";
 import { type Unlocked } from "../access";
@@ -39,6 +39,17 @@ export abstract class RunEpics extends RunItems {
     );
   }
 
+  /** An NPC's offer of that day was taken or has run out. */
+  private usedUp(npcId: string, day: number): boolean {
+    const made = this.offers.get(`${npcId}/${String(day)}`);
+    return made !== undefined && made.status !== "open";
+  }
+
+  /** Today's offer that the run's Reputation does not open yet. */
+  private heldBack(day: number, gate: { min?: number; max?: number } | undefined): boolean {
+    return day === this.today().day && !this.gateOpen(gate);
+  }
+
   /**
    * The offers of a task still to come: who or what makes them, and from which week minute. With
    * `anyStanding`, one that today's Reputation still holds back counts too.
@@ -50,10 +61,9 @@ export abstract class RunEpics extends RunItems {
       for (const d of c.days) {
         const day = WEEKDAYS.indexOf(d.day);
         if (d.offer?.type !== "task" || d.offer.taskId !== taskId || day < today) continue;
-        const made = this.offers.get(`${c.id}/${String(day)}`);
-        if (made && made.status !== "open") continue;
+        if (this.usedUp(c.id, day)) continue;
         if (deadlineMinute(d.offer.deadline) <= this.now) continue;
-        if (day === today && !anyStanding && !this.gateOpen(d.offer.reputation)) continue;
+        if (!anyStanding && this.heldBack(day, d.offer.reputation)) continue;
         const room = this.roomOf(c.id);
         const where = room ? ` in room ${room}` : "";
         const name = this.personName(c.id);
@@ -70,7 +80,7 @@ export abstract class RunEpics extends RunItems {
         const when = `${DAY_NAMES[day] ?? d.day} ${formatClock(minutesOf(e.at))}`;
         out.push({
           at,
-          text: `It arrives ${this.words.apps.inbox === APP_NAMES.inbox ? "by mail" : `in ${this.words.apps.inbox}`} on ${when}`,
+          text: `It arrives by mail on ${when}`,
         });
       }
     });
@@ -100,13 +110,12 @@ export abstract class RunEpics extends RunItems {
   /** What the player does next to get a task they have not accepted (SCR-360). */
   whereToGet(task: TaskDefinition): string {
     if (this.inInbox(task.id))
-      return fillStation("Accept it in your {inbox}, at your {station}", this.words);
+      return fillStation("Accept it in your Inbox, at your {station}", this.words);
     const meetings = this.meetings.filter((m) => m.taskIds.includes(task.id));
     const booked = meetings.find((m) => this.onCalendar(m.id) && this.statusOf(m.id) !== "done");
     if (booked) return `It is part of the meeting "${booked.title}"`;
     const invite = meetings.find((m) => this.invited(m) && this.canAcceptMeeting(m.id));
-    if (invite)
-      return `Accept the invitation to "${invite.title}" in your ${this.words.apps.inbox}`;
+    if (invite) return `Accept the invitation to "${invite.title}" in your Inbox`;
     return this.laterOffers(task.id)[0]?.text ?? "It is not offered again this week";
   }
 

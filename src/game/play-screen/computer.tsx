@@ -1,4 +1,3 @@
-import { COMPUTER_WORDS, type StationWords } from "../../workweek";
 import { useTeleportAsk, type TeleportAsk } from "../TeleportConfirm";
 import { type GameSession } from "../session";
 import { WorkWeekLayer } from "../layer/WorkWeekLayer";
@@ -130,7 +129,7 @@ function computerApps(props: {
   };
   return [
     ...workWeekApps(run, leaveWork, play),
-    helpApp(run?.words),
+    helpApp(),
     ...menuApps({
       run,
       spec: props.spec,
@@ -374,7 +373,6 @@ function desktopLogo(world: World | undefined): string | undefined {
 }
 
 /** The Help! app on the computer's desktop (item 7). */
-function helpApp(words: StationWords = COMPUTER_WORDS): ComputerApp {
-  const icon = words.icons.help ?? "?";
-  return { id: "help", label: words.apps.help, icon, render: () => <HelpApp /> };
+function helpApp(): ComputerApp {
+  return { id: "help", label: "Help!", icon: "?", render: () => <HelpApp /> };
 }

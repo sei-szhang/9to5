@@ -27,8 +27,8 @@ export interface OfficeContext {
   readonly player?: { readonly name: string; readonly title: string } | undefined;
   /** Name of the building or world, if known. */
   readonly place?: string | undefined;
-  /** The starting point and its AI app, when the world renames either. */
-  readonly station?: { readonly name: string; readonly ai: string } | undefined;
+  /** The starting point's name, when the world renames it. */
+  readonly station?: string | undefined;
 }
 
 /** An NPC as the prompt sees them. */
@@ -123,7 +123,7 @@ export function stateBlock(s: GameStateContext): string {
 /** What the assistant is and where it runs; a renamed starting point says so (SCR-2000). */
 function assistantRole(station: OfficeContext["station"]): string {
   if (!station) return "You are the AI assistant on the player's office computer.";
-  return `You are the player's "${station.ai}" assistant on their ${station.name}.`;
+  return `You are the player's AI assistant on their ${station}.`;
 }
 
 const ASSISTANT_RULES =

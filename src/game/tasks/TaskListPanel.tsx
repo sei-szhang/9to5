@@ -9,12 +9,11 @@ export function TaskListPanel(props: {
   readonly onClose: () => void;
   readonly onOpen: (id: string) => void;
 }): JSX.Element {
-  const { tasks } = props.run.words.apps;
   return (
-    <div class="computer" role="dialog" aria-modal="true" aria-label={tasks}>
+    <div class="computer" role="dialog" aria-modal="true" aria-label="Tasks">
       <div class="computer__screen computer__screen--task ww-panel">
         <div class="computer__bar">
-          <span>{tasks}</span>
+          <span>Tasks</span>
           <CloseButton onClose={props.onClose} />
         </div>
         <div class="ww-panel__body">

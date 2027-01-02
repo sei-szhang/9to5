@@ -131,7 +131,7 @@ export abstract class RunMeetings extends RunTasks {
   acceptInvitation(id: string): boolean {
     const m = this.meeting(id);
     if (!m || !this.invited(m)) return false;
-    const from = this.inbox.find((x) => x.meetingId === id)?.sender ?? this.words.apps.calendar;
+    const from = this.inbox.find((x) => x.meetingId === id)?.sender ?? "Calendar";
     return this.respond(id, from);
   }
 
@@ -274,7 +274,7 @@ export abstract class RunMeetings extends RunTasks {
     const step = st.flow?.step ?? 0;
     const id = m.taskIds[step] ?? m.promptIds[step - m.taskIds.length] ?? "";
     const text = m.briefing[id];
-    const from = st.acceptedFrom ?? this.words.apps.calendar;
+    const from = st.acceptedFrom ?? "Calendar";
     const cast: Speaker[] = this.files.setup.npcPlacements.map((c) => ({
       npcId: c.id,
       name: this.personOf(c).person?.name ?? c.id,

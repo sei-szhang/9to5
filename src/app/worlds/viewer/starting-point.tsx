@@ -1,11 +1,5 @@
 import { type JSX } from "preact";
-import {
-  APP_NAMES,
-  STATION_APPS,
-  stationWords,
-  type StartingPoint,
-  type StationApp,
-} from "../../../workweek";
+import { stationWords, type StartingPoint } from "../../../workweek";
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
@@ -47,7 +41,7 @@ function Field(props: {
 }
 
 /**
- * What the world calls its starting point and its apps (SCR-2000). An empty field keeps the
+ * What the world calls its starting point (SCR-2000). An empty field keeps the
  * computer's word, shown faintly.
  */
 export function StartingPointFields(props: {
@@ -57,13 +51,9 @@ export function StartingPointFields(props: {
 }): JSX.Element {
   const { value, readOnly } = props;
   const point = isRecord(value) ? value : {};
-  const apps = isRecord(point.apps) ? point.apps : {};
   const usual = stationWords();
   const edit = (key: string, next: unknown): void => {
     props.onEdit(withKey(point, key, next));
-  };
-  const editApp = (app: StationApp, key: "name" | "icon", next: string): void => {
-    edit("apps", withKey(apps, app, withKey(apps[app], key, next)));
   };
   return (
     <details class="scn-worldfile__point">
@@ -72,7 +62,6 @@ export function StartingPointFields(props: {
         {(
           [
             ["name", "Object", usual.name],
-            ["desktop", "Desktop", usual.desktop],
             ["mark", "Mark", "@"],
           ] as const
         ).map(([key, label, placeholder]) => (
@@ -87,31 +76,6 @@ export function StartingPointFields(props: {
             }}
           />
         ))}
-        {STATION_APPS.map((app) => {
-          const own = isRecord(apps[app]) ? apps[app] : {};
-          return (
-            <div key={app} class="scn-worldfile__app">
-              <Field
-                label={`${APP_NAMES[app]} app`}
-                value={own.name}
-                placeholder={APP_NAMES[app]}
-                readOnly={readOnly}
-                onEdit={(v) => {
-                  editApp(app, "name", v);
-                }}
-              />
-              <Field
-                label={`${APP_NAMES[app]} icon`}
-                value={own.icon}
-                placeholder=""
-                readOnly={readOnly}
-                onEdit={(v) => {
-                  editApp(app, "icon", v);
-                }}
-              />
-            </div>
-          );
-        })}
       </div>
     </details>
   );

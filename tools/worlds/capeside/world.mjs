@@ -490,19 +490,7 @@ export const world = {
     style: "comic",
     startingPoint: {
       name: "hero hotline",
-      desktop: "The Switchboard",
       mark: "☎",
-      apps: {
-        inbox: { name: "Distress Calls", icon: "🚨" },
-        help: { name: "Hero Manual", icon: "📕" },
-        ai: { name: "Sidekick", icon: "🦸" },
-        map: { name: "Base Map", icon: "🗺️" },
-        tasks: { name: "Missions", icon: "🎯" },
-        calendar: { name: "Patrols", icon: "🗓️" },
-        directory: { name: "Hero Files", icon: "📇" },
-        me: { name: "Alter Ego", icon: "🎭" },
-        leaveWork: { name: "Hang Cape", icon: "🧥" },
-      },
     },
   },
   building: {

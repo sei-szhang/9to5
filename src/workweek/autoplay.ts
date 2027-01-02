@@ -3,7 +3,7 @@
  * Auto play does the step; a hint only says it. It needs nothing from the world's author and
  * never looks at the outcome of a roll that has not happened yet. Pure: no DOM, no movement.
  */
-import { APP_NAMES, fillStation } from "./starting-point";
+import { fillStation } from "./starting-point";
 import { aimsOf, type Aims } from "./aims";
 import { objectiveDay } from "./objectives";
 import { deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
@@ -474,8 +474,7 @@ function nextEvent(run: WorkWeekRun, ctx: PlanContext): { until: number; for: st
   const at = (time: number, what: string): void => {
     if (time > minute && time < best.until) best = { until: time, for: what };
   };
-  const { inbox } = run.words.apps;
-  const newMail = inbox === APP_NAMES.inbox ? "new mail" : `news in ${inbox}`;
+  const newMail = "new mail";
   for (const e of run.files.playerSchedule.days[day]?.emails ?? []) at(minutesOf(e.at), newMail);
   for (const m of run.meetings) {
     if (m.day !== day) continue;
@@ -672,10 +671,9 @@ function npcName(run: WorkWeekRun, id: string): string {
 }
 
 function computerText(run: WorkWeekRun, a: Of<"computer">["action"]): string {
-  if (a.type === "accept")
-    return `Accept "${offerTitle(run, a.offerId)}" in your ${run.words.apps.inbox}.`;
+  if (a.type === "accept") return `Accept "${offerTitle(run, a.offerId)}" in your Inbox.`;
   if (a.type === "invite") return `Accept the invitation to ${meetingName(run, a.meetingId)}.`;
-  return fillStation("{leaveWork} at your {station}: today's work is done.", run.words);
+  return fillStation("Leave Work at your {station}: today's work is done.", run.words);
 }
 
 function npcText(run: WorkWeekRun, id: string, a: Of<"npc">["action"]): string {

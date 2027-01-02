@@ -399,19 +399,7 @@ export const world = {
     style: "sketch",
     startingPoint: {
       name: "drafting table",
-      desktop: "The Board",
       mark: "✎",
-      apps: {
-        inbox: { name: "Transmittals", icon: "📨" },
-        help: { name: "Field Notes", icon: "📓" },
-        ai: { name: "Third Partner", icon: "🧭" },
-        map: { name: "Plans", icon: "📐" },
-        tasks: { name: "Punch List", icon: "☑️" },
-        calendar: { name: "Schedule", icon: "🗓️" },
-        directory: { name: "Both Teams", icon: "👥" },
-        me: { name: "Portfolio", icon: "🗂️" },
-        leaveWork: { name: "Pencils Down", icon: "✏️" },
-      },
     },
   },
   building: {

@@ -66,7 +66,7 @@ export function useNotifications(
     if (hold || day === undefined || minute === undefined) return;
     const fresh = run.advance(day, minute);
     if (fresh.length === 0) return;
-    send.current("mail", mailNotice(run, fresh));
+    send.current("mail", mailNotice(fresh));
   }, [day, minute, hold]);
   useLeaveNotice(run, hud?.clock?.day, send);
   useEffect(() => {

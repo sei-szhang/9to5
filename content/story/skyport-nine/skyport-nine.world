@@ -12,46 +12,7 @@
  "style": "cyber",
  "startingPoint": {
   "name": "dispatch pylon",
-  "desktop": "Tower Console",
-  "mark": "◈",
-  "apps": {
-   "inbox": {
-    "name": "Calls",
-    "icon": "📡"
-   },
-   "help": {
-    "name": "Flight Rules",
-    "icon": "📘"
-   },
-   "ai": {
-    "name": "Co-pilot",
-    "icon": "🤖"
-   },
-   "map": {
-    "name": "Deck Chart",
-    "icon": "🗺️"
-   },
-   "tasks": {
-    "name": "Manifest",
-    "icon": "📋"
-   },
-   "calendar": {
-    "name": "Departures",
-    "icon": "🛫"
-   },
-   "directory": {
-    "name": "Crew",
-    "icon": "👥"
-   },
-   "me": {
-    "name": "Crew Pass",
-    "icon": "🎫"
-   },
-   "leaveWork": {
-    "name": "Clock Off",
-    "icon": "🌙"
-   }
-  }
+  "mark": "◈"
  },
  "blueprint": "bp/blueprint.json",
  "library": {

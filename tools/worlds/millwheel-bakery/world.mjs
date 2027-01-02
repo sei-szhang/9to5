@@ -399,19 +399,7 @@ export const world = {
     style: "storybook",
     startingPoint: {
       name: "order board",
-      desktop: "The Slate",
       mark: "✎",
-      apps: {
-        inbox: { name: "Order Slips", icon: "🧾" },
-        help: { name: "Kitchen Notes", icon: "📒" },
-        ai: { name: "Ask Nutmeg", icon: "🌰" },
-        map: { name: "Mill Plan", icon: "🗺️" },
-        tasks: { name: "To Bake", icon: "🥖" },
-        calendar: { name: "Bake Days", icon: "📅" },
-        directory: { name: "Regulars", icon: "👥" },
-        me: { name: "My Apron", icon: "🧑‍🍳" },
-        leaveWork: { name: "Hang Apron", icon: "🪝" },
-      },
     },
   },
   building: {

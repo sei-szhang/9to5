@@ -18,7 +18,7 @@
      "spaceId": "f2-front",
      "atPct": [
       85,
-      80
+      95
      ]
     },
     {
@@ -31,7 +31,7 @@
      "spaceId": "f2-founder",
      "atPct": [
       20,
-      80
+      95
      ]
     },
     {
@@ -56,8 +56,8 @@
      "floorId": "f2-floor",
      "spaceId": "f2-art",
      "atPct": [
-      50,
-      75
+      38,
+      96
      ]
     },
     {
@@ -83,7 +83,7 @@
      "spaceId": "f2-manual",
      "atPct": [
       75,
-      25
+      5
      ]
     },
     {
@@ -95,8 +95,8 @@
      "floorId": "f1-floor",
      "spaceId": "f1-server",
      "atPct": [
-      30,
-      40
+      12,
+      34
      ]
     },
     {
@@ -109,7 +109,7 @@
      "spaceId": "f1-arcade",
      "atPct": [
       50,
-      85
+      96
      ]
     }
    ]

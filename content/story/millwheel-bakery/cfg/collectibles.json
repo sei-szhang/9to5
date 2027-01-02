@@ -18,7 +18,7 @@
      "spaceId": "f1-shop",
      "atPct": [
       9,
-      75
+      94
      ]
     },
     {
@@ -30,8 +30,8 @@
      "floorId": "f1-floor",
      "spaceId": "f1-pantry",
      "atPct": [
-      30,
-      40
+      21,
+      52
      ]
     },
     {
@@ -43,7 +43,7 @@
      "floorId": "f1-floor",
      "spaceId": "f1-cellar",
      "atPct": [
-      18,
+      5,
       33
      ]
     },
@@ -69,8 +69,8 @@
      "floorId": "f2-floor",
      "spaceId": "f2-mixing",
      "atPct": [
-      54,
-      68
+      88,
+      54
      ]
     },
     {
@@ -95,7 +95,7 @@
      "floorId": "f2-floor",
      "spaceId": "f2-tasting",
      "atPct": [
-      83,
+      96,
       48
      ]
     },
@@ -108,8 +108,8 @@
      "floorId": "f3-floor",
      "spaceId": "f3-loft",
      "atPct": [
-      79,
-      82
+      84,
+      86
      ]
     }
    ]

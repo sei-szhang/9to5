@@ -17,7 +17,7 @@
      "floorId": "f1-floor",
      "spaceId": "f1-front-desk",
      "atPct": [
-      20,
+      5,
       30
      ]
     },
@@ -30,7 +30,7 @@
      "floorId": "f1-floor",
      "spaceId": "f1-cafe",
      "atPct": [
-      80,
+      95,
       70
      ]
     },
@@ -43,8 +43,8 @@
      "floorId": "f1-floor",
      "spaceId": "f1-loading-dock",
      "atPct": [
-      20,
-      75
+      9,
+      71
      ]
     },
     {
@@ -56,8 +56,8 @@
      "floorId": "f1-floor",
      "spaceId": "f1-sea-gallery",
      "atPct": [
-      20,
-      25
+      18,
+      23
      ]
     },
     {
@@ -69,8 +69,8 @@
      "floorId": "f1-floor",
      "spaceId": "f1-clock-room",
      "atPct": [
-      70,
-      75
+      78,
+      77
      ]
     },
     {
@@ -109,7 +109,7 @@
      "spaceId": "f1-workshop",
      "atPct": [
       50,
-      75
+      97
      ]
     }
    ]

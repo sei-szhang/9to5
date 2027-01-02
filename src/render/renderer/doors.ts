@@ -1,4 +1,5 @@
 import { DoorFrames, type DoorFrameState } from "../door-frames";
+import { EXIT_DOOR_COLORS, exitHardware, exitMat, exitWindows } from "../exit-doors";
 import { type ConnectorState } from "../connector-labels";
 import * as THREE from "three";
 import {
@@ -21,6 +22,15 @@ import { stepDoors } from "./door-steps";
 
 /** Seconds a door takes to swing or slide fully open or shut. */
 const DOOR_ANIMATE_S = 0.35;
+
+/** Adds one instanced batch of door parts, one shape for each door of `list`. */
+type MakeDoorBatch = (
+  kind: "door-leaf" | "door-glass" | "door-knob" | `exit-${"hardware" | "window" | "mat"}`,
+  list: readonly DynamicDoor[],
+  material: THREE.Material,
+  shape: DoorBatch["shape"],
+  geometry?: THREE.BufferGeometry,
+) => void;
 
 /** Doors: frames, locks and animation. */
 export abstract class RendererDoors extends RendererState {
@@ -67,14 +77,10 @@ export abstract class RendererDoors extends RendererState {
   ): void {
     this.doorOpen = new Map(doors.map((d) => [d.door.id, { now: 0, target: 0 }]));
     const colorOf = (d: DynamicDoor): string =>
-      finishes?.doors?.get(d.door.id) ?? finishes?.defaultDoor ?? PALETTE.door;
-    const make = (
-      kind: "door-leaf" | "door-glass" | "door-knob",
-      list: readonly DynamicDoor[],
-      material: THREE.Material,
-      shape: DoorBatch["shape"],
-      geometry: THREE.BufferGeometry = unitBox(),
-    ): void => {
+      d.door.exterior
+        ? EXIT_DOOR_COLORS.leaf
+        : (finishes?.doors?.get(d.door.id) ?? finishes?.defaultDoor ?? PALETTE.door);
+    const make: MakeDoorBatch = (kind, list, material, shape, geometry = unitBox()) => {
       if (list.length === 0) return;
       const offsets: number[] = [];
       let count = 0;
@@ -84,6 +90,10 @@ export abstract class RendererDoors extends RendererState {
       }
       const mesh = new THREE.InstancedMesh(geometry, material, Math.max(1, count));
       mesh.name = `boxes:${kind}`;
+      if (kind === "exit-hardware" || kind === "exit-window") {
+        mesh.userData.pick = "box";
+        mesh.userData.doorPart = true;
+      }
       // Glass is not picked or sight-blocking: a click or a look goes through it into the room.
       if (kind === "door-knob") {
         mesh.userData.pick = "box";
@@ -111,9 +121,11 @@ export abstract class RendererDoors extends RendererState {
     make("door-leaf", doors, new THREE.MeshLambertMaterial(), (d, o) =>
       d.door.glazed ? glazedParts(d.door, config, o).frame : hingedLeaves(d.door, config, o),
     );
+    this.addExitDoors(make, doors, config);
+    // A way out has a push bar instead of a knob.
     make(
       "door-knob",
-      doors,
+      doors.filter((d) => !d.door.exterior),
       new THREE.MeshLambertMaterial({ color: skin().knob.color }),
       (d, o) => doorKnobs(d.door, config, o),
       knobGeometry(config.doorLeafThicknessM),
@@ -129,6 +141,26 @@ export abstract class RendererDoors extends RendererState {
       }),
       (d, o) => glazedParts(d.door, config, o).glass,
     );
+  }
+
+  /** What tells the doors out of the building apart (SCR-2592). */
+  private addExitDoors(
+    make: MakeDoorBatch,
+    doors: readonly DynamicDoor[],
+    config: WorldConfig,
+  ): void {
+    const exits = doors.filter((d) => d.door.exterior);
+    const lambert = (color: string): THREE.Material => new THREE.MeshLambertMaterial({ color });
+    make("exit-hardware", exits, lambert(EXIT_DOOR_COLORS.metal), (d, o) =>
+      exitHardware(d.door, config, o),
+    );
+    make(
+      "exit-window",
+      exits,
+      new THREE.MeshBasicMaterial({ color: EXIT_DOOR_COLORS.daylight }),
+      (d, o) => exitWindows(d.door, config, o),
+    );
+    make("exit-mat", exits, lambert(EXIT_DOOR_COLORS.mat), (d) => [exitMat(d.door)]);
   }
 
   private placeDoor(batch: DoorBatch, i: number, open: number): void {

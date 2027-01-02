@@ -132,23 +132,7 @@ const pickups = [
   "mast-box",
 ];
 
-/** A spot in a room as a share of its bounding box, which is how a collectible is placed. */
-const pct = (id, [x, y]) => {
-  const poly = ROOMS.find((r) => r.id === id).poly;
-  const share = (v, list) =>
-    Math.round(((v - Math.min(...list)) / (Math.max(...list) - Math.min(...list))) * 100);
-  return [
-    share(
-      x,
-      poly.map((p) => p[0]),
-    ),
-    share(
-      y,
-      poly.map((p) => p[1]),
-    ),
-  ];
-};
-const stub = (id, name, hint, flavor, room, at) => [id, name, hint, flavor, room, pct(room, at)];
+const stub = (id, name, hint, flavor, room, at) => [id, name, hint, flavor, room, at];
 
 const collectibles = {
   set: { id: "boarding-stubs", name: "The boarding stubs" },
@@ -159,7 +143,7 @@ const collectibles = {
       "Where everyone comes in.",
       "Flight 001. The pilot signed it twice, to be sure.",
       "arrivals",
-      [44, 3],
+      [85, 93],
     ),
     stub(
       "stub-dog",
@@ -167,7 +151,7 @@ const collectibles = {
       "Among things nobody came back for.",
       "One dog, window seat. The dog did not enjoy the window.",
       "lost",
-      [5, 33],
+      [9, 85],
     ),
     stub(
       "stub-zero",
@@ -175,7 +159,7 @@ const collectibles = {
       "Somewhere kept very cold.",
       "A misprint, framed by nobody. Somebody sat in it anyway.",
       "cold",
-      [47, 9],
+      [73, 21],
     ),
     stub(
       "stub-fog",
@@ -183,7 +167,7 @@ const collectibles = {
       "Where the old paper is filed.",
       "Every flight that night is marked late, and then, gently, arrived.",
       "records",
-      [22, 36],
+      [26, 60],
     ),
     stub(
       "stub-wedding",
@@ -191,7 +175,7 @@ const collectibles = {
       "Past the shops.",
       "Twelve seats and one very large hat, booked as a thirteenth.",
       "kiosk",
-      [46, 25],
+      [94, 80],
     ),
     stub(
       "stub-comet",
@@ -199,7 +183,7 @@ const collectibles = {
       "Out at the stand for special guests.",
       "The comet was on time. The clouds were not.",
       "gatec",
-      [29, 34],
+      [20, 7],
     ),
     stub(
       "stub-child",
@@ -207,7 +191,7 @@ const collectibles = {
       "Where the first gate stands.",
       "Crayon, with a star for the pilot. It was honored.",
       "gatea",
-      [10, 7],
+      [83, 70],
     ),
     stub(
       "stub-chief",
@@ -215,7 +199,7 @@ const collectibles = {
       "As high as you can go.",
       "Seat 7, age nine. In the margin: I will run this.",
       "mast",
-      [44.5, 27],
+      [77, 76],
     ),
   ],
 };

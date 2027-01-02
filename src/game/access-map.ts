@@ -3,7 +3,7 @@ import type { Simulation } from "../sim";
 import { connectorUse } from "../sim";
 import type { BuildingSpec } from "../core";
 import type { AccessState } from "../workweek";
-import type { FloorModel } from "../world";
+import { beyondDoor, roomAt, type FloorModel } from "../world";
 import type { Discovery, MapMarker } from "./discovery";
 
 /**
@@ -39,17 +39,22 @@ export function encounterAccess(discovery: Discovery, access: AccessState, sim: 
 }
 
 /** Hover text of a known lock: why it is shut, or that it is open now. */
-function accessLabel(access: AccessState, id: string): string {
-  return access.message(id) ?? `${access.nameOf(id)} is unlocked.`;
+function accessLabel(access: AccessState, id: string, leadsTo?: string): string {
+  return access.message(id, leadsTo) ?? `${leadsTo ?? access.nameOf(id)} is unlocked.`;
 }
 
-/** Padlock symbols of the known doors of a floor. */
+/**
+ * Padlock symbols of the known doors of a floor. With the player standing `at` a room of a door,
+ * the door is named after the room on its other side (SCR-2590).
+ */
 export function accessMarkers(
   discovery: Discovery,
   access: AccessState | undefined,
   model: FloorModel,
+  at?: Vec2,
 ): MapMarker[] {
   if (!access) return [];
+  const here = at && roomAt(model, at)?.id;
   return model.geometry.doors.flatMap((d): MapMarker[] => {
     const id = d.door.id;
     const status = access.status(id);
@@ -62,7 +67,13 @@ export function accessMarkers(
         roomId: d.roomIds[0] ?? "",
         position,
         kind: status,
-        label: accessLabel(access, id),
+        label: accessLabel(
+          access,
+          id,
+          at && here !== undefined && !d.door.exterior && d.roomIds.includes(here)
+            ? beyondDoor(model, d, at)
+            : undefined,
+        ),
         always: true,
       },
     ];

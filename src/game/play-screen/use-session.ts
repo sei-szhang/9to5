@@ -101,6 +101,7 @@ export function useAssistedSession(
     | "setHud"
     | "setLoading"
     | "openSpot"
+    | "openExit"
     | "see"
     | "pickup"
     | "enterRoom"
@@ -189,6 +190,8 @@ interface SessionSetters {
   readonly openMap: () => void;
   readonly openDisplay: () => void;
   readonly openSpot: (id: string) => void;
+  /** Asks whether to leave work, at an open door out (SCR-2591). */
+  readonly openExit: () => void;
   readonly greet: (id: string) => void;
   readonly peerGreet: (id: string, text: string, near: boolean) => void;
   readonly sound: (sound: SessionSound) => void;
@@ -281,8 +284,12 @@ export function spotHandlers(
   recap: Recap,
   ww: PlayWorkWeek,
   sounds: ReturnType<typeof useSounds>,
-): Pick<SessionSetters, "openSpot" | "see" | "pickup" | "enterRoom" | "sound"> {
+): Pick<SessionSetters, "openSpot" | "openExit" | "see" | "pickup" | "enterRoom" | "sound"> {
   return {
+    openExit: () => {
+      // A run with nothing to leave (a Challenge) keeps its doors shut.
+      if (ww.run?.goHome()?.ready) ww.setModal({ t: "leave" });
+    },
     sound: sounds.hear,
     see: (ids) => {
       ww.run?.see(ids);
@@ -418,6 +425,7 @@ function sessionOptions(
       });
     },
     onSpot: set.openSpot,
+    onExitDoor: set.openExit,
     onManual: set.manual,
     ...greetingHooks(set),
     onSound: set.sound,

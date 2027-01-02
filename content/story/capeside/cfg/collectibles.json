@@ -17,8 +17,8 @@
      "floorId": "f4-floor",
      "spaceId": "f4-costume",
      "atPct": [
-      28,
-      84
+      30,
+      88
      ]
     },
     {
@@ -31,7 +31,7 @@
      "spaceId": "f1-tools",
      "atPct": [
       20,
-      75
+      91
      ]
     },
     {
@@ -43,7 +43,7 @@
      "floorId": "f2-floor",
      "spaceId": "f2-booth1",
      "atPct": [
-      82,
+      91,
       80
      ]
     },
@@ -56,8 +56,8 @@
      "floorId": "f4-floor",
      "spaceId": "f4-memorial",
      "atPct": [
-      9,
-      59
+      7,
+      58
      ]
     },
     {
@@ -82,7 +82,7 @@
      "floorId": "f3-floor",
      "spaceId": "f3-testcell",
      "atPct": [
-      85,
+      94,
       82
      ]
     },
@@ -109,7 +109,7 @@
      "spaceId": "f2-post",
      "atPct": [
       20,
-      80
+      91
      ]
     }
    ]

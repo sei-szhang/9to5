@@ -271,7 +271,7 @@ const collectibles = {
       "Near the front desk's first drawer.",
       "The first ticket ever torn: a rock from the moon, or from the yard.",
       "front-desk",
-      [20, 30],
+      [5, 30],
     ],
     [
       "spoon",
@@ -279,7 +279,7 @@ const collectibles = {
       "Where the cake is.",
       "Catalogue number 15. Nobody has explained it.",
       "cafe",
-      [80, 70],
+      [95, 70],
     ],
     [
       "flood",
@@ -287,7 +287,7 @@ const collectibles = {
       "Where the crates arrive.",
       "The museum opened anyway. Visitors wore boots.",
       "loading-dock",
-      [20, 75],
+      [9, 71],
     ],
     [
       "first-whale",
@@ -295,7 +295,7 @@ const collectibles = {
       "Under a large pair of bones.",
       "A crowd of four hundred and one very small dog.",
       "sea-gallery",
-      [20, 25],
+      [18, 23],
     ],
     [
       "clock-week",
@@ -303,7 +303,7 @@ const collectibles = {
       "Somewhere that ticks.",
       "Every clock struck at once. Once.",
       "clock-room",
-      [70, 75],
+      [78, 77],
     ],
     [
       "mummy",
@@ -327,7 +327,7 @@ const collectibles = {
       "Where the old glue pot is.",
       "A ticket with no number, only a star.",
       "workshop",
-      [50, 75],
+      [50, 97],
     ],
   ],
 };

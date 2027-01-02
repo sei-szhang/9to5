@@ -5,3 +5,5 @@
   many social questions.
 - **Not now** stays on the join-meeting prompt: it postpones joining and declines nothing.
 - A meeting is left only by the day ending, which keeps what was earned.
+- The Box Art War's vibe and power goals drop from 8 and 13 to 6 and 10. With one question per
+  person the average simulated player passed 43 % of weeks, below the Hard band; now 60 %.

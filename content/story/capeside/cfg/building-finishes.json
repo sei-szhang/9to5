@@ -215,5 +215,35 @@
    "spaceId": "f5-loft",
    "presetId": "hut"
   }
- ]
+ ],
+ "scenarios": {
+  "secret-identities": {
+   "roomOverrides": [
+    {
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "presetId": "press"
+    },
+    {
+     "floorId": "f1-floor",
+     "spaceId": "f1-bay",
+     "presetId": "dusk"
+    }
+   ]
+  },
+  "villains-intern": {
+   "roomOverrides": [
+    {
+     "floorId": "f2-floor",
+     "spaceId": "f2-desk",
+     "presetId": "gloom"
+    },
+    {
+     "floorId": "f1-floor",
+     "spaceId": "f1-bay",
+     "presetId": "dusk"
+    }
+   ]
+  }
+ }
 }

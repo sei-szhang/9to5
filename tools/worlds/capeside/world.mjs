@@ -2,6 +2,7 @@
 // pictures and things to find. People are in people.mjs, the three weeks in s1.mjs to s3.mjs.
 //
 //   node tools/build-world.mjs capeside
+import { LOOKS, LOOK_PRESETS } from "./looks.mjs";
 import { IMAGES } from "./art.mjs";
 import { polar } from "../geometry.mjs";
 import { blueprint } from "./geometry.mjs";
@@ -221,6 +222,7 @@ const furnishings = [
   def("crates", "Crates", "furniture", [1.1, 0.8], { copy: "toy-crates" }),
   def("planter", "Planter", "decor", [1.2, 0.45], { copy: "planter" }),
   def("plant", "Plant", "decor", [0.45, 0.45], { modelKey: "plant" }),
+  def("bunting", "Bunting", "decor", [3.4, 0.19], { copy: "bunting", solid: false }),
 ];
 
 // [id, furnishing, room, [x, y], yaw, extra]: from the room's top left corner, or from the tower's
@@ -509,6 +511,7 @@ export const world = {
     { id: "memorial", label: "Memorial hall: sepia", floorColor: "#7A5A3A", wallColor: "#E8D7B5" },
     { id: "roof", label: "Rooftop: tar and sky", floorColor: "#3A3F4A", wallColor: "#8FC7F0" },
     { id: "hut", label: "Huts: planks", floorColor: "#9C7048", wallColor: "#F2C9A0" },
+    ...LOOK_PRESETS,
   ],
   furnishings,
   placements: placements.map(placed),
@@ -576,5 +579,5 @@ export const world = {
     title: "Heroic, Mostly",
     mood: "Comic book swagger at desk size: muted brass, surf guitar, finger snaps and a bouncy bass, heroic but small and cheeky.",
   },
-  scenarios: [S1, S2, S3].map(withBriefings),
+  scenarios: [S1, S2, S3].map(withBriefings).map((s) => ({ ...s, look: LOOKS[s.id] })),
 };

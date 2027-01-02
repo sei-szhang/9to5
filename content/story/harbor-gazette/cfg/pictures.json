@@ -205,5 +205,165 @@
     "fri"
    ]
   }
- ]
+ ],
+ "scenarios": {
+  "stop-the-press": {
+   "pictures": [
+    {
+     "id": "m-count",
+     "imageId": "hg-countdown",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 2.14,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "mon",
+      "tue",
+      "wed"
+     ]
+    },
+    {
+     "id": "m-hundred",
+     "imageId": "hg-hundred",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 2.14,
+     "bottomM": 1,
+     "widthM": 1.8,
+     "heightM": 1.15,
+     "days": [
+      "thu",
+      "fri"
+     ]
+    }
+   ]
+  },
+  "extra-extra": {
+   "pictures": [
+    {
+     "id": "m-pins",
+     "imageId": "hg-pins",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "on": "floor",
+     "atPct": [
+      48,
+      55
+     ],
+     "widthM": 2.4,
+     "heightM": 1.8,
+     "popup": {
+      "title": "The wall, on the floor",
+      "text": "Three claims, red string, and one coffee ring marked “deed?”."
+     }
+    },
+    {
+     "id": "m-first",
+     "imageId": "hg-first",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "on": "wall",
+     "side": "east",
+     "offsetM": 4.69,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15,
+     "popup": {
+      "title": "The Centennial Edition",
+      "text": "Framed last Friday. A Tidewire printout is taped across one corner."
+     }
+    },
+    {
+     "id": "m-claims",
+     "imageId": "hg-claims",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 2.14,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "tue",
+      "wed",
+      "thu"
+     ]
+    }
+   ]
+  },
+  "final-edition": {
+   "pictures": [
+    {
+     "id": "m-papers",
+     "imageId": "hg-papers",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "on": "floor",
+     "atPct": [
+      45,
+      55
+     ],
+     "widthM": 4.2,
+     "heightM": 3.2,
+     "popup": {
+      "title": "The small print",
+      "text": "Page forty of the sale. Somebody has underlined “the morgue”."
+     }
+    },
+    {
+     "id": "m-sold",
+     "imageId": "hg-sold",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 2.14,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15
+    },
+    {
+     "id": "m-packed",
+     "imageId": "hg-boxes",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "on": "wall",
+     "side": "east",
+     "offsetM": 4.69,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ]
+    },
+    {
+     "id": "m-prints",
+     "imageId": "hg-prints",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "on": "floor",
+     "atPct": [
+      40,
+      28
+     ],
+     "widthM": 1.6,
+     "heightM": 1.2,
+     "days": [
+      "thu",
+      "fri"
+     ]
+    }
+   ]
+  }
+ }
 }

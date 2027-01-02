@@ -93,6 +93,18 @@
    "label": "Roof door: harbor light",
    "floorColor": "#5f6a6c",
    "wallColor": "#b4ccd4"
+  },
+  {
+   "id": "extra",
+   "label": "Extra! bright newsprint",
+   "floorColor": "#B9B2A0",
+   "wallColor": "#F2EEDF"
+  },
+  {
+   "id": "lastpage",
+   "label": "Last edition: ink",
+   "floorColor": "#55555C",
+   "wallColor": "#8C8C94"
   }
  ]
 }

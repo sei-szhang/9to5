@@ -310,6 +310,18 @@
    ],
    "modelKey": "base-workbench",
    "tint": "#6b3a2a"
+  },
+  {
+   "id": "bunting",
+   "label": "Bunting",
+   "kind": "decor",
+   "sizeM": [
+    3.4,
+    0.19
+   ],
+   "solid": false,
+   "modelKey": "base-bunting",
+   "tint": "#6b3a2a"
   }
  ]
 }

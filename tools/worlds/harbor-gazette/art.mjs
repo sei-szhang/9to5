@@ -3,6 +3,8 @@ import { cup, lampost, paper, person } from "../props.mjs";
 import { meetingPicture, figure } from "../meeting-art.mjs";
 import { PEOPLE } from "./people.mjs";
 import { makeStudio } from "../studio.mjs";
+import { motifImages } from "../look-art.mjs";
+import { LOOK_ART } from "./looks.mjs";
 
 const INK = "#1b1b20";
 const PAPER = "#e9e4d6";
@@ -794,4 +796,5 @@ export const IMAGES = [
       },
     }),
   },
+  ...motifImages(sheet, LOOK_ART),
 ];

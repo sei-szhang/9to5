@@ -600,5 +600,213 @@
     28
    ]
   }
- ]
+ ],
+ "scenarios": {
+  "festival-rush": {
+   "placements": [
+    {
+     "id": "fest-bunting",
+     "furnishingId": "bunting",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      20,
+      0.95
+     ],
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ]
+    }
+   ]
+  },
+  "lost-luggage": {
+   "placements": [
+    {
+     "id": "pylon",
+     "furnishingId": "pylon",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      8.6,
+      3.2
+     ],
+     "canStart": true
+    },
+    {
+     "id": "arrivals-locker",
+     "furnishingId": "locker",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      25,
+      0.35
+     ]
+    },
+    {
+     "id": "arrivals-pods",
+     "furnishingId": "pod-seat",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      33,
+      0.55
+     ]
+    },
+    {
+     "id": "arrivals-pods-b",
+     "furnishingId": "pod-seat",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      37,
+      0.55
+     ]
+    },
+    {
+     "id": "arrivals-tree",
+     "furnishingId": "sky-tree",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      17,
+      1
+     ]
+    },
+    {
+     "id": "lost-rack",
+     "furnishingId": "rack",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      4.4,
+      0.5
+     ]
+    },
+    {
+     "id": "lost-locker",
+     "furnishingId": "locker",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      7,
+      0.35
+     ]
+    },
+    {
+     "id": "lost-cart",
+     "furnishingId": "cart",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 30,
+     "at": [
+      4,
+      2.4
+     ]
+    },
+    {
+     "id": "lost-cart-2",
+     "furnishingId": "cart",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 340,
+     "at": [
+      12.5,
+      3.6
+     ]
+    }
+   ]
+  },
+  "mayors-flight": {
+   "placements": [
+    {
+     "id": "pylon",
+     "furnishingId": "pylon",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      6,
+      3.6
+     ],
+     "canStart": true
+    },
+    {
+     "id": "arrivals-locker",
+     "furnishingId": "locker",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      46,
+      0.35
+     ]
+    },
+    {
+     "id": "arrivals-pods",
+     "furnishingId": "pod-seat",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      33,
+      0.55
+     ]
+    },
+    {
+     "id": "arrivals-pods-b",
+     "furnishingId": "pod-seat",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      37,
+      0.55
+     ]
+    },
+    {
+     "id": "arrivals-tree",
+     "furnishingId": "sky-tree",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      17,
+      1
+     ]
+    },
+    {
+     "id": "state-tree",
+     "furnishingId": "sky-tree",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      23,
+      1
+     ]
+    },
+    {
+     "id": "state-kiosk",
+     "furnishingId": "kiosk",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "yawDeg": 0,
+     "at": [
+      28,
+      0.6
+     ]
+    }
+   ]
+  }
+ }
 }

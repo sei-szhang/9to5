@@ -3,6 +3,7 @@
 // s1.mjs to s3.mjs.
 //
 //   node tools/build-world.mjs skyport-nine
+import { LOOKS, LOOK_PRESETS } from "./looks.mjs";
 import { IMAGES } from "./art.mjs";
 import { blueprint, ROOMS } from "./geometry.mjs";
 import * as models from "./models.mjs";
@@ -39,6 +40,7 @@ const furnishings = [
   def("cart", "Luggage cart", "pickup", [1.5, 0.7], { model: models.cart }),
   def("rack", "Rack", "pickup", [1.5, 0.45], { model: models.rack }),
   def("locker", "Lockers", "pickup", [1.3, 0.45], { model: models.locker }),
+  def("bunting", "Bunting", "decor", [3.4, 0.19], { copy: "bunting", solid: false }),
 ];
 
 // [id, furnishing, room, [x, y], yaw, extra] in plan meters. Yaw 0 faces south, 90 west, 180
@@ -295,6 +297,7 @@ export const world = {
     { id: "deck", label: "Deck: open sky", floorColor: "#22263A", wallColor: "#3D4C8A" },
     { id: "tower", label: "Tower: dusk", floorColor: "#3A2F63", wallColor: "#D9CCFF" },
     { id: "mast", label: "Mast: rain", floorColor: "#2E3D52", wallColor: "#A7C4D9" },
+    ...LOOK_PRESETS,
   ],
   furnishings,
   placements,
@@ -353,5 +356,5 @@ export const world = {
     title: "Departure Chime",
     mood: "Bright synthwave with a calm pulse: warm pads, a plucked arpeggio, a soft kick and a chime like a departure call.",
   },
-  scenarios: [S1, S2, S3],
+  scenarios: [S1, S2, S3].map((s) => ({ ...s, look: LOOKS[s.id] })),
 };

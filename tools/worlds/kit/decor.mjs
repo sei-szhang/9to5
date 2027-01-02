@@ -1,5 +1,6 @@
 /** What makes the building a place: collectibles, pictures and music. */
 import { round } from "./common.mjs";
+import { scenarioParts } from "./looks.mjs";
 
 /** Writes the collectibles, the images and where pictures hang. */
 export function writePictures({ world, write, head, spot, scale }) {
@@ -21,21 +22,31 @@ export function writePictures({ world, write, head, spot, scale }) {
     ],
   });
   write("lib/image-bank.json", { ...head("image-bank", "Images"), images: world.images });
+  /** A wall picture, or one on the floor when its side is "floor" (then `offsetM` is `atPct`). */
+  const entry = ([id, imageId, room, side, offsetM, widthM, heightM, extra]) => ({
+    id,
+    imageId,
+    ...spot.at(room),
+    ...(side === "floor"
+      ? { on: "floor", atPct: offsetM }
+      : {
+          on: "wall",
+          side,
+          offsetM: offsetM === undefined ? undefined : round(offsetM * scale),
+          bottomM: 1,
+        }),
+    widthM,
+    heightM,
+    ...(extra ?? {}),
+  });
   write("cfg/pictures.json", {
     ...head("picture-layout", "Pictures"),
     buildingId: world.building.id,
     desktopImageId: "logo-mark",
-    pictures: world.pictures.map(([id, imageId, room, side, offsetM, widthM, heightM, extra]) => ({
-      id,
-      imageId,
-      ...spot.at(room),
-      on: "wall",
-      side,
-      offsetM: offsetM === undefined ? undefined : round(offsetM * scale),
-      bottomM: 1,
-      widthM,
-      heightM,
-      ...(extra ?? {}),
+    pictures: world.pictures.map(entry),
+    ...scenarioParts(world, (look) => ({
+      pictures: (look.pictures ?? []).map(entry),
+      remove: look.removePictures,
     })),
   });
 }

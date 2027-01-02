@@ -113,5 +113,40 @@
    "spaceId": "f1-odunsi-kitchen",
    "presetId": "odunsi-cool"
   }
- ]
+ ],
+ "scenarios": {
+  "first-project": {
+   "roomOverrides": [
+    {
+     "floorId": "f1-floor",
+     "spaceId": "f1-library",
+     "presetId": "river"
+    },
+    {
+     "floorId": "f1-floor",
+     "spaceId": "f1-commons",
+     "presetId": "crit"
+    }
+   ]
+  },
+  "one-year-on": {
+   "roomOverrides": [
+    {
+     "floorId": "f1-floor",
+     "spaceId": "f1-library",
+     "presetId": "overdue"
+    },
+    {
+     "floorId": "f1-floor",
+     "spaceId": "f1-commons",
+     "presetId": "tired"
+    },
+    {
+     "floorId": "f1-floor",
+     "spaceId": "f1-gallery",
+     "presetId": "tired"
+    }
+   ]
+  }
+ }
 }

@@ -85,3 +85,7 @@ export const wall = (
   heightM,
   { ...(popup ? { popup: { title: popup[0], text: popup[1] } } : {}), ...more },
 ];
+
+/** A picture laid on the floor, its middle at `atPct` of the room. */
+export const floor = (id, image, room, atPct, popup, widthM = 1.5, heightM = 1.1, more = {}) =>
+  wall(id, image, room, "floor", atPct, popup, widthM, heightM, more);

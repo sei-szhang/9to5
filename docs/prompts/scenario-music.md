@@ -1,19 +1,19 @@
 # Music for each world
 
 Prompts for the music of the eight [story worlds](../world-designs/story/story-worlds.md). Each world has
-a **world prompt** for its first song and, right below it, a prompt each for **Song 2** and **Song 3**,
-which build on the first. Music AIs make one song at a time, so each prompt asks for one.
+a **world prompt** for its first song. The [follow-up songs](#follow-up-songs) prompts at the end build
+on it, for any world: Song 2, Song 3 and Song N. Music AIs make one song at a time, so each prompt
+asks for one.
 
 **How to use:** copy a box (each has a copy button) and paste it into any AI that makes audio. The
-world prompt works on its own. Then paste Song 2 and Song 3, one at a time, into the same chat. In a
-new chat, paste the world prompt first and attach the earlier songs. Use Song 2 or Song 3 again for
-more variations.
+world prompt works on its own. Then paste the [follow-up prompts](#follow-up-songs), one at a time,
+into the same chat. In a new chat, paste the world prompt first and attach the earlier songs.
 
 **If a tool blocks a world prompt:** delete THE GAME, THE WORLD and SCENARIOS, and replace the first
 paragraph with "Compose a background theme for a friendly video game." What is left describes only
 the sound.
 
-[Topple & Co.](#topple--co) · [The Millwheel Bakery](#the-millwheel-bakery) · [The Little Museum](#the-little-museum) · [Two Names on the Door](#two-names-on-the-door) · [Capeside Support](#capeside-support) · [Bitmap Basement](#bitmap-basement) · [The Harbor Gazette](#the-harbor-gazette) · [Skyport Nine](#skyport-nine)
+[Topple & Co.](#topple--co) · [The Millwheel Bakery](#the-millwheel-bakery) · [The Little Museum](#the-little-museum) · [Two Names on the Door](#two-names-on-the-door) · [Capeside Support](#capeside-support) · [Bitmap Basement](#bitmap-basement) · [The Harbor Gazette](#the-harbor-gazette) · [Skyport Nine](#skyport-nine) · [Follow-up songs](#follow-up-songs)
 
 ## Topple & Co.
 
@@ -85,48 +85,6 @@ FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS.
 ```
 
-**Song 2:** paste this into the same chat once the first song is made. Save it as `topple-and-co-2.mp3`.
-
-```text
-Using the song you just made as Song 1, create 1 new song for the same game
-world. Songs 1 to 3 tell one continuing story in three episodes, and each
-plays in a different level of that world.
-
-This is Song 2, the middle of the story. Things get busier and the stakes
-rise.
-
-Keep from Song 1: the world, the overall style, the core instruments, and a
-short melody that returns in a new form.
-
-Make it clearly different from Song 1: its own main melody, tempo, rhythm,
-mood and lead instrument. A listener should know within seconds that it is a
-different song, and still hear that the two belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1.
-```
-
-**Song 3:** paste this next, in the same chat. Save it as `topple-and-co-3.mp3`.
-
-```text
-Create 1 more new song for the same game world, following Song 1 and Song 2.
-
-This is Song 3, the finale of the story. The most is at stake, and it ends in
-a satisfying payoff.
-
-Keep from Songs 1 and 2: the world, the overall style, the core instruments,
-and the short melody from Song 1, now in its fullest form.
-
-Make it clearly different from both: its own main melody, tempo, rhythm, mood
-and lead instrument. A listener should know within seconds which of the three
-songs is playing, and still hear that they belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1 or Song 2.
-```
-
 ## The Millwheel Bakery
 
 ### The Millwheel Bakery: whole world
@@ -192,48 +150,6 @@ FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS.
 ```
 
-**Song 2:** paste this into the same chat once the first song is made. Save it as `millwheel-bakery-2.mp3`.
-
-```text
-Using the song you just made as Song 1, create 1 new song for the same game
-world. Songs 1 to 3 tell one continuing story in three episodes, and each
-plays in a different level of that world.
-
-This is Song 2, the middle of the story. Things get busier and the stakes
-rise.
-
-Keep from Song 1: the world, the overall style, the core instruments, and a
-short melody that returns in a new form.
-
-Make it clearly different from Song 1: its own main melody, tempo, rhythm,
-mood and lead instrument. A listener should know within seconds that it is a
-different song, and still hear that the two belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1.
-```
-
-**Song 3:** paste this next, in the same chat. Save it as `millwheel-bakery-3.mp3`.
-
-```text
-Create 1 more new song for the same game world, following Song 1 and Song 2.
-
-This is Song 3, the finale of the story. The most is at stake, and it ends in
-a satisfying payoff.
-
-Keep from Songs 1 and 2: the world, the overall style, the core instruments,
-and the short melody from Song 1, now in its fullest form.
-
-Make it clearly different from both: its own main melody, tempo, rhythm, mood
-and lead instrument. A listener should know within seconds which of the three
-songs is playing, and still hear that they belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1 or Song 2.
-```
-
 ## The Little Museum
 
 ### The Little Museum: whole world
@@ -297,48 +213,6 @@ RULES:
 
 FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS.
-```
-
-**Song 2:** paste this into the same chat once the first song is made. Save it as `little-museum-2.mp3`.
-
-```text
-Using the song you just made as Song 1, create 1 new song for the same game
-world. Songs 1 to 3 tell one continuing story in three episodes, and each
-plays in a different level of that world.
-
-This is Song 2, the middle of the story. Things get busier and the stakes
-rise.
-
-Keep from Song 1: the world, the overall style, the core instruments, and a
-short melody that returns in a new form.
-
-Make it clearly different from Song 1: its own main melody, tempo, rhythm,
-mood and lead instrument. A listener should know within seconds that it is a
-different song, and still hear that the two belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1.
-```
-
-**Song 3:** paste this next, in the same chat. Save it as `little-museum-3.mp3`.
-
-```text
-Create 1 more new song for the same game world, following Song 1 and Song 2.
-
-This is Song 3, the finale of the story. The most is at stake, and it ends in
-a satisfying payoff.
-
-Keep from Songs 1 and 2: the world, the overall style, the core instruments,
-and the short melody from Song 1, now in its fullest form.
-
-Make it clearly different from both: its own main melody, tempo, rhythm, mood
-and lead instrument. A listener should know within seconds which of the three
-songs is playing, and still hear that they belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1 or Song 2.
 ```
 
 ## Two Names on the Door
@@ -407,48 +281,6 @@ FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS.
 ```
 
-**Song 2:** paste this into the same chat once the first song is made. Save it as `two-names-2.mp3`.
-
-```text
-Using the song you just made as Song 1, create 1 new song for the same game
-world. Songs 1 to 3 tell one continuing story in three episodes, and each
-plays in a different level of that world.
-
-This is Song 2, the middle of the story. Things get busier and the stakes
-rise.
-
-Keep from Song 1: the world, the overall style, the core instruments, and a
-short melody that returns in a new form.
-
-Make it clearly different from Song 1: its own main melody, tempo, rhythm,
-mood and lead instrument. A listener should know within seconds that it is a
-different song, and still hear that the two belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1.
-```
-
-**Song 3:** paste this next, in the same chat. Save it as `two-names-3.mp3`.
-
-```text
-Create 1 more new song for the same game world, following Song 1 and Song 2.
-
-This is Song 3, the finale of the story. The most is at stake, and it ends in
-a satisfying payoff.
-
-Keep from Songs 1 and 2: the world, the overall style, the core instruments,
-and the short melody from Song 1, now in its fullest form.
-
-Make it clearly different from both: its own main melody, tempo, rhythm, mood
-and lead instrument. A listener should know within seconds which of the three
-songs is playing, and still hear that they belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1 or Song 2.
-```
-
 ## Capeside Support
 
 ### Capeside Support: whole world
@@ -511,48 +343,6 @@ RULES:
 
 FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS.
-```
-
-**Song 2:** paste this into the same chat once the first song is made. Save it as `capeside-2.mp3`.
-
-```text
-Using the song you just made as Song 1, create 1 new song for the same game
-world. Songs 1 to 3 tell one continuing story in three episodes, and each
-plays in a different level of that world.
-
-This is Song 2, the middle of the story. Things get busier and the stakes
-rise.
-
-Keep from Song 1: the world, the overall style, the core instruments, and a
-short melody that returns in a new form.
-
-Make it clearly different from Song 1: its own main melody, tempo, rhythm,
-mood and lead instrument. A listener should know within seconds that it is a
-different song, and still hear that the two belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1.
-```
-
-**Song 3:** paste this next, in the same chat. Save it as `capeside-3.mp3`.
-
-```text
-Create 1 more new song for the same game world, following Song 1 and Song 2.
-
-This is Song 3, the finale of the story. The most is at stake, and it ends in
-a satisfying payoff.
-
-Keep from Songs 1 and 2: the world, the overall style, the core instruments,
-and the short melody from Song 1, now in its fullest form.
-
-Make it clearly different from both: its own main melody, tempo, rhythm, mood
-and lead instrument. A listener should know within seconds which of the three
-songs is playing, and still hear that they belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1 or Song 2.
 ```
 
 ## Bitmap Basement
@@ -618,48 +408,6 @@ FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS.
 ```
 
-**Song 2:** paste this into the same chat once the first song is made. Save it as `bitmap-basement-2.mp3`.
-
-```text
-Using the song you just made as Song 1, create 1 new song for the same game
-world. Songs 1 to 3 tell one continuing story in three episodes, and each
-plays in a different level of that world.
-
-This is Song 2, the middle of the story. Things get busier and the stakes
-rise.
-
-Keep from Song 1: the world, the overall style, the core instruments, and a
-short melody that returns in a new form.
-
-Make it clearly different from Song 1: its own main melody, tempo, rhythm,
-mood and lead instrument. A listener should know within seconds that it is a
-different song, and still hear that the two belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1.
-```
-
-**Song 3:** paste this next, in the same chat. Save it as `bitmap-basement-3.mp3`.
-
-```text
-Create 1 more new song for the same game world, following Song 1 and Song 2.
-
-This is Song 3, the finale of the story. The most is at stake, and it ends in
-a satisfying payoff.
-
-Keep from Songs 1 and 2: the world, the overall style, the core instruments,
-and the short melody from Song 1, now in its fullest form.
-
-Make it clearly different from both: its own main melody, tempo, rhythm, mood
-and lead instrument. A listener should know within seconds which of the three
-songs is playing, and still hear that they belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1 or Song 2.
-```
-
 ## The Harbor Gazette
 
 ### The Harbor Gazette: whole world
@@ -722,48 +470,6 @@ RULES:
 
 FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS.
-```
-
-**Song 2:** paste this into the same chat once the first song is made. Save it as `harbor-gazette-2.mp3`.
-
-```text
-Using the song you just made as Song 1, create 1 new song for the same game
-world. Songs 1 to 3 tell one continuing story in three episodes, and each
-plays in a different level of that world.
-
-This is Song 2, the middle of the story. Things get busier and the stakes
-rise.
-
-Keep from Song 1: the world, the overall style, the core instruments, and a
-short melody that returns in a new form.
-
-Make it clearly different from Song 1: its own main melody, tempo, rhythm,
-mood and lead instrument. A listener should know within seconds that it is a
-different song, and still hear that the two belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1.
-```
-
-**Song 3:** paste this next, in the same chat. Save it as `harbor-gazette-3.mp3`.
-
-```text
-Create 1 more new song for the same game world, following Song 1 and Song 2.
-
-This is Song 3, the finale of the story. The most is at stake, and it ends in
-a satisfying payoff.
-
-Keep from Songs 1 and 2: the world, the overall style, the core instruments,
-and the short melody from Song 1, now in its fullest form.
-
-Make it clearly different from both: its own main melody, tempo, rhythm, mood
-and lead instrument. A listener should know within seconds which of the three
-songs is playing, and still hear that they belong together.
-
-Follow every rule in the original prompt, including length, looping and
-vocals. Be creative, but stay consistent with the world. This is a new song,
-not a remix of Song 1 or Song 2.
 ```
 
 ## Skyport Nine
@@ -832,7 +538,12 @@ FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS.
 ```
 
-**Song 2:** paste this into the same chat once the first song is made. Save it as `skyport-nine-2.mp3`.
+## Follow-up songs
+
+These work for every world. Paste them one at a time into the same chat as the world's first song,
+and save each song as the world's file name with its number, such as `topple-and-co-2.mp3`.
+
+### Song 2
 
 ```text
 Using the song you just made as Song 1, create 1 new song for the same game
@@ -854,7 +565,7 @@ vocals. Be creative, but stay consistent with the world. This is a new song,
 not a remix of Song 1.
 ```
 
-**Song 3:** paste this next, in the same chat. Save it as `skyport-nine-3.mp3`.
+### Song 3
 
 ```text
 Create 1 more new song for the same game world, following Song 1 and Song 2.
@@ -872,4 +583,30 @@ songs is playing, and still hear that they belong together.
 Follow every rule in the original prompt, including length, looping and
 vocals. Be creative, but stay consistent with the world. This is a new song,
 not a remix of Song 1 or Song 2.
+```
+
+### Song N
+
+For any further song. Change the number on the first line before pasting.
+
+```text
+N = 4
+
+Create 1 more new song for the same game world. This is Song N. It follows
+every song you have already made here, and plays in another level of that
+world.
+
+Songs 1 to 3 told the main story. Song N is a new chapter after it: a
+different place, moment or mood in the same world.
+
+Keep from the earlier songs: the world, the overall style, the core
+instruments, and a hint of the short melody from Song 1.
+
+Make it clearly different from every earlier song: its own main melody, tempo,
+rhythm, mood and lead instrument. A listener should know within seconds that
+it is a different song, and still hear that it belongs to the same world.
+
+Follow every rule in the original prompt, including length, looping and
+vocals. Be creative, but stay consistent with the world. This is a new song,
+not a remix of an earlier one.
 ```

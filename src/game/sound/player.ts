@@ -93,8 +93,9 @@ export class SoundPlayer {
         this.buses.set(bus, gain);
       }
       this.setVolumes(this.volumes);
-      // The web build downloads the music now, so changing floors does not wait for it.
-      for (const url of new Set(this.plan.songs)) void fetchSong(url);
+      // The hosted version downloads music and effects now, so that nothing waits for them.
+      for (const url of new Set([...this.plan.songs, ...this.plan.effectFiles]))
+        void fetchSong(url);
       this.startMusic();
     }
     if (this.ctx.state === "suspended") quietly(this.ctx.resume());

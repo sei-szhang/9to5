@@ -1,24 +1,39 @@
-// Browser smoke test of the web version (SCR-1280): serves dist/web under /9to5/, as GitHub Pages
-// does, and checks that songs are downloaded only when wanted, that a missing one does not stop
-// anything, and that an exported world still has its music. The browser blocks sound before a
-// click, as a desktop browser does, and the single file is checked for that too (SCR-1320). Run
-// after `npm run build` and `npm run build:web`.
-import { createReadStream, readFileSync, statSync } from "node:fs";
+// Browser smoke test of the hosted version (SCR-1280, SCR-2550): serves dist/web under /9to5/, as
+// GitHub Pages does, and checks that worlds and songs are downloaded only when wanted, that a
+// download that fails is tried again and then says so, that a missing song does not stop anything,
+// and that an exported world still has its music. The browser blocks sound before a click, as a
+// desktop browser does, and the single file is checked for that too (SCR-1320). Run after
+// `npm run build` and `npm run build:web`.
+import { createReadStream, readdirSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { join } from "node:path";
+import { extname, join, normalize } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 
 const WEB = join(fileURLToPath(new URL("..", import.meta.url)), "dist/web");
 const TIMEOUT = 30_000;
 
+const TYPES = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".json": "application/json",
+  ".mp3": "audio/mpeg",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".woff2": "font/woff2",
+  ".glb": "model/gltf-binary",
+};
+
 const server = createServer((request, response) => {
   const path = decodeURIComponent((request.url ?? "").split("?")[0]);
-  const rel = path === "/9to5/" ? "9to5.html" : /^\/9to5\/(audio\/[\w-]+\.\w+)$/.exec(path)?.[1];
+  const rel = path === "/9to5/" ? "index.html" : /^\/9to5\/(.+)$/.exec(path)?.[1];
   try {
-    const file = join(WEB, rel);
+    const file = normalize(join(WEB, rel));
+    if (!file.startsWith(WEB)) throw new Error("outside the site");
     response.writeHead(200, {
-      "content-type": rel.endsWith(".html") ? "text/html" : "audio/mpeg",
+      "content-type": TYPES[extname(file)] ?? "application/octet-stream",
       "content-length": statSync(file).size,
     });
     createReadStream(file).pipe(response);
@@ -52,28 +67,41 @@ const check = (ok, what) => {
   if (!ok) failures.push(what);
 };
 
-/** A new page that records the songs it asks for and its errors. */
+/** A file's name without the hash of its content: `clock-in-0123456789.mp3` is `clock-in.mp3`. */
+const plain = (url) =>
+  url
+    .split("#")[0]
+    .split("/")
+    .pop()
+    .replace(/-[0-9a-f]{10}(?=\.\w+$)/, "");
+
+/** A new page that records what it downloads and its errors. `broken` names files that fail. */
 async function open(hash = "", broken = () => false) {
   const context = await browser.newContext({
     viewport: { width: 1280, height: 720 },
     acceptDownloads: true,
   });
   const page = await context.newPage();
+  const asked = [];
   const songs = [];
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => {
-    // A song made to fail logs its own 404; everything else is a fault, a CSP refusal included.
+    // A file made to fail logs its own 404; everything else is a fault, a CSP refusal included.
     if (m.type() === "error" && !/status of 404/.test(m.text())) errors.push(m.text());
   });
-  await page.route("**/audio/*", (route) => {
-    const name = route.request().url().split("/").pop();
-    songs.push(name);
+  await page.route("**/assets/*", (route) => {
+    const name = plain(route.request().url());
+    asked.push(name);
+    // Effects are sounds too; the songs are the long ones.
+    if (name.endsWith(".mp3") && !/^(sfx|hello)-/.test(name)) songs.push(name);
     return broken(name) ? route.fulfill({ status: 404 }) : route.continue();
   });
   await page.goto(`${url}${hash}`);
-  return { page, songs, errors, context };
+  return { page, asked, songs, errors, context };
 }
+
+const worldsOf = (asked) => asked.filter((name) => name.startsWith("world-"));
 
 /** Waits until `done` holds, or for TIMEOUT. */
 async function until(done) {
@@ -196,6 +224,39 @@ try {
   );
   await gone.context.close();
 
+  const lobby = await open("#/play");
+  await lobby.page.getByRole("link", { name: "Play" }).first().waitFor({ timeout: TIMEOUT });
+  await lobby.page.waitForTimeout(1000);
+  check(worldsOf(lobby.asked).length === 0, "the Play list downloads no world");
+  await lobby.page.getByRole("link", { name: "Play" }).first().click();
+  await lobby.page.getByRole("dialog").waitFor({ timeout: TIMEOUT });
+  check(
+    worldsOf(lobby.asked).length === 1,
+    `picking a world downloads it alone (${worldsOf(lobby.asked).join(", ")})`,
+  );
+  check(lobby.errors.length === 0, `Play list without errors ${lobby.errors.join("; ")}`);
+  await lobby.context.close();
+
+  let failed = 0;
+  const flaky = await open("#/play/preset%2Ftopple-and-co", (name) => {
+    if (name !== "world-topple-and-co.json" || failed >= 2) return false;
+    failed += 1;
+    return true;
+  });
+  await flaky.page.locator("canvas").first().waitFor({ timeout: TIMEOUT });
+  check(failed === 2, "a download that fails is tried again");
+  await flaky.context.close();
+
+  let down = true;
+  const dead = await open("#/play/preset%2Ftopple-and-co", (name) => down && /^world-/.test(name));
+  await dead.page.getByText(/Download failed/).waitFor({ timeout: TIMEOUT });
+  check(true, "a world that cannot be downloaded says so");
+  down = false;
+  await dead.page.reload();
+  await dead.page.locator("canvas").first().waitFor({ timeout: TIMEOUT });
+  check(true, "and loads after a reload");
+  await dead.context.close();
+
   const run = await open("#/play/preset%2Ftopple-and-co");
   await run.page.locator("canvas").first().waitFor({ timeout: TIMEOUT });
   await run.page.mouse.click(5, 5);
@@ -213,7 +274,10 @@ try {
   await button.waitFor({ timeout: TIMEOUT });
   const [download] = await Promise.all([edit.page.waitForEvent("download"), button.click()]);
   const zip = readFileSync(await download.path());
-  const song = readFileSync(join(WEB, "audio/topple-and-co-wind-up-waltz.mp3"));
+  const waltz = readdirSync(join(WEB, "assets")).find(
+    (name) => plain(name) === "topple-and-co-wind-up-waltz.mp3",
+  );
+  const song = readFileSync(join(WEB, "assets", waltz));
   check(zip.includes(song.subarray(0, 4096)), "an exported world has its music");
   check(edit.errors.length === 0, `editor without errors ${edit.errors.join("; ")}`);
   await edit.context.close();

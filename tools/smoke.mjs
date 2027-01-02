@@ -382,7 +382,8 @@ try {
     throw new Error("the HUD does not show four social capital bars");
   }
   await shot("3f2-social-capital");
-  // After the work talk only Goodbye is left, and a click anywhere says it (SCR-2543).
+  // After the work talk only Goodbye and a locked Network are left, and a click anywhere still says
+  // Goodbye (SCR-2543, SCR-2670).
   await page
     .getByTestId("dock")
     .getByRole("button", { name: /Work talk/ })
@@ -392,7 +393,9 @@ try {
   await close.waitFor({ timeout: TIMEOUT });
   await shot("3f3-social-circles");
   const choices = await page.getByTestId("dock").getByRole("button").allInnerTexts();
-  if (choices.length !== 1) throw new Error(`expected only Goodbye, saw ${choices.join(", ")}`);
+  const locked = await page.getByTestId("network").getAttribute("aria-disabled");
+  if (choices.length !== 2 || locked !== "true")
+    throw new Error(`expected a locked Network and Goodbye, saw ${choices.join(", ")}`);
   await page.mouse.click(640, 120);
   await page.getByTestId("dock").waitFor({ state: "detached", timeout: TIMEOUT });
 

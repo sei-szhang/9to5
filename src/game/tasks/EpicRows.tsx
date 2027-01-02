@@ -93,8 +93,14 @@ function EpicHeader(props: {
           ) : null}
         </div>
       </th>
-      {props.run.earnsEp ? <td class="ww-table__num">{pays(reward?.ep)}</td> : null}
-      <td class="ww-table__num">{pays(reward?.pp)}</td>
+      {props.run.earnsEp ? (
+        <td class="ww-table__num" data-col="EP">
+          {pays(reward?.ep)}
+        </td>
+      ) : null}
+      <td class="ww-table__num" data-col="PP">
+        {pays(reward?.pp)}
+      </td>
       <td colSpan={2} />
     </tr>
   );

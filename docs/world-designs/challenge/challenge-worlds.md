@@ -25,7 +25,7 @@ you do not, in one short sitting.
 - The run starts in a room with one door per **path**. Each path has its own subject, rooms, people
   and decor, and the wall beside its door shows what is behind it.
 - A path is a few quiz NPCs, a locked door, more quiz NPCs and a **master**, whose boss question
-  comes last. Its **trophy** stands behind the master.
+  comes last. Behind the master, a door opens on the **trophy room**.
 - Every path is open from the start, in any order, and a run may play them all.
 - Ordinary doors start closed and open as the player walks through, as in any world. Only the
   locked door inside each path holds the player back.
@@ -34,8 +34,8 @@ you do not, in one short sitting.
 ### Misses
 
 Reputation is the life bar. A **miss** takes some of it away, and when it falls below the scenario's
-minimum the run is over. Misses count across the whole run, so going on to another path for more
-points is a real risk. A miss is a wrong answer, a timer that runs out, or an abandoned question.
+minimum the run is over, with no PP counted. Misses count across the whole run, so going on to another path for more
+points is a real risk. A miss is a wrong answer or a timer that runs out.
 
 A timeout must be a miss here. Elsewhere in the game an answer is picked at random when time runs
 out, and a lucky pick would spoil the test.
@@ -49,14 +49,16 @@ question is depends on where it is asked, not on the scenario.
 ### Collectibles
 
 PP does not tell which paths were played, so each path has a keepsake of its own subject, lying
-beside its trophy once the path is done. It stays in the inventory between runs, like every
-collectible, and taking any trophy picks up the keepsakes of the finished paths.
+in front of its trophy once the path is done. It stays in the inventory between runs, like every
+collectible, and is picked up like any other.
 
 ### Score and the end
 
-Each right answer pays PP at once, so the best PP is the high score. Once a path's last question
-is answered, its trophy can be taken: that ends the run and wins it, and the dialog says when other
-paths still have PP to earn. A run that ends on a miss keeps its PP but does not count as beaten.
+Each right answer pays PP at once, but it **counts only if the player leaves with a trophy**. Once a
+path's last question is answered, the door to its trophy room opens. The path's keepsake lies in
+front of the trophy. The trophy asks: take it, which ends the run and records the PP, or play on,
+which gives this trophy up for good. Playing on is the risk: a run lost afterwards counts nothing.
+The last trophy left cannot be given up, so no run is stranded.
 
 ## Questions
 
@@ -86,8 +88,9 @@ AI gets trivia wrong, and a wrong answer key costs a player a life. No question 
 [Video Game 1](video-game-trivia.md), [Sports 1](sports-1.md), [Cinema 1](cinema-1.md) and
 [Culinary 1](culinary-1.md) share it.
 
-- A path is **three rooms of three NPCs**, with a locked door between one room and the next. Rooms
-  one and two hold quiz NPCs only. Room three holds two quiz NPCs and the master, and the trophy.
+- A path is **three rooms of three NPCs** and a trophy room, with a locked door between one room and the next. Rooms
+  one and two hold quiz NPCs only. Room three holds two quiz NPCs and the master. Behind it, the
+  trophy room holds the keepsake and the trophy.
 - A door opens when the room before it is done, right or wrong. The master still waits for every
   other question of the path.
 - Each NPC has a subject of their own.
@@ -103,7 +106,7 @@ is a new set of paths and a new question bank. Public figures may be asked about
 rule under [Questions](#questions).
 
 It works for **minigames** too: [Minigames 1](minigames-1.md). Each NPC gives a minigame, the
-master a harder one, and a miss is a game not solved or abandoned. The built-in levels are enough, so
+master a harder one, and a miss is a game not solved. The built-in levels are enough, so
 there are no questions to write or check, and speed raises the score.
 
 ## What the game already has

@@ -99,6 +99,54 @@
           "f1-door-soundstage"
         ]
       }
+    },
+    {
+      "id": "movie-end",
+      "name": "The Projection Booth",
+      "description": "Answer all three players in The Projection Booth.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-movie-prize"
+        ]
+      }
+    },
+    {
+      "id": "stars-end",
+      "name": "The Awards Hall",
+      "description": "Answer all three players in The Awards Hall.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-stars-prize"
+        ]
+      }
+    },
+    {
+      "id": "characters-end",
+      "name": "The Writers' Room",
+      "description": "Answer all three players in The Writers' Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-characters-prize"
+        ]
+      }
+    },
+    {
+      "id": "places-end",
+      "name": "The Soundstage",
+      "description": "Answer all three players in The Soundstage.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-places-prize"
+        ]
+      }
     }
   ],
   "tasks": [
@@ -246,7 +294,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "movie-end"
     },
     {
       "id": "mysteries-quiz",
@@ -266,7 +315,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "movie-end"
     },
     {
       "id": "movie-boss",
@@ -296,7 +346,8 @@
         "old-films-quiz",
         "romances-quiz",
         "mysteries-quiz"
-      ]
+      ],
+      "epicId": "movie-end"
     },
     {
       "id": "stars-today-quiz",
@@ -442,7 +493,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "stars-end"
     },
     {
       "id": "singers-quiz",
@@ -462,7 +514,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "stars-end"
     },
     {
       "id": "stars-boss",
@@ -492,7 +545,8 @@
         "world-cinema-quiz",
         "directors-quiz",
         "singers-quiz"
-      ]
+      ],
+      "epicId": "stars-end"
     },
     {
       "id": "animated-heroes-quiz",
@@ -638,7 +692,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "characters-end"
     },
     {
       "id": "families-quiz",
@@ -658,7 +713,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "characters-end"
     },
     {
       "id": "characters-boss",
@@ -688,7 +744,8 @@
         "jobs-quiz",
         "who-played-quiz",
         "families-quiz"
-      ]
+      ],
+      "epicId": "characters-end"
     },
     {
       "id": "objects-quiz",
@@ -834,7 +891,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "places-end"
     },
     {
       "id": "effects-quiz",
@@ -854,7 +912,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "places-end"
     },
     {
       "id": "places-boss",
@@ -884,7 +943,8 @@
         "homes-quiz",
         "filming-quiz",
         "effects-quiz"
-      ]
+      ],
+      "epicId": "places-end"
     }
   ]
 }

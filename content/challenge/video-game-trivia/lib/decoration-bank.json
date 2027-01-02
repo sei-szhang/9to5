@@ -81,6 +81,30 @@
       "label": "The Playtest Lab",
       "floorColor": "#8A8D6B",
       "wallColor": "#E0EEE8"
+    },
+    {
+      "id": "arcade-prize",
+      "label": "The Bonus Stage",
+      "floorColor": "#B8912F",
+      "wallColor": "#C9BFF0"
+    },
+    {
+      "id": "quest-prize",
+      "label": "The Treasure Hoard",
+      "floorColor": "#B8912F",
+      "wallColor": "#D9CFC4"
+    },
+    {
+      "id": "action-prize",
+      "label": "The Victory Screen",
+      "floorColor": "#B8912F",
+      "wallColor": "#F2D5CC"
+    },
+    {
+      "id": "studio-prize",
+      "label": "The Launch Party",
+      "floorColor": "#B8912F",
+      "wallColor": "#DDEFEA"
     }
   ]
 }

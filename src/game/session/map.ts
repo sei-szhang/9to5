@@ -12,7 +12,8 @@ import {
 import { SPOT_USE_M, type Spot } from "../workweek-scene";
 import { knownFloorAccess } from "../access-map";
 import { onDay, type Vec2 } from "../../core";
-import { inRoom } from "../../world";
+import { Navigator, inRoom } from "../../world";
+import { standSpot } from "../stand-spot";
 import { SessionDay } from "./day";
 import { type SessionOptions } from "./types";
 
@@ -127,8 +128,19 @@ export abstract class SessionMap extends SessionDay {
     const npc = this.options.scene?.spots.find((s) => s.id === id);
     if (!npc) return;
     this.options.onManual?.();
+    // Beside them: a walker's approach point, and that of many others, is where they stand.
+    const model = this.models.get(npc.floorId);
+    const nav = new Navigator(model, this.sim.config.playerRadius);
+    const from =
+      npc.floorId === this.sim.model.floorId ? this.sim.playerTransform().pos : npc.approach;
+    const beside = standSpot(
+      from,
+      npc,
+      SPOT_USE_M,
+      (p) => nav.canStand(p) && inRoom(model, p, npc.roomId),
+    );
     const to = useTeleportCommand(
-      { teleport: "networker", floorId: npc.floorId, target: npc.approach },
+      { teleport: "networker", floorId: npc.floorId, target: beside ?? npc.approach },
       {
         perks: this.options.perks,
         models: this.models,

@@ -34,6 +34,8 @@ export interface Track {
   readonly uses: readonly string[];
   /** Undefined when the file is missing. */
   readonly sound: Sound | undefined;
+  /** In the Studio, the world it is from (SCR-2611). */
+  readonly world?: string | undefined;
 }
 
 type Json = Record<string, unknown>;
@@ -75,8 +77,8 @@ function musicUses(music: Json, floors: Map<string, string>, of: string, note: N
 }
 
 /** Where the world plays each clip, by clip id. */
-function clipUses(files: ReadonlyMap<string, string>): Map<string, string[]> {
-  const docs = [...files.values()].map(parse);
+function clipUses(documents: readonly unknown[]): Map<string, string[]> {
+  const docs = documents.map(object);
   const doc = (format: string): Json => docs.find((d) => d.format === format) ?? {};
   const layout = doc("9to5-sound-layout");
   const floors = names(list(doc("9to5-blueprint").floors), (f) => str(f.label));
@@ -115,6 +117,42 @@ const BUILTIN_SHELF: Readonly<Record<ClipKind, Shelf>> = {
   voice: "greetings",
 };
 
+/** One of a world's own clips, as the Studio lists it: the file by its path in the world. */
+export interface WorldClip {
+  readonly id: string;
+  readonly label: string;
+  readonly kind: ClipKind;
+  readonly credit?: string | undefined;
+  readonly path: string;
+  readonly uses: readonly string[];
+}
+
+/** The clips of a world's audio bank, each with where the world plays it. */
+export function worldClips(files: ReadonlyMap<string, unknown>): WorldClip[] {
+  const bank = [...files].find(([, doc]) => object(doc).format === "9to5-audio-bank");
+  if (!bank) return [];
+  const [bankPath, doc] = bank;
+  const uses = clipUses([...files.values()]);
+  return list(object(doc).clips)
+    .filter((c) => typeof c.file === "string")
+    .map((c) => {
+      const clip = c as unknown as AudioClip;
+      return {
+        id: clip.id,
+        label: clip.label,
+        kind: clip.kind,
+        credit: clip.credit,
+        path: `${dirOf(bankPath)}${clip.file}`,
+        uses: uses.get(clip.id) ?? [],
+      };
+    });
+}
+
+/** The label of one of the game's own sounds: `perk-equip` is "Perk equip". */
+export function gameSoundLabel(name: string): string {
+  return name.replaceAll("-", " ").replace(/^./, (c) => c.toUpperCase());
+}
+
 /** What the list is made from. */
 export interface LibraryInput {
   readonly bankPath: string;
@@ -128,7 +166,7 @@ export interface LibraryInput {
 
 /** Every sound that can be heard here, in the order of {@link SHELVES}. */
 export function libraryOf(from: LibraryInput): Track[] {
-  const uses = clipUses(from.files);
+  const uses = clipUses([...from.files.values()].map(parse));
   const track = (shelf: Shelf, c: AudioClip, sound: Sound | undefined): Track => ({
     key: `${shelf}:${c.id}`,
     id: c.id,
@@ -150,7 +188,7 @@ export function libraryOf(from: LibraryInput): Track[] {
   const builtin = BUILTIN_CLIPS.map((c) => track(BUILTIN_SHELF[c.kind], c, from.builtin(c.id)));
   const game = from.gameSounds.map((name) => {
     const id = `game-${name}`;
-    const label = name.replace("-", " ").replace(/^./, (c) => c.toUpperCase());
+    const label = gameSoundLabel(name);
     return track("game", { id, label, kind: "effect", file: `sfx-${name}.mp3` }, from.builtin(id));
   });
   const all = [...own, ...builtin, ...game];
@@ -173,7 +211,10 @@ export function shownTracks(tracks: readonly Track[], kind: KindFilter, search: 
   return tracks.filter(
     (t) =>
       (kind === "all" || t.kind === kind) &&
-      [t.label, t.credit, t.id, t.file, ...t.uses].join(" ").toLowerCase().includes(wanted),
+      [t.label, t.credit, t.world, t.id, t.file, ...t.uses]
+        .join(" ")
+        .toLowerCase()
+        .includes(wanted),
   );
 }
 

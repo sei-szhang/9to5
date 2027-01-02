@@ -7,11 +7,13 @@ import written from "virtual:shipped-worlds";
 import { downloadBytes } from "../../platform";
 import type { Shelf } from "./analyze";
 import type { CatalogEntry } from "./catalog-entry";
-import type { WorldFolder } from "./folder";
+import type { CatalogSound, WorldFolder } from "./folder";
 import { parseJson } from "./summary";
 
 /** What the build writes about one world. */
-type CatalogWorld = Omit<CatalogEntry, "light"> & {
+type CatalogWorld = Omit<CatalogEntry, "light" | "sounds"> & {
+  /** The world's sounds, each with the address of its file. */
+  readonly sounds: readonly CatalogSound[];
   readonly id: string;
   readonly shelf: Shelf;
   readonly bytes: number;
@@ -41,7 +43,7 @@ function stub(world: CatalogWorld): WorldFolder {
     files: parsed(world.light),
     assets: new Map(),
     bytes: world.bytes,
-    catalog: { summary: world.summary, maxPp: world.maxPp },
+    catalog: { summary: world.summary, maxPp: world.maxPp, sounds: world.sounds },
   };
 }
 

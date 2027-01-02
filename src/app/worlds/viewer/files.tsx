@@ -62,6 +62,8 @@ export function FileTabs(
   props: FilesProps & {
     readonly picked: string | undefined;
     readonly onPick: (name: string) => void;
+    /** The sub-tab to open first, when a link asked for one. */
+    readonly startSub?: FileSub | undefined;
   },
 ): JSX.Element {
   const { assets } = props;
@@ -168,11 +170,15 @@ function subTabs(
 
 /** One element of the Library or Manifest: its Edit, Schema, Preview and Create from AI. */
 function FileBody(
-  props: FilesProps & { readonly current: string; readonly models: AssetsProps | undefined },
+  props: FilesProps & {
+    readonly current: string;
+    readonly models: AssetsProps | undefined;
+    readonly startSub?: FileSub | undefined;
+  },
 ): JSX.Element {
   const { current, models } = props;
   const hasFile = current !== ASSETS_TAB;
-  const [picked, setSub] = useState<FileSub | undefined>();
+  const [picked, setSub] = useState<FileSub | undefined>(props.startSub);
   const built = builtInGame(current);
   const text = built === undefined ? props.texts.get(current) : builtInText(built);
   const dirty = built === undefined && text !== props.baseline.get(current);

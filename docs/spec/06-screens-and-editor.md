@@ -8,12 +8,22 @@ Opening the game at the main menu first shows a welcome screen: the name over a 
 & Co. team. Any click, tap or key goes on, which also lets the music start. A link to any other screen
 skips it, and it does not return during the visit (SCR-1380).
 
-The menu lists Play, Editor, Manual, Settings and About, each with a one-line
+The menu lists Play, Editor, Studio, Manual, Settings and About, each with a one-line
 description, and the repository link with a QR code drawn in the page. About: version, build hash
 and time, capability list, diagnostics, log, and a **Credits** button. It opens a dialog where the
 credits scroll by themselves, as a game's do (SCR-2160): roles, then every song with its maker (the
 menu's and each world's), voices, fonts and libraries. Holding it stops the roll, it can be scrolled
 by hand, and with reduced motion it stands still.
+
+**Studio** (`#/studio`, SCR-2611): every world's own music and sounds under the world's name (test
+worlds last), then the built-in music, effects and greetings and the game's own sounds. Each row
+gives the world it is from, its maker and where the world plays it. **All**, **Music**, **Effects**,
+**Greetings**, a world picker (with **Built in**) and a search field cut the list down; the count
+shows what is left. The player is the World Editor's Audio preview player, and no file or setting is
+named. A world's sound has **Inspect** (or **Edit**, for your own), which opens that world on
+Library → Audio → Preview. A sound file is loaded only when it is played; the hosted version lists
+the shipped worlds' sounds without downloading a world. The menu music waits and its player is
+hidden, as on the Audio preview.
 
 The Manual: `manual/user-manual.md` by chapter with
 contents, search, previous/next; comments such as `<!-- help:tasks -->` and `<!-- controls -->`

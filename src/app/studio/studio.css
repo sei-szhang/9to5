@@ -1,0 +1,26 @@
+/* The Studio (SCR-2611): the World Editor's audio player over every world's sounds. */
+.studio-from {
+  min-height: 1.75rem;
+  max-width: 100%;
+}
+.studio-count {
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.studio-shelf {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+.studio .audio-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.studio .audio-row {
+  flex: 1;
+  min-width: 0;
+}
+.studio-open {
+  flex: none;
+}

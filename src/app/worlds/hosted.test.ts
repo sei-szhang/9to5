@@ -22,6 +22,11 @@ describe("the hosted catalog (SCR-2550)", () => {
     expect(Object.keys(entry.maxPp).length).toBeGreaterThan(0);
   });
 
+  it("lists the world's sounds, for the Studio (SCR-2611)", () => {
+    expect(entry.sounds.length).toBeGreaterThan(0);
+    for (const clip of entry.sounds) expect(folder.assets.has(clip.path)).toBe(true);
+  });
+
   it("minifies JSON and leaves other text alone", () => {
     expect(minifyJson('{\n  "a": [1, 2]\n}')).toBe('{"a":[1,2]}');
     expect(minifyJson("{broken")).toBe("{broken");

@@ -32,6 +32,11 @@ export const UI_SOUNDS = [
   "splash",
   "day-pass",
   "day-fail",
+  // A perk in the lobby's Perks popup (SCR-2610).
+  "perk-enable",
+  "perk-disable",
+  "perk-equip",
+  "perk-unequip",
 ] as const;
 /** One of them. */
 export type UiSound = (typeof UI_SOUNDS)[number];

@@ -2,7 +2,8 @@ import { signal, type ReadonlySignal } from "@preact/signals";
 import { navGuard } from "./leave-guard";
 
 /** Top-level screens. */
-export type Route = "menu" | "play" | "plans" | "manual" | "settings" | "about" | "diagnostics";
+export type Route =
+  "menu" | "play" | "plans" | "studio" | "manual" | "settings" | "about" | "diagnostics";
 
 /** A parsed location: the screen and an optional parameter such as `#/play/<buildingId>`. */
 export interface RouteState {
@@ -14,6 +15,7 @@ const ROUTES: readonly Route[] = [
   "menu",
   "play",
   "plans",
+  "studio",
   "manual",
   "settings",
   "about",
@@ -72,6 +74,16 @@ export function playStartOf(hash: string): { floorId: string; roomId: string } |
   const slash = value?.indexOf("/") ?? -1;
   if (!value || slash <= 0) return undefined;
   return { floorId: value.slice(0, slash), roomId: value.slice(slash + 1) };
+}
+
+/** The hash that opens a world on Library → Audio → Preview, as the Studio links do. */
+export function soundsHref(buildingId: string): string {
+  return `${hrefFor("plans", buildingId)}?view=sounds`;
+}
+
+/** True in an editor hash that opens on the world's sounds. */
+export function soundsViewOf(hash: string): boolean {
+  return new URLSearchParams(hash.split("?")[1] ?? "").get("view") === "sounds";
 }
 
 /** Builds the hash for a route. Hash routing works from `file://`. */

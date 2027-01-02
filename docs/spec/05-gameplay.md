@@ -677,3 +677,6 @@ Updates gets one line, "Your hint is ready again." (not a notification).
   results in minigames.
 
 Volumes and mute are in Settings; the interface sounds follow the effects volume.
+
+In the lobby's Perks popup, enabling, disabling, equipping and unequipping a perk each have an
+interface sound of their own (SCR-2610).

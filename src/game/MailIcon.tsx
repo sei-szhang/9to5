@@ -1,5 +1,4 @@
 import { useStationWords } from "./station-words";
-import { APP_NAMES, type StationWords } from "../workweek";
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { Button } from "../ui";
@@ -34,7 +33,7 @@ export function MailIcon(props: {
     setOpen(false);
   });
   const words = useStationWords();
-  const inbox = mailLine(unread, words);
+  const inbox = mailLine(unread);
   const label = onOpen ? `Open your ${words.name} (${inbox})` : inbox;
   return (
     <span class="mailbox" ref={box}>
@@ -70,7 +69,7 @@ export function MailIcon(props: {
         {unread > 0 ? <span class="mailicon__dot" /> : null}
       </button>
       {open && !onOpen ? (
-        <div class="mailpop" role="dialog" aria-label={ownInbox(words) ? words.apps.inbox : "Mail"}>
+        <div class="mailpop" role="dialog" aria-label="Mail">
           <p>{inbox}</p>
           <Button
             variant="secondary"
@@ -98,12 +97,9 @@ export function MailIcon(props: {
 }
 
 /** The world calls its Inbox something else (SCR-2000). */
-const ownInbox = (words: StationWords): boolean => words.apps.inbox !== APP_NAMES.inbox;
-
-/** "2 unread mail" or "Inbox read", in the world's words. */
-function mailLine(unread: number, words: StationWords): string {
-  if (!ownInbox(words)) return unread > 0 ? `${String(unread)} unread mail` : "Inbox read";
-  return unread > 0 ? `${words.apps.inbox}: ${String(unread)} unread` : `${words.apps.inbox} read`;
+/** "2 unread mail" or "Inbox read". */
+function mailLine(unread: number): string {
+  return unread > 0 ? `${String(unread)} unread mail` : "Inbox read";
 }
 
 /** Esc or a press elsewhere puts the popup away. */

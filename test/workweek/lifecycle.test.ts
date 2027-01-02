@@ -82,19 +82,17 @@ describe("offer lifecycle (WW1.2-02)", () => {
     expect(run.offers.get("mon-trivia")?.status).toBe("expired");
   });
 
-  it("pays nothing for an abandoned or expired task and never pays twice", () => {
+  it("pays nothing for an expired task and never pays twice", () => {
     const run = new WorkWeekRun(carryFiles(), 7);
     run.advance(MON, 540);
     run.accept("mon-puzzle");
-    run.abandon("mon-puzzle");
-    run.abandon("mon-puzzle");
-    expect(run.attempts.get("mon-puzzle")?.status).toBe("abandoned");
     expect(run.accept("mon-puzzle")).toBeUndefined();
     const q = run.accept("mon-trivia")?.trivia?.questions ?? [];
     for (const x of q) run.answer("mon-trivia", x.id, x.correctChoiceId);
     // Answering again after completion changes nothing.
     for (const x of q) run.answer("mon-trivia", x.id, x.correctChoiceId);
     run.advance(TUE, 13 * 60);
+    expect(run.attempts.get("mon-puzzle")?.status).toBe("expired");
     expect(run.earnings.map((e) => e.source)).toEqual(["mon-trivia"]);
   });
 });

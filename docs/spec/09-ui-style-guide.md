@@ -69,7 +69,7 @@ button is gray.
 | Start or commit | filled green `#2e7d32` | `ui-button--go` | Start, Play, Accept, Submit, Join |
 | Do it again | filled blue `#1d4ed8` | `ui-button--again` | Play again, Practice, Restart |
 | Aid | filled amber `#f2b84b`, dark text | `ui-button--help` | Hint (lightbulb) |
-| Lose something | red on soft red | `ui-button--danger` | Abandon, Delete, Discard |
+| Lose something | red on soft red | `ui-button--danger` | Delete, Discard |
 | A game's keys | blue tint | `ui-button--control` | Urgent, Later, Staple!, arrows, digits |
 | Barely there | borderless | `ui-button--ghost` | secondary links |
 

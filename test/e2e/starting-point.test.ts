@@ -1,6 +1,6 @@
 /**
  * A world with its own starting point (SCR-2000): the bundled Full World Test, renamed in memory,
- * names its own object, desktop, apps and mark everywhere the computer was named.
+ * names its own object and mark everywhere the computer was named. Apps keep their usual names.
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -22,19 +22,7 @@ const DIR = "content/tutorial/full-world-test/";
 const PACKAGE = "full-world-test.world";
 
 /** A bakery's order board, as its design names it. */
-const BOARD: StartingPoint = {
-  name: "order board",
-  desktop: "The Slate",
-  mark: "🔔",
-  apps: {
-    inbox: { name: "Order Slips", icon: "📜" },
-    help: { name: "Kitchen Notes" },
-    ai: { name: "Ask Nutmeg" },
-    tasks: { name: "To Bake" },
-    directory: { name: "Regulars" },
-    leaveWork: { name: "Hang Apron" },
-  },
-};
+const BOARD: StartingPoint = { name: "order board", mark: "🔔" };
 
 type FileReader = Parameters<typeof loadPackage>[0];
 
@@ -62,7 +50,6 @@ describe("a world's own starting point", () => {
     const marker = scene?.markers.find((m) => m.kind === "computer");
     expect(marker?.label).toBe("Your order board");
     expect(marker?.glyph).toBe("🔔");
-    expect(scene?.words?.apps.inbox).toBe("Order Slips");
 
     const words = stationWords(world.files.startingPoint);
     const perks = offeredPerks(world.files.perks, words);
@@ -74,14 +61,12 @@ describe("a world's own starting point", () => {
       .map((t) => fillStation(t, words))
       .join(" ");
     expect(help).toContain("🔔 your order board");
-    expect(help).not.toMatch(/computer|Inbox|\{\w+\}/);
+    expect(help).not.toMatch(/computer|\{\w+\}/);
     expect(fillStation(OWN_FIRST_TIME_HINT, words)).not.toMatch(/computer| app /);
   });
 
   it("keeps today's words for whatever it leaves out", () => {
     const words = stationWords({ name: "terminal" });
-    expect(words.apps.inbox).toBe("Inbox");
-    expect(words.desktop).toBe("Desktop");
     expect(words.mark).toBeUndefined();
     expect(fillStation(FIRST_TIME_HINT)).toContain("Click the computer");
     expect(stationWords({ mark: "@" }).mark).toBeUndefined();

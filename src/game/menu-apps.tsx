@@ -1,4 +1,3 @@
-import { COMPUTER_WORDS } from "../workweek";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import type { BuildingSpec } from "../core";
@@ -57,6 +56,14 @@ const ICONS = {
   me: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9c0-4.5 3.5-7 8-7s8 2.5 8 7",
 } as const;
 
+const NAMES: Readonly<Record<keyof typeof ICONS, string>> = {
+  map: "Map",
+  tasks: "Tasks",
+  calendar: "Calendar",
+  people: "Directory",
+  me: "Me",
+};
+
 /** The task list, with a picked task opening over it; closing the task returns to the list. */
 function TasksApp(props: { readonly run: WorkWeekRun; readonly onClose: () => void }): JSX.Element {
   const [open, setOpen] = useState<string>();
@@ -83,18 +90,16 @@ function TasksApp(props: { readonly run: WorkWeekRun; readonly onClose: () => vo
  * so every one can be read without the clock running again.
  */
 export function menuApps(d: MenuAppDeps): ComputerApp[] {
-  const words = d.run?.words ?? COMPUTER_WORDS;
   const app = (
     id: keyof typeof ICONS,
     color: string,
     window: (back: () => void) => JSX.Element,
   ): ComputerApp => {
-    const own = id === "people" ? "directory" : id;
     return {
       id,
-      label: words.apps[own],
+      label: NAMES[id],
       color,
-      icon: words.icons[own] ?? <Icon path={ICONS[id]} />,
+      icon: <Icon path={ICONS[id]} />,
       menu: true,
       window,
     };

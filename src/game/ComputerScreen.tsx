@@ -1,5 +1,5 @@
 import { useStationWords } from "./station-words";
-import { APP_NAMES, fillStation, type StationWords } from "../workweek";
+import { fillStation } from "../workweek";
 import { isKey } from "./keybindings";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
@@ -42,8 +42,8 @@ export interface ComputerApp {
   readonly window?: (back: () => void) => ComponentChildren;
 }
 
-const titleOf = (app: string, extra: ComputerApp | undefined, words: StationWords): string =>
-  app === "chat" ? words.apps.ai : (extra?.label ?? words.desktop);
+const titleOf = (app: string, extra: ComputerApp | undefined): string =>
+  app === "chat" ? "AI Chat" : (extra?.label ?? "Desktop");
 
 const SYSTEM_PROMPT =
   "You are the AI assistant on an office {station} in the 9to5 game. Answer briefly and helpfully.";
@@ -102,7 +102,7 @@ export function ComputerScreen(props: {
     >
       <div class="computer__screen computer__screen--computer">
         <div class="computer__bar">
-          <span>{titleOf(app, extra, words)}</span>
+          <span>{titleOf(app, extra)}</span>
           <CloseButton onClose={app === "desktop" ? props.onClose : back} />
         </div>
         {app === "chat" && props.chat ? (
@@ -166,7 +166,6 @@ function Desktop(props: {
   readonly onOpen: (app: string) => void;
 }): JSX.Element {
   const { chatOk } = props;
-  const words = useStationWords();
   const tile = (a: ComputerApp): JSX.Element => (
     <AppTile key={a.id} app={a} onOpen={props.onOpen} />
   );
@@ -186,16 +185,16 @@ function Desktop(props: {
         <button
           type="button"
           class="computer__app"
-          title={words.apps.ai === APP_NAMES.ai ? "Chat with the AI" : words.apps.ai}
+          title="Chat with the AI"
           {...off(!chatOk && "No LLM is set up. Add one in Settings.")}
           onClick={() => {
             props.onOpen("chat");
           }}
         >
           <span class="computer__app-icon" aria-hidden="true">
-            {words.icons.ai ?? "AI"}
+            AI
           </span>
-          {words.apps.ai}
+          AI Chat
           {chatOk ? null : <small class="computer__app-sub">No LLM API</small>}
         </button>
         {menu.length > 0 ? <hr class="computer__divider" /> : null}

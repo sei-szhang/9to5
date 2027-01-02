@@ -27,15 +27,15 @@ describe("Reloading a day and inbox actions (SCR-780, SCR-781)", () => {
     expect(listed()).toEqual(first);
   });
 
-  it("marks mail that has something to do, and a declined invitation is final", () => {
+  it("marks mail that has something to do, and an answered invitation is final", () => {
     const g = new Playtest(demoWorld(), { seed: 1 });
     g.skipTo(WED, 9 * 60);
     const invite = g.run.inbox.find((m) => m.meetingId === "wed-planning");
     if (!invite) throw new Error("No invitation.");
     expect(mailNeedsAction(g.run, invite)).toBe(true);
-    expect(g.run.respondToInvitation("wed-planning", false)).toBe(true);
+    expect(g.run.acceptInvitation("wed-planning")).toBe(true);
     expect(g.run.canAcceptMeeting("wed-planning")).toBe(false);
-    expect(g.run.respondToInvitation("wed-planning", true)).toBe(false);
+    expect(g.run.acceptInvitation("wed-planning")).toBe(false);
     expect(mailNeedsAction(g.run, invite)).toBe(invite.offerIds.some((id) => g.run.canAccept(id)));
   });
 });

@@ -73,19 +73,6 @@ Footprint 34 × 14 m.
 The catalogue desk stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
 
 - **Object:** catalogue desk: a card catalogue cabinet with brass-labelled drawers and a green reading lamp.
-- **Its desktop is called:** The Drawers.
-
-| Usual name | Name in this world |
-| ---------- | ------------------ |
-| Inbox      | Post Tray          |
-| Help!      | Visitor Guide      |
-| AI Chat    | The Docent         |
-| Map        | Floor Plan         |
-| Tasks      | Work Cards         |
-| Calendar   | Exhibit Dates      |
-| Directory  | Staff Cards        |
-| Me         | My Badge           |
-| Leave Work | Lights Out         |
 
 ## Things to find and play
 
@@ -244,7 +231,7 @@ Starts at Reputation 45, minimum 0. No goal asks for Reputation or a color.
 | ------------------ | ------------------------------------------------------------ | -------------------------------- |
 | Work talks         | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1 | 18 offered                       |
 | Meeting questions  | Reputation +3 whichever you pick                             | up to 1 asked                    |
-| Social questions   | one color, −10 to +10                                        | up to 21 (3 each from 7 people)  |
+| Social questions   | one color, −10 to +10                                        | up to 7 (1 each from 7 people)   |
 | AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)     | once a day per person            |
 | Favors (sure)      | Reputation +5, +6 to each of the giver's colors              | none, as no goal asks for either |
 
@@ -252,13 +239,13 @@ Starts at Reputation 45, minimum 0. No goal asks for Reputation or a color.
 
 Starts at Reputation 40, minimum 10. The highest goals ask Reputation 58, Rules 16.
 
-| Source             | What one gives                                                                             | In this week                    |
-| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
-| Work talks         | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1                               | 15 offered                      |
-| Meeting questions  | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                      | up to 21 (3 each from 7 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 7 people       |
+| Source             | What one gives                                                                             | In this week                   |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------ |
+| Work talks         | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1                               | 15 offered                     |
+| Meeting questions  | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                  |
+| Social questions   | one color, −10 to +10                                                                      | up to 7 (1 each from 7 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 7 people      |
 
 Favors for this week's colors: Rules from Dr., Eira.
 
@@ -266,13 +253,13 @@ Favors for this week's colors: Rules from Dr., Eira.
 
 Starts at Reputation 40, minimum 10. The highest goals ask Reputation 54, Vibe 15, Power −12 or lower.
 
-| Source             | What one gives                                                                                              | In this week                    |
-| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Work talks         | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1                                                | 15 offered                      |
-| Meeting questions  | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                                       | up to 21 (3 each from 7 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 7 people       |
+| Source             | What one gives                                                                                              | In this week                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Work talks         | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1                                                | 15 offered                     |
+| Meeting questions  | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | up to 5 asked                  |
+| Social questions   | one color, −10 to +10                                                                                       | up to 7 (1 each from 7 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 7 people      |
 
 Favors for this week's colors: Vibe from Celeste, Dov; Power down from Celeste, Fitch.
 

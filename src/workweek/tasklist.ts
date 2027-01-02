@@ -5,7 +5,7 @@ import type { EpicTask, EpicView, TaskAttempt } from "./run/types";
 import type { Difficulty, TaskActivity, TaskDefinition } from "./types";
 
 /** Status filter of the task list. */
-export type StatusFilter = "all" | "open" | "abandoned" | "completed";
+export type StatusFilter = "all" | "open" | "expired" | "completed";
 /** Type filter of the task list. */
 export type TypeFilter = "all" | TaskActivity["type"];
 /** Difficulty filter of the task list. */
@@ -61,7 +61,6 @@ export const TYPE_COLORS: Readonly<Record<TaskActivity["type"], string>> = {
 export const STATUS_COLORS: Readonly<Record<TaskAttempt["status"], string>> = {
   active: "#0277bd",
   completed: "#2e7d32",
-  abandoned: "#616161",
   expired: "#616161",
 };
 
@@ -73,10 +72,9 @@ export const DIFFICULTY_COLORS: Readonly<Record<Difficulty, string>> = {
   extreme: "#6a1b9a",
 };
 
-/** "open" covers active tasks; an expired task counts as abandoned (it was never finished). */
+/** "open" covers active tasks. */
 function statusGroup(a: TaskAttempt): Exclude<StatusFilter, "all"> {
-  if (a.status === "active") return "open";
-  return a.status === "completed" ? "completed" : "abandoned";
+  return a.status === "active" ? "open" : a.status;
 }
 
 /** Reward text: "EP 10 · PP 5–15" (a range, since PP scales with quality; may start below zero). */
@@ -105,7 +103,6 @@ const DIFFICULTY_RANK: Readonly<Record<Difficulty, number>> = {
 const STATUS_RANK: Readonly<Record<TaskAttempt["status"], number>> = {
   active: 0,
   completed: 1,
-  abandoned: 2,
   expired: 2,
 };
 
@@ -174,11 +171,11 @@ export type TaskGroup =
       readonly upcoming: readonly EpicTask[];
     };
 
-/** Whether a task not accepted yet passes the filters: it counts as open, never as finished. */
+/** Whether a task not accepted yet passes the filters: open or expired, never finished. */
 function upcomingMatches(t: EpicTask, f: TaskFilters): boolean {
   const text = f.text.trim().toLowerCase();
   return (
-    (f.status === "all" || f.status === "open") &&
+    (f.status === "all" || f.status === (t.state === "expired" ? "expired" : "open")) &&
     (f.type === "all" || t.task.activity.type === f.type) &&
     (f.difficulty === "all" || t.task.difficulty === f.difficulty) &&
     (text === "" || t.task.title.toLowerCase().includes(text))
@@ -198,8 +195,8 @@ export function groupTasks(
   const upcoming = (v: EpicView): EpicTask[] =>
     v.tasks.filter(
       (t) =>
-        (t.state === "open" || t.state === "locked") &&
-        // An abandoned or expired attempt already has a row of its own.
+        (t.state === "open" || t.state === "locked" || t.state === "expired") &&
+        // An expired attempt already has a row of its own.
         !all.some((a) => a.offer.task.id === t.task.id) &&
         upcomingMatches(t, filters),
     );

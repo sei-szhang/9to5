@@ -189,7 +189,7 @@
 
 /* The strip, under an open window. */
 .dock--strip {
-  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
 }
 .dock--strip .dock__who {
   padding: 2px;
@@ -209,9 +209,6 @@
 .play .dock--strip .dock__line {
   max-height: 2.8em;
   font-size: var(--text-md);
-}
-.dock--strip .dock__menu {
-  padding: var(--space-1);
 }
 
 /* The panel takes the place of what stood in its corner, and windows end above it. */
@@ -267,15 +264,11 @@
     min-height: 2.75rem;
   }
   .dock--strip {
-    grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
   }
   .dock--strip .dock__picture {
     width: 2.5rem;
     height: 2.5rem;
-  }
-  .dock--strip .dock__menu {
-    display: flex;
-    grid-column: auto;
   }
 }
 

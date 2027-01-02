@@ -395,19 +395,7 @@ export const world = {
     style: "papercraft",
     startingPoint: {
       name: "catalogue desk",
-      desktop: "The Drawers",
       mark: "🗃",
-      apps: {
-        inbox: { name: "Post Tray", icon: "📮" },
-        help: { name: "Visitor Guide", icon: "📖" },
-        ai: { name: "The Docent", icon: "🦉" },
-        map: { name: "Floor Plan", icon: "🗺️" },
-        tasks: { name: "Work Cards", icon: "📇" },
-        calendar: { name: "Exhibit Dates", icon: "🗓️" },
-        directory: { name: "Staff Cards", icon: "👥" },
-        me: { name: "My Badge", icon: "🎫" },
-        leaveWork: { name: "Lights Out", icon: "💡" },
-      },
     },
   },
   building: {

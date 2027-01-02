@@ -1,4 +1,4 @@
-import { APP_NAMES, fillStation } from "../starting-point";
+import { fillStation } from "../starting-point";
 import { WEEKDAYS, type EpicDefinition, type TaskDefinition } from "../types";
 import { deadlineMinute, formatClock, minutesOf, weekMinute } from "../time";
 import { type Unlocked } from "../access";
@@ -39,18 +39,31 @@ export abstract class RunEpics extends RunItems {
     );
   }
 
-  /** The offers of a task still to come: who or what makes them, and from which week minute. */
-  private laterOffers(taskId: string): { at: number; text: string }[] {
+  /** An NPC's offer of that day was taken or has run out. */
+  private usedUp(npcId: string, day: number): boolean {
+    const made = this.offers.get(`${npcId}/${String(day)}`);
+    return made !== undefined && made.status !== "open";
+  }
+
+  /** Today's offer that the run's Reputation does not open yet. */
+  private heldBack(day: number, gate: { min?: number; max?: number } | undefined): boolean {
+    return day === this.today().day && !this.gateOpen(gate);
+  }
+
+  /**
+   * The offers of a task still to come: who or what makes them, and from which week minute. With
+   * `anyStanding`, one that today's Reputation still holds back counts too.
+   */
+  private laterOffers(taskId: string, anyStanding = false): { at: number; text: string }[] {
     const today = this.today().day;
     const out: { at: number; text: string }[] = [];
     for (const c of this.files.setup.npcPlacements)
       for (const d of c.days) {
         const day = WEEKDAYS.indexOf(d.day);
         if (d.offer?.type !== "task" || d.offer.taskId !== taskId || day < today) continue;
-        const made = this.offers.get(`${c.id}/${String(day)}`);
-        if (made && made.status !== "open") continue;
+        if (this.usedUp(c.id, day)) continue;
         if (deadlineMinute(d.offer.deadline) <= this.now) continue;
-        if (day === today && !this.gateOpen(d.offer.reputation)) continue;
+        if (!anyStanding && this.heldBack(day, d.offer.reputation)) continue;
         const room = this.roomOf(c.id);
         const where = room ? ` in room ${room}` : "";
         const name = this.personName(c.id);
@@ -67,23 +80,42 @@ export abstract class RunEpics extends RunItems {
         const when = `${DAY_NAMES[day] ?? d.day} ${formatClock(minutesOf(e.at))}`;
         out.push({
           at,
-          text: `It arrives ${this.words.apps.inbox === APP_NAMES.inbox ? "by mail" : `in ${this.words.apps.inbox}`} on ${when}`,
+          text: `It arrives by mail on ${when}`,
         });
       }
     });
     return out.sort((a, b) => a.at - b.at);
   }
 
+  /**
+   * Whether a task that is neither finished nor under way can no longer be had this week: nobody
+   * offers it again, or a task it requires has expired.
+   */
+  private expiredTask(task: TaskDefinition, done: ReadonlySet<string>): boolean {
+    const needed = (task.requires ?? []).filter((id) => !done.has(id));
+    const lost = needed.some((id) => {
+      const before = this.tasks.get(id);
+      const underway = this.activeAttempts().some((a) => a.offer.task.id === id);
+      return !!before && !underway && this.expiredTask(before, done);
+    });
+    if (lost) return true;
+    if (this.inInbox(task.id) || this.laterOffers(task.id, true).length > 0) return false;
+    return !this.meetings.some(
+      (m) =>
+        m.taskIds.includes(task.id) &&
+        (this.canAcceptMeeting(m.id) || (this.onCalendar(m.id) && this.statusOf(m.id) !== "done")),
+    );
+  }
+
   /** What the player does next to get a task they have not accepted (SCR-360). */
   whereToGet(task: TaskDefinition): string {
     if (this.inInbox(task.id))
-      return fillStation("Accept it in your {inbox}, at your {station}", this.words);
+      return fillStation("Accept it in your Inbox, at your {station}", this.words);
     const meetings = this.meetings.filter((m) => m.taskIds.includes(task.id));
     const booked = meetings.find((m) => this.onCalendar(m.id) && this.statusOf(m.id) !== "done");
     if (booked) return `It is part of the meeting "${booked.title}"`;
     const invite = meetings.find((m) => this.invited(m) && this.canAcceptMeeting(m.id));
-    if (invite)
-      return `Accept the invitation to "${invite.title}" in your ${this.words.apps.inbox}`;
+    if (invite) return `Accept the invitation to "${invite.title}" in your Inbox`;
     return this.laterOffers(task.id)[0]?.text ?? "It is not offered again this week";
   }
 
@@ -136,9 +168,11 @@ export abstract class RunEpics extends RunItems {
               ? "done"
               : active
                 ? "active"
-                : waitingFor.length > 0
-                  ? "locked"
-                  : "open";
+                : this.expiredTask(task, done)
+                  ? "expired"
+                  : waitingFor.length > 0
+                    ? "locked"
+                    : "open";
             return { task, state, waitingFor, next: this.whereToGet(task) };
           },
         );

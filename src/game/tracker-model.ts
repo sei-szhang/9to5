@@ -35,7 +35,9 @@ export function trackerTasks(
     kind: "task",
     nested,
   });
-  const open = epics.filter((v) => v.done < v.tasks.length);
+  const open = epics.filter((v) =>
+    v.tasks.some((t) => t.state !== "done" && t.state !== "expired"),
+  );
   const under = (id: string | undefined): boolean => open.some((v) => v.epic.id === id);
   return [
     ...open.flatMap((v): TrackerTask[] => [

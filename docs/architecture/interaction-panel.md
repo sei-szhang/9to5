@@ -21,8 +21,7 @@ A panel at the bottom center, right above the time bar:
 On an upright phone the choices stand under the other two, two by two. On a sideways phone they stay
 at the right, two by two. The on-screen task list stays up, to be read only.
 
-A quiz, question or game opens in a window above, and the panel shrinks to a strip with the picture,
-the line and **Abandon**.
+A quiz, question or game opens in a window above, and the panel shrinks to a strip with the picture and the line.
 
 ## Decisions
 

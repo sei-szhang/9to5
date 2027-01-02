@@ -654,7 +654,6 @@ export const CHARACTERS = [
       "female",
       "energy-f",
     ),
-    adjust: { social: { power: 20, skill: -10 } },
     thoughts: { break: ["Kettle first, then the crates.", "A minute by the whale."] },
   },
   {
@@ -708,7 +707,7 @@ export const CHARACTERS = [
       "male",
       "profound-m",
     ),
-    adjust: { social: { rules: 20, vibe: -10 } },
+    adjust: { social: { rules: 20, power: 15, vibe: -10 } },
     thoughts: { break: ["Noted, dated, resumed shortly.", "A short and orderly pause."] },
   },
 ];

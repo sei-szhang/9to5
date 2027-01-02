@@ -20,12 +20,6 @@
     "hairColor": "#14100e",
     "gender": "male"
    },
-   "adjust": {
-    "social": {
-     "power": 20,
-     "skill": -10
-    }
-   },
    "thoughts": {
     "break": [
      "Tea. Then capes.",
@@ -111,7 +105,8 @@
    "adjust": {
     "social": {
      "skill": 20,
-     "power": -10
+     "power": 15,
+     "vibe": -10
     }
    },
    "thoughts": {

@@ -656,7 +656,6 @@ export const CHARACTERS = [
       "neutral",
       "",
     ),
-    adjust: { social: { power: 20, skill: -10 } },
     thoughts: { break: ["I shall sit on a flour sack.", "One bun, then back."] },
   },
   {
@@ -710,7 +709,7 @@ export const CHARACTERS = [
       "female",
       "surprise-f",
     ),
-    adjust: { reputation: 5, social: { rules: 20, vibe: -10 } },
+    adjust: { reputation: 5, social: { rules: 20, power: 15, vibe: -10 } },
     thoughts: { break: ["Rules say no breaks. Rules are wrong.", "A turn round the yard."] },
   },
 ];

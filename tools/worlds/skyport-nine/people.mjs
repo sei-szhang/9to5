@@ -850,7 +850,6 @@ export const CHARACTERS = [
       "neutral",
       "mid",
     ),
-    adjust: { social: { skill: 20, power: -10 } },
     thoughts: { break: ["Two minutes. No calls.", "Feet up on the rail."] },
   },
   {
@@ -907,7 +906,7 @@ export const CHARACTERS = [
       "male",
       "rough-m",
     ),
-    adjust: { social: { rules: 20, vibe: -10 } },
+    adjust: { social: { rules: 20, skill: 15, vibe: -10 } },
     thoughts: { break: ["Sit. Sip. Sign back in.", "Break, logged and dated."] },
   },
 ];

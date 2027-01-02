@@ -701,7 +701,6 @@ export const CHARACTERS = [
       "male",
       "",
     ),
-    adjust: { social: { power: 20, skill: -10 } },
     thoughts: { break: ["Tea. Then capes.", "Five minutes without a siren."] },
   },
   {
@@ -755,7 +754,7 @@ export const CHARACTERS = [
       "male",
       "rough-m",
     ),
-    adjust: { social: { skill: 20, power: -10 } },
+    adjust: { social: { skill: 20, power: 15, vibe: -10 } },
     thoughts: { break: ["Let the solder cool.", "Think first, rewire after."] },
   },
 ];

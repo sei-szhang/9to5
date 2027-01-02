@@ -783,7 +783,6 @@ export const CHARACTERS = [
       "neutral",
       "",
     ),
-    adjust: { social: { power: 20, skill: -10 } },
     thoughts: { break: ["Five minutes and a window.", "Ink can wait."] },
   },
   {
@@ -837,7 +836,7 @@ export const CHARACTERS = [
       "male",
       "rough-m",
     ),
-    adjust: { reputation: 5, social: { rules: 20, vibe: -10 } },
+    adjust: { reputation: 5, social: { rules: 20, power: 15, vibe: -10 } },
     thoughts: { break: ["Coffee. Strong.", "The paper will keep."] },
   },
 ];

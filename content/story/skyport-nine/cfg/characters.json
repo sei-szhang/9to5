@@ -21,12 +21,6 @@
     "gender": "neutral",
     "voice": "game-hello-mid"
    },
-   "adjust": {
-    "social": {
-     "skill": 20,
-     "power": -10
-    }
-   },
    "thoughts": {
     "break": [
      "Two minutes. No calls.",
@@ -114,6 +108,7 @@
    "adjust": {
     "social": {
      "rules": 20,
+     "skill": 15,
      "vibe": -10
     }
    },

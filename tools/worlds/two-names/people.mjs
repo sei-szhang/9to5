@@ -749,7 +749,6 @@ export const CHARACTERS = [
       "neutral",
       "",
     ),
-    adjust: { social: { skill: 20, power: -10 } },
     thoughts: { break: ["Both sides can wait five minutes.", "A short walk. No side taken."] },
   },
   {
@@ -803,7 +802,7 @@ export const CHARACTERS = [
       "neutral",
       "",
     ),
-    adjust: { social: { power: 20, skill: -10 } },
+    adjust: { social: { power: 20, skill: 15, vibe: -10 } },
     thoughts: { break: ["Regroup. Then decide.", "Back in a minute, with a plan."] },
   },
 ];

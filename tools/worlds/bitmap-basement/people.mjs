@@ -733,7 +733,6 @@ export const CHARACTERS = [
       "neutral",
       "",
     ),
-    adjust: { social: { rules: 20, vibe: -10 } },
     thoughts: { break: ["Eyes off the screen for a minute.", "One lap of the tunnels."] },
   },
   {
@@ -787,7 +786,7 @@ export const CHARACTERS = [
       "male",
       "profound-m",
     ),
-    adjust: { social: { power: 20, skill: -10 } },
+    adjust: { social: { power: 20, rules: 15, skill: -10 } },
     thoughts: { break: ["Regroup, then ship.", "Back with a plan."] },
   },
 ];

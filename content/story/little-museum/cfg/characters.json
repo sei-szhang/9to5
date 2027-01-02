@@ -21,12 +21,6 @@
     "gender": "female",
     "voice": "game-hello-energy-f"
    },
-   "adjust": {
-    "social": {
-     "power": 20,
-     "skill": -10
-    }
-   },
    "thoughts": {
     "break": [
      "Kettle first, then the crates.",
@@ -113,6 +107,7 @@
    "adjust": {
     "social": {
      "rules": 20,
+     "power": 15,
      "vibe": -10
     }
    },

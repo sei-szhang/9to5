@@ -41,7 +41,7 @@ export abstract class RunNetwork extends RunPeople {
     const step =
       this.socialColors(npcId).length === 0
         ? 0
-        : NETWORK_STEP[this.scenarioRules.difficulty ?? "easy"];
+        : (this.scenarioRules.networkStep ?? NETWORK_STEP[this.scenarioRules.difficulty ?? "easy"]);
     return requirementsOf(person.network.needs, this.social, step);
   }
 

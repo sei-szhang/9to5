@@ -13,6 +13,7 @@ export const S3 = {
   title: "Night Editor",
   episode: "Ep. 3: Final Edition",
   difficulty: "extreme",
+  networkStep: 11,
   gameDifficulty: "extreme",
   objectDifficulty: ["hard", "hard", "hard", "hard", "hard"],
   minReputation: 22,

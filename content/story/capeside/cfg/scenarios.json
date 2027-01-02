@@ -14,6 +14,7 @@
     "spaceId": "f2-desk"
    },
    "difficulty": "medium",
+   "networkStep": 0,
    "start": {
     "reputation": 40
    },
@@ -238,6 +239,7 @@
     "spaceId": "f2-desk"
    },
    "difficulty": "hard",
+   "networkStep": 9,
    "start": {
     "reputation": 30
    },
@@ -476,6 +478,7 @@
     "spaceId": "f2-desk"
    },
    "difficulty": "hard",
+   "networkStep": 9,
    "start": {
     "reputation": 30
    },

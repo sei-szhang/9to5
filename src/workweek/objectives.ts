@@ -50,6 +50,8 @@ export interface ScenarioRules {
   readonly carryOver?: CarryOver | undefined;
   /** How hard the scenario is rated: harder ones ask more to network (SCR-2670). */
   readonly difficulty?: Difficulty | undefined;
+  /** How far the week moves every networking need, in place of the difficulty's (SCR-2672). */
+  readonly networkStep?: number | undefined;
   /** The first day of social interaction; Monday when left out (SCR-2420). */
   readonly socialFrom?: (typeof WEEKDAYS)[number] | undefined;
   /** What the player thinks, when the characters file says (SCR-854). */

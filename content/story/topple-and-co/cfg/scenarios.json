@@ -446,6 +446,7 @@
         "spaceId": "f1-desk"
       },
       "difficulty": "easy",
+      "networkStep": 7,
       "start": {
         "reputation": 45
       },

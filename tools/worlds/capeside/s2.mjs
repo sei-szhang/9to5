@@ -16,6 +16,7 @@ export const S2 = {
   title: "Records Clerk",
   episode: "Ep. 2: Secret Identities",
   difficulty: "hard",
+  networkStep: 9,
   gameDifficulty: "medium",
   objectDifficulty: ["medium", "medium", "hard", "hard", "hard"],
   minReputation: 20,

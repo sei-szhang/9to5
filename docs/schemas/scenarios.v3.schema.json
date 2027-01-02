@@ -77,6 +77,12 @@
               "extreme"
             ]
           },
+          "networkStep": {
+            "description": "Points added to what every person with a color asks before they can be networked with, in this scenario. Left out: 0 easy, 3 medium, 6 hard, 9 extreme.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
           "start": {
             "type": "object",
             "properties": {

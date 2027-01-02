@@ -38,6 +38,13 @@ describe("Networking (SCR-2670)", () => {
     ]);
   });
 
+  it("takes the scenario's step in place of the difficulty's (SCR-2672)", () => {
+    const need = (rules: ScenarioRules) => run(rules).networkNeeds(DEVON)?.[0]?.value;
+    const easy = need(power(0)) ?? 0;
+    expect(need({ ...power(0), difficulty: "hard" })).toBe(easy + NETWORK_STEP.hard);
+    expect(need({ ...power(0), difficulty: "hard", networkStep: 2 })).toBe(easy + 2);
+  });
+
   it("networks once the need is met, once only, and tells the listeners", () => {
     const r = run(power(5));
     const told: string[] = [];

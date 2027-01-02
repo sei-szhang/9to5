@@ -143,11 +143,11 @@
     "needs": [
      {
       "axis": "vibe",
-      "min": 14
+      "min": 13
      },
      {
       "axis": "power",
-      "min": 12
+      "min": 11
      }
     ],
     "line": "You're cool and you like people? Sidekicks have a group chat. You're in. Don't tell Meridian."

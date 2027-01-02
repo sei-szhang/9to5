@@ -522,7 +522,7 @@ with its EP) and **Practice**.
   until every need is met by the social capital of that moment; while locked, a click anywhere still
   leaves. Choosing it shows the person's line, and a heart left of their dots from then on. A
   harder scenario asks further from zero: 3 more when medium, 6 when hard and 9 when extreme, except
-  of a neutral person. Networked people are the world's record, kept across runs like collectibles
+  of a neutral person. A scenario's `networkStep` sets that number itself (SCR-2672). Networked people are the world's record, kept across runs like collectibles
   and cleared by the same reset; they give nothing else. Auto play sets no records: Network is off
   once it has been on. In the shipped story worlds no single run reaches everyone, and the
   characters lean to different colors (+20 on one, −10 on another), so that it takes several runs

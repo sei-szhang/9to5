@@ -98,6 +98,16 @@ const scenario = z.strictObject({
   character: z.string().regex(ID, "must be lower-case words with dashes").optional(),
   /** How hard the author rates this scenario (SCR-530). */
   difficulty: z.enum(DIFFICULTIES).optional(),
+  /** How far this week moves every networking need; by difficulty when left out (SCR-2672). */
+  networkStep: z
+    .number()
+    .int()
+    .min(0)
+    .max(30)
+    .optional()
+    .describe(
+      "Points added to what every person with a color asks before they can be networked with, in this scenario. Left out: 0 easy, 3 medium, 6 hard, 9 extreme.",
+    ),
   /** Values the run starts with, in place of the world's defaults (SCR-530). */
   start: startValues.optional(),
   /** What each day asks for; a day left out asks for nothing (SCR-530). */

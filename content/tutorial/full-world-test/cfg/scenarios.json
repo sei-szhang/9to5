@@ -132,6 +132,7 @@
       },
       "character": "bob",
       "difficulty": "hard",
+      "networkStep": 6,
       "start": {
         "reputation": 35,
         "social": {

@@ -181,7 +181,15 @@ each room offers **Teleport**, with no perk or wait. **Play** in the editor's he
   (placements, dialogue, social questions, greeting voices, minigame faces), which then shows `*`;
   **Save** there writes them together. An id that is empty, badly formed or taken is refused. A person
   whom a file names cannot be deleted. Social capital ranges are edited in **Edit**.
-- A tab whose element has a previewer (Blueprint, Characters, People, Objects, Images, Audio, Pictures,
+- **Decor** (Library) opens in **Visualize** (SCR-2600): the finishes as buttons with their two colors,
+  with **Add finish**, **Duplicate** and **Delete**; the picked one on a sample room (two walls, floor,
+  a door, furniture and a person; drag to turn) beside its name, id, and floor and wall color. Each
+  color is **own color**, with a picker and swatches, or **not set**; at least one is set. A surface
+  that is not set shows the default finish's color, else the game's, as in a run. A line under the room
+  says whether it is the default finish and how many rooms use it. A used finish cannot be deleted; a
+  new id is written into the Finishes that name it, and **Save** writes both.
+- **Read-only worlds** show a visual editor with the same controls, all off.
+- A tab whose element has a previewer (Blueprint, Characters, Decor, People, Objects, Images, Audio, Pictures,
   Minigames and each game) shows an eye beside its name. `worlds/previewers.ts` is the one list.
 - **Blueprint** is one file, so it has no "Save Blueprint" bar. Its Edit tab has Validate JSON, Save
   and Discard above the text, like every other file. Validate also reports the geometry check.

@@ -759,6 +759,15 @@ try {
   await page.getByRole("tab", { name: "Characters" }).click();
   await page.getByTestId("character-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
   await shot("5a3-character-editor");
+  // Decor opens on its sample room; a built-in world shows its buttons off (SCR-2600, SCR-2601).
+  await page.getByRole("tab", { name: "Library" }).click();
+  await page.getByRole("tab", { name: "Decor" }).click();
+  await page.getByTestId("room-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
+  const addFinish = page.getByRole("button", { name: "Add finish" });
+  if ((await addFinish.getAttribute("aria-disabled")) !== "true")
+    throw new Error("a built-in world's finishes can be added to");
+  await shot("5a3b-decor-editor");
+  await page.getByRole("tab", { name: "Manifest" }).click();
   await page.getByRole("tab", { name: "NPCs" }).click();
   await page
     .getByRole("group", { name: "Dependencies" })

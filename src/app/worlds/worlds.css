@@ -506,13 +506,13 @@
   align-items: center;
   gap: var(--space-2);
 }
-.vis-person {
+.vis-item {
   gap: var(--space-2);
 }
-.vis-choice--on,
-.vis-choice--on:hover:not(:disabled) {
-  border-color: var(--color-accent);
-  background: var(--color-accent-soft);
+/* Every button is tinted, so the chosen one is ringed, as a chosen swatch is. */
+.vis-choice--on {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 1px;
 }
 .vis-editor {
   display: grid;
@@ -604,6 +604,9 @@
   .vis-editor {
     display: block;
   }
+  .vis-view {
+    margin-bottom: var(--space-2);
+  }
   .vis-stage {
     height: 11rem;
   }
@@ -613,6 +616,24 @@
   .vis-field__label {
     min-width: 6rem;
   }
+  /* One row that scrolls, so a long list does not push the preview off the screen. */
+  .vis-list > [role="group"] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: var(--space-1);
+  }
+  .vis-item {
+    flex: none;
+  }
+}
+
+/* A finish in the list: its wall color over its floor color. */
+.vis-chip {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: linear-gradient(var(--vis-wall) 55%, var(--vis-floor) 55%);
 }
 
 /* White behind the figure, so every skin and hair color stands out (SCR-853). */

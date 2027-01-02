@@ -1,6 +1,6 @@
 // Scenario 3, "One Year On" (hard): the first project is late and the two halves have quietly
 // moved back to their own kitchens.
-import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
+import { fetch, game, mail, quiz, talk } from "../parts.mjs";
 
 const AMBROSE = "Ambrose Tull";
 const ODUNSI = "Odunsi Achebe";

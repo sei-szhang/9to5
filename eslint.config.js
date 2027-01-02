@@ -81,4 +81,13 @@ export default tseslint.config(
     files: ["**/*.{js,mjs,cjs}"],
     languageOptions: { globals: { ...globals.node } },
   },
+  {
+    // The world builder; drawings (art.mjs, props.mjs, pixel.mjs) are long lists of shapes.
+    files: ["tools/worlds/*.mjs", "tools/worlds/kit/**"],
+    ignores: ["tools/worlds/props.mjs", "tools/worlds/pixel.mjs", "tools/worlds/glb.mjs"],
+    rules: {
+      complexity: ["warn", 15],
+      "max-lines-per-function": ["warn", { max: 80, skipBlankLines: true, skipComments: true }],
+    },
+  },
 );

@@ -1,6 +1,6 @@
 // Scenario 3, "Final Edition" (extreme): the paper is being sold.
 import { addCouriers } from "./courier.mjs";
-import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
+import { fetch, game, mail, quiz, talk } from "../parts.mjs";
 
 const IDA = "Ida Kroll";
 const MINA = "Mina";

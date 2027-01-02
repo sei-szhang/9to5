@@ -1,5 +1,5 @@
 // Scenario 2, "The First Project" (medium): one library competition, two ways of drawing it.
-import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
+import { fetch, game, mail, quiz, talk } from "../parts.mjs";
 
 const AMBROSE = "Ambrose Tull";
 const LARKIN = "Larkin Vale";

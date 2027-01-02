@@ -404,9 +404,23 @@ This needs the 9to5 source repository.
 6. Add the world to the lists in `src/app/worlds/worlds.test.ts` and
    `test/e2e/play-presets.test.ts`.
 
+Where the builder keeps what (D-2572):
+
+| File in `tools/worlds/`            | Holds                                                          |
+| ---------------------------------- | -------------------------------------------------------------- |
+| `kit.mjs`                          | The order in which a world is made, and nothing else           |
+| `kit/week.mjs`, `kit/tasks.mjs`    | One scenario's days, and the task of each kind                 |
+| `kit/people.mjs`                   | Coworkers, characters and their lines                          |
+| `kit/favors.mjs`                   | The favors that make a Reputation or social goal reachable     |
+| `kit/blueprint.mjs`                | The blueprint: one floor of rooms, or floors on top of another |
+| `kit/furnishings.mjs`, `decor.mjs` | Furniture, pictures and decorations                            |
+| `kit/setup.mjs`, `scenarios.mjs`   | The manifest, the library and the scenario files               |
+| `parts.mjs`                        | Short helpers every world's files use                          |
+| `geometry.mjs`                     | Points, walls and doors worked out from room shapes            |
+
 The kit draws one floor of rooms with doors. Several floors, stairs, tunnels and odd shapes come from
-a world's own building file: see the `blueprint.mjs` of Bitmap Basement, and the `geometry.mjs` of
-The Millwheel Bakery, which derives walls from room polygons.
+a world's own building file, made with the helpers of `kit/blueprint.mjs`: see the `blueprint.mjs` of Bitmap Basement, and the `geometry.mjs` of The
+Millwheel Bakery.
 
 **What the checks catch**
 

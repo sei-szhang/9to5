@@ -10,10 +10,10 @@ import { CHARACTERS, PEOPLE, THOUGHTS } from "./people.mjs";
 import { S1 } from "./s1.mjs";
 import { S2 } from "./s2.mjs";
 import { S3 } from "./s3.mjs";
+import { def, round, wall } from "../parts.mjs";
 
 const NAME = "The Harbor Gazette";
 const DAY_IDS = ["mon", "tue", "wed", "thu", "fri"];
-const round = (n) => Math.round(n * 100) / 100;
 
 /** The rounded tip, eight short walls from the south corner round the west to the north corner. */
 const TIP = Array.from({ length: 9 }, (_, i) => {
@@ -228,21 +228,6 @@ function percent(roomId, [x, y]) {
   ];
 }
 
-const def = (id, label, kind, sizeM, extra = {}) => {
-  const solid = extra.solid ?? true;
-  return {
-    id,
-    label,
-    kind,
-    sizeM,
-    solid,
-    ...(solid && kind !== "seat" && kind !== "decor"
-      ? { interactionOffsetM: [0, sizeM[1] / 2 + 0.55] }
-      : {}),
-    ...extra,
-  };
-};
-
 const furnishings = [
   def("copy-desk", "Copy desk", "workstation", [1.5, 0.8], { model: models.copyDesk }),
   def("press", "Printing press", "furniture", [3.0, 1.4], { model: models.press }),
@@ -430,16 +415,6 @@ const collectibles = {
 };
 
 // [id, image, room, wall side, meters along the wall, width, height, extra]
-const wall = (id, image, roomId, side, offsetM, popup, widthM = 1.5, heightM = 1.15, more = {}) => [
-  id,
-  image,
-  roomId,
-  side,
-  offsetM,
-  widthM,
-  heightM,
-  { ...(popup ? { popup: { title: popup[0], text: popup[1] } } : {}), ...more },
-];
 const countdown = (n) =>
   wall(
     `countdown-${DAY_IDS[n]}`,

@@ -94,3 +94,9 @@ export function between(room, other, at) {
   const t = at === undefined ? 0.5 : at / length(piece);
   return [round(a[0] + (b[0] - a[0]) * t), round(a[1] + (b[1] - a[1]) * t)];
 }
+
+/** The point `r` meters from `[cx, cy]` at `deg`, clockwise from north (y runs down). */
+export const polar = ([cx, cy], r, deg) => {
+  const a = (deg * Math.PI) / 180;
+  return [round(cx + r * Math.sin(a)), round(cy - r * Math.cos(a))];
+};

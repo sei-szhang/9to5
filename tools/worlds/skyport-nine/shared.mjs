@@ -1,6 +1,6 @@
 // Short forms for the three weeks. `w` is who brings a task: a person's id, who offers it, or
 // [sender, body] for a mail with the task's title as its subject.
-import { fetch, game, mail, talk } from "../two-names/tasks.mjs";
+import { fetch, game, mail, talk } from "../parts.mjs";
 
 const bringing = (w, title, desc) =>
   typeof w === "string"

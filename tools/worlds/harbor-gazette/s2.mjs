@@ -1,7 +1,7 @@
 // Scenario 2, "Extra! Extra!" (extreme): a blog disputes the edition; every claim needs a second
 // source by Friday.
 import { addCouriers } from "./courier.mjs";
-import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
+import { fetch, game, mail, quiz, talk } from "../parts.mjs";
 
 const IDA = "Ida Kroll";
 const MINA = "Mina";

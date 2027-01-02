@@ -1,5 +1,5 @@
 // Scenario 2, "The Borrowed Collection" (medium): five lenders, five delivery hours, forms.
-import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
+import { fetch, game, mail, quiz, talk } from "../parts.mjs";
 
 const AMSEL = "Dr. Amsel";
 const EIRA = "Eira";

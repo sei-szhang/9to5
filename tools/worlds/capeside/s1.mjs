@@ -1,5 +1,5 @@
 // Scenario 1, "Gadget Monday" (medium): the week before the city parade.
-import { fetch, game, mail, talk } from "../two-names/tasks.mjs";
+import { fetch, game, mail, talk } from "../parts.mjs";
 
 const NAN = "Nan Ledger";
 const MARIGOLD = "Marigold";

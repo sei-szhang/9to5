@@ -3,13 +3,15 @@
 //
 //   node tools/build-world.mjs capeside
 import { IMAGES } from "./art.mjs";
-import { blueprint, box, polar, round } from "./geometry.mjs";
+import { polar } from "../geometry.mjs";
+import { blueprint } from "./geometry.mjs";
 import { withBriefings } from "./meetings.mjs";
 import * as models from "./models.mjs";
 import { CHARACTERS, PEOPLE, THOUGHTS } from "./people.mjs";
 import { S1 } from "./s1.mjs";
 import { S2 } from "./s2.mjs";
 import { S3 } from "./s3.mjs";
+import { box, def, round } from "../parts.mjs";
 
 const NAME = "Capeside Support";
 
@@ -188,21 +190,6 @@ const floors = [
   { label: "Hero Lounge", description: "Sofas, trophies and capes" },
   { label: "Rooftop", description: "The signal lamp and the pigeons" },
 ];
-
-const def = (id, label, kind, sizeM, extra = {}) => {
-  const solid = extra.solid ?? true;
-  return {
-    id,
-    label,
-    kind,
-    sizeM,
-    solid,
-    ...(solid && kind !== "seat" && kind !== "decor"
-      ? { interactionOffsetM: [0, sizeM[1] / 2 + 0.55] }
-      : {}),
-    ...extra,
-  };
-};
 
 const furnishings = [
   def("hotline", "Hero hotline", "workstation", [1.4, 0.8], { model: models.hotline }),

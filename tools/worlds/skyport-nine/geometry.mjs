@@ -1,7 +1,8 @@
 // Skyport Nine's four floors: angled rooms as polygons, walls derived from their edges. Plan
 // coordinates are meters, x to the right and y down. The lift and stair stand at the same place on
 // every floor.
-import { blueprint as stacked, polar } from "../capeside/geometry.mjs";
+import { polar } from "../geometry.mjs";
+import { blueprint as stacked } from "../capeside/geometry.mjs";
 
 /** The ring floor's middle and radii; angles run clockwise from north. */
 export const C = [31, 23.5];

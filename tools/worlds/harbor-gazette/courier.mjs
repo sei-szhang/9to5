@@ -1,6 +1,6 @@
 // The five o'clock courier: one errand a day that arrives at 16:36, too far to walk in time. Taking
 // them all needs perks, so 100 % Completion does too. Nothing else depends on them.
-import { fetch, mail } from "./tasks.mjs";
+import { fetch, mail } from "../parts.mjs";
 
 export const courier = (id, title, from, to, item, sender, body) =>
   fetch(id, title, from, to, item, {

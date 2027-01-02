@@ -87,6 +87,7 @@ folded into the logs.
 | acd6f8d | 2027-01-02 | #494 | Lay every minigame out in one centered column | SCR-2574 |
 | a7423c5 | 2027-01-02 | #492 | Add networking with coworkers and Network and Collectibles columns | SCR-2670, 2671, D-2710 |
 | ff3cb1d | 2027-01-02 | #496 | Test the live play session; Networker lands beside the person | D-2730 |
+| e8de381 | 2027-01-02 | #497 | Split the large rule files into folders (R10) | D-2711 |
 
 ## 2.8 (2026-12-27)
 

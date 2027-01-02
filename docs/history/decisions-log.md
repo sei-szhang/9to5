@@ -320,6 +320,7 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - [D-2720: Music prompts name the game, the world and its scenarios](#d-2720-music-prompts-name-the-game-the-world-and-its-scenarios)
 - [D-2721: Music prompts are per world, with follow-ups for more songs](#d-2721-music-prompts-are-per-world-with-follow-ups-for-more-songs)
 - [D-2730: Networker's teleport lands beside the person, not on them](#d-2730-networkers-teleport-lands-beside-the-person-not-on-them)
+- [D-2711: The large rule files are folders](#d-2711-the-large-rule-files-are-folders)
 
 ## D-480: Maps no longer draw blueprint points of interest
 - The purple dots on the maps were the blueprint's `pois` (information, seating, water, bicycle and so on). They are not 3D objects (SCR-031) and cannot be used, so the maps now draw only the player's computer among them.
@@ -1527,3 +1528,9 @@ The teleport aimed at the person's approach point, which for a walker, and for a
 stored one, is where they stand: the player landed inside them and did not turn to them. It now
 picks the spot a walk up to them would end at, on their floor (SCR-1750 already says "beside").
 Found by the session tests added for the refactoring's R9.
+
+## D-2711: The large rule files are folders
+
+Refactoring R10: `geometry.ts`, `package.ts`, `autoplay.ts`, `access-check.ts`, `minigames/rules.ts`,
+`office.ts` and `progress.ts` are each a folder with an `index.ts` that keeps the old public names,
+so no importer changed. The code moved as it was; there is no change in behavior.

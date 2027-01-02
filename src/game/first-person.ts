@@ -13,8 +13,10 @@ export const FIRST_PERSON_CONFIG = {
   turnRadPerS: 2.4,
   /** Look-around per pixel of right-button (or touch) drag, before the rotation speed setting. */
   lookRadPerPx: 0.004,
-  /** Highest look up or down from the horizon. */
+  /** Highest look up from the horizon. */
   maxPitchRad: (60 * Math.PI) / 180,
+  /** Furthest look down: far enough to see one's own body (SCR-2661). */
+  maxPitchDownRad: (75 * Math.PI) / 180,
   /** Time constant (s) of the slow ease back to looking straight ahead while moving. */
   easeBackTimeConstant: 0.9,
   /** Time constant (s) of the heading following the body while clicking to walk. */
@@ -117,7 +119,8 @@ export class FirstPersonView {
     const k = FIRST_PERSON_CONFIG.lookRadPerPx;
     const max = FIRST_PERSON_CONFIG.maxPitchRad;
     this.heading = wrap(this.heading + dxPx * k);
-    this.lookPitch = Math.max(-max, Math.min(max, this.lookPitch - dyPx * k));
+    const down = FIRST_PERSON_CONFIG.maxPitchDownRad;
+    this.lookPitch = Math.max(-down, Math.min(max, this.lookPitch - dyPx * k));
   }
 
   /** Camera reset: look straight ahead of the character, level with the horizon. */

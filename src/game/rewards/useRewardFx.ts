@@ -1,8 +1,12 @@
-/** Makes a reward felt: it flies to its bar, the NPC takes it, and the phone buzzes (SCR-2300). */
+/**
+ * Makes a reward felt: it flies to its bar, the NPC takes it, and the phone buzzes (SCR-2300).
+ * Their figure dances for a finished task, and claps or facepalms as the player leaves (SCR-2662).
+ */
 import { useEffect, useRef } from "preact/hooks";
 import type { WorkWeekRun } from "../../workweek";
 import { buzz, showMoves } from "./fly";
-import { announceReaction, awardReaction, taskReaction, type Reaction } from "./react";
+import type { EmoteId } from "../../core";
+import { announceReaction, awardReaction, onLeave, taskReaction, type Reaction } from "./react";
 import { moves, type Points } from "./values";
 
 /** How often the points are looked at between the run's own changes, in ms. */
@@ -20,8 +24,8 @@ export interface RewardFxProps {
   readonly quiet: boolean;
   /** Whether the player wants the phone to buzz. */
   readonly vibrate: boolean;
-  /** Plays the reaction of the NPC's figure in the office. */
-  readonly react: (npcId: string, kind: Reaction) => void;
+  /** Plays an emote on the NPC's figure in the office. */
+  readonly emote: (npcId: string, id: EmoteId) => void;
 }
 
 function look(run: WorkWeekRun, day: number): Points {
@@ -67,24 +71,37 @@ function useReactions(props: RewardFxProps): void {
   const { run } = props;
   useEffect(() => {
     const waiting = new Set<number>();
-    const show = (npcId: string | undefined, kind: Reaction | undefined): void => {
-      if (npcId === undefined || kind === undefined) return;
+    /** Runs `act` once the office is in sight again. */
+    const whenSeen = (act: () => void): void => {
       let waited = 0;
       const attempt = (): void => {
         waited += LOOK_MS;
         if (document.querySelector(COVERS) && waited < WAIT_MS) return;
         window.clearInterval(timer);
         waiting.delete(timer);
-        latest.current.react(npcId, kind);
-        announceReaction(npcId, kind);
+        act();
       };
       // A moment for the window that paid it to open or close.
       const timer = window.setInterval(attempt, LOOK_MS);
       waiting.add(timer);
     };
+    const show = (npcId: string | undefined, kind: Reaction | undefined): void => {
+      if (npcId === undefined || kind === undefined) return;
+      whenSeen(() => {
+        announceReaction(npcId, kind);
+      });
+    };
+    const emote = (npcId: string, id: EmoteId): void => {
+      whenSeen(() => {
+        latest.current.emote(npcId, id);
+      });
+    };
     const offs = [
+      onLeave(emote),
       run.onCompleted((a) => {
-        show(a.offer.npcId, taskReaction(a));
+        const taken = taskReaction(a);
+        show(a.offer.npcId, taken);
+        if (taken === "cheer" && a.offer.npcId !== undefined) emote(a.offer.npcId, "dance");
       }),
       run.onTalkDone((t) => {
         show(t.npcId, t.backfired ? "slump" : "cheer");

@@ -21,15 +21,20 @@ import {
 import * as THREE from "three";
 import type { FloorModel } from "../world";
 import { rayPlaneY } from "./camera-math";
-import { type Mood, type StyleId, type Vec2 } from "../core";
+import { type EmoteId, type Mood, type StyleId, type Vec2 } from "../core";
 import { CUTAWAY_CONFIG } from "./cutaway";
 import { concealed, type SceneDecor } from "./furnishings";
-import { Character } from "./character";
+import { Character, ownViewStyle } from "./character";
 import { PALETTE } from "./palette";
 import { type NpcBadge } from "./badge";
 import { shapeChatCone, type ChatConeShape } from "./chat-cone";
 import { drawSpeech } from "./speech";
-import { type QualityPreset, type RenderHandle, type RenderOptions } from "./renderer/types";
+import {
+  type FirstPersonCamera,
+  type QualityPreset,
+  type RenderHandle,
+  type RenderOptions,
+} from "./renderer/types";
 import { compileInTurn } from "./compile";
 import { HANDHELD } from "./device";
 import { RendererView } from "./renderer/view";
@@ -242,11 +247,20 @@ class ThreeRenderer extends RendererView implements RenderHandle {
     this.setSpeech("player", this.playerSpeech);
   }
 
+  override setFirstPerson(view: FirstPersonCamera | undefined): void {
+    const was = Boolean(this.firstPerson);
+    super.setFirstPerson(view);
+    const style = styleId();
+    if (was !== Boolean(view) && ownViewStyle(style) !== style) this.newPlayer();
+  }
+
   /** Swaps the player's figure for a new one of the current look and style. */
   private newPlayer(): void {
     const old = this.player;
-    this.player = new Character(this.playerLook, PALETTE.accent, this.playerMood);
-    this.player.root.visible = old.root.visible;
+    const first = this.firstPerson !== undefined;
+    const style = first ? ownViewStyle(styleId()) : styleId();
+    this.player = new Character(this.playerLook, PALETTE.accent, this.playerMood, style);
+    this.player.setOwnView(first);
     this.player.root.position.copy(old.root.position);
     this.player.root.rotation.copy(old.root.rotation);
     this.scene.remove(old.root);
@@ -319,8 +333,9 @@ class ThreeRenderer extends RendererView implements RenderHandle {
     this.furnish.setBadges(badges);
   }
 
-  react(npcId: string, kind: "cheer" | "slump"): void {
-    this.furnish.react(npcId, kind);
+  emote(who: string, emote: EmoteId): void {
+    if (who === "player") this.player.emote(emote);
+    else this.furnish.emote(who, emote);
   }
 
   setChatCone(cone: ChatConeShape | undefined): void {

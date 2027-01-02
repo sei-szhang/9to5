@@ -1,7 +1,8 @@
 /**
- * How an NPC takes a result (SCR-2300): the figure in the office and the portrait of their panel
- * cheer or slump.
+ * How an NPC takes a result: the portrait of their panel cheers or slumps (SCR-2300), and their
+ * figure in the office makes an emote (SCR-2662).
  */
+import type { EmoteId } from "../../core";
 import { SOCIAL_AXES, type SocialAward, type TaskAttempt } from "../../workweek";
 
 /** What an NPC does with a result. */
@@ -34,4 +35,28 @@ export function onReaction(fn: Listener): () => void {
 /** Tells the listeners of a reaction. */
 export function announceReaction(npcId: string, kind: Reaction): void {
   for (const fn of listeners) fn(npcId, kind);
+}
+
+/** What an NPC does as the player leaves them, by how Reputation moved while they talked. */
+export function leaveEmote(change: number): EmoteId | undefined {
+  if (change === 0) return undefined;
+  return change > 0 ? "clap" : "facepalm";
+}
+
+type LeaveListener = (npcId: string, emote: EmoteId) => void;
+
+const leavers = new Set<LeaveListener>();
+
+/** Calls `fn` for each emote at the end of a conversation; returns the unsubscribe function. */
+export function onLeave(fn: LeaveListener): () => void {
+  leavers.add(fn);
+  return () => {
+    leavers.delete(fn);
+  };
+}
+
+/** Says that the player left a conversation in which Reputation moved by `change`. */
+export function announceLeave(npcId: string, change: number): void {
+  const emote = leaveEmote(change);
+  if (emote) for (const fn of leavers) fn(npcId, emote);
 }

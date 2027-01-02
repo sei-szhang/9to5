@@ -20,6 +20,12 @@
     "hairColor": "#14100e",
     "gender": "neutral"
    },
+   "adjust": {
+    "social": {
+     "rules": 20,
+     "vibe": -10
+    }
+   },
    "thoughts": {
     "break": [
      "Eyes off the screen for a minute.",
@@ -46,8 +52,8 @@
    },
    "adjust": {
     "social": {
-     "skill": 10,
-     "vibe": -5
+     "skill": 20,
+     "power": -10
     }
    },
    "thoughts": {
@@ -76,8 +82,8 @@
    },
    "adjust": {
     "social": {
-     "vibe": 10,
-     "rules": -5
+     "vibe": 20,
+     "rules": -10
     }
    },
    "thoughts": {
@@ -106,8 +112,8 @@
    },
    "adjust": {
     "social": {
-     "power": 10,
-     "skill": -5
+     "power": 20,
+     "skill": -10
     }
    },
    "thoughts": {

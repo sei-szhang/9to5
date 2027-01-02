@@ -100,6 +100,9 @@ export function useNotifications(
       run.onMet(({ name, ep }) => {
         send.current("reward", ep > 0 ? `Met ${name}: +${String(ep)} EP.` : `Met ${name}.`);
       }),
+      run.onNetworked(({ name }) => {
+        send.current("reward", `Networked with ${name}.`);
+      }),
       run.onDiscovered((d) => {
         send.current("reward", discoveryNotice(d));
       }),

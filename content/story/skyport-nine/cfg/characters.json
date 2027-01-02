@@ -21,6 +21,12 @@
     "gender": "neutral",
     "voice": "game-hello-mid"
    },
+   "adjust": {
+    "social": {
+     "skill": 20,
+     "power": -10
+    }
+   },
    "thoughts": {
     "break": [
      "Two minutes. No calls.",
@@ -47,8 +53,8 @@
    },
    "adjust": {
     "social": {
-     "power": 10,
-     "vibe": -5
+     "power": 20,
+     "skill": -10
     }
    },
    "thoughts": {
@@ -77,8 +83,8 @@
    },
    "adjust": {
     "social": {
-     "vibe": 10,
-     "rules": -5
+     "vibe": 20,
+     "rules": -10
     }
    },
    "thoughts": {
@@ -107,8 +113,8 @@
    },
    "adjust": {
     "social": {
-     "rules": 10,
-     "skill": -5
+     "rules": 20,
+     "vibe": -10
     }
    },
    "thoughts": {

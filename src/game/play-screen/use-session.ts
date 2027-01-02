@@ -43,15 +43,23 @@ function runHandlers(
   };
 }
 
-/** Brings earlier finds into the run and keeps new ones. */
-export function useCollectibleRecord(
+/** Brings earlier finds and networked people into the run and keeps new ones. */
+export function useWorldRecords(
   run: WorkWeekRun | undefined,
   progress: PlayProgress | undefined,
 ): void {
   useEffect(() => {
     if (!run || !progress) return undefined;
     run.loadRecord(progress.found);
-    return run.onFound(progress.onFound);
+    run.loadNetworked(progress.networked);
+    const offFound = run.onFound(progress.onFound);
+    const offNetworked = run.onNetworked((n) => {
+      progress.onNetworked(n.personId);
+    });
+    return () => {
+      offFound();
+      offNetworked();
+    };
   }, [run]);
 }
 

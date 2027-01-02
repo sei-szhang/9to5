@@ -594,6 +594,7 @@ Greetings, work talks and the AI chat manner follow the personality unless the p
 
 - A conversation offer in the setup may name its `promptId`, for a talk that belongs to one day (a goodbye on Friday, a question that opens a door). It must be one this NPC could ask, may be named only once, and is never drawn for another day. Without it a prompt is drawn from the rest.
 - `manner` on a person (people bank, up to 240 characters) replaces the personality label in chat prompts.
+- `network` on a person (SCR-2670): `needs`, one or two of `{axis, min}` or `{axis, max}`, and `line`, what they say when networked. A one-color person has one need on their color, a two-color person one on each, and a neutral person any, with low values. A person without it cannot be networked. The rules are in doc 05, Networking.
 - A greeting pool in the dialogue bank, or a work prompt in the question bank, names exactly one of `personalityId` and `personId`. A person who has greeting pools of their own uses only those; the same goes for work prompts. Meeting questions do not count.
 
 ## Rules across files
@@ -618,7 +619,7 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
 | access.json | Optional. Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks; per door also `unlocksOnAccept`, a task whose acceptance unlocks it. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
 | question-bank.json | `reputation`: work talk prompts, signed Reputation choices and optional `insight`. `social`: questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the NPC says back (`reply`). A question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than two social questions repeat | Person or personality IDs, picture IDs |
-| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair).  | Personality IDs |
+| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional `network`, optional looks (`person`: height, size, skin, clothing and hair colors, hair).  | Personality IDs |
 | dialogue-bank.json | Ambient, follow-up and greeting pools | Personality or person IDs and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations; a trivia question, a work prompt and a social question may each set `seconds`, its time to answer (doc 05 §4) | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |

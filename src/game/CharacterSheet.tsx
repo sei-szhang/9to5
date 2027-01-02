@@ -117,7 +117,9 @@ export function CharacterSheet(props: {
         {tab === "inventory" ? (
           <InventoryTab run={run} images={props.images} placeOf={props.placeOf} />
         ) : null}
-        {tab === "collectibles" ? <CollectiblesTab run={run} images={props.images} /> : null}
+        {tab === "collectibles" ? (
+          <CollectiblesTab sets={run?.collections() ?? []} images={props.images} />
+        ) : null}
         {tab === "npc" ? <InteractionLog log={stats.interactionLog()} /> : null}
         {tab === "perks" ? (
           <PerkTree perks={perks} owned={new Set(run?.scenarioRules.perks)} />

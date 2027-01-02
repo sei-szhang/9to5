@@ -6,6 +6,7 @@ import {
   awardTotals,
   swatchBackground,
   type DialogueLine,
+  type NetworkRequirement,
   type NpcView,
   type SocialAward,
   type TaskAttempt,
@@ -190,26 +191,84 @@ function getToKnow(t: Talk): DockOption[] {
   ];
 }
 
-/** A dot for each social question answered, and one for today's scored chat (SCR-1561). */
+/** What it takes to network, a colored box for each social capital asked (SCR-2670). */
+function Needs({ needs }: { readonly needs: readonly NetworkRequirement[] }): JSX.Element {
+  return (
+    <span class="dock__needs" data-testid="network-needs">
+      Req.
+      {needs.map((n) => {
+        const { label, color } = SOCIAL_AXIS_INFO[n.axis];
+        const sign = n.op === "min" ? "≥" : "≤";
+        return (
+          <span key={n.axis} class={`dock__need${n.met ? " is-met" : ""}`}>
+            <span class="dock__box" style={{ background: color }} role="img" aria-label={label} />
+            {sign} {n.value}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+/** Network, once there is nothing else to choose here; locked until every need is met. */
+function networking(t: Talk, said: (line: string) => void): DockOption[] {
+  const { run, npcId } = t;
+  const needs = run.networkNeeds(npcId);
+  if (!needs) return [];
+  const short = needs.some((n) => !n.met);
+  const why = short
+    ? "Your social capital is not there yet."
+    : run.gainsOff
+      ? "Auto play has been on in this run."
+      : undefined;
+  return [
+    {
+      label: "Network",
+      tag: <Needs needs={needs} />,
+      testId: "network",
+      off: why,
+      passive: true,
+      onPick: () => {
+        const line = run.network(npcId);
+        if (line !== undefined) said(line);
+      },
+    },
+  ];
+}
+
+/** A heart once networked, then a dot for each social question and today's scored chat. */
 function Pips({ run, npcId }: { readonly run: WorkWeekRun; readonly npcId: string }) {
-  if (run.challenge || !run.socialOpen) return null;
+  if (run.challenge) return null;
+  const networked = run.isNetworked(npcId);
+  if (!networked && !run.socialOpen) return null;
+  return (
+    <span class="dock__pips" data-testid="social-panel">
+      {networked ? (
+        <span class="dock__heart" role="img" aria-label="Networked" data-testid="networked">
+          ♥
+        </span>
+      ) : null}
+      {run.socialOpen ? <Dots run={run} npcId={npcId} /> : null}
+    </span>
+  );
+}
+
+function Dots({ run, npcId }: { readonly run: WorkWeekRun; readonly npcId: string }) {
   const count = run.socialCount(npcId);
   const cap = run.socialCap;
   return (
-    <span class="dock__pips" data-testid="social-panel">
-      <span
-        class="ww-social__dots"
-        role="img"
-        aria-label={`${String(count)} of ${String(cap)}`}
-        data-testid="social-dots"
-      >
-        {Array.from({ length: cap }, (_, i) => (
-          <span key={i} class={`ww-social__dot${i < count ? " is-on" : ""}`} />
-        ))}
-        {run.chatScoredToday(npcId) ? (
-          <span class="ww-social__dot ww-social__dot--chat is-on" data-testid="social-chat-dot" />
-        ) : null}
-      </span>
+    <span
+      class="ww-social__dots"
+      role="img"
+      aria-label={`${String(count)} of ${String(cap)}`}
+      data-testid="social-dots"
+    >
+      {Array.from({ length: cap }, (_, i) => (
+        <span key={i} class={`ww-social__dot${i < count ? " is-on" : ""}`} />
+      ))}
+      {run.chatScoredToday(npcId) ? (
+        <span class="ww-social__dot ww-social__dot--chat is-on" data-testid="social-chat-dot" />
+      ) : null}
     </span>
   );
 }
@@ -345,6 +404,7 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
     reputation: run.reputation,
     awards: run.socialAwards.filter((a) => a.npcId === npcId).length,
   }));
+  const [networkLine, setNetworkLine] = useState<string | undefined>(undefined);
   const reaction = useReaction(npcId);
   useEffect(
     () => () => {
@@ -358,6 +418,16 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
   const awards = run.socialAwards.filter((a) => a.npcId === npcId);
   const reply = triviaReply(run, npcId, start.quizzes);
   const mood = reply ? (reply.right ? "happy" : "sad") : moodSince(run, npcId, start);
+  const said = networkLine ?? reply?.text;
+  const options = [
+    ...handoffs(t),
+    ...offerOptions(t),
+    ...favorOptions(t),
+    ...starts(t),
+    ...invite(t),
+    ...workTalk(t),
+    ...getToKnow(t),
+  ];
   return (
     <Dock
       label={`${kindOf(t)}: ${view.name}`}
@@ -384,21 +454,13 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
           <span>· {view.personality.label}</span>
         </>
       }
-      line={reply ? `“${reply.text}”` : spoken(t, ambient)}
+      line={said === undefined ? spoken(t, ambient) : `“${said}”`}
       floats={
         awards.length > start.awards ? (
           <Gains key={awards.length} award={awards[awards.length - 1]} />
         ) : null
       }
-      options={[
-        ...handoffs(t),
-        ...offerOptions(t),
-        ...favorOptions(t),
-        ...starts(t),
-        ...invite(t),
-        ...workTalk(t),
-        ...getToKnow(t),
-      ]}
+      options={options.length > 0 ? options : networking(t, setNetworkLine)}
     >
       <Details t={t} />
     </Dock>

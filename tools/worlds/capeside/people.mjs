@@ -701,6 +701,7 @@ export const CHARACTERS = [
       "male",
       "",
     ),
+    adjust: { social: { power: 20, skill: -10 } },
     thoughts: { break: ["Tea. Then capes.", "Five minutes without a siren."] },
   },
   {
@@ -718,7 +719,7 @@ export const CHARACTERS = [
       "female",
       "surprise-f",
     ),
-    adjust: { social: { vibe: 10, skill: -5 } },
+    adjust: { social: { vibe: 20, rules: -10 } },
     thoughts: { break: ["Biscuit break. Heroic.", "Back soon. Don't explode."] },
   },
   {
@@ -736,7 +737,7 @@ export const CHARACTERS = [
       "neutral",
       "",
     ),
-    adjust: { social: { rules: 10, vibe: -5 } },
+    adjust: { social: { rules: 20, vibe: -10 } },
     thoughts: { break: ["Logged: one short break.", "I will resume at exactly five past."] },
   },
   {
@@ -754,7 +755,7 @@ export const CHARACTERS = [
       "male",
       "rough-m",
     ),
-    adjust: { social: { skill: 10, power: -5 } },
+    adjust: { social: { skill: 20, power: -10 } },
     thoughts: { break: ["Let the solder cool.", "Think first, rewire after."] },
   },
 ];

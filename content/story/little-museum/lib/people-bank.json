@@ -65,7 +65,16 @@
     "gender": "male",
     "voice": "game-hello-profound-m"
    },
-   "manner": "Precise, gentle, quotes the catalogue number of everything"
+   "manner": "Precise, gentle, quotes the catalogue number of everything",
+   "network": {
+    "needs": [
+     {
+      "axis": "rules",
+      "min": 25
+     }
+    ],
+    "line": "You follow procedure as though you enjoy it. I have accessioned your telephone number. Item one."
+   }
   },
   {
    "id": "bruno",
@@ -85,7 +94,16 @@
     "gender": "male",
     "voice": "game-hello-rough-m"
    },
-   "manner": "Slow, careful, talks about glue as if it were a friend"
+   "manner": "Slow, careful, talks about glue as if it were a friend",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 26
+     }
+    ],
+    "line": "You know when to leave the glue alone. Come by the bench on Sundays. There is tea, away from the solvents."
+   }
   },
   {
    "id": "celeste",
@@ -105,7 +123,20 @@
     "gender": "female",
     "voice": "game-hello-surprise-f"
    },
-   "manner": "Bright, fast, counts in cakes and donors"
+   "manner": "Bright, fast, counts in cakes and donors",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 14
+     },
+     {
+      "axis": "power",
+      "min": 12
+     }
+    ],
+    "line": "You sparkle AND you ask for the donation. We're doing galas together. I've already typed you in."
+   }
   },
   {
    "id": "dov",
@@ -125,7 +156,16 @@
     "gender": "male",
     "voice": "game-hello-cheery-m"
    },
-   "manner": "Easygoing storyteller, knows which floorboard creaks"
+   "manner": "Easygoing storyteller, knows which floorboard creaks",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 24
+     }
+    ],
+    "line": "You're good company for a night shift. Here's my number. I tell the ghost stories after ten."
+   }
   },
   {
    "id": "eira",
@@ -145,7 +185,20 @@
     "gender": "female",
     "voice": "game-hello-energy-f"
    },
-   "manner": "Brisk, ticks boxes, never loses a form"
+   "manner": "Brisk, ticks boxes, never loses a form",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 13
+     },
+     {
+      "axis": "rules",
+      "min": 13
+     }
+    ],
+    "line": "Competent and compliant. I have filed you under Contacts, Reliable. It is a very thin folder."
+   }
   },
   {
    "id": "fitch",
@@ -165,7 +218,16 @@
     "gender": "male",
     "voice": "game-hello-vibrant-m"
    },
-   "manner": "Blunt and quick, wants nails in before noon"
+   "manner": "Blunt and quick, wants nails in before noon",
+   "network": {
+    "needs": [
+     {
+      "axis": "power",
+      "min": 27
+     }
+    ],
+    "line": "You decide and you don't dither. Got a loud job? Call me. I'll bring the saw."
+   }
   },
   {
    "id": "gilly",
@@ -185,7 +247,16 @@
     "gender": "female",
     "voice": "game-hello-surprise-f"
    },
-   "manner": "Cheerful, devoted to one particular fish"
+   "manner": "Cheerful, devoted to one particular fish",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 4
+     }
+    ],
+    "line": "You want my number? Brilliant! I'll send you the fish fact of the week. Every week."
+   }
   }
  ]
 }

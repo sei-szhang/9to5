@@ -202,6 +202,9 @@ export class Playtest {
       const text = socialAwardNotice(this.run, a);
       if (text) this.notify("reward", text);
     });
+    this.run.onNetworked(({ name }) => {
+      this.notify("reward", `Networked with ${name}.`);
+    });
     this.run.onMet(({ name, ep }) => {
       this.notify("reward", `Met ${name}: +${String(ep)} EP.`);
     });

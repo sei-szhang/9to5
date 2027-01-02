@@ -1,4 +1,5 @@
 /** What people say: greetings, small talk, work talks and social questions. */
+import { withNetwork } from "../network.mjs";
 import { DAYS, onlyIn, shuffle } from "./common.mjs";
 
 /**
@@ -77,19 +78,22 @@ function checkAfter(scenarios, pools) {
 }
 
 /** Writes the people and their lines. */
-export function writePeople({ world, write, head, sids }) {
+export function writePeople({ name: folder, world, write, head, sids }) {
   const { people } = world;
   write("lib/people-bank.json", {
     ...head("people-bank", "People"),
     personalities: world.personalities,
-    people: people.map(({ id, name, title, type, person, manner }) => ({
-      id,
-      name,
-      title,
-      personalityId: type,
-      person,
-      manner,
-    })),
+    people: withNetwork(folder, people).map(
+      ({ id, name, title, type, person, manner, network }) => ({
+        id,
+        name,
+        title,
+        personalityId: type,
+        person,
+        manner,
+        network,
+      }),
+    ),
   });
   const pools = people.flatMap((p) => [
     ...voicePools(world, sids, p, "greeting", "hi", p.greetings),

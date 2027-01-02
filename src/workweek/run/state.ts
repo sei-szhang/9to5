@@ -31,6 +31,7 @@ import {
   type MeetingDone,
   type MeetingState,
   type MeetingStatusChange,
+  type Networked,
   type Offer,
   type TalkDone,
   type TaskAttempt,
@@ -65,6 +66,9 @@ export abstract class RunState {
   protected readonly picked = new Set<string>();
   /** Kept items taken in this run, by id (SCR-1913). */
   protected readonly kept = new Set<string>();
+  /** Person ids ever networked: the world's records, not part of a day's save (SCR-2670). */
+  protected readonly networked = new Set<string>();
+  protected readonly networkedListeners = new Set<(n: Networked) => void>();
   /** Every collectible ever found: the world's records, not part of a day's save. */
   protected readonly record = new Set<string>();
   protected readonly discoveredListeners = new Set<(d: Discovered) => void>();

@@ -81,13 +81,13 @@ function Carried(props: {
 
 /** The character sheet's Collectibles tab (SCR-1071, SCR-1191): each set and its places. */
 export function CollectiblesTab(props: {
-  readonly run: WorkWeekRun | undefined;
+  readonly sets: ReturnType<WorkWeekRun["collections"]>;
   readonly images: Images;
 }): JSX.Element {
-  const { run, images } = props;
+  const { sets, images } = props;
   return (
     <section class="inventory" aria-label="Collectibles">
-      {(run?.collections() ?? []).map((set) => (
+      {sets.map((set) => (
         <div class="charsheet__box" key={set.id} data-testid="collection">
           <h3>
             <CountBar

@@ -15,6 +15,7 @@ export { HELP_DIAGRAMS, Points } from "./HelpApp";
 export { helpPages } from "./help-pages";
 export { controlsKind, forDevice, type ControlsKind } from "./device-text";
 export { Character } from "./Character";
+export { CollectiblesTab } from "./InventoryTab";
 export { PortraitStyle } from "./portrait-style";
 export { PerkIcon } from "./PerkIcon";
 export { PuzzlePreview } from "./minigames/Preview";

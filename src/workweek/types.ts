@@ -257,7 +257,7 @@ export interface ImageDef {
 }
 
 /** `9to5-image-bank`: the pictures walls and floors can show. */
-interface ImageBank {
+export interface ImageBank {
   readonly format: "9to5-image-bank";
   readonly version: 1;
   readonly id: string;
@@ -431,6 +431,19 @@ export interface EndingsConfig {
   }[];
 }
 
+/** One need of a person: a capital at least `min`, or at most `max`. */
+export interface NetworkNeed {
+  readonly axis: SocialAxis;
+  readonly min?: number;
+  readonly max?: number;
+}
+
+/** What it takes to network with a person, and what they say when it happens. */
+export interface PersonNetwork {
+  readonly needs: readonly NetworkNeed[];
+  readonly line: string;
+}
+
 /** `9to5-people-bank`: fictional people and personalities. */
 export interface PeopleBank {
   readonly format: "9to5-people-bank";
@@ -453,6 +466,8 @@ export interface PeopleBank {
     readonly person?: PersonLookInput | undefined;
     /** How they speak in AI chat; without it, the personality's label (SCR-670). */
     readonly manner?: string | undefined;
+    /** What it takes to network with them (SCR-2670); without it, they cannot be. */
+    readonly network?: PersonNetwork | undefined;
   }[];
 }
 

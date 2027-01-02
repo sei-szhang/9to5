@@ -124,6 +124,16 @@ difficulty by itself.** It falls when a scenario asks for more work (higher PP g
 when Reputation or social goals get stricter, although those days are then passed much less often. An
 average player with under an hour idle on a day has little room for the extras.
 
+## Networking
+
+`npm run difficulty:network -- content/story/<name> --seeds 25` prints, per scenario, how many runs
+it takes to network with everyone (doc 05, Networking). It does not walk the week: a run starts with
+the character's social capital, answers every social question to push one capital up or down, and
+takes the favors the day's social goals need. Runs are then picked greedily, each the character and
+push that adds the most people. Check that **Best single run** is below **People** in every
+scenario, that **Never** says none, and that harder scenarios do not take fewer runs than easy ones
+by much. AI chat is left out; it makes networking easier.
+
 ## What it cannot tell
 
 - **Fun, story and clarity.** Whether a goal is understood or a room is worth visiting.

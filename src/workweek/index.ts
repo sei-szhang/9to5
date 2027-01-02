@@ -45,6 +45,7 @@ export { type Farewell } from "./endings";
 export { glbProblem, MAX_GLB_BYTES, glbVariants } from "./glb";
 export { BASE_MODELS } from "./base-models";
 export * from "./images";
+export * from "./network";
 export * from "./audio";
 export { basePp } from "./run/tasks";
 export { WorkWeekRun } from "./run";

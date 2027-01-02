@@ -38,15 +38,26 @@ export function recordFound(p: WorldProgress, id: string): WorldProgress {
   return p.found?.includes(id) ? p : { ...p, found: [...(p.found ?? []), id] };
 }
 
+/** A person was networked for the first time (SCR-2670). */
+export function recordNetworked(p: WorldProgress, person: string): WorldProgress {
+  return p.networked?.includes(person) ? p : { ...p, networked: [...(p.networked ?? []), person] };
+}
+
 /** Forgets every collectible found. */
 function resetFound(p: WorldProgress): WorldProgress {
   const { found: _dropped, ...rest } = p;
   return rest;
 }
 
-/** The world's EP, every scenario's best PP and furthest day and what was found, back to nothing. */
+/** The world's EP, every scenario's best PP and furthest day and what was found and who was
+ * networked, back to nothing. */
 export function resetScores(p: WorldProgress): WorldProgress {
-  const { perks: _dropped, beaten: _beaten, ...rest } = resetFound(resetEp(p));
+  const {
+    perks: _dropped,
+    beaten: _beaten,
+    networked: _networked,
+    ...rest
+  } = resetFound(resetEp(p));
   return { ...rest, best: {} };
 }
 

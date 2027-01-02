@@ -12,10 +12,12 @@ import { stageOpen, useDockStrip } from "./stage";
 export interface DockOption {
   readonly label: string;
   /** A short note beside it: a reward, a count, a task's name. */
-  readonly tag?: string | undefined;
+  readonly tag?: ComponentChildren;
   readonly testId?: string | undefined;
   /** Why it cannot be chosen now. */
   readonly off?: string | undefined;
+  /** While off, it does not count as a choice: a click anywhere still leaves (SCR-2670). */
+  readonly passive?: boolean | undefined;
   readonly onPick: () => void;
 }
 
@@ -54,13 +56,15 @@ function leave(props: DockProps): void {
  */
 function useClickAway(props: DockProps, strip: boolean) {
   const pressed = useRef(false);
-  const idle = props.options.length === 0 && !strip;
+  const idle = props.options.every((o) => o.passive && o.off !== undefined) && !strip;
   return {
     onPointerDown: () => {
       pressed.current = idle;
     },
-    onClick: () => {
-      const meant = pressed.current && idle;
+    onClick: (e: Event) => {
+      // A press on a locked choice reads it; it does not leave.
+      const on = e.target instanceof Element && e.target.closest('[aria-disabled="true"]');
+      const meant = pressed.current && idle && !on;
       pressed.current = false;
       if (meant) leave(props);
     },

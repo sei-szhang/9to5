@@ -73,7 +73,16 @@
     "gender": "male",
     "voice": "game-hello-profound-m"
    },
-   "manner": "Fast, loud, counts days, secretly soft about the game"
+   "manner": "Fast, loud, counts days, secretly soft about the game",
+   "network": {
+    "needs": [
+     {
+      "axis": "power",
+      "min": 26
+     }
+    ],
+    "line": "You push back and you close. Take my direct line. If Square Dragon ships, your name goes on the loading screen's good side."
+   }
   },
   {
    "id": "nova",
@@ -93,7 +102,20 @@
     "gender": "female",
     "voice": "game-hello-energy-f"
    },
-   "manner": "Hums, taps the desk, treats three voices as an orchestra"
+   "manner": "Hums, taps the desk, treats three voices as an orchestra",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 14
+     },
+     {
+      "axis": "power",
+      "min": 12
+     }
+    ],
+    "line": "You're loud in the right key. I keep a channel for people I can hum at: you're on it now."
+   }
   },
   {
    "id": "hex",
@@ -112,7 +134,16 @@
     "hairColor": "#2b1b12",
     "gender": "neutral"
    },
-   "manner": "Counts in bytes, speaks exactly, keeps one joke per week"
+   "manner": "Counts in bytes, speaks exactly, keeps one joke per week",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 27
+     }
+    ],
+    "line": "You count correctly. I have one joke per week and a list of who gets it. You are now number three."
+   }
   },
   {
    "id": "lumen",
@@ -132,7 +163,20 @@
     "gender": "female",
     "voice": "game-hello-surprise-f"
    },
-   "manner": "Sees everything as a grid, gentle and stubborn about color"
+   "manner": "Sees everything as a grid, gentle and stubborn about color",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 14
+     },
+     {
+      "axis": "power",
+      "max": -8
+     }
+    ],
+    "line": "You see the grid and you don't flinch. Here, my palette file. Nobody gets the palette file."
+   }
   },
   {
    "id": "parity",
@@ -152,7 +196,20 @@
     "gender": "female",
     "voice": "game-hello-surprise-f"
    },
-   "manner": "Calm, numbered lists, asks for steps before feelings"
+   "manner": "Calm, numbered lists, asks for steps before feelings",
+   "network": {
+    "needs": [
+     {
+      "axis": "skill",
+      "min": 13
+     },
+     {
+      "axis": "rules",
+      "min": 12
+     }
+    ],
+    "line": "Step one, you're competent. Step two, you follow the steps. Step three: you're in my contacts."
+   }
   },
   {
    "id": "dot",
@@ -172,7 +229,16 @@
     "gender": "female",
     "voice": "game-hello-energy-f"
    },
-   "manner": "Feeds everyone, knows where everything is, never types"
+   "manner": "Feeds everyone, knows where everything is, never types",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 24
+     }
+    ],
+    "line": "You're easy to feed and easier to like. Your name's on a pink card by the phone now, love."
+   }
   },
   {
    "id": "factory",
@@ -190,7 +256,16 @@
     "hair": false,
     "gender": "neutral"
    },
-   "manner": "Polite, slow, reads every box of the form aloud"
+   "manner": "Polite, slow, reads every box of the form aloud",
+   "network": {
+    "needs": [
+     {
+      "axis": "rules",
+      "min": 26
+     }
+    ],
+    "line": "Form filled, every box. Including box nine. I have added you to the rolodex, under the correct letter."
+   }
   },
   {
    "id": "tape",
@@ -210,7 +285,16 @@
     "gender": "male",
     "voice": "game-hello-rough-m"
    },
-   "manner": "Quiet, awake at odd hours, knows where every backup is"
+   "manner": "Quiet, awake at odd hours, knows where every backup is",
+   "network": {
+    "needs": [
+     {
+      "axis": "vibe",
+      "min": 4
+     }
+    ],
+    "line": "Oh. Hi. Nobody asks for my number. It works best after midnight, if that's okay."
+   }
   }
  ]
 }

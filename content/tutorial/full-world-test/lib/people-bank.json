@@ -95,7 +95,16 @@
         "hair": true,
         "hairColor": "#2b1b12"
       },
-      "manner": "Brisk and upbeat, talks in next steps"
+      "manner": "Brisk and upbeat, talks in next steps",
+      "network": {
+        "needs": [
+          {
+            "axis": "power",
+            "min": 5
+          }
+        ],
+        "line": "You asked, so I'll say yes. Use my number like you mean it."
+      }
     },
     {
       "id": "mira",
@@ -114,6 +123,19 @@
         "hairColor": "#000000",
         "gender": "female",
         "voice": "game-hello-soft-f"
+      },
+      "network": {
+        "needs": [
+          {
+            "axis": "skill",
+            "min": 5
+          },
+          {
+            "axis": "rules",
+            "max": -5
+          }
+        ],
+        "line": "You know your stuff and you don't mind bending it. Ping me after five."
       }
     },
     {
@@ -131,6 +153,15 @@
         "hairColor": "#d9b45a",
         "gender": "male",
         "voice": "random"
+      },
+      "network": {
+        "needs": [
+          {
+            "axis": "vibe",
+            "min": 8
+          }
+        ],
+        "line": "You're good to have around. Lunch is on my calendar now."
       }
     },
     {
@@ -167,7 +198,16 @@
         "clothingColor": "#3B6EA5",
         "hair": false
       },
-      "manner": "Precise and dry, quotes parcel numbers"
+      "manner": "Precise and dry, quotes parcel numbers",
+      "network": {
+        "needs": [
+          {
+            "axis": "rules",
+            "min": 8
+          }
+        ],
+        "line": "Noted, filed and saved under colleagues I can rely on."
+      }
     },
     {
       "id": "lena",
@@ -228,6 +268,15 @@
         "top": "sleeveless",
         "clothingColor": "#D89A2B",
         "bottom": "pants"
+      },
+      "network": {
+        "needs": [
+          {
+            "axis": "skill",
+            "max": -8
+          }
+        ],
+        "line": "You let me explain things. I like that. Call any time."
       }
     },
     {

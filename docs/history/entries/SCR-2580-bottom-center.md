@@ -10,5 +10,5 @@
 - Reason: human feedback. The clock kept a left edge clear of the chat window, so narrowing a
   window shrank it from the right and pushed it off center, then jumped beside **Menu**. Earlier
   fixes added an offset for each size and a measured width.
-- Impact: `play-screen/bottom.tsx` is new; `--clock-left` and `--clock-width` are gone. The smoke
+- Impact: the Menu button has a width of its own, its red mark on the corner; `play-screen/bottom.tsx` is new; `--clock-left` and `--clock-width` are gone. The smoke
   test narrows and widens the window and fails when either is off center.

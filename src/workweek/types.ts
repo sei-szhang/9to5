@@ -439,7 +439,7 @@ export interface NetworkNeed {
 }
 
 /** What it takes to network with a person, and what they say when it happens. */
-export interface PersonNetwork {
+interface PersonNetwork {
   readonly needs: readonly NetworkNeed[];
   readonly line: string;
 }

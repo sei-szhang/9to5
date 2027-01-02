@@ -45,7 +45,9 @@ function load(dir: string, scenarioId: string, characterId: string): World {
 }
 
 /** The run's social capital is the model's to move: favors are not walked through. */
-type Movable = { social: Record<SocialAxis, number> };
+interface Movable {
+  social: Record<SocialAxis, number>;
+}
 
 function networkAll(run: WorkWeekRun, ids: readonly string[], got: Set<string>): void {
   for (const id of ids) if (run.network(id) !== undefined) got.add(id);
@@ -114,7 +116,7 @@ function collect(worlds: readonly World[], everyone: readonly string[], seed: nu
   let first = 0;
   let runs = 0;
   while (have.size < everyone.length && runs < LIMIT) {
-    let best: Set<string> = new Set();
+    let best = new Set<string>();
     let gain = -1;
     worlds.forEach((world, w) => {
       PUSHES.forEach((push, p) => {

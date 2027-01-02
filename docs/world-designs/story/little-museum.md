@@ -265,6 +265,16 @@ Favors for this week's colors: Vibe from Celeste, Dov; Power down from Celeste, 
 
 <!-- standing:end -->
 
+## The look of each week
+
+The building above is week one's. Weeks two and three change it (`tools/worlds/little-museum/looks.mjs`).
+
+| Week                    | Starting room (front desk)                                                                                                                                                      | Rest of the floor | Through the week                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ---------------------------------------------------------------------------- |
+| The Dinosaur Room       | As built                                                                                                                                                                        | As built          | The new room's poster, the opened crates, then the naming banner and bunting |
+| The Borrowed Collection | Harbour blue. The desk is by the north wall; a glass case and a crate of loans are in; Speckle's footprints are painted on the floor and a child's portrait of Speckle hangs up | A blue cafe       | Due dates, then where each loan goes                                         |
+| The Shuffled Labels     | Plum card. The desk is turned side on; the founder's vase and a drawer cabinet are in; loose labels on the floor                                                                | A plum cafe       | Friday's tour from Wednesday                                                 |
+
 ## Music brief
 
 The world plays its own song, “Four Little Questions”, made by Claude in code

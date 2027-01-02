@@ -2,6 +2,7 @@
 // pictures and things to find. People are in people.mjs, the three weeks in s1.mjs to s3.mjs.
 //
 //   node tools/build-world.mjs little-museum
+import { LOOKS, LOOK_PRESETS } from "./looks.mjs";
 import { IMAGES } from "./art.mjs";
 import { LABEL_MEETINGS, LOAN_MEETINGS } from "./meetings.mjs";
 import * as models from "./models.mjs";
@@ -177,6 +178,7 @@ const furnishings = [
   def("bench", "Bench", "furniture", [1.6, 0.55], { copy: "bench" }),
   def("planter", "Planter", "decor", [1.2, 0.45], { copy: "planter" }),
   def("workbench", "Workbench", "furniture", [2.2, 0.9], { copy: "workbench" }),
+  def("bunting", "Bunting", "decor", [3.4, 0.19], { copy: "bunting", solid: false }),
 ];
 
 // [id, furnishing, room, [x, y] from the room's top left corner, yaw, extra]
@@ -415,6 +417,7 @@ export const world = {
     { id: "workshop", label: "Workshop: kraft", floorColor: "#9C8A6C", wallColor: "#E4D3B2" },
     { id: "office", label: "Office: grey blue", floorColor: "#8F6A48", wallColor: "#DCDFE8" },
     { id: "dock", label: "Loading dock: pine", floorColor: "#A39B8B", wallColor: "#E3E0D2" },
+    ...LOOK_PRESETS,
   ],
   furnishings,
   placements,
@@ -481,5 +484,8 @@ export const world = {
     title: "Four Little Questions",
     mood: "Pizzicato strings, harpsichord and bassoon with a soft glockenspiel, light and curious, like a paper theater.",
   },
-  scenarios: [S1, withMeetings(S2, LOAN_MEETINGS), withMeetings(S3, LABEL_MEETINGS)],
+  scenarios: [S1, withMeetings(S2, LOAN_MEETINGS), withMeetings(S3, LABEL_MEETINGS)].map((s) => ({
+    ...s,
+    look: LOOKS[s.id],
+  })),
 };

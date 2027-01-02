@@ -266,6 +266,16 @@ Favors for this week's colors: Skill from Hex, Lumen, Parity; Rules from Parity,
 
 <!-- standing:end -->
 
+## The look of each week
+
+The building above is week one's. Weeks two and three change it (`tools/worlds/bitmap-basement/looks.mjs`).
+
+| Week                 | Starting room (front room)                                                                                                                                                    | Rest of the floor        | Through the week                                                       |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------- |
+| Going Gold           | As built                                                                                                                                                                      | As built                 | The Thursday calendar, the bug list, then the gold rosette and bunting |
+| The Box Art War      | Hot pink. The terminal is by the east wall; a board, a light table and pizza boxes are in; the shipped game's boxes are stacked and framed; a title screen taped on the floor | Late-night purple halls  | Box art ideas, then the byte budget                                    |
+| The Cursed Cartridge | Cold teal. The terminal faces the other way; a server rack, cable reels and tapes are out; a scorch mark with a chalk outline where board three died                          | Teal halls, a darker pit | Returned cartridges arrive on Tuesday                                  |
+
 ## Music brief
 
 The world plays its own song, “One More Coin”, made by Claude in code

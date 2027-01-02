@@ -809,5 +809,223 @@
     31.7
    ]
   }
- ]
+ ],
+ "scenarios": {
+  "going-gold": {
+   "placements": [
+    {
+     "id": "gold-bunting",
+     "furnishingId": "bunting",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 0,
+     "at": [
+      5.5,
+      0.15
+     ],
+     "days": [
+      "thu",
+      "fri"
+     ]
+    }
+   ]
+  },
+  "box-art-war": {
+   "placements": [
+    {
+     "id": "terminal",
+     "furnishingId": "terminal",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 270,
+     "at": [
+      1.4,
+      4.4
+     ],
+     "canStart": true
+    },
+    {
+     "id": "front-cabinet",
+     "furnishingId": "wall-cabinet",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 0,
+     "at": [
+      1.2,
+      0.4
+     ]
+    },
+    {
+     "id": "dot-printer",
+     "furnishingId": "dot-printer",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 90,
+     "at": [
+      10.4,
+      6
+     ]
+    },
+    {
+     "id": "front-sofa",
+     "furnishingId": "sofa",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 90,
+     "at": [
+      10.4,
+      2.4
+     ]
+    },
+    {
+     "id": "art-board",
+     "furnishingId": "whiteboard",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 0,
+     "at": [
+      3.4,
+      0.2
+     ]
+    },
+    {
+     "id": "art-table",
+     "furnishingId": "light-table",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 0,
+     "at": [
+      2.6,
+      5.2
+     ]
+    },
+    {
+     "id": "art-pizza",
+     "furnishingId": "pizza-stack",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 0,
+     "at": [
+      6.5,
+      7.8
+     ]
+    },
+    {
+     "id": "shipped-boxes",
+     "furnishingId": "box-shelf",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 270,
+     "at": [
+      0.35,
+      6.4
+     ]
+    }
+   ]
+  },
+  "cursed-cartridge": {
+   "placements": [
+    {
+     "id": "terminal",
+     "furnishingId": "terminal",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 180,
+     "at": [
+      2,
+      6.6
+     ],
+     "canStart": true
+    },
+    {
+     "id": "dot-printer",
+     "furnishingId": "dot-printer",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 270,
+     "at": [
+      0.4,
+      3
+     ]
+    },
+    {
+     "id": "front-sofa",
+     "furnishingId": "sofa",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 90,
+     "at": [
+      10.4,
+      2.2
+     ]
+    },
+    {
+     "id": "front-plant",
+     "furnishingId": "plant",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 0,
+     "at": [
+      10.5,
+      8.4
+     ]
+    },
+    {
+     "id": "dead-rack",
+     "furnishingId": "server-rack",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 90,
+     "at": [
+      10.4,
+      5.2
+     ]
+    },
+    {
+     "id": "dead-reel",
+     "furnishingId": "cable-reel",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 0,
+     "at": [
+      4.6,
+      5.6
+     ]
+    },
+    {
+     "id": "dead-reel-2",
+     "furnishingId": "cable-reel",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 0,
+     "at": [
+      5.5,
+      7.6
+     ]
+    },
+    {
+     "id": "dead-tapes",
+     "furnishingId": "tape-shelf",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 270,
+     "at": [
+      0.35,
+      5
+     ]
+    },
+    {
+     "id": "dead-foam",
+     "furnishingId": "foam",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "yawDeg": 0,
+     "at": [
+      5.4,
+      0.2
+     ]
+    }
+   ]
+  }
+ }
 }

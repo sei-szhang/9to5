@@ -424,5 +424,194 @@
     13.22
    ]
   }
- ]
+ ],
+ "scenarios": {
+  "fair-week": {
+   "placements": [
+    {
+     "id": "fair-bunting",
+     "furnishingId": "bunting",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 0,
+     "at": [
+      22.65,
+      1.03
+     ],
+     "days": [
+      "tue",
+      "wed"
+     ]
+    }
+   ]
+  },
+  "runaway-starter": {
+   "placements": [
+    {
+     "id": "order-board",
+     "furnishingId": "order-board",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 90,
+     "at": [
+      24.65,
+      4.23
+     ],
+     "canStart": true
+    },
+    {
+     "id": "counter",
+     "furnishingId": "counter",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 0,
+     "at": [
+      18.68,
+      5.64
+     ]
+    },
+    {
+     "id": "shop-bench",
+     "furnishingId": "bench",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 180,
+     "at": [
+      3.69,
+      7.21
+     ]
+    },
+    {
+     "id": "shop-planter",
+     "furnishingId": "planter",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 0,
+     "at": [
+      24.65,
+      9.34
+     ]
+    },
+    {
+     "id": "empty-crock",
+     "furnishingId": "crock-shelf",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 0,
+     "at": [
+      20.09,
+      1.13
+     ]
+    },
+    {
+     "id": "night-sacks",
+     "furnishingId": "sacks",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 0,
+     "at": [
+      5.09,
+      5.81
+     ]
+    }
+   ]
+  },
+  "three-weddings": {
+   "placements": [
+    {
+     "id": "order-board",
+     "furnishingId": "order-board",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 0,
+     "at": [
+      23.23,
+      6.77
+     ],
+     "canStart": true
+    },
+    {
+     "id": "counter",
+     "furnishingId": "counter",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 180,
+     "at": [
+      7.97,
+      8.74
+     ]
+    },
+    {
+     "id": "shop-bench",
+     "furnishingId": "bench",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 90,
+     "at": [
+      24.93,
+      7.07
+     ]
+    },
+    {
+     "id": "shop-planter",
+     "furnishingId": "planter",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 0,
+     "at": [
+      23.93,
+      8.17
+     ]
+    },
+    {
+     "id": "cake-one",
+     "furnishingId": "cake-stand",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 0,
+     "at": [
+      23.05,
+      1.68
+     ]
+    },
+    {
+     "id": "cake-two",
+     "furnishingId": "cake-stand",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 0,
+     "at": [
+      21.25,
+      1.68
+     ]
+    },
+    {
+     "id": "cake-three",
+     "furnishingId": "cake-stand",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 0,
+     "at": [
+      19.45,
+      1.68
+     ]
+    },
+    {
+     "id": "wedding-bunting",
+     "furnishingId": "bunting",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "yawDeg": 0,
+     "at": [
+      23.05,
+      1.03
+     ],
+     "days": [
+      "tue",
+      "wed"
+     ]
+    }
+   ]
+  }
+ }
 }

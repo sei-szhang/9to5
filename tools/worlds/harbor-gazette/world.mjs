@@ -4,6 +4,7 @@
 //
 //   node tools/build-world.mjs harbor-gazette
 import { blueprint } from "../millwheel-bakery/geometry.mjs";
+import { LOOKS, LOOK_PRESETS } from "./looks.mjs";
 import { IMAGES } from "./art.mjs";
 import * as models from "./models.mjs";
 import { CHARACTERS, PEOPLE, THOUGHTS } from "./people.mjs";
@@ -236,6 +237,7 @@ const furnishings = [
   def("sofa", "Booth seat", "furniture", [1.91, 0.86], { copy: "sofa" }),
   def("bench", "Bench", "furniture", [1.6, 0.55], { copy: "bench" }),
   def("plant", "Plant", "decor", [0.45, 0.45], { modelKey: "plant" }),
+  def("bunting", "Bunting", "decor", [3.4, 0.19], { copy: "bunting", solid: false }),
 ];
 
 // [id, furnishing, room, [x, y] in plan meters, yaw, extra]
@@ -513,6 +515,7 @@ export const world = {
     { id: "maps", label: "Maps: slate blue", floorColor: "#4a4640", wallColor: "#a8b4bc" },
     { id: "publisher", label: "Publisher: walnut", floorColor: "#3a2a1e", wallColor: "#8a8f9a" },
     { id: "sky", label: "Roof door: harbor light", floorColor: "#5f6a6c", wallColor: "#b4ccd4" },
+    ...LOOK_PRESETS,
   ],
   furnishings,
   placements,
@@ -570,7 +573,7 @@ export const world = {
     title: "Late Edition",
     mood: "Muted trumpet, upright bass, brushed snare and rainy piano, slow film-noir jazz in a minor key that turns warm.",
   },
-  scenarios: [S1, S2, S3],
+  scenarios: [S1, S2, S3].map((s) => ({ ...s, look: LOOKS[s.id] })),
 };
 
 world.blueprint = blueprint({

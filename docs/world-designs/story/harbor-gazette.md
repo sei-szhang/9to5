@@ -301,6 +301,16 @@ Favors for this week's colors: Vibe from Lil, The; Power from Ida, Vance, Harlan
 
 <!-- standing:end -->
 
+## The look of each week
+
+The building above is week one's. Weeks two and three change it (`tools/worlds/harbor-gazette/looks.mjs`).
+
+| Week           | Starting room (mail room)                                                                                                                                            | Rest of the floor    | Through the week                                                 |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | ---------------------------------------------------------------- |
+| Stop the Press | As built                                                                                                                                                             | As built             | The countdown, then the hundredth anniversary banner and bunting |
+| Extra! Extra!  | Bright newsprint. The copy desk moved across the room, a claims desk and stacks are in, the Centennial front page is framed, a wall of pins is laid out on the floor | A bright newsroom    | The three claims                                                 |
+| Final Edition  | Ink grey. The desk moved again, sale crates and a safe are in, an Under Offer sign hangs up, the small print is all over the floor                                   | An ink grey newsroom | Packed boxes from Wednesday, wet boot prints on Thursday         |
+
 ## Music brief
 
 The world plays its own song, “Late Edition”, made by Claude in code

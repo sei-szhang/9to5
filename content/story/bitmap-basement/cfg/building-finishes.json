@@ -188,5 +188,50 @@
    "spaceId": "f2-stair",
    "presetId": "grid-hall"
   }
- ]
+ ],
+ "scenarios": {
+  "box-art-war": {
+   "roomOverrides": [
+    {
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "presetId": "boxart"
+    },
+    {
+     "floorId": "f2-floor",
+     "spaceId": "f2-north",
+     "presetId": "night"
+    },
+    {
+     "floorId": "f2-floor",
+     "spaceId": "f2-south",
+     "presetId": "night"
+    }
+   ]
+  },
+  "cursed-cartridge": {
+   "roomOverrides": [
+    {
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "presetId": "freeze"
+    },
+    {
+     "floorId": "f2-floor",
+     "spaceId": "f2-north",
+     "presetId": "freeze"
+    },
+    {
+     "floorId": "f2-floor",
+     "spaceId": "f2-south",
+     "presetId": "freeze"
+    },
+    {
+     "floorId": "f2-floor",
+     "spaceId": "f2-pit",
+     "presetId": "night"
+    }
+   ]
+  }
+ }
 }

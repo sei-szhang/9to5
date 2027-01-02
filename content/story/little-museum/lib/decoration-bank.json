@@ -57,6 +57,18 @@
    "label": "Loading dock: pine",
    "floorColor": "#A39B8B",
    "wallColor": "#E3E0D2"
+  },
+  {
+   "id": "loans",
+   "label": "Loans week: harbour blue",
+   "floorColor": "#3F6E8C",
+   "wallColor": "#A9D0E0"
+  },
+  {
+   "id": "muddle",
+   "label": "Muddle: plum card",
+   "floorColor": "#6E3F62",
+   "wallColor": "#E0B6D2"
   }
  ]
 }

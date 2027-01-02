@@ -81,6 +81,18 @@
    "label": "Gallery: open sky",
    "floorColor": "#A8855C",
    "wallColor": "#CDE6F2"
+  },
+  {
+   "id": "sourdough",
+   "label": "Starter hunt: dusk blue",
+   "floorColor": "#5A6478",
+   "wallColor": "#C4D0E8"
+  },
+  {
+   "id": "blush",
+   "label": "Wedding blush",
+   "floorColor": "#A85C70",
+   "wallColor": "#FAD0DA"
   }
  ]
 }

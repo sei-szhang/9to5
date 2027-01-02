@@ -3,6 +3,8 @@ import { person, star } from "../props.mjs";
 import { meetingPicture, figure } from "../meeting-art.mjs";
 import { PEOPLE } from "./people.mjs";
 import { makeStudio } from "../studio.mjs";
+import { motifImages } from "../look-art.mjs";
+import { LOOK_ART } from "./looks.mjs";
 
 const NIGHT = "#10142E";
 const PANEL = "#1D2450";
@@ -793,4 +795,5 @@ export const IMAGES = [
       },
     }),
   },
+  ...motifImages(frame, LOOK_ART),
 ];

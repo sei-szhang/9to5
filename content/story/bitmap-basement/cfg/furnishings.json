@@ -6,6 +6,39 @@
  "buildingId": "fb-bitmap-basement",
  "placements": [
   {
+   "id": "east-shelf",
+   "furnishingId": "tape-shelf",
+   "floorId": "f1-floor",
+   "spaceId": "f1-east",
+   "yawDeg": 90,
+   "at": [
+    37.5,
+    9
+   ]
+  },
+  {
+   "id": "east-reel",
+   "furnishingId": "cable-reel",
+   "floorId": "f1-floor",
+   "spaceId": "f1-east",
+   "yawDeg": 0,
+   "at": [
+    35.6,
+    14
+   ]
+  },
+  {
+   "id": "east-boxes",
+   "furnishingId": "box-shelf",
+   "floorId": "f1-floor",
+   "spaceId": "f1-east",
+   "yawDeg": 90,
+   "at": [
+    37.5,
+    20
+   ]
+  },
+  {
    "id": "terminal",
    "furnishingId": "terminal",
    "floorId": "f2-floor",

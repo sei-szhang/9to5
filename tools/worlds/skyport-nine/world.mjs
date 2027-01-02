@@ -52,6 +52,12 @@ const P = (id, furnishing, room, x, y, yaw = 0, extra) => [
   extra,
 ];
 const placements = [
+  P("tower-seat", "pod-seat", "tower", 42, 17.6, 0),
+  P("pier-locker", "locker", "pier1", 13, 16.8, 0),
+  P("pier-cart", "cart", "pier1", 18.4, 16.8, 90),
+  P("pier-charger", "charger", "pier1", 6, 12, 270),
+  P("kiosk-cafe", "cafe-table", "kiosk", 46.4, 27.6, 0),
+  P("records-cart", "cart", "records", 28.6, 39.8, 0),
   // Baggage
   P("pylon", "pylon", "arrivals", 14, 2, 0, { canStart: true }),
   P("arrivals-locker", "locker", "arrivals", 8, 0.35),

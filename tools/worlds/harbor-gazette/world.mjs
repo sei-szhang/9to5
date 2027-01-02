@@ -241,6 +241,10 @@ const furnishings = [
 // [id, furnishing, room, [x, y] in plan meters, yaw, extra]
 // Yaw 0 faces south, 90 west, 180 north, 270 east.
 const placements = [
+  ["morgue-cards", "card-cabinet", "morgue", [14.8, 8.6], 180],
+  ["proof-light", "light-table", "proof", [20.4, 5.6], 90],
+  ["stand-crates", "crates", "newsstand", [2.6, 11.2], 90],
+  ["publisher-case", "bookcase", "publisher", [17, 14.2], 90],
   ["stairs-1", "flight", "stair", [32, 8.7], 0],
   ["stairs-2", "flight", "stair2", [32, 8.7], 0],
   ["stairs-3", "flight", "stair3", [32, 8.7], 0],

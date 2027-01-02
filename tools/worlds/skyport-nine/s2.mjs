@@ -348,15 +348,19 @@ export const S2 = {
             desc: "Answer on the claims rules.",
           },
         ),
-        courier(
-          "l-courier-tue",
-          "The Ring",
-          "clinic-cabinet",
-          "yarrow",
-          "Ring box",
-          YARROW,
-          "The wedding ring turned up on the clinic bench. The groom leaves town at five.",
-        ),
+        // A minute later than the others: Yarrow strolls, and this walk is the shortest (SCR-2663).
+        {
+          ...courier(
+            "l-courier-tue",
+            "The Ring",
+            "clinic-cabinet",
+            "yarrow",
+            "Ring box",
+            YARROW,
+            "The wedding ring turned up on the clinic bench. The groom leaves town at five.",
+          ),
+          sentAt: "16:39",
+        },
       ],
     },
     {

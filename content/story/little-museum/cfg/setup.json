@@ -17,6 +17,7 @@
    "ambientPoolId": "amsel-ambient",
    "favor": "favor-amsel",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -190,6 +191,7 @@
    "ambientPoolId": "bruno-ambient",
    "favor": "favor-bruno",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -388,6 +390,7 @@
    "favor": "favor-celeste",
    "favorLow": "favor-low-celeste",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -569,6 +572,7 @@
    "ambientPoolId": "dov-ambient",
    "favor": "favor-dov",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -746,6 +750,7 @@
    "ambientPoolId": "eira-ambient",
    "favor": "favor-eira",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -936,6 +941,7 @@
    "favor": "favor-fitch",
    "favorLow": "favor-low-fitch",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -1133,6 +1139,7 @@
    "ambientPoolId": "gilly-ambient",
    "favor": "favor-gilly",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",

@@ -6,6 +6,72 @@
  "buildingId": "fb-skyport-nine",
  "placements": [
   {
+   "id": "tower-seat",
+   "furnishingId": "pod-seat",
+   "floorId": "f4-floor",
+   "spaceId": "f4-tower",
+   "yawDeg": 0,
+   "at": [
+    42,
+    17.6
+   ]
+  },
+  {
+   "id": "pier-locker",
+   "furnishingId": "locker",
+   "floorId": "f3-floor",
+   "spaceId": "f3-pier1",
+   "yawDeg": 0,
+   "at": [
+    13,
+    16.8
+   ]
+  },
+  {
+   "id": "pier-cart",
+   "furnishingId": "cart",
+   "floorId": "f3-floor",
+   "spaceId": "f3-pier1",
+   "yawDeg": 90,
+   "at": [
+    18.4,
+    16.8
+   ]
+  },
+  {
+   "id": "pier-charger",
+   "furnishingId": "charger",
+   "floorId": "f3-floor",
+   "spaceId": "f3-pier1",
+   "yawDeg": 270,
+   "at": [
+    6,
+    12
+   ]
+  },
+  {
+   "id": "kiosk-cafe",
+   "furnishingId": "cafe-table",
+   "floorId": "f2-floor",
+   "spaceId": "f2-kiosk",
+   "yawDeg": 0,
+   "at": [
+    46.4,
+    27.6
+   ]
+  },
+  {
+   "id": "records-cart",
+   "furnishingId": "cart",
+   "floorId": "f2-floor",
+   "spaceId": "f2-records",
+   "yawDeg": 0,
+   "at": [
+    28.6,
+    39.8
+   ]
+  },
+  {
    "id": "pylon",
    "furnishingId": "pylon",
    "floorId": "f1-floor",

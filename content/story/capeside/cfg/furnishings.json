@@ -6,6 +6,28 @@
  "buildingId": "fb-capeside",
  "placements": [
   {
+   "id": "lab-rack",
+   "furnishingId": "costume-rack",
+   "floorId": "f3-floor",
+   "spaceId": "f3-lab",
+   "yawDeg": 0,
+   "at": [
+    14.37,
+    5.13
+   ]
+  },
+  {
+   "id": "vault-shelf",
+   "furnishingId": "cupboard",
+   "floorId": "f3-floor",
+   "spaceId": "f3-vault",
+   "yawDeg": 0,
+   "at": [
+    14.94,
+    15.2
+   ]
+  },
+  {
    "id": "van",
    "furnishingId": "van",
    "floorId": "f1-floor",

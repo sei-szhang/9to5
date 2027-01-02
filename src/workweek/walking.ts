@@ -4,9 +4,13 @@ import { minutesOf } from "./time";
 import { WALK_CONFIG } from "./walk-config";
 import type { NpcWalk } from "./types";
 import { nextHop, roomMiddle, walkRooms, type Hop, type SpaceRef } from "./walk-route";
-import type { PlacedNpc } from "./office";
+import type { PlacedFurnishing, PlacedNpc } from "./office";
+import { nearest, strollSpot, thingsIn, type Thing } from "./strolling";
 
 export { WALK_CONFIG } from "./walk-config";
+
+/** What a walker's own spot is called among the things they stroll to. */
+const OWN_SPOT = "own spot";
 
 /**
  * Walking NPCs (round-3 item 25, SCR-110). Each walker's day is a list of departures that is a
@@ -105,10 +109,10 @@ const homeOf = (c: PlacedNpc): SpaceRef => ({
  * A standable point inside a room, away from walls and furniture, drawn with `rng`; the room's
  * interior point when no such point turns up.
  */
-function stopPoint(model: FloorModel, roomId: string, rng: Rng): Vec2 | undefined {
+function stopPoint(nav: Navigator, roomId: string, rng: Rng): Vec2 | undefined {
+  const model = nav.model;
   const room = model.rooms.find((r) => r.id === roomId);
   if (!room) return undefined;
-  const nav = new Navigator(model, WALK_CONFIG.stopClearance);
   const xs = room.polygon.map((p) => p[0]);
   const ys = room.polygon.map((p) => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
@@ -138,6 +142,8 @@ interface WalkerState {
   /** Wandering (SCR-976): when the next stroll starts, and how many there have been. */
   restUntil: number;
   strolls: number;
+  /** The object a stroll is going to, which they face on arriving (SCR-2663). */
+  thing: Thing | undefined;
 }
 
 /** Someone a walker yields to: the player, on a floor. */
@@ -155,10 +161,13 @@ export class Walkers {
   private readonly states = new Map<string, WalkerState>();
   private time = 0;
   private readonly navs = new Map<FloorModel, Navigator>();
+  /** Navigators that keep the clearance of a place to stop. */
+  private readonly stops = new Map<FloorModel, Navigator>();
 
   constructor(
     npcs: readonly PlacedNpc[],
     private readonly seed: number,
+    private readonly furnishings: readonly PlacedFurnishing[] = [],
   ) {
     for (const c of npcs) {
       const walk = c.placement.walk;
@@ -185,6 +194,7 @@ export class Walkers {
         waited: 0,
         restUntil: 0,
         strolls: 0,
+        thing: undefined,
       });
     }
   }
@@ -343,6 +353,7 @@ export class Walkers {
     s.pausedUntil = 0;
     s.waited = 0;
     s.strolls = 0;
+    s.thing = undefined;
     s.restUntil = this.time + this.rest(s);
     Object.assign(s.pose, {
       floorId: c.placement.floorId,
@@ -355,12 +366,17 @@ export class Walkers {
 
   /** Seconds a wanderer rests before their next stroll. */
   private rest(s: WalkerState): number {
-    const { min, max } = WALK_CONFIG.wanderRestS;
+    const away = s.thing !== undefined && s.thing.id !== OWN_SPOT;
+    const { min, max } = away ? WALK_CONFIG.wanderRestS : WALK_CONFIG.homeRestS;
     const id = s.npc.placement.id;
     return min + rngFor(this.seed, id, s.day, s.strolls, "rest").next() * (max - min);
   }
 
-  /** Sends a rested wanderer to another spot in their room, by a way that stays inside it. */
+  /**
+   * Sends a rested wanderer from their own spot to an object of their room, and from there to one
+   * more or back, by a way that stays inside the room (SCR-2663). A room with no object has them
+   * stroll to any free point of it instead.
+   */
   private wander(s: WalkerState, model: FloorModel): void {
     if (s.path.length > 0) {
       s.restUntil = this.time + this.rest(s);
@@ -371,10 +387,54 @@ export class Walkers {
     s.restUntil = this.time + this.rest(s);
     const home = s.npc.placement.spaceId;
     const rng = rngFor(this.seed, s.npc.placement.id, s.day, s.strolls, "wander");
-    const to = stopPoint(model, home, rng);
-    const found = to && this.nav(model).find(s.pose.position, to);
-    if (found?.ok && found.value.waypoints.every((p) => roomAt(model, p)?.id === home))
+    const to = this.nextStop(s, model, rng);
+    if (!to) return;
+    const found = this.nav(model).find(s.pose.position, to.point);
+    if (found.ok && found.value.waypoints.every((p) => roomAt(model, p)?.id === home)) {
+      s.thing = to.thing;
       s.path = [...found.value.waypoints];
+    }
+  }
+
+  /** Where a stroll goes next, and what they will be looking at there. */
+  private nextStop(
+    s: WalkerState,
+    model: FloorModel,
+    rng: Rng,
+  ): { thing: Thing; point: Vec2 } | undefined {
+    const own = { thing: { id: OWN_SPOT, position: s.npc.position }, point: s.npc.position };
+    const away = s.thing !== undefined && s.thing.id !== OWN_SPOT;
+    if (away && rng.next() < 0.5) return own;
+    const home = s.npc.placement.spaceId;
+    const things = nearest(thingsIn(model, this.furnishings, home, s.day), s.npc.position).filter(
+      (t) => t.id !== s.thing?.id,
+    );
+    const thing = things[rng.int(0, Math.max(0, things.length - 1))];
+    if (thing) {
+      const point = strollSpot(this.stopNav(model), home, thing, rng);
+      return point && { thing, point };
+    }
+    if (away) return own;
+    const point = stopPoint(this.stopNav(model), home, rng);
+    return point && { thing: { id: "free point", position: point }, point };
+  }
+
+  /** Turns a wanderer who has arrived to the object they walked to. */
+  private arrive(s: WalkerState): void {
+    const p = s.pose.position;
+    const to = s.thing?.position;
+    if (s.walk || s.path.length > 0 || !to) return;
+    if (Math.hypot(to[0] - p[0], to[1] - p[1]) < 1e-3) s.pose.facing = s.npc.facing;
+    else s.pose.facing = Math.atan2(to[1] - p[1], to[0] - p[0]);
+  }
+
+  private stopNav(model: FloorModel): Navigator {
+    let nav = this.stops.get(model);
+    if (!nav) {
+      nav = new Navigator(model, WALK_CONFIG.stopClearance);
+      this.stops.set(model, nav);
+    }
+    return nav;
   }
 
   /** Where the current leg ends: a point in its room drawn for this leg. */
@@ -382,7 +442,7 @@ export class Walkers {
     const leg = s.plan[s.leg];
     if (!leg) return s.npc.position;
     const rng = rngFor(this.seed, s.npc.placement.id, s.day, s.leg, "stop");
-    return stopPoint(model, leg.roomId, rng);
+    return stopPoint(this.stopNav(model), leg.roomId, rng);
   }
 
   private nav(model: FloorModel): Navigator {
@@ -504,6 +564,7 @@ export class Walkers {
     }
     pose.position = pos;
     pose.moving = s.path.length > 0 || s.hop !== undefined;
+    this.arrive(s);
     pose.phase = (pose.phase + (walked / WALK_CONFIG.strideM) * 2 * Math.PI) % (2 * Math.PI * 1000);
     // Once they stop waiting they keep going until past whoever was in the way.
     if (!blocked) s.waited = 0;

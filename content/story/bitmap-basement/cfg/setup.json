@@ -18,6 +18,7 @@
    "favor": "favor-vic",
    "favorLow": "favor-low-vic",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -130,6 +131,7 @@
    "favor": "favor-nova",
    "favorLow": "favor-low-nova",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -281,6 +283,7 @@
    "ambientPoolId": "hex-ambient",
    "favor": "favor-hex",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -441,6 +444,7 @@
    "favor": "favor-lumen",
    "favorLow": "favor-low-lumen",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -592,6 +596,7 @@
    "ambientPoolId": "parity-ambient",
    "favor": "favor-parity",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -739,6 +744,7 @@
    "ambientPoolId": "dot-ambient",
    "favor": "favor-dot",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -894,6 +900,7 @@
    "ambientPoolId": "factory-ambient",
    "favor": "favor-factory",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -1033,6 +1040,7 @@
    "ambientPoolId": "tape-ambient",
    "favor": "favor-tape",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",

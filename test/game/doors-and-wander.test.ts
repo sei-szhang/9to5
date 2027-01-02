@@ -3,8 +3,10 @@ import { connectorStates, doorFrames, landingKey } from "../../src/game/access-m
 import { Discovery } from "../../src/game/discovery";
 import { concealed } from "../../src/render/furnishings";
 import { dotsAlong } from "../../src/render/path-dots";
+import { Rng } from "../../src/core";
+import { nearest, strollSpot, thingsIn } from "../../src/workweek/strolling";
 import { AccessState, Walkers } from "../../src/workweek";
-import { buildFloorModel, FloorModelCache, roomAt } from "../../src/world";
+import { buildFloorModel, FloorModelCache, Navigator, roomAt } from "../../src/world";
 import { testWorld } from "../helpers/test-world";
 
 describe("wandering NPCs (SCR-976)", () => {
@@ -26,6 +28,50 @@ describe("wandering NPCs (SCR-976)", () => {
     }
     expect(pose.walker).toBe(true);
     expect(furthest).toBeGreaterThan(0.5);
+  });
+});
+
+describe("strolls from object to object (SCR-2663)", () => {
+  const { office } = testWorld("tutorial-npc-walking");
+  const models = new FloorModelCache(office.spec);
+
+  it("stops by the room's objects and turns to what it came to", () => {
+    const walkers = new Walkers(office.npcs, 5, office.furnishings);
+    const pose = walkers.pose("devon-at-office")!;
+    const model = models.get(pose.floorId);
+    const things = thingsIn(model, office.furnishings, "f1-office-west", 0);
+    expect(things.length).toBeGreaterThan(0);
+    const visited = new Set<string>();
+    let moving = false;
+    for (let i = 0; i < 4000; i += 1) {
+      walkers.update(0.1, 0, 540, models);
+      if (moving && !pose.moving) {
+        const [x, y] = pose.position;
+        for (const t of things) {
+          const [dx, dy] = [t.position[0] - x, t.position[1] - y];
+          const turned = Math.atan2(dy, dx) - pose.facing;
+          if (Math.hypot(dx, dy) < 2.3 && Math.cos(turned) > 0.99) visited.add(t.id);
+        }
+      }
+      moving = pose.moving;
+    }
+    expect(visited.size).toBeGreaterThan(0);
+  });
+
+  it("keeps to the two objects nearest their own spot", () => {
+    const at = (id: string, x: number) => ({ id, position: [x, 0] as const });
+    const things = [at("far", 9), at("b", 2), at("a", -1), at("c", 3)];
+    expect(nearest(things, [0, 0]).map((t) => t.id)).toEqual(["a", "b"]);
+  });
+
+  it("finds a free place beside a thing, in its room", () => {
+    const model = models.get("f1-floor");
+    const nav = new Navigator(model, 0.45);
+    for (const thing of thingsIn(model, office.furnishings, "f1-office-west", 0)) {
+      const at = strollSpot(nav, "f1-office-west", thing, new Rng(3))!;
+      expect(nav.canStand(at)).toBe(true);
+      expect(roomAt(model, at)?.id).toBe("f1-office-west");
+    }
   });
 });
 

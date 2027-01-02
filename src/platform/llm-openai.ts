@@ -71,10 +71,7 @@ export class OpenAiLlmClient implements LlmPort {
   }
 
   async listModels(signal?: AbortSignal): Promise<readonly string[]> {
-    const conn = this.connection();
-    if (conn.endpoint.trim() === "") {
-      throw new LlmError("not-configured", "No LLM endpoint is configured.");
-    }
+    const conn = this.configured();
     const response = await this.request(conn, "/models", { method: "GET" }, signal);
     await assertOk(response);
     return parseModelIds(await readJson(response));
@@ -82,18 +79,9 @@ export class OpenAiLlmClient implements LlmPort {
 
   /** Sends a non-streaming chat completion request. Throws {@link LlmError} on failure. */
   async complete(request: LlmRequest, signal?: AbortSignal): Promise<LlmResponse> {
-    const conn = this.connection();
-    if (conn.endpoint.trim() === "") {
-      throw new LlmError("not-configured", "No LLM endpoint is configured.");
-    }
+    const conn = this.configured();
     const started = this.deps.now();
-    const body = {
-      model: conn.model,
-      messages: request.messages,
-      stream: false,
-      ...(request.temperature === undefined ? {} : { temperature: request.temperature }),
-      ...(request.maxTokens === undefined ? {} : { max_tokens: request.maxTokens }),
-    };
+    const body = completionBody(conn.model, request);
     const response = await this.request(
       conn,
       "/chat/completions",
@@ -103,6 +91,15 @@ export class OpenAiLlmClient implements LlmPort {
     await assertOk(response);
     const text = parseCompletionText(await readJson(response));
     return { text, latencyMs: this.deps.now() - started };
+  }
+
+  /** The current connection. Throws when no endpoint is set. */
+  private configured(): LlmConnection {
+    const conn = this.connection();
+    if (conn.endpoint.trim() === "") {
+      throw new LlmError("not-configured", "No LLM endpoint is configured.");
+    }
+    return conn;
   }
 
   private async testWithCompletion(signal?: AbortSignal): Promise<LlmHealth> {
@@ -134,9 +131,7 @@ export class OpenAiLlmClient implements LlmPort {
       timeout.abort();
     }, conn.timeoutMs);
     const signals = signal ? [timeout.signal, signal] : [timeout.signal];
-    const headers: Record<string, string> = { Accept: "application/json" };
-    if (init.body !== undefined) headers["Content-Type"] = "application/json";
-    if (conn.apiKey !== "") headers.Authorization = `Bearer ${conn.apiKey}`;
+    const headers = requestHeaders(conn.apiKey, init.body !== undefined);
     try {
       return await this.deps.fetch(normalizeBaseUrl(conn.endpoint) + path, {
         ...init,
@@ -149,16 +144,38 @@ export class OpenAiLlmClient implements LlmPort {
       if (timeout.signal.aborted) {
         throw new LlmError("timeout", `No response within ${conn.timeoutMs} ms.`);
       }
-      throw new LlmError(
-        "network",
-        "The endpoint could not be reached. Check the URL, that the server is running, and that it " +
-          "allows cross-origin requests (CORS) from this page" +
-          (error instanceof Error ? ` (${error.message}).` : "."),
-      );
+      throw unreachable(error);
     } finally {
       clearTimeout(timer);
     }
   }
+}
+
+function requestHeaders(apiKey: string, hasBody: boolean): Record<string, string> {
+  return {
+    Accept: "application/json",
+    ...(hasBody ? { "Content-Type": "application/json" } : {}),
+    ...(apiKey === "" ? {} : { Authorization: `Bearer ${apiKey}` }),
+  };
+}
+
+function completionBody(model: string, request: LlmRequest): Record<string, unknown> {
+  return {
+    model,
+    messages: request.messages,
+    stream: false,
+    ...(request.temperature === undefined ? {} : { temperature: request.temperature }),
+    ...(request.maxTokens === undefined ? {} : { max_tokens: request.maxTokens }),
+  };
+}
+
+function unreachable(error: unknown): LlmError {
+  return new LlmError(
+    "network",
+    "The endpoint could not be reached. Check the URL, that the server is running, and that it " +
+      "allows cross-origin requests (CORS) from this page" +
+      (error instanceof Error ? ` (${error.message}).` : "."),
+  );
 }
 
 async function assertOk(response: Response): Promise<void> {

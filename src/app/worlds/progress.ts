@@ -135,28 +135,35 @@ export function playedText(ms: number): string {
   return h > 0 ? `${String(h)}h${String(m).padStart(2, "0")}m` : `${String(m)}m`;
 }
 
+/** The strings of a saved list; empty for anything else. */
+const stringsOf = (raw: unknown): string[] =>
+  Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : [];
+
+/** The progress a saved record holds, leaving out every part that is not what it should be. */
+function progressOf(d: Partial<WorldProgress>): WorldProgress {
+  const banked = parseBanked(d.banked);
+  const found = stringsOf(d.found);
+  const perks = parsePerks(d.perks);
+  const beaten = stringsOf(d.beaten);
+  return {
+    version: 1,
+    ...playedOf(d.playedMs),
+    ...(perks ? { perks } : {}),
+    ep: typeof d.ep === "number" && d.ep > 0 ? d.ep : 0,
+    best: parseBest(d.best),
+    ...(banked ? { banked } : {}),
+    ...(found.length > 0 ? { found } : {}),
+    ...(beaten.length > 0 ? { beaten } : {}),
+    ...(typeof d.lastPlayed === "string" && d.lastPlayed ? { lastPlayed: d.lastPlayed } : {}),
+  };
+}
+
 /** Reads progress text; anything unusable gives an empty progress. */
 export function parseProgress(text: string | undefined): WorldProgress {
   if (!text) return emptyProgress();
   try {
     const d = JSON.parse(text) as Partial<WorldProgress> | null;
-    if (d?.version !== 1) return emptyProgress();
-    const best = parseBest(d.best);
-    const banked = parseBanked(d.banked);
-    const found = Array.isArray(d.found) ? d.found.filter((x) => typeof x === "string") : [];
-    const perks = parsePerks(d.perks);
-    const beaten = Array.isArray(d.beaten) ? d.beaten.filter((x) => typeof x === "string") : [];
-    return {
-      version: 1,
-      ...playedOf(d.playedMs),
-      ...(perks ? { perks } : {}),
-      ep: typeof d.ep === "number" && d.ep > 0 ? d.ep : 0,
-      best,
-      ...(banked ? { banked } : {}),
-      ...(found.length > 0 ? { found } : {}),
-      ...(beaten.length > 0 ? { beaten } : {}),
-      ...(typeof d.lastPlayed === "string" && d.lastPlayed ? { lastPlayed: d.lastPlayed } : {}),
-    };
+    return d?.version === 1 ? progressOf(d) : emptyProgress();
   } catch {
     return emptyProgress();
   }

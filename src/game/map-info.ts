@@ -1,3 +1,4 @@
+import { assertNever } from "../core";
 import { type StationWords } from "../workweek";
 import { computerTeleport } from "./computer-teleport";
 import { distance, type BuildingSpec, type Vec2 } from "../core";
@@ -325,6 +326,7 @@ export function mapInfo(s: MapSources, poi: MapPoi): MapInfo | undefined {
     case "item":
       return symbolInfo(s, model, poi);
   }
+  return assertNever(poi.kind);
 }
 
 function nearest<T extends { readonly position: Vec2 }>(

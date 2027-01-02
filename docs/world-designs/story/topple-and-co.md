@@ -117,6 +117,17 @@ Pictures make the building feel like a toy company, and some of them let a curio
 
 **3D props:** Wobbert, a workbench, toy shelves, a copier, a glass case, a stage, a drawing table, a sofa, bunting and a play mat. Every prop is a simple GLB file, and all pictures are drawn as SVG for this world.
 
+## The look of each week
+
+The building above is week one's. Weeks two and three change it: `tools/worlds/topple-looks.mjs` writes
+their `scenarios` blocks into the finishes, furnishings and pictures, as the world has no builder.
+
+| Week                | Starting room (Your Office)                                                                                                                                                                                             | Rest of the floor                    | Through the week |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ---------------- |
+| The New Hire        | As built                                                                                                                                                                                                                | As built                             | As built         |
+| Return to Sender    | Rain blue. The desk is on the west side and turned; the launched penguin is back, beside crates and a shelf of returned boxes; every button is laid out on the floor; Ada's crayon letter and the returns chart hang up | A gray blue lobby and north corridor |                  |
+| The Secret Send-off | Berry. The office is the party's storeroom: the desk is by the east side, with a cake table, a penguin, bunting, decorations on the floor, a SHHH banner and Winifred's portrait borrowed from the lobby                | A sage lobby and north corridor      |                  |
+
 ## What every room is for
 
 An empty room makes exploring feel pointless, so every room has a reason to visit it at least once in the week: somebody who works there, something a task needs, or a small thing to find.

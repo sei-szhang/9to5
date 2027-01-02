@@ -75,6 +75,30 @@
       "label": "Terrace",
       "floorColor": "#B7A58A",
       "wallColor": "#CFE6F2"
+    },
+    {
+      "id": "recall-office",
+      "label": "Recall week: rain blue",
+      "floorColor": "#6E8199",
+      "wallColor": "#8FB3D9"
+    },
+    {
+      "id": "recall-hall",
+      "label": "Recall week: gray blue",
+      "floorColor": "#8A93A0",
+      "wallColor": "#C5D3E0"
+    },
+    {
+      "id": "party-office",
+      "label": "Party week: berry",
+      "floorColor": "#9A4C6A",
+      "wallColor": "#F6C1D4"
+    },
+    {
+      "id": "party-hall",
+      "label": "Party week: sage",
+      "floorColor": "#8A9A6A",
+      "wallColor": "#E4EFC8"
     }
   ]
 }

@@ -195,5 +195,45 @@
       "spaceId": "f3-corridor-south",
       "presetId": "floor-three"
     }
-  ]
+  ],
+  "scenarios": {
+    "return-to-sender": {
+      "roomOverrides": [
+        {
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "presetId": "recall-office"
+        },
+        {
+          "floorId": "f1-floor",
+          "spaceId": "f1-lobby",
+          "presetId": "recall-hall"
+        },
+        {
+          "floorId": "f1-floor",
+          "spaceId": "f1-corridor-north",
+          "presetId": "recall-hall"
+        }
+      ]
+    },
+    "secret-send-off": {
+      "roomOverrides": [
+        {
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "presetId": "party-office"
+        },
+        {
+          "floorId": "f1-floor",
+          "spaceId": "f1-lobby",
+          "presetId": "party-hall"
+        },
+        {
+          "floorId": "f1-floor",
+          "spaceId": "f1-corridor-north",
+          "presetId": "party-hall"
+        }
+      ]
+    }
+  }
 }

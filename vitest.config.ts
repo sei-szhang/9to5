@@ -5,16 +5,16 @@ import { defineConfig } from "vitest/config";
  * when this was written. Raise one when its tests improve; never lower one to get a green run.
  */
 const MIN_LINES = {
-  app: 45,
-  core: 97,
-  game: 25.5,
-  plan: 93,
-  platform: 49,
-  render: 49,
-  sim: 96,
-  ui: 22.5,
-  workweek: 94.5,
-  world: 97,
+  app: 46,
+  core: 97.5,
+  game: 39.5,
+  plan: 93.5,
+  platform: 52,
+  render: 90,
+  sim: 98,
+  ui: 36,
+  workweek: 94.9,
+  world: 98.5,
 };
 
 export default defineConfig({
@@ -57,7 +57,7 @@ export default defineConfig({
       thresholds: process.env.SHARDED
         ? {}
         : {
-            lines: 57,
+            lines: 67.5,
             ...Object.fromEntries(
               Object.entries(MIN_LINES).map(([name, lines]) => [`src/${name}/**`, { lines }]),
             ),

@@ -18,3 +18,4 @@ export * from "./ports/storage";
 export type * from "./ports/files";
 export type * from "./types/capabilities";
 export * from "./person";
+export * from "./emotes";

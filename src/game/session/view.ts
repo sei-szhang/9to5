@@ -182,11 +182,6 @@ export abstract class SessionView extends SessionInput {
     this.renderer.setSpeech(who, text);
   }
 
-  /** An NPC's figure cheers or slumps (SCR-2300). */
-  react(npcId: string, kind: "cheer" | "slump"): void {
-    this.renderer.react(npcId, kind);
-  }
-
   /** Shows (or hides) the flashing chat triangle in front of the player (round-3 item 17). */
   setChatAim(on: boolean): void {
     this.chatAim = on;

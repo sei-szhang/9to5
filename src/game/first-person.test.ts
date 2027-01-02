@@ -63,6 +63,9 @@ describe("first-person view (SCR-049)", () => {
     const v = new FirstPersonView(0);
     v.look(0, -100000);
     expect(v.lookPitch).toBeCloseTo(FIRST_PERSON_CONFIG.maxPitchRad, 9);
+    // Further down than up, to see one's own body (SCR-2661).
+    v.look(0, 100000);
+    expect(v.lookPitch).toBeCloseTo(-FIRST_PERSON_CONFIG.maxPitchDownRad, 9);
     v.look(300, 0);
     v.reset();
     expect([v.lookYaw, v.lookPitch]).toEqual([0, 0]);

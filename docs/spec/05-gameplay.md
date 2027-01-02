@@ -346,6 +346,20 @@ the question asked (they stay, grayed out). Sudoku: fills about 75 % of the empt
 every door and floor, and `/auto` lets a run with auto play bank EP and keep its PP. A run that used
 `/epm`, `/win` or `/unl` sets no best PP or furthest day.
 
+**Emotes.** Typing `/bow`, `/wave`, `/clap`, `/facepalm`, `/dance`, `/cheer`, `/shrug`, `/nod`,
+`/point`, `/salute`, `/think`, `/spin` or `/stretch` in chat makes the player do it, in any world;
+it is no tester code and changes no record. Walking or another emote ends it at once. NPCs make some
+by themselves, and one who walks stops until it is done:
+
+| Emote    | When an NPC makes it                                                             |
+| -------- | -------------------------------------------------------------------------------- |
+| wave     | Half the time they say hello, to the player or to each other                     |
+| dance    | A task they gave is finished well                                                |
+| clap     | The player leaves their panel with more Reputation than when it opened           |
+| facepalm | The player leaves their panel with less Reputation than when it opened           |
+
+A clap never cuts off a dance. Dance waits until no window covers the office.
+
 ## 6. Objectives, access and places
 
 Objectives are in §9. **Access:** doors may start locked and floors closed. A lock can open at a
@@ -581,7 +595,7 @@ picture), none when nothing. The flag wins. The starting point always shows **"@
 dots fly from the panel's portrait (else the open window, else the middle of the screen) to its
 bar at the top left, which swells as they land; a bar that falls shakes red. Spending EP does
 neither. The NPC who gave a finished task or a work talk, or with whom social capital moved, cheers
-or slumps: the figure hops or sinks and the panel's portrait with it, once no window covers them.
+or slumps: their portrait in the panel hops or sinks, once no window covers it.
 The phone buzzes once for a gain and three times for a loss alone, where the browser can
 (iPhone browsers cannot), unless Settings → Game → **Vibrate on rewards** is off; the switch shows
 only where it can. The flight, the swell and the shake play also with reduced motion, which many

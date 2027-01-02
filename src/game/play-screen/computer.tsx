@@ -7,7 +7,7 @@ import { useWorkWeekRun } from "../layer/run";
 import { workWeekApps } from "../layer/apps";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { type PeopleSource } from "../people";
-import { type BuildingSpec } from "../../core";
+import { type BuildingSpec, type EmoteId } from "../../core";
 import {
   reachability,
   minutesOf,
@@ -308,15 +308,15 @@ function StartComputer(
 }
 
 /** What holds the Work Week layer back: busy keys, or a start popup that holds the day. */
-/** How a reward is felt: the phone's buzz and the NPC's figure (SCR-2300). */
+/** How a reward is felt: the phone's buzz and the NPC's figure (SCR-2300, SCR-2662). */
 function felt(p: {
   readonly screen: PlayScreenProps;
   readonly session: { current: GameSession | undefined };
-}): { vibrate: boolean; react: (npcId: string, kind: "cheer" | "slump") => void } {
+}): { vibrate: boolean; emote: (npcId: string, id: EmoteId) => void } {
   return {
     vibrate: p.screen.vibrate ?? true,
-    react: (npcId, kind) => {
-      p.session.current?.react(npcId, kind);
+    emote: (npcId, id) => {
+      p.session.current?.emote(npcId, id);
     },
   };
 }

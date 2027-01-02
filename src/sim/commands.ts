@@ -31,6 +31,11 @@ export class CommandQueue {
     this.pending.push(command);
   }
 
+  /** Drops what has not run yet. The log keeps only what did. */
+  clear(): void {
+    this.pending = [];
+  }
+
   /** Removes and returns the commands due at or before `tick`, recording them in the log. */
   drain(tick: number): Command[] {
     const due = this.pending.filter((c) => c.tick <= tick);

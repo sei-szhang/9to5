@@ -1,6 +1,7 @@
 /**
  * The drawing of a reward (SCR-2300): dots fly from where it was won to its bar at the top left,
- * which swells as they land; a bar that fell shakes. With reduced motion the bar only lights up.
+ * which swells as they land; a bar that fell shakes. It moves also with reduced motion, which many
+ * phones have on: there a bar that only lit up read as a stray border (SCR-2582).
  */
 import { SOCIAL_AXIS_INFO } from "../../workweek";
 import type { Bar, Moves } from "./values";
@@ -37,10 +38,6 @@ function origin(): { x: number; y: number } {
     if (el && el.getBoundingClientRect().width > 0) return middle(el);
   }
   return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-}
-
-function reducedMotion(): boolean {
-  return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 /** Plays `name` on a bar, from the start even when it is still playing. */
@@ -90,13 +87,11 @@ function dot(bar: Bar, from: { x: number; y: number }, el: HTMLElement, n: numbe
 
 /** Shows what moved. */
 export function showMoves(m: Moves): void {
-  const still = reducedMotion();
   const from = origin();
   for (const bar of m.up) {
     const el = target(bar);
     if (!el) continue;
-    if (still) mark(el, "fx-gain");
-    else for (let n = 0; n < DOTS; n += 1) dot(bar, from, el, n);
+    for (let n = 0; n < DOTS; n += 1) dot(bar, from, el, n);
   }
   for (const bar of m.down) {
     const el = target(bar);

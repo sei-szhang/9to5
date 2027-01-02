@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 import { smokeHelp } from "./smoke-help.mjs";
-import { smokeMobile } from "./smoke-mobile.mjs";
+import { checkBottomCenter, smokeMobile } from "./smoke-mobile.mjs";
 import { smokeSpeed } from "./smoke-speed.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -167,6 +167,8 @@ try {
   await controls.waitFor({ state: "detached", timeout: TIMEOUT });
   await page.waitForTimeout(1500);
   await shot("3-full-world-test");
+  // The time bar and the interact button stay bottom center as the window narrows (SCR-2580).
+  await checkBottomCenter(page, "bottom center", errors);
   // The wall and floor pictures of the floor on screen are drawn (SCR-550).
   if ((await page.evaluate(() => globalThis.__nineToFiveE2E.pictureCount())) < 1)
     throw new Error("no pictures were drawn on the start floor");

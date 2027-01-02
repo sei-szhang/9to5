@@ -887,7 +887,7 @@ export const CHARACTERS = [
       "female",
       "energy-f",
     ),
-    adjust: { social: { vibe: 20, rules: -10 } },
+    adjust: { social: { vibe: 10, rules: -15 } },
     thoughts: { break: ["Snack time, obviously.", "Who's got gossip?"] },
   },
   {

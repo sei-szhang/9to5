@@ -214,7 +214,8 @@
 }
 .ilog__list {
   margin: 0;
-  padding-left: var(--space-4);
+  /* Room for the numbers, three digits too: the list scrolls, so what hangs out is cut. */
+  padding-left: 2.5em;
   max-height: 10rem;
   overflow: auto;
 }

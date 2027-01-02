@@ -47,7 +47,7 @@ export interface OfferProps {
 
 /** Why an offer cannot be accepted, or undefined when it can. */
 function offerStatus(run: WorkWeekRun, offer: Offer, can: boolean): string | undefined {
-  if (run.attempts.get(offer.id)?.status === "abandoned") return "Abandoned";
+  if (run.attempts.get(offer.id)?.status === "expired") return "Expired";
   if (offer.status === "accepted") return "Accepted";
   if (offer.status === "expired") return "Expired";
   if (can) return undefined;

@@ -56,7 +56,7 @@ describe("Meetings in the run (#102, #103, SCR-140)", () => {
     run.advance(WED, 9 * 60);
     expect(run.calendar()).toEqual([]);
     expect(run.invitations().map((e) => e.meeting.id)).toContain("wed-planning");
-    expect(run.respondToInvitation("wed-planning", true)).toBe(true);
+    expect(run.acceptInvitation("wed-planning")).toBe(true);
     expect(run.calendar().map((e) => e.meeting.id)).toEqual(["wed-planning"]);
     expect(run.calendar()[0]?.state).toMatchObject({
       rsvp: "accepted",
@@ -65,7 +65,7 @@ describe("Meetings in the run (#102, #103, SCR-140)", () => {
     expect(run.calendar()[0]?.state.acceptedFrom).toBeTruthy();
     // The invitation leaves the Inbox and cannot be answered again.
     expect(run.inbox.some((m) => m.meetingId === "wed-planning")).toBe(false);
-    expect(run.respondToInvitation("wed-planning", false)).toBe(false);
+    expect(run.acceptInvitation("wed-planning")).toBe(false);
   });
 
   it("invites by mail to a meeting that no email or NPC offers", () => {
@@ -73,7 +73,7 @@ describe("Meetings in the run (#102, #103, SCR-140)", () => {
     expect(run.meeting("thu-review")?.automatic).toBe(true);
     const fresh = run.advance(THU, 9 * 60 + 30);
     expect(fresh.map((m) => m.subject)).toContain("Meeting invitation: Weekly review");
-    expect(run.respondToInvitation("thu-review", true)).toBe(true);
+    expect(run.acceptInvitation("thu-review")).toBe(true);
     expect(run.calendar(THU)[0]?.state.acceptedFrom).toBe("Calendar");
   });
 
@@ -82,7 +82,7 @@ describe("Meetings in the run (#102, #103, SCR-140)", () => {
     run.advance(MON, 9 * 60);
     expect(run.invitations()).toEqual([]);
     expect(run.view("mira-at-office")?.meetingOffer?.meeting.id).toBe("mon-stand-up");
-    expect(run.respondToMeetingOffer("mira-at-office", true)).toBe(true);
+    expect(run.acceptMeetingOffer("mira-at-office")).toBe(true);
     expect(run.calendar(MON)[0]?.state.acceptedFrom).toBe("Mira Chen");
     expect(run.view("mira-at-office")?.meetingOffer).toBeUndefined();
   });
@@ -106,7 +106,7 @@ describe("Meetings in the run (#102, #103, SCR-140)", () => {
     const run = new WorkWeekRun(files(), PLANNING_SEED);
     run.advance(MON, 10 * 60 + 50);
     expect(run.canTeleport("mon-stand-up")).toMatchObject({ ok: false, reason: "unknown" });
-    run.respondToMeetingOffer("mira-at-office", true);
+    run.acceptMeetingOffer("mira-at-office");
     expect(run.canTeleport("mon-stand-up")).toMatchObject({ ok: false, reason: "not-starting" });
     run.advance(MON, 11 * 60 + 5);
     expect(run.teleport("mon-stand-up").ok).toBe(true);
@@ -117,18 +117,18 @@ describe("Meetings in the run (#102, #103, SCR-140)", () => {
   it("accepts while starting but not after", () => {
     const late = new WorkWeekRun(files(), PLANNING_SEED);
     late.advance(WED, 14 * 60 + 15);
-    expect(late.respondToInvitation("wed-planning", true)).toBe(false);
+    expect(late.acceptInvitation("wed-planning")).toBe(false);
     expect(late.invitations().map((e) => e.meeting.id)).not.toContain("wed-planning");
 
     const run = new WorkWeekRun(files(), PLANNING_SEED);
     run.advance(WED, 14 * 60 + 14);
-    expect(run.respondToInvitation("wed-planning", true)).toBe(true);
+    expect(run.acceptInvitation("wed-planning")).toBe(true);
   });
 
   it("keeps answers and teleports in a morning checkpoint", () => {
     const run = new WorkWeekRun(files(), PLANNING_SEED);
     run.advance(THU, 10 * 60 + 1);
-    run.respondToInvitation("thu-review", true);
+    run.acceptInvitation("thu-review");
     run.teleport("thu-review");
     const snap = run.snapshot();
     const other = new WorkWeekRun(files(), PLANNING_SEED);

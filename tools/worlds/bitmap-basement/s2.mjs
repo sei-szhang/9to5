@@ -433,8 +433,8 @@ export const S2 = {
       goals: [
         { kind: "pp", min: 55 },
         { kind: "reputation", min: 38 },
-        { kind: "social", axis: "vibe", min: 8 },
-        { kind: "social-low", axis: "power", max: -8 },
+        { kind: "social", axis: "vibe", min: 6 },
+        { kind: "social-low", axis: "power", max: -6 },
       ],
       pick: 3,
       bonus: 62,
@@ -601,8 +601,8 @@ export const S2 = {
       goals: [
         { kind: "pp", min: 55 },
         { kind: "reputation", min: 42 },
-        { kind: "social", axis: "vibe", min: 13 },
-        { kind: "social-low", axis: "power", max: -13 },
+        { kind: "social", axis: "vibe", min: 10 },
+        { kind: "social-low", axis: "power", max: -10 },
         { kind: "task", taskId: "b-call" },
       ],
       pick: 4,

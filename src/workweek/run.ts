@@ -69,7 +69,6 @@ export class WorkWeekRun extends RunEpics {
       prompts: this.prompts,
       promptBoost: this.promptBoost,
       talked: this.talked,
-      socialSkips: this.socialSkips,
       socialHints: this.socialHints,
       ambientCount: this.ambientCount,
       earnings: this.earnings,
@@ -125,7 +124,6 @@ export class WorkWeekRun extends RunEpics {
     reset(this.delivered, s.delivered);
     reset(this.retired, s.retired);
     reset(this.talked, s.talked);
-    refill(this.socialSkips, s.socialSkips);
     reset(this.socialHints, s.socialHints);
     this.reputation = s.reputation;
     this.now = s.now;

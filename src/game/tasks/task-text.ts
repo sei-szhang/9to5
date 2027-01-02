@@ -1,10 +1,10 @@
 // A task in words: its status and what to do next.
 import { type TaskAttempt, type WorkWeekRun, isMinigameType, rulesOf } from "../../workweek";
 
-/** A task's status: Open, Done or Abandoned, which also covers one that ran out (SCR-1780). */
+/** A task's status: Open, Done, or Expired once its deadline has passed unfinished. */
 export function attemptStatus(a: TaskAttempt): string {
   if (a.status === "active") return "Open";
-  return a.status === "completed" ? "Done" : "Abandoned";
+  return a.status === "completed" ? "Done" : "Expired";
 }
 
 /** The name of the NPC a person binding points at (else the key itself). */

@@ -268,19 +268,7 @@ export const world = {
     style: "cyber",
     startingPoint: {
       name: "dispatch pylon",
-      desktop: "Tower Console",
       mark: "◈",
-      apps: {
-        inbox: { name: "Calls", icon: "📡" },
-        help: { name: "Flight Rules", icon: "📘" },
-        ai: { name: "Co-pilot", icon: "🤖" },
-        map: { name: "Deck Chart", icon: "🗺️" },
-        tasks: { name: "Manifest", icon: "📋" },
-        calendar: { name: "Departures", icon: "🛫" },
-        directory: { name: "Crew", icon: "👥" },
-        me: { name: "Crew Pass", icon: "🎫" },
-        leaveWork: { name: "Clock Off", icon: "🌙" },
-      },
     },
   },
   building,
@@ -315,17 +303,6 @@ export const world = {
   people: PEOPLE,
   characters: CHARACTERS,
   thoughts: THOUGHTS,
-  minigameText: [
-    ["cable-connect", "Charge the pad", "Every lead to its own port, no crossings."],
-    ["calendar-tetris", "Load the hold", "Everything aboard, nothing on top of the cake."],
-    ["coffee-run", "Lounge orders", "Every cup right before the call."],
-    ["spreadsheet-sum", "Balance the manifest", "Find the two numbers that make the total."],
-    ["spot-the-typo", "Proofread the board", "One wrong letter sends people to the wrong pier."],
-    ["inbox-sort", "Sort the calls", "Now, later, or never mind."],
-    ["stapler-timing", "Quick turn", "Hit the window, not the door."],
-    ["meeting-memory", "Faces and flights", "Pair each passenger with their seat."],
-    ["copier-jam", "Belt jam", "Ease it out. Do not yank."],
-  ],
   objectTasks: [
     {
       placement: "charging-bay",

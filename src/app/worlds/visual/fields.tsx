@@ -5,6 +5,9 @@
 import type { JSX } from "preact";
 import { off } from "../../../ui";
 
+/** Why an editor's controls are off in a built-in world. */
+export const READ_ONLY = "This world cannot be changed. Copy it first.";
+
 const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** One of a few values, as buttons. */
@@ -13,6 +16,8 @@ export function ChoiceField<T extends string>(props: {
   readonly options: readonly T[];
   readonly value: T;
   readonly disabled: boolean;
+  /** What a button that is off says; by default that the world cannot be changed. */
+  readonly why?: string | undefined;
   readonly onChange: (value: T) => void;
 }): JSX.Element {
   return (
@@ -25,7 +30,7 @@ export function ChoiceField<T extends string>(props: {
             type="button"
             class={`ui-button ui-button--small${props.value === o ? " vis-choice--on" : ""}`}
             aria-pressed={props.value === o}
-            {...off(props.disabled && "This world cannot be changed. Copy it first.")}
+            {...off(props.disabled && (props.why ?? READ_ONLY))}
             onClick={() => {
               props.onChange(o);
             }}
@@ -68,7 +73,7 @@ export function ColorField(props: {
             style={{ background: c }}
             aria-label={`${props.label} ${c}`}
             aria-pressed={props.value.toLowerCase() === c}
-            {...off(props.disabled && "This world cannot be changed. Copy it first.")}
+            {...off(props.disabled && READ_ONLY)}
             onClick={() => {
               props.onChange(c);
             }}

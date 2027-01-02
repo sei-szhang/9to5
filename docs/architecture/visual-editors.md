@@ -1,8 +1,9 @@
 # Visual editors for worlds: proposal
 
-- **Status:** proposal of 2026-12-23, kept as the record of the design. The previewers it starts
-  from are built (see [Screens and editor](../spec/06-screens-and-editor.md#5-world-editor)); the
-  editors it proposes are not approved for building.
+- **Status:** approved by human on 2027-01-01, and built one editor at a time, each reviewed before
+  the next starts. The order is the simplest first, not the order below, and every editor has a
+  read-only and an edit mode. Built: **Decor** (SCR-2600). Characters and People had theirs before
+  (see [Screens and editor](../spec/06-screens-and-editor.md#5-world-editor)).
 - **Request:** read-only viewers first ([issue #152](https://github.com/sei-szhang/9to5/issues/152),
   now closed; the work is in the project's tracker). Options A below match it.
 - **Names:** written with today's names (world, scenario, NPC). Counts of elements and efforts are

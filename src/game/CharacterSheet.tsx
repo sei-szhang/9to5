@@ -1,4 +1,3 @@
-import { useStationWords } from "./station-words";
 import { PerkTree } from "./PerkTree";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
@@ -74,7 +73,6 @@ export function CharacterSheet(props: {
   readonly placeOf: PlaceOf;
   readonly onClose: () => void;
 }): JSX.Element {
-  const words = useStationWords();
   const { player, run, stats } = props;
   const [tab, setTab] = useState<SheetTab>("identity");
   const collects = (run?.collections().length ?? 0) > 0;
@@ -83,12 +81,7 @@ export function CharacterSheet(props: {
     (t) => (t.id !== "collectibles" || collects) && (t.id !== "perks" || perks.length > 0),
   );
   return (
-    <AppWindow
-      title={words.apps.me}
-      label="Character sheet"
-      class="charsheet"
-      onClose={props.onClose}
-    >
+    <AppWindow title="Me" label="Character sheet" class="charsheet" onClose={props.onClose}>
       <div class="ww-panel__body charsheet__body">
         <header class="charsheet__head">
           <Character

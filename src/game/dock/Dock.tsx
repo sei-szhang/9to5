@@ -1,12 +1,12 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
-import { HoldButton, off } from "../../ui";
+import { off } from "../../ui";
 import { closeLocked, overlayEsc, useCloseLocked } from "../close-lock";
 import { isKey } from "../keybindings";
 import { releaseSticks } from "../touch-controls";
 import { PausedContext, releaseFocus } from "../ww-hooks";
 import { Speech } from "./Speech";
-import { stageOpen, useDock } from "./stage";
+import { stageOpen, useDockStrip } from "./stage";
 
 /** One choice of the panel's menu. */
 export interface DockOption {
@@ -46,6 +46,25 @@ export interface DockProps {
 /** Esc leaves, unless something under way holds the panel open or it has no way out. */
 function leave(props: DockProps): void {
   if (!closeLocked() && !props.stay) props.onClose();
+}
+
+/**
+ * With nothing to choose but leaving, a click or tap anywhere leaves. Only a press that began on
+ * the panel or its backdrop counts, so the tap that opened it cannot close it again.
+ */
+function useClickAway(props: DockProps, strip: boolean) {
+  const pressed = useRef(false);
+  const idle = props.options.length === 0 && !strip;
+  return {
+    onPointerDown: () => {
+      pressed.current = idle;
+    },
+    onClick: () => {
+      const meant = pressed.current && idle;
+      pressed.current = false;
+      if (meant) leave(props);
+    },
+  };
 }
 
 /** One key press at the panel; no other listener gets it. */
@@ -124,9 +143,10 @@ export function Dock(props: DockProps): JSX.Element {
   useDockKeys(props, () => {
     setSkip((n) => n + 1);
   });
-  const { strip, abandon } = useDock();
+  const strip = useDockStrip();
   const locked = useCloseLocked();
   const ref = useDockHeight();
+  const away = useClickAway(props, strip);
   // What was focused before the panel opened gives the keys back to it.
   // A thumb still on the joystick as the panel opens must not leave the player walking.
   useEffect(() => {
@@ -135,8 +155,9 @@ export function Dock(props: DockProps): JSX.Element {
   }, []);
   return (
     <>
-      <div class="dock__backdrop" />
+      <div class="dock__backdrop" {...away} />
       <div
+        {...away}
         ref={ref}
         class={`dock${strip ? " dock--strip" : ""}`}
         role="dialog"
@@ -160,15 +181,7 @@ export function Dock(props: DockProps): JSX.Element {
           <Speech line={props.line} skip={skip} />
           <div class="dock__more">{props.children}</div>
         </div>
-        {strip ? (
-          abandon ? (
-            <div class="dock__card dock__menu">
-              <HoldButton class="computer__button ui-button--danger" onHold={abandon}>
-                Abandon
-              </HoldButton>
-            </div>
-          ) : null
-        ) : (
+        {strip ? null : (
           <div class="dock__card dock__menu">
             {props.options.map((o, i) => (
               <button

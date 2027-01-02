@@ -59,8 +59,8 @@ export function WorkWeekLayer(props: {
   /** Where the player stands (joining a meeting is offered inside its room, SCR-210). */
   readonly spot: () => ChatSpot | undefined;
   /** "Not now" on the join dialog: put the player outside the meeting room's door. */
-  readonly onDeclineMeeting: (id: string) => void;
-  /** The meeting was finished or abandoned: move out and on to the meeting's end. */
+  readonly onStepOutOfMeeting: (id: string) => void;
+  /** The meeting is over: move out and on to the meeting's end. */
   readonly onLeaveMeeting: (id: string) => void;
   /** Reputation fell below the minimum and its result has been seen: end the day (SCR-1450). */
   readonly onBelowMinimum: () => void;
@@ -116,7 +116,7 @@ export function WorkWeekLayer(props: {
             modal={modal}
             images={props.images}
             setModal={setModal}
-            onDecline={props.onDeclineMeeting}
+            onNotNow={props.onStepOutOfMeeting}
             onLeave={props.onLeaveMeeting}
           />
           <TopPanels {...props} />
@@ -253,7 +253,7 @@ function MeetingDialogs(props: {
   readonly modal: WorkWeekModal | undefined;
   readonly images: ReadonlyMap<string, string> | undefined;
   readonly setModal: (m: WorkWeekModal | undefined) => void;
-  readonly onDecline: (id: string) => void;
+  readonly onNotNow: (id: string) => void;
   readonly onLeave: (id: string) => void;
 }): JSX.Element | null {
   const { run, modal, setModal } = props;
@@ -265,8 +265,8 @@ function MeetingDialogs(props: {
         onJoin={() => {
           setModal(run.joinMeeting(modal.id) ? { t: "meeting", id: modal.id } : undefined);
         }}
-        onDecline={() => {
-          props.onDecline(modal.id);
+        onNotNow={() => {
+          props.onNotNow(modal.id);
         }}
       />
     );

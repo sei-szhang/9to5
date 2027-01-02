@@ -1,7 +1,7 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useLayoutEffect, useRef } from "preact/hooks";
 import type { WorkWeekRun } from "../../workweek";
-import { CloseButton, HoldButton } from "../../ui";
+import { CloseButton } from "../../ui";
 import { Character } from "../Character";
 import { overlayEsc, useCloseLock } from "../close-lock";
 import { useStage } from "../dock/stage";
@@ -14,17 +14,13 @@ export interface ViewProps {
   readonly onClose: () => void;
 }
 
-/**
- * The window. `onAbandon` is offered while there is something to give up; `onClose` only once
- * there is not.
- */
+/** The window. `onClose` is offered only once the question is answered. */
 export function Frame(props: {
   readonly title: string;
   readonly theme: "person" | "task";
   /** The dialog's accessible name, where the title alone does not say which. */
   readonly label?: string;
   readonly kind?: "conversation" | undefined;
-  readonly onAbandon?: (() => void) | undefined;
   readonly onClose?: (() => void) | undefined;
   readonly children: ComponentChildren;
 }): JSX.Element {
@@ -32,7 +28,7 @@ export function Frame(props: {
   close.current = props.onClose;
   useCloseLock(true);
   useModalKeys(() => undefined);
-  const inStrip = useStage(props.onAbandon);
+  useStage();
   useLayoutEffect(() => {
     const esc = (): void => close.current?.();
     overlayEsc.current = esc;
@@ -54,11 +50,6 @@ export function Frame(props: {
         <div class="computer__bar">
           <span>{props.title}</span>
           <span class="computer__bar-actions">
-            {props.onAbandon && !inStrip ? (
-              <HoldButton class="computer__button ui-button--danger" onHold={props.onAbandon}>
-                Abandon
-              </HoldButton>
-            ) : null}
             {props.onClose ? <CloseButton onClose={props.onClose} /> : null}
           </span>
         </div>

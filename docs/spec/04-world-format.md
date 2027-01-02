@@ -88,7 +88,7 @@ it; a test fails when they differ).
 | `modified`    | no       | ISO timestamp (set by the Editor on save)                           |
 | `days`        | no       | Days played from Monday, 1 to 5; 5 when left out                   |
 | `style`       | no       | Default rendering style (07 §10); `lifelike` when left out         |
-| `startingPoint` | no     | The starting point's own words, when it is not a computer (below)  |
+| `startingPoint` | no     | The starting point's name and mark, when not a computer (below)   |
 | `blueprint`   | yes      | Path of the blueprint (`bp/blueprint.json`)                                 |
 | `library`     | with scenarios | Paths of the banks (below)                                            |
 | `scenarios`    | with library | Path of the scenarios file (`cfg/scenarios.json`, below); none means blueprint only |
@@ -98,21 +98,16 @@ Paths are relative to the folder, lower-case, `/` between folders, ending in `.j
 
 **`startingPoint`** (all parts optional; a part left out keeps the computer's):
 
-| Field     | Meaning                                                                             |
-| --------- | ------------------------------------------------------------------------------------ |
-| `name`    | A singular noun that reads well after "your" and "the" (`"order board"`)            |
-| `desktop` | The title of its main screen (`"The Slate"`)                                        |
-| `mark`    | One character or emoji overhead and on the maps, in place of "@" and the monitor    |
-| `apps`    | Per app `{ "name", "icon" }`: `inbox`, `help`, `ai`, `map`, `tasks`, `calendar`, `directory`, `me`, `leaveWork` |
+| Field  | Meaning                                                                          |
+| ------ | -------------------------------------------------------------------------------- |
+| `name` | A singular noun that reads well after "your" and "the" (`"order board"`)         |
+| `mark` | One character or emoji overhead and on the maps, in place of "@" and the monitor |
 
-It changes words, icons and marks only. The object is the `canStart` workstation of the furnishing
+It changes words and the mark only. The object is the `canStart` workstation of the furnishing
 bank, of any shape and size: it is used from its approach point or close to its middle, and a click
-anywhere on its footprint counts. App names also head the Menu's windows, the Help! pages and the
-list of keys. A renamed app's name replaces the usual one in notices and hints; renaming the Inbox or
-the AI chat also renames what the scorecard counts, and the AI chat's prompt says what it runs on.
-The World Editor edits these fields, and its checks warn when a file's own text still says computer,
-desktop, Inbox, AI Chat or Leave Work although the world calls that something else (question and
-puzzle banks are not checked).
+anywhere on its footprint counts. The desktop, the apps and the Menu have the same names in every
+world. The World Editor edits these fields, and its checks warn when a file's own text still says
+computer although the world calls that something else (question and puzzle banks are not checked).
 
 **`library`**: `furnishingBank`, `peopleBank`, `dialogueBank`, `triviaBank`, `taskBank`,
 `scheduleBank` (required), `decorationBank` (optional, used by building finishes), `questionBank` (required: work talk and the questions of the offline social test) and
@@ -305,8 +300,7 @@ locked until that scenario's week has been finished (doc 05 §9).
 
 A `minigame` activity names a `gameType` and picks its level with `selection` (`draw` 1, optionally
 by `difficulty`, or `fixed` `puzzleIds`); `"seconds"` (5 to 30) shortens the level's time limit.
-A `minigame` activity with `"repeatable": true` can be played again after it is finished, and one
-with `"retryAfterAbandon": true` is offered again after **Abandon** (doc 05).
+A `minigame` activity with `"repeatable": true` can be played again after it is finished (doc 05).
 
 A `trivia` or `minigame` task with `"placeKey"` (an `objectBindings` key of the setup) is played at
 that object. A scenario's `config.endings` names a `9to5-endings` file:
@@ -354,9 +348,8 @@ The setup's optional `keptItems` are things the player takes and keeps with no t
 or a badge: each has an `id`, a `key` (an `objectBindings` key: where it is taken), a `label` and
 optionally an `imageId` of the image bank and the `scenarios` it is in.
 
-The setup's optional `minigameText` gives games the world's own words: entries of `gameType`,
-`title` (up to 40 characters) and `line` (up to 100). `"minigameLogo": true` shows the picture
-layout's `desktopImageId` behind the games too.
+`"minigameLogo": true` in the setup shows the picture layout's `desktopImageId` behind every
+minigame.
 
 ### Perks
 
@@ -513,8 +506,7 @@ Scenarios of one world share their config files. An entry that differs between t
 scenarios that use it (`scenarios`, a list of scenario ids):
 
 - line pools of the dialogue bank, and the questions of the question bank;
-- a day of an NPC in the setup (`npcPlacements[].days[]`), a day of an object task, and a
-  `minigameText` entry;
+- a day of an NPC in the setup (`npcPlacements[].days[]`) and a day of an object task;
 - a picture of the picture layout;
 - a headline and a line of the endings.
 
@@ -532,7 +524,7 @@ for that scenario: `doors` and `floors` (access), `days` (schedule), `mood`, `mu
 ### Social questions
 
 An NPC asks their own questions when they have any, else their type's, else the ones that name
-nobody. Give each at least three, since an NPC asks three per run.
+nobody. Give each at least two, since a player with Networker is asked a second one.
 
 An answer's `result` sets its odds of landing on the colors of the NPC's type ([05](05-gameplay.md)).
 Without results, good, okay and poor are given to the answers at random on the run seed.
@@ -594,7 +586,7 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 | decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
 | access.json | Optional. Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks; per door also `unlocksOnAccept`, a task whose acceptance unlocks it. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
-| question-bank.json | `reputation`: work talk prompts, signed Reputation choices and optional `insight`. `social`: questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the NPC says back (`reply`). A question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three social questions repeat | Person or personality IDs, picture IDs |
+| question-bank.json | `reputation`: work talk prompts, signed Reputation choices and optional `insight`. `social`: questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the NPC says back (`reply`). A question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than two social questions repeat | Person or personality IDs, picture IDs |
 | people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair).  | Personality IDs |
 | dialogue-bank.json | Ambient, follow-up and greeting pools | Personality or person IDs and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations; a trivia question, a work prompt and a social question may each set `seconds`, its time to answer (doc 05 §4) | Local taxonomy and optional source URLs |

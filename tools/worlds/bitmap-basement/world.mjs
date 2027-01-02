@@ -491,19 +491,7 @@ export const world = {
     style: "pixel",
     startingPoint: {
       name: "terminal",
-      desktop: "Main Menu",
       mark: "▶",
-      apps: {
-        inbox: { name: "Memos", icon: "💾" },
-        help: { name: "README", icon: "📄" },
-        ai: { name: "Oracle", icon: "🔮" },
-        map: { name: "Level Map", icon: "🗺️" },
-        tasks: { name: "Bug List", icon: "🐛" },
-        calendar: { name: "Ship Dates", icon: "📅" },
-        directory: { name: "Credits", icon: "⭐" },
-        me: { name: "Player One", icon: "🕹️" },
-        leaveWork: { name: "Power Off", icon: "⏻" },
-      },
     },
   },
   building,
@@ -556,18 +544,6 @@ export const world = {
   people: PEOPLE,
   characters: CHARACTERS,
   thoughts: THOUGHTS,
-  minigameText: [
-    ["calendar-tetris", "Pack the memory", "Every block has to fit somewhere."],
-    ["copier-jam", "Free the printer", "Tractor feed. Pull gently."],
-    ["meeting-memory", "Match the sprites", "Find each sprite's twin."],
-    ["inbox-sort", "Triage", "Crash, typo or feature?"],
-    ["spot-the-typo", "Find the bug", "One wrong letter ships ten thousand times."],
-    ["spreadsheet-sum", "Count the bytes", "Find the numbers that make the total."],
-    ["stapler-timing", "Frame perfect", "Press on the frame."],
-    ["coffee-run", "The order", "Eight people, eight opinions."],
-    ["sudoku-4x4", "Memory map", "Every row, column and block once."],
-    ["cable-connect", "Patch the bus", "Every plug has one socket."],
-  ],
   objectTasks: [
     {
       placement: "arcade-old",

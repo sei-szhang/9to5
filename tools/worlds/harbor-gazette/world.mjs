@@ -482,19 +482,7 @@ export const world = {
     style: "noir",
     startingPoint: {
       name: "copy desk",
-      desktop: "The Blotter",
       mark: "✎",
-      apps: {
-        inbox: { name: "The Wire", icon: "📰" },
-        help: { name: "Style Book", icon: "📕" },
-        ai: { name: "The Tipster", icon: "🕵️" },
-        map: { name: "Floor Plan", icon: "🗺️" },
-        tasks: { name: "Assignments", icon: "📌" },
-        calendar: { name: "Deadlines", icon: "⏰" },
-        directory: { name: "Contacts", icon: "📇" },
-        me: { name: "Press Card", icon: "🎫" },
-        leaveWork: { name: "Put to Bed", icon: "🌙" },
-      },
     },
   },
   building: {
@@ -542,17 +530,6 @@ export const world = {
   people: PEOPLE,
   characters: CHARACTERS,
   thoughts: THOUGHTS,
-  minigameText: [
-    ["spot-the-typo", "Stop press", "One wrong letter and it is in every house by seven."],
-    ["meeting-memory", "Whose face", "Match the old faces to their twins."],
-    ["sudoku-4x4", "Set the type", "Every row, column and block once."],
-    ["inbox-sort", "Sort the copy", "What runs today, and what waits."],
-    ["calendar-tetris", "Fit the page", "Every column has a place, and none overlap."],
-    ["copier-jam", "Clear the folder", "It has eaten page three."],
-    ["spreadsheet-sum", "Check the books", "Find the two figures that make the total."],
-    ["stapler-timing", "Pull the lever", "Once, clean, on the mark."],
-    ["coffee-run", "The lunch run", "Every desk, the right cup."],
-  ],
   objectTasks: [
     {
       placement: "news-typewriter",

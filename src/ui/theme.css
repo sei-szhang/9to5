@@ -191,7 +191,7 @@ kbd,
      --go                green: start, play, accept, submit, join
      --again             blue: play again, practice, restart
      --help              amber: help and hints
-     --danger            red: abandon, give up, delete, discard
+     --danger            red: delete, discard
      --control           blue tint: the keys a game is played with */
 .ui-button,
 .computer__button {

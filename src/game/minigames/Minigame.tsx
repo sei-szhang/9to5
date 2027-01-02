@@ -1,4 +1,4 @@
-import type { JSX } from "preact";
+import type { ComponentChildren, JSX } from "preact";
 import { createContext } from "preact";
 import { useContext, useEffect, useRef, useState } from "preact/hooks";
 import { isPractice, rulesOf, type TaskAttempt, type WorkWeekRun } from "../../workweek";
@@ -8,16 +8,7 @@ import { bonusSeconds } from "../perks-in-play";
 import { Board } from "./Board";
 import { GameResult, useResultDue, type RunPay } from "./Result";
 import { DifficultyContext, HelpUseless } from "./shared";
-import { GameWords, useBacking } from "./looks";
-
-/** A replay given up: the task stays as it was finished before, and no result is repeated. */
-function GaveUp(): JSX.Element {
-  return (
-    <p class="mg__result is-lose" data-testid="minigame-gave-up" role="status">
-      Abandoned.
-    </p>
-  );
-}
+import { useBacking } from "./looks";
 
 /** What a finished attempt paid and could have, for its result screen. */
 export const runPay = (run: WorkWeekRun, attempt: TaskAttempt): RunPay => ({
@@ -48,22 +39,29 @@ function AttemptResult({
 /** Leaves the window a game is played in; unset where the window has its own way on. */
 export const GameDone = createContext<(() => void) | undefined>(undefined);
 
-/** The end screen with its way out (SCR-1901). */
+/** More to press on an end screen, beside Done: Practice, or Play again. */
+export const EndActions = createContext<ComponentChildren>(null);
+
+/** The end screen with its way out (SCR-1901), every button in one row at the bottom. */
 function EndScreen({ children }: { readonly children: JSX.Element }): JSX.Element {
   const done = useContext(GameDone);
+  const more = useContext(EndActions);
   return (
     <>
       {children}
-      {done ? (
-        <p class="mg__done">
-          <button
-            type="button"
-            class="computer__button ui-button--go mg__big"
-            data-testid="game-done"
-            onClick={done}
-          >
-            Done
-          </button>
+      {done || more ? (
+        <p class="mg__done ww-bottom">
+          {more}
+          {done ? (
+            <button
+              type="button"
+              class="computer__button ui-button--go mg__big"
+              data-testid="game-done"
+              onClick={done}
+            >
+              Done
+            </button>
+          ) : null}
         </p>
       ) : null}
     </>
@@ -72,7 +70,7 @@ function EndScreen({ children }: { readonly children: JSX.Element }): JSX.Elemen
 
 /**
  * What takes the board's place once a try has ended (a minigame's or a Sudoku's): the result
- * screen, or that it was given up; undefined while the board shows.
+ * screen; undefined while the board shows.
  */
 export function useEndScreen(run: WorkWeekRun, attempt: TaskAttempt): JSX.Element | undefined {
   const active = attempt.status === "active";
@@ -83,10 +81,10 @@ export function useEndScreen(run: WorkWeekRun, attempt: TaskAttempt): JSX.Elemen
     active,
     played.current && attempt.status === "completed" && !attempt.solvedByHint,
   );
-  if (attempt.gaveUp !== true && !due) return undefined;
+  if (!due) return undefined;
   return (
     <EndScreen>
-      {attempt.gaveUp === true ? <GaveUp /> : <AttemptResult run={run} attempt={attempt} />}
+      <AttemptResult run={run} attempt={attempt} />
     </EndScreen>
   );
 }
@@ -143,7 +141,6 @@ export function Minigame({
             />
           </div>
         ) : null}
-        <GameWords gameType={g.gameType} />
         <HelpUseless.Provider value={setUseless}>
           <Board
             key={attempt.id}

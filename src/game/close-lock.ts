@@ -1,5 +1,5 @@
 /**
- * What may not be closed: a timed question or minigame under way can only be finished or abandoned.
+ * What may not be closed: a timed question or minigame under way can only be finished.
  * Whatever runs a clock holds the lock; windows and hotkeys ask it before they close anything.
  */
 import { useLayoutEffect, useReducer } from "preact/hooks";

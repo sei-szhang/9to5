@@ -189,7 +189,7 @@
 
 /* The strip, under an open window. */
 .dock--strip {
-  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
 }
 .dock--strip .dock__who {
   padding: 2px;
@@ -210,9 +210,6 @@
   max-height: 2.8em;
   font-size: var(--text-md);
 }
-.dock--strip .dock__menu {
-  padding: var(--space-1);
-}
 
 /* The panel takes the place of what stood in its corner, and windows end above it. */
 .app:has(.dock) .play :is(.chatwin, .play__stick, .play__hint) {
@@ -230,6 +227,13 @@
 .app:has(.dock) .play .computer {
   background: transparent;
 }
+/* A game being played has its own words: the strip says nothing under it. */
+.play:has(.ww-panel .mg:not(.is-over), .ww-panel .ww-sudoku)
+  .dock--strip
+  :is(.dock__talk, .dock__picture) {
+  visibility: hidden;
+}
+
 /* A question stands right on the strip, only as tall as it needs, without the picture again. */
 .app:has(.dock) .play .computer:not(:has(.ww-panel--full)) {
   align-items: end;
@@ -260,15 +264,11 @@
     min-height: 2.75rem;
   }
   .dock--strip {
-    grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
   }
   .dock--strip .dock__picture {
     width: 2.5rem;
     height: 2.5rem;
-  }
-  .dock--strip .dock__menu {
-    display: flex;
-    grid-column: auto;
   }
 }
 

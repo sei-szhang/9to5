@@ -2,7 +2,13 @@ import { describe, expect, it, vi } from "vitest";
 import { ChatController, runSocial, type ChatPerson } from "../../src/game/chat";
 import { barFraction } from "../../src/game/StatBar";
 import { npcBadges } from "../../src/game/layer/badges";
-import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN, zeroScores } from "../../src/workweek";
+import {
+  SOCIAL_AWARD_CAP,
+  SOCIAL_AXES,
+  SOCIAL_MAX,
+  SOCIAL_MIN,
+  zeroScores,
+} from "../../src/workweek";
 import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
@@ -35,14 +41,14 @@ function chatFor(g: Playtest, send: (m: readonly { content: string }[]) => Promi
 }
 
 describe("Social capital (round-3 item 37)", () => {
-  it("Get to know answers three questions offline, then stops", () => {
+  it("Get to know answers one question offline, then stops", () => {
     const g = new Playtest(demoWorld());
     expect(g.walkToNpc(DEVON)).toBe(true);
     expect(g.talkTo(DEVON)).toBeDefined();
     expect(npcBadges(g.run).get(DEVON)?.social).toBe(0);
 
     const total = zeroScores();
-    for (let i = 1; i <= 3; i += 1) {
+    for (let i = 1; i <= SOCIAL_AWARD_CAP; i += 1) {
       const asked = g.run.socialQuestion(DEVON);
       expect(asked?.question.answers).toHaveLength(3);
       const a = g.run.testSocial(DEVON, i % 3);
@@ -54,11 +60,13 @@ describe("Social capital (round-3 item 37)", () => {
     expect(g.run.socialQuestion(DEVON)).toBeUndefined();
     expect(g.run.testSocial(DEVON, 0)).toBeUndefined();
     expect(g.run.aiMessages).toBe(0);
-    expect(npcBadges(g.run).get(DEVON)?.social).toBe(3);
+    expect(npcBadges(g.run).get(DEVON)?.social).toBe(SOCIAL_AWARD_CAP);
     expect(npcBadges(g.run).get("mira-at-office")?.social).toBe(0);
     expect(g.run.social).toEqual(total);
     // Every award that moved an axis is also a notification (SCR-304).
-    expect(g.notifications.filter((n) => n.text.startsWith("Social capital with"))).toHaveLength(3);
+    expect(g.notifications.filter((n) => n.text.startsWith("Social capital with"))).toHaveLength(
+      SOCIAL_AWARD_CAP,
+    );
     // The HUD bar marker sits where the value is on -100..100.
     for (const axis of SOCIAL_AXES) {
       expect(barFraction(g.run.social[axis], SOCIAL_MIN, SOCIAL_MAX)).toBeCloseTo(

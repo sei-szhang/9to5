@@ -122,16 +122,6 @@ export abstract class RunHelp extends RunPeople {
     return sample(choiceIds, 1, this.rng(`timeout:${event}`))[0];
   }
 
-  /** Gives up today's work talk with an NPC: nothing earned or lost, and it is over. */
-  abandonPrompt(npcId: string): void {
-    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
-    const conv = c && this.conversation(c);
-    if (!c || !conv) return;
-    this.talked.add(this.slot(c).key);
-    this.retired.add(conv.prompt.id);
-    this.changed();
-  }
-
   /** Whether an answer of the NPC's question has a loss for a hint to turn. */
   canHelpSocial(npcId: string): boolean {
     if (this.socialHinted(npcId)) return false;
@@ -145,22 +135,6 @@ export abstract class RunHelp extends RunPeople {
     this.spendHelp();
     this.changed();
     return true;
-  }
-
-  /** Gives up the social question an NPC asked: it counts as asked and scores nothing. */
-  abandonSocial(npcId: string): void {
-    if (!this.socialQuestion(npcId)) return;
-    this.socialSkips.set(npcId, (this.socialSkips.get(npcId) ?? 0) + 1);
-    this.changed();
-  }
-
-  /** Gives up the meeting's current question: the meeting goes on. */
-  abandonMeetingPrompt(id: string): void {
-    const v = this.meetingView(id);
-    const flow = this.meetingStates.get(id)?.flow;
-    if (v?.step.kind !== "prompt" || v.stepDone || !flow) return;
-    flow.skipped = v.step.prompt.id;
-    this.changed();
   }
 
   /** Sudoku help: fills most of the board with the solution's values. Starts the cooldown. */

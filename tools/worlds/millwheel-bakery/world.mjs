@@ -382,19 +382,7 @@ export const world = {
     style: "storybook",
     startingPoint: {
       name: "order board",
-      desktop: "The Slate",
       mark: "✎",
-      apps: {
-        inbox: { name: "Order Slips", icon: "🧾" },
-        help: { name: "Kitchen Notes", icon: "📒" },
-        ai: { name: "Ask Nutmeg", icon: "🌰" },
-        map: { name: "Mill Plan", icon: "🗺️" },
-        tasks: { name: "To Bake", icon: "🥖" },
-        calendar: { name: "Bake Days", icon: "📅" },
-        directory: { name: "Regulars", icon: "👥" },
-        me: { name: "My Apron", icon: "🧑‍🍳" },
-        leaveWork: { name: "Hang Apron", icon: "🪝" },
-      },
     },
   },
   building: {
@@ -454,16 +442,6 @@ export const world = {
   people: PEOPLE,
   characters: CHARACTERS,
   thoughts: THOUGHTS,
-  minigameText: [
-    ["stapler-timing", "Pull it now", "One clean pull. Too soon is dough, too late is coal."],
-    ["coffee-run", "The bun round", "Every door, every bun, the right way round."],
-    ["meeting-memory", "Whose order", "Match each cake to whoever asked for it."],
-    ["spreadsheet-sum", "Weigh it out", "Find the two weights that make the total."],
-    ["inbox-sort", "Spike the slips", "What bakes today, and what can wait."],
-    ["cable-connect", "Set the sails", "Every rope to its own cleat, none crossed."],
-    ["spot-the-typo", "Proof the label", "One wrong letter and it is salt for sugar."],
-    ["calendar-tetris", "Fit the ovens", "Every bake gets an hour, and no two share it."],
-  ],
   objectTasks: [
     {
       placement: "big-berta",

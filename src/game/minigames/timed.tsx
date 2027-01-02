@@ -9,6 +9,7 @@ import {
   shuffledOrder,
   memoryPairs,
   staplerCenter,
+  staplerHearts,
   staplerMarker,
   staplerPresses,
   staplerTargets,
@@ -213,18 +214,18 @@ function StaplerButton(props: {
   );
 }
 
-/** The hits still needed, as red hearts, and the staples left, as black triangles. */
-function Supplies(props: { readonly hits: number; readonly presses: number }): JSX.Element {
-  const hits = Math.max(0, props.hits);
-  const presses = Math.max(0, props.presses);
+/** The misses still allowed, as red hearts, and the staples still to land, as black triangles. */
+function Supplies(props: { readonly misses: number; readonly staples: number }): JSX.Element {
+  const misses = Math.max(0, props.misses);
+  const staples = Math.max(0, props.staples);
   return (
     <p
       class="mg__count mg__supplies"
       role="img"
-      aria-label={`Hits left ${String(hits)}, staples left ${String(presses)}`}
+      aria-label={`Misses left ${String(misses)}, staples to land ${String(staples)}`}
     >
-      <span class="mg__hearts">{"♥".repeat(hits)}</span>
-      <span class="mg__spikes">{"▲".repeat(presses)}</span>
+      <span class="mg__hearts">{"♥".repeat(misses)}</span>
+      <span class="mg__spikes">{"▲".repeat(staples)}</span>
     </p>
   );
 }
@@ -257,14 +258,14 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
     const landed = staplerPresses(level, helped, times);
     play(landed[landed.length - 1]?.hit ? "staple" : "thud");
     const good = landed.filter((p) => p.hit).length;
-    if (good >= goal.hits || times.length >= goal.presses) props.done(times);
+    if (good >= goal.hits || staplerHearts(level, landed) === 0) props.done(times);
   };
   useGameKeys([" "], press);
   const zone = staplerZone(level, helped, hits);
   const stapled = presses[presses.length - 1]?.hit;
   return (
     <>
-      <Supplies hits={goal.hits - hits} presses={goal.presses - s.times.length} />
+      <Supplies misses={staplerHearts(level, presses)} staples={goal.hits - hits} />
       <div class="mg__staple">
         <div class="mg__bar">
           <div

@@ -73,12 +73,12 @@ describe("object games", () => {
     expect(g.run.help.ready).toBe(true);
   });
 
-  it("uses up today's game when abandoned, and offers a harder one later in the week", () => {
+  it("uses up today's game once played, and offers a harder one later in the week", () => {
     const g = start();
     const game = g.run.playObject(id)!;
-    g.run.abandon(game.id);
+    submit(g, game.id);
     expect(g.run.objectOffer(id)?.fresh).toBe(false);
-    expect(g.run.playObject(id)?.status).toBe("abandoned");
+    expect(g.run.playObject(id)?.status).toBe("completed");
     expect(g.run.practiceObject(id)).toBeDefined();
 
     g.run.advance(2, 9 * 60);
@@ -86,10 +86,9 @@ describe("object games", () => {
     expect(g.run.playObject(id)?.game?.level.difficulty).toBe("hard");
   });
 
-  it("carries the world's own words and logo for its games", () => {
+  it("carries the world's own logo for its games", () => {
     const g = start();
     const looks = minigameLooks(g.run, fixtureWorld("object-games").images);
-    expect(looks.texts.map((t) => t.gameType)).toEqual(["copier-jam"]);
     expect(looks.logo).toMatch(/^data:image/);
   });
 

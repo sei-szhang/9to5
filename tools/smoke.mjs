@@ -361,29 +361,38 @@ try {
   await shot("3f-click-npc");
 
   await begin("get to know");
-  // No LLM in the smoke test: "Get to know" asks a question three times (SCR-160).
+  // No LLM in the smoke test: "Get to know" asks its one question (SCR-160, SCR-2542).
   const test = page.getByTestId("social-test");
-  for (let i = 0; i < 3; i += 1) {
-    await test.click();
-    await page.getByTestId("social-question").waitFor({ timeout: TIMEOUT });
-    if (i === 0) await shot("3f1-social-question");
-    await page.getByTestId(`social-answer-${String(i)}`).click();
-    await page.getByTestId("question-continue").click();
-  }
+  await test.click();
+  await page.getByTestId("social-question").waitFor({ timeout: TIMEOUT });
+  await shot("3f1-social-question");
+  await page.getByTestId("social-answer-0").click();
+  await page.getByTestId("question-continue").click();
   await page
     .getByTestId("social-dots")
-    .and(page.getByLabel("3 of 3"))
+    .and(page.getByLabel("1 of 1"))
     .waitFor({ timeout: TIMEOUT });
-  if ((await test.count()) !== 0) throw new Error("Get to know still shown after 3");
-  // A bar for each social capital with what the three answers added up to.
+  if ((await test.count()) !== 0) throw new Error("Get to know still shown after its question");
+  // A bar for each social capital with what the answer added.
   const gains = await page.getByTestId("social-gains").locator("[data-axis]").count();
   if (gains !== 4) throw new Error(`expected 4 gain bars, saw ${String(gains)}`);
   if ((await page.getByTestId("social-hud").getByRole("meter").count()) !== 4) {
     throw new Error("the HUD does not show four social capital bars");
   }
   await shot("3f2-social-capital");
-  await close.click();
+  // After the work talk only Goodbye is left, and a click anywhere says it (SCR-2543).
+  await page
+    .getByTestId("dock")
+    .getByRole("button", { name: /Work talk/ })
+    .click();
+  await page.locator('[data-testid^="prompt-choice-"]').first().click();
+  await page.getByTestId("question-continue").click();
+  await close.waitFor({ timeout: TIMEOUT });
   await shot("3f3-social-circles");
+  const choices = await page.getByTestId("dock").getByRole("button").allInnerTexts();
+  if (choices.length !== 1) throw new Error(`expected only Goodbye, saw ${choices.join(", ")}`);
+  await page.mouse.click(640, 120);
+  await page.getByTestId("dock").waitFor({ state: "detached", timeout: TIMEOUT });
 
   await begin("character sheet");
   // The character at the top left opens the character sheet, which lists the talk with Devon.
@@ -759,6 +768,15 @@ try {
   await page.getByRole("tab", { name: "Characters" }).click();
   await page.getByTestId("character-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
   await shot("5a3-character-editor");
+  // Decor opens on its sample room; a built-in world shows its buttons off (SCR-2600, SCR-2601).
+  await page.getByRole("tab", { name: "Library" }).click();
+  await page.getByRole("tab", { name: "Decor" }).click();
+  await page.getByTestId("room-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
+  const addFinish = page.getByRole("button", { name: "Add finish" });
+  if ((await addFinish.getAttribute("aria-disabled")) !== "true")
+    throw new Error("a built-in world's finishes can be added to");
+  await shot("5a3b-decor-editor");
+  await page.getByRole("tab", { name: "Manifest" }).click();
   await page.getByRole("tab", { name: "NPCs" }).click();
   await page
     .getByRole("group", { name: "Dependencies" })

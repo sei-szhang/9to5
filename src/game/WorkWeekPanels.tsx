@@ -10,17 +10,17 @@ import {
   type WorkWeekRun,
 } from "../workweek";
 import { Clock, TimeUp } from "./minigames/Clock";
-import { GameDone, Minigame, useEndScreen } from "./minigames/Minigame";
+import { EndActions, GameDone, Minigame, useEndScreen } from "./minigames/Minigame";
 import { askQuestion } from "./ask";
 import { DifficultyContext } from "./minigames/shared";
 import { useCloseLocked } from "./close-lock";
 import { useStage } from "./dock/stage";
 import { useGameSound } from "./sound/context";
-import { GameWords, useBacking } from "./minigames/looks";
+import { useBacking } from "./minigames/looks";
 import { HintButton } from "./HintButton";
 import { PausedContext, useModalKeys, useRun } from "./ww-hooks";
 import { attemptStatus } from "./tasks/task-text";
-import { CloseButton, HoldButton } from "../ui";
+import { CloseButton } from "../ui";
 
 /** What a finished task did to the locks its reward names (SCR-331). */
 export function UnlockLine(props: {
@@ -43,8 +43,6 @@ export function Panel(props: {
   readonly onClose: () => void;
   readonly children: ComponentChildren;
   readonly actions?: JSX.Element | null;
-  /** Gives up what is under way; shown in the interaction panel's strip when one is open. */
-  readonly onAbandon?: (() => void) | undefined;
   /** Look of the window: a person talking, or a task. */
   readonly theme: "person" | "task";
   /** Fills the window (minigames). */
@@ -52,7 +50,7 @@ export function Panel(props: {
 }): JSX.Element {
   useModalKeys(props.onClose);
   const locked = useCloseLocked();
-  const inStrip = useStage(props.onAbandon);
+  useStage();
   return (
     <div class="computer" role="dialog" aria-modal="true" aria-label={props.title}>
       <div
@@ -62,11 +60,6 @@ export function Panel(props: {
           <span>{props.title}</span>
           <span class="computer__bar-actions">
             {props.actions}
-            {props.onAbandon && !inStrip ? (
-              <HoldButton class="computer__button ui-button--danger" onHold={props.onAbandon}>
-                Abandon
-              </HoldButton>
-            ) : null}
             {locked ? null : <CloseButton onClose={props.onClose} />}
           </span>
         </div>
@@ -81,10 +74,52 @@ export function Panel(props: {
 /** Where a task stands; a finished game says it on its own result screen. */
 function AttemptStatusLine({ attempt: a }: { readonly attempt: TaskAttempt }): JSX.Element | null {
   const own = (a.game ?? a.sudoku) && a.status === "completed";
-  return a.gaveUp === true || own ? null : <p class="ww-tasks__meta">{attemptStatus(a)}</p>;
+  return own ? null : <p class="ww-tasks__meta">{attemptStatus(a)}</p>;
 }
 
-/** A quiz or Sudoku task (WW1.1-04). Closing keeps it active; Abandon ends it. */
+/** The button that plays a repeatable game once more, when the task has one. */
+function playAgain(run: WorkWeekRun, id: string): JSX.Element | null {
+  return run.canReplay(id) ? (
+    <button
+      type="button"
+      class="computer__button ui-button--again mg__big"
+      onClick={() => run.replay(id)}
+    >
+      Play again
+    </button>
+  ) : null;
+}
+
+/** What a task window holds: where to go for it, or the game or quiz itself. */
+function TaskBody(props: {
+  readonly run: WorkWeekRun;
+  readonly attempt: TaskAttempt;
+  readonly goTo: string | undefined;
+  /** Play again, for a repeatable game. */
+  readonly again: JSX.Element | null;
+}): JSX.Element {
+  const { run, attempt: a, goTo, again } = props;
+  if (goTo !== undefined)
+    return (
+      <>
+        <p class="ww-place" role="status">
+          This task is done {goTo}. Go there and use it (marked with a flag).
+        </p>
+        {again ? <p class="ww-bottom">{again}</p> : null}
+      </>
+    );
+  // A game's end screen has the row of buttons; anything else gets one of its own.
+  return (
+    <EndActions.Provider value={again}>
+      {a.trivia ? <Quiz attempt={a} /> : null}
+      {a.sudoku ? <Sudoku key={a.plays ?? 0} run={run} attempt={a} /> : null}
+      {a.game ? <Minigame key={a.plays ?? 0} run={run} attempt={a} /> : null}
+      {again && !a.sudoku && !a.game ? <p class="ww-bottom">{again}</p> : null}
+    </EndActions.Provider>
+  );
+}
+
+/** A quiz or Sudoku task (WW1.1-04). Closing keeps it active. */
 export function TaskPanel(props: {
   readonly run: WorkWeekRun;
   readonly attemptId: string;
@@ -97,45 +132,17 @@ export function TaskPanel(props: {
   const a = run.attempts.get(props.attemptId);
   if (!a) return null;
   const goTo = props.atPlace === true ? undefined : run.placeToGo(a);
-  const abandon = run.canAbandon(a.id)
-    ? (): void => {
-        run.abandon(a.id);
-        // Taken back (SCR-1551): there is no attempt left to show.
-        if (!run.attempts.has(a.id)) props.onClose();
-      }
-    : undefined;
+  const again = playAgain(run, a.id);
   return (
     <Panel
       title={a.offer.task.title}
       onClose={props.onClose}
-      onAbandon={abandon}
       full={goTo === undefined && (!!a.sudoku || !!a.game)}
       theme="task"
     >
       <AttemptStatusLine attempt={a} />
-      {goTo !== undefined ? (
-        <p class="ww-place" role="status">
-          This task is done {goTo}. Go there and use it (marked with a flag).
-        </p>
-      ) : (
-        <>
-          {a.trivia ? <Quiz attempt={a} /> : null}
-          {a.sudoku ? <Sudoku key={a.plays ?? 0} run={run} attempt={a} /> : null}
-          {a.game ? <Minigame key={a.plays ?? 0} run={run} attempt={a} /> : null}
-        </>
-      )}
+      <TaskBody run={run} attempt={a} goTo={goTo} again={again} />
       <UnlockLine run={run} attempt={a} />
-      {run.canReplay(a.id) ? (
-        <p class="ww-bottom">
-          <button
-            type="button"
-            class="computer__button ui-button--again mg__big"
-            onClick={() => run.replay(a.id)}
-          >
-            Play again
-          </button>
-        </p>
-      ) : null}
     </Panel>
   );
 }
@@ -322,7 +329,7 @@ export function Sudoku({
           if (run.helpSudoku(attempt.id)) setBoard(s.board);
         }}
       />
-      <GameWords gameType={s.gameType} />
+      {active ? <p class="mg__how">Fill each row, column and box with 1 to {n}.</p> : null}
       <DifficultyContext.Provider value={attempt.offer.task.difficulty}>
         {s.seconds === undefined ? (
           view

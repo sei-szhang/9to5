@@ -1,5 +1,5 @@
 import type { JSX } from "preact";
-import { useEffect, useState, useMemo } from "preact/hooks";
+import { useEffect, useRef, useState, useMemo } from "preact/hooks";
 import { memoWords, slide, solveSlide, sumChoices, tilesSolved, typoIndices } from "../../workweek";
 import { useGameSound } from "../sound/context";
 import { useSaved, useTimeUp, type GameProps, useHelpUseless } from "./shared";
@@ -90,7 +90,83 @@ export function SpreadsheetSum(props: GameProps<"spreadsheet-sum">): JSX.Element
   );
 }
 
-/** A 3×3 slide puzzle: tap a sheet next to the gap. */
+/** Pixels a finger travels before a press is a slide and no longer a tap. */
+const SLIDE_START = 6;
+/** The share of the way to the gap at which a sheet let go slides home. */
+const SLIDE_HOME = 0.3;
+
+/** One sheet of Copier Jam: tap it, or slide it toward the gap with a finger or the mouse. */
+function Sheet(props: {
+  readonly number: number;
+  readonly class: string;
+  readonly style: Record<string, string>;
+  /** The step to the gap, or [0, 0] for a sheet that cannot move. */
+  readonly toGap: readonly [number, number];
+  readonly onMove: () => void;
+}): JSX.Element {
+  const [pulled, setPulled] = useState(0);
+  const press = useRef<
+    { x: number; y: number; side: number; far: number; slid: boolean } | undefined
+  >(undefined);
+  const slid = useRef(false);
+  const [dx, dy] = props.toGap;
+  const release = (cancelled: boolean): void => {
+    const p = press.current;
+    press.current = undefined;
+    setPulled(0);
+    if (!p?.slid) return;
+    // The click that follows a slide does nothing more.
+    slid.current = true;
+    if (!cancelled && (p.far >= SLIDE_HOME || (dx === 0 && dy === 0))) props.onMove();
+  };
+  return (
+    <button
+      type="button"
+      class={`${props.class}${pulled > 0 ? " is-pulled" : ""}`}
+      style={props.style}
+      aria-label={`Sheet ${String(props.number)}`}
+      onPointerDown={(e) => {
+        const side = e.currentTarget.getBoundingClientRect().width;
+        press.current = { x: e.clientX, y: e.clientY, side, far: 0, slid: false };
+        slid.current = false;
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }}
+      onPointerMove={(e) => {
+        const p = press.current;
+        if (!p) return;
+        const x = e.clientX - p.x;
+        const y = e.clientY - p.y;
+        p.slid ||= Math.hypot(x, y) > SLIDE_START;
+        p.far = p.side > 0 ? Math.max(0, Math.min(1, (x * dx + y * dy) / p.side)) : 0;
+        if (p.slid) setPulled(p.far);
+      }}
+      onPointerUp={() => {
+        release(false);
+      }}
+      onPointerCancel={() => {
+        release(true);
+      }}
+      onClick={() => {
+        if (!slid.current) props.onMove();
+        slid.current = false;
+      }}
+    >
+      <span
+        style={
+          pulled > 0
+            ? {
+                transform: `translate(${String(dx * pulled * 100)}%, ${String(dy * pulled * 100)}%)`,
+              }
+            : {}
+        }
+      >
+        {props.number}
+      </span>
+    </button>
+  );
+}
+
+/** A 3×3 slide puzzle: tap or slide a sheet next to the gap. */
 export function CopierJam(props: GameProps<"copier-jam">): JSX.Element {
   const { level } = props;
   const [s, set] = useSaved(props, () => ({ moves: [] as number[], helped: false }));
@@ -118,6 +194,18 @@ export function CopierJam(props: GameProps<"copier-jam">): JSX.Element {
     left: `${String((i % 3) * (100 / 3))}%`,
     top: `${String(Math.floor(i / 3) * (100 / 3))}%`,
   });
+  const move = (v: number, i: number, can: boolean): void => {
+    if (props.over) return;
+    if (!can) {
+      play("thud");
+      setStuck({ sheet: v, times: stuck.times + 1 });
+      return;
+    }
+    // A sheet that lands in its place sounds higher.
+    play("swish", slide(tiles, i).indexOf(v) === v - 1 ? 1.35 : 1);
+    setStuck({ sheet: 0, times: stuck.times });
+    finish([...s.moves, i], s.helped);
+  };
   return (
     <>
       <p class="mg__count">
@@ -130,28 +218,19 @@ export function CopierJam(props: GameProps<"copier-jam">): JSX.Element {
           const i = tiles.indexOf(v);
           const can = movable(i) && !props.over;
           const nope = stuck.sheet === v ? ` is-nope${String(stuck.times % 2)}` : "";
+          const gap = tiles.indexOf(0);
           return (
-            <button
+            <Sheet
               key={v}
-              type="button"
+              number={v}
               class={`mg__slot mg__sheet-tile${can ? " is-movable" : ""}${i === v - 1 ? " is-home" : ""}${nope}`}
               style={place(i)}
-              aria-label={`Sheet ${String(v)}`}
-              onClick={() => {
-                if (props.over) return;
-                if (!can) {
-                  play("thud");
-                  setStuck({ sheet: v, times: stuck.times + 1 });
-                  return;
-                }
-                // A sheet that lands in its place sounds higher.
-                play("swish", slide(tiles, i).indexOf(v) === v - 1 ? 1.35 : 1);
-                setStuck({ sheet: 0, times: stuck.times });
-                finish([...s.moves, i], s.helped);
+              // Which way the gap lies, in sheets.
+              toGap={can ? [(gap % 3) - (i % 3), Math.floor(gap / 3) - Math.floor(i / 3)] : [0, 0]}
+              onMove={() => {
+                move(v, i, can);
               }}
-            >
-              <span>{v}</span>
-            </button>
+            />
           );
         })}
       </div>

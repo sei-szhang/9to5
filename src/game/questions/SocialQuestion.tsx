@@ -129,14 +129,6 @@ export function SocialQuestionView({ run, id, onClose }: ViewProps): JSX.Element
       label={`Social interaction: ${start.name}`}
       theme="person"
       onClose={done ? onClose : undefined}
-      onAbandon={
-        rolled
-          ? undefined
-          : () => {
-              run.abandonSocial(id);
-              onClose();
-            }
-      }
     >
       <WithWho run={run} id={id} />
       <div data-testid="social-question">

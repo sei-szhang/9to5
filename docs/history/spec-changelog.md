@@ -89,6 +89,7 @@ folded into the logs.
 | ff3cb1d | 2027-01-02 | #496 | Test the live play session; Networker lands beside the person | D-2730 |
 | e8de381 | 2027-01-02 | #497 | Split the large rule files into folders (R10) | D-2711 |
 | 6475cc5 | 2027-01-02 | #498 | Test the renderer, sound, offers, object use and loading; higher coverage minimums | D-2731 |
+| d683831 | 2027-01-02 | #499 | A scenario sets how far networking needs move | SCR-2672 |
 
 ## 2.8 (2026-12-27)
 

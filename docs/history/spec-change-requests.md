@@ -555,6 +555,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - [SCR-2663: people in story worlds walk from object to object](#scr-2663-people-in-story-worlds-walk-from-object-to-object)
 - [SCR-2670: Networking with coworkers](#scr-2670-networking-with-coworkers)
 - [SCR-2671: Characters lean harder on social capital](#scr-2671-characters-lean-harder-on-social-capital)
+- [SCR-2672: A scenario can set how much its networking needs move](#scr-2672-a-scenario-can-set-how-much-its-networking-needs-move)
 
 ## SCR-013: Remembered blueprint folder outside the app
 - Date / milestone: 2026-12-15 / M2.1 (owner feedback on M2, item 4)
@@ -5666,3 +5667,11 @@ them +15 on the capital none of the others leads in. The first character stays b
 Reputation adjustments are unchanged.
 One exception: Nika in Skyport Nine starts +10 Vibe and −15 Rules, because +20 Vibe put the
 "Vibe low" day goals out of reach.
+
+## SCR-2672: A scenario can set how much its networking needs move
+
+Harder weeks should take more runs to network with everyone, and difficulty alone did not give
+that in every world. A scenario may now set `networkStep` (0 to 30), the points added to every
+colored person's needs, in place of the step its difficulty gives. Capeside Support, Topple & Co.
+week 3 and The Harbor Gazette weeks 2 and 3 set it; Pip in Capeside asks 1 less of each color.
+Needs do not touch day objectives, so day pass rates are unchanged.

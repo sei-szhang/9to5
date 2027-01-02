@@ -193,6 +193,182 @@
         "text"
       ],
       "additionalProperties": false
+    },
+    "scenarios": {
+      "type": "object",
+      "description": "The file's own lists and fields are the defaults of every scenario. Here, by scenario id, is what one scenario changes.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "defaultPresetId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "proceduralWindows": {
+            "type": "boolean"
+          },
+          "defaultDoorColor": {
+            "description": "Color of every door leaf that has none of its own (SCR-975), as #RRGGBB.",
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "signColors": {
+            "type": "object",
+            "description": "Colors of the wall signs beside doors, one set for the building. Left out, white on dark grey.",
+            "properties": {
+              "board": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$",
+                "description": "The sign itself."
+              },
+              "text": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$",
+                "description": "The label and description, and the frame around the sign."
+              }
+            },
+            "required": [
+              "board",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "doorColors": {
+            "description": "Each takes the place of the default with the same connectionId, or is added.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "connectionId": {
+                  "description": "A door, double door or window door of the blueprint.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$"
+                }
+              },
+              "required": [
+                "connectionId",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "windows": {
+            "description": "Each takes the place of the default with the same id, or is added.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                },
+                "floorId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "spaceId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "side": {
+                  "description": "Which wall of the room: north is the top of the plan (smaller y).",
+                  "enum": [
+                    "north",
+                    "south",
+                    "east",
+                    "west"
+                  ]
+                },
+                "offsetM": {
+                  "description": "Meters along that side from the room's west edge (north and south sides) or north edge (east and west). Left out: centered on the longest wall piece.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 200
+                },
+                "widthM": {
+                  "description": "Default 1.2.",
+                  "type": "number",
+                  "minimum": 0.3,
+                  "maximum": 6
+                },
+                "heightM": {
+                  "description": "Default 0.9.",
+                  "type": "number",
+                  "minimum": 0.3,
+                  "maximum": 3
+                },
+                "sillM": {
+                  "description": "Height of the bottom edge above the floor. Default 1.0.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2.5
+                }
+              },
+              "required": [
+                "id",
+                "floorId",
+                "spaceId",
+                "side"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "roomOverrides": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "floorId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "spaceId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "presetId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                },
+                "windows": {
+                  "const": false
+                }
+              },
+              "required": [
+                "floorId",
+                "spaceId"
+              ],
+              "additionalProperties": false,
+              "anyOf": [
+                {
+                  "required": [
+                    "presetId"
+                  ]
+                },
+                {
+                  "required": [
+                    "windows"
+                  ]
+                }
+              ]
+            },
+            "description": "Each takes the place of the default for the same room, or is added."
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "required": [

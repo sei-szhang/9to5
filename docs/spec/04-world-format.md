@@ -521,6 +521,37 @@ under `scenarios` in that file, by scenario id, and each field named there repla
 for that scenario: `doors` and `floors` (access), `days` (schedule), `mood`, `music`, `effects` and
 `greetings` (sounds). Every scenario that uses one of these elements names the same file.
 
+### Finishes, furnishings and pictures of one scenario
+
+The finishes, the furnishing layout and the picture layout hold the **defaults of every scenario at
+the top** and what a scenario changes under `scenarios`, by scenario id, so that a later scenario of
+a story can look different in the same building without repeating the rest:
+
+| File       | Under `scenarios.<id>`                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------ |
+| Finishes   | `defaultPresetId`, `defaultDoorColor`, `signColors`, `proceduralWindows` (each replaces); `roomOverrides` (by room), `doorColors` (by door), `windows` (by id) |
+| Furnishings | `placements` (by id), `remove`                                                            |
+| Pictures   | `pictures` (by id), `remove`                                                               |
+
+An entry of a list takes the place of the default with the same room, door or id, and is added when
+there is none. It is written whole. `remove` lists ids of defaults the scenario does not have. Each
+scenario is checked as it is played: its footprints, approaches and reachability, and the ids other
+files name. So a placement that a task, a binding or the Access element names may be moved but not
+removed.
+
+```json
+{
+  "format": "9to5-furnishing-layout",
+  "placements": [{ "id": "desk", "furnishingId": "desk-computer", "...": "..." }],
+  "scenarios": {
+    "the-sequel": {
+      "placements": [{ "id": "trophy-shelf", "furnishingId": "supply-shelf", "...": "..." }],
+      "remove": ["old-crates"]
+    }
+  }
+}
+```
+
 ### Social questions
 
 An NPC asks their own questions when they have any, else their type's, else the ones that name

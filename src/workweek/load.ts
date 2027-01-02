@@ -2,6 +2,7 @@ import { upgradeAxisNames } from "./axis-names";
 import { withoutRetired } from "./perks";
 import { checkDocument } from "./schemas";
 import { moduleSchemaName } from "./minigames";
+import { forOwnScenario, SHARED_SLOTS } from "./own-parts";
 import type { LoadList } from "./package";
 import type { WorldFiles, WorldPaths, WorldProblem, Setup } from "./types";
 
@@ -35,19 +36,6 @@ const OPTIONAL_SLOTS: typeof SLOTS = [
   ["audioBank", "9to5-audio-bank"],
   ["sounds", "9to5-sound-layout"],
 ];
-
-/** The elements in which a scenario may have parts of its own. */
-const SHARED_SLOTS = ["access", "playerSchedule", "sounds"] as const;
-
-/**
- * A shared element as one scenario plays it: each field its `scenarios` entry names takes the place
- * of the file's own. `scenarios` stays, so that unknown ids can be reported.
- */
-function forOwnScenario<T>(doc: T, scenarioId: string | undefined): T {
-  const own = (doc as { scenarios?: Record<string, object> } | undefined)?.scenarios;
-  const mine = scenarioId === undefined ? undefined : own?.[scenarioId];
-  return mine ? { ...doc, ...mine } : doc;
-}
 
 /** The questions NPCs ask, as the bank holds them; none when the world names no bank. */
 function questionsOf(doc: unknown): WorldFiles["questionBank"] {
@@ -114,7 +102,8 @@ export function loadWorldFiles(reader: FileReader, list: LoadList): LoadedFiles 
     const file = paths[slot];
     if (file !== undefined) docs[slot] = read(reader, file, format, problems);
   }
-  for (const slot of SHARED_SLOTS) docs[slot] = forOwnScenario(docs[slot], list.scenarioId);
+  for (const slot of SHARED_SLOTS)
+    docs[slot] = forOwnScenario(slot, paths[slot] ?? "", docs[slot], list.scenarioId, problems);
   const blueprint = reader(paths.blueprint);
   if (blueprint === undefined) {
     problems.push({ file: paths.blueprint, id: undefined, message: "The file is missing." });

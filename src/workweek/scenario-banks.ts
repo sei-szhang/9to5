@@ -69,6 +69,9 @@ function namedEntries(files: WorldFiles): Named[] {
       t.days.map((d): Named => [paths.setup, t.placementId, d]),
     ),
     ...of(paths.setup, setup.keptItems ?? []),
+    ...ownParts(paths.finishes, files.finishes),
+    ...ownParts(paths.furnishingLayout, files.furnishingLayout),
+    ...ownParts(paths.pictures, pictures),
     ...ownParts(paths.access, files.access),
     ...ownParts(paths.playerSchedule, files.playerSchedule),
   ];

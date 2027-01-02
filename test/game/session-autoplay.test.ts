@@ -93,7 +93,11 @@ describe("auto play in a live session", () => {
     g.run(0.2);
     const person = g.scene.spots[0];
     if (!person) throw new Error("Nobody here.");
-    const npc: PlanStep = { kind: "npc", npcId: person.id, action: { type: "talk" } };
+    const npc: PlanStep = {
+      kind: "npc",
+      npcId: person.id,
+      action: { type: "accept", offerId: "none" },
+    };
 
     expect(g.body.at(npc)).toBe(false);
     expect(g.body.context().distance?.(npc)).toBeGreaterThan(0);

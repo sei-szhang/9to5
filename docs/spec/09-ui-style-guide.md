@@ -39,8 +39,8 @@ its tooltip). Use the tokens `--color-blueprint`,
   code `ui-monospace, "Cascadia Mono", Consolas`.
 - **Type:** 12, 14, 16, 20, 25, 31, 49 px (ratio 1.25); line height 1.5; prose ≤ 72 characters.
 - **Spacing:** 4, 8, 12, 16, 24, 32, 48 px. **Radius:** 4, 6, pill. **Motion:** 120 ms ease-out,
-  off under reduced motion (reward flights, shakes and
-  reactions too, [05 §10](05-gameplay.md)). **Focus:** 3 px outline, 2 px offset.
+  off under reduced motion (reactions too, but not reward
+  flights and shakes, [05 §10](05-gameplay.md)). **Focus:** 3 px outline, 2 px offset.
 - **Overlay:** shadow `0 12px 40px` at 22 % black; scrim 45 %.
 
 ## 3. Components
@@ -111,7 +111,7 @@ Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px f
 | Top right | 200 px column: 28 px icon buttons at the very top (first person, reset, lock, hide minimap), then the 200 px minimap with the floor name centered at the top inside its frame and the room name (`#cfc3e3` on dark) at the bottom; with the minimap hidden the room name stays under the buttons |
 | Under the player block | Tracker, 14 rem wide, dark and translucent: "Objectives" over the day's objectives as small bars, then "Tasks" over the open epics (★, bold) with their tasks (◇) indented under them, one line per name. Hidden by its button beside the minimap's; scrolls when long. On phones 9.5 rem |
 | Bottom left | **Menu** button; a start-menu list (240 px) with each entry's hotkey in a key cap; chat window above (≤ 416 × 224 px, dark 80 %) |
-| Bottom center | Clock pill (≤ 480 px, dark 85 %): day and time with seconds, bar with `#f2b84b` fill, percent. Accent button right above it naming what is usable here ("Use the computer (F)", without the key on phones and tablets, which show no shortcut keys anywhere (SCR-2471); in the middle of the screen on phones); a press does what a click on the object does, as do F and the **Interact** button in the top right row |
+| Bottom center | Clock pill (≤ 480 px, dark 85 %): day and time with seconds, bar with `#f2b84b` fill, percent. Accent button above it naming what is usable here ("Use the computer (F)", without the key on phones and tablets, which show no shortcut keys anywhere (SCR-2471)); a press does what a click on the object does, as do F and the **Interact** button in the top right row. The auto play or hint banner stands above both. All three are in the middle of the screen at every size (SCR-2580): one column across the screen, the clock with the same room on both sides, as much as **Menu** takes. Nothing measures or offsets them from one side. The chat window ends above them |
 | Bottom right | Toasts, stacked above the clock and never up to the minimap; the oldest drop out of view. Phones too |
 | Where the thumb lands, left half | First-person joystick on touch screens: translucent, gone when let go (SCR-2470) |
 
@@ -177,10 +177,9 @@ At ≤ 640 px wide or ≤ 480 px high: one closer set of text sizes (about 11 px
 headings), tight padding, small character and minimap, camera buttons in one row (two only when wider than the minimap), unlabeled social
 bars, a thin clock bar in one row with Menu, chat starts closed, windows take the whole width between
 the popup lines, controls ≥ 24 px with little room around the text (close buttons 26 px),
-each task a block of its own on upright phones so that nothing is cut off, the clock bar 14 rem wide
-and clear of the right edge (on upright phones it fills the row from the Menu button: up to a
-notice standing beside it, which takes 40 % of the width, or else to the right edge. Where a notice
-would squeeze the clock, or the auto play banner is in the way, notices stand above instead). Toasts sit at the bottom right above the clock, small (two lines at most for mail and rewards),
+each task a block of its own on upright phones so that nothing is cut off, the clock bar in the middle, at most 20 rem wide
+and clear of the Menu button and, by the same room, of the right edge. Toasts sit at the bottom right, level with Menu where there is room beside the clock and else above
+the bottom center, small (two lines at most for mail and rewards),
 and mail and reward toasts wait while a window is open. Tables of worlds become cards. iOS is kept from
 enlarging text or zooming into a focused field. Nothing may overflow the window
 (`tools/smoke-mobile.mjs` checks this).

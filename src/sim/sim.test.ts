@@ -179,6 +179,20 @@ describe("controls", () => {
     expect(sim.entities.path.has(sim.player)).toBe(false);
   });
 
+  it("a respawn in the middle of a walk leaves the player standing there (SCR-2581)", () => {
+    const start = arrivalSpawn("f2", "stair-a");
+    const sim = newSim(start);
+    const far = sim.model.rooms.find((r) => r.label === "207")!.interiorPoint!;
+    sim.step([{ t: "MoveTo", tick: 0, target: far }]);
+    runUntil(sim, () => false, 1);
+    const pose = () => sim.snapshots().current.find((c) => c.id === sim.player)!.anim.state;
+    expect(pose()).not.toBe("idle");
+    sim.respawn(start);
+    expect(pose()).toBe("idle");
+    runUntil(sim, () => false, 1);
+    expect(sim.playerTransform().pos).toEqual(start.position);
+  });
+
   it("shows a turn at once, without waiting for a tick (SCR-1957)", () => {
     const sim = newSim(arrivalSpawn("f1", "stair-a"));
     sim.step([]);

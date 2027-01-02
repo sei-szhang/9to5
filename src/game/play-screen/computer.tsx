@@ -28,7 +28,7 @@ import { HelpApp } from "../HelpApp";
 import { type PlayScreenProps, type PlayWorkWeek, type Recap } from "./types";
 import { type useOverlayState } from "./overlays";
 import { useCollectibleRecord } from "./use-session";
-import { DayClock, playerCard } from "./hud";
+import { playerCard } from "./hud";
 
 /**
  * The run, the open Work Week panel, and the computer; the clock holds while either is open, but
@@ -100,7 +100,6 @@ function peopleSource(props: PlayScreenProps): PeopleSource {
   };
 }
 
-/** The 9to5 clock, the computer station's screen (issues #29, #40) and the Work Week layer. */
 /**
  * The start computer's apps: its own (Inbox and Help!), then the Menu's windows (SCR-1000), then
  * "Leave Work", which ends the day and closes the computer (SCR-571).
@@ -198,15 +197,13 @@ function directoryFor(props: {
   };
 }
 
-/** The day's clock and the computer on the desk. */
+/** The computer on the desk and the Work Week layer. */
 export function DayAndComputer(props: {
   readonly hud: HudState | undefined;
   readonly computer: boolean;
   readonly chat: ChatPort | undefined;
   readonly ww: PlayWorkWeek;
   readonly paused: boolean;
-  /** A Menu window that lets the clock run is up: the time bar stands over it (SCR-2360). */
-  readonly menuOpen: boolean;
   /** A start-of-run or start-of-day popup is up. */
   readonly popupOpen: boolean;
   readonly session: { current: GameSession | undefined };
@@ -229,7 +226,6 @@ export function DayAndComputer(props: {
   latest.current = props;
   return (
     <>
-      <Clock {...props} />
       {run ? (
         <WorkWeekLayer
           run={run}
@@ -286,13 +282,6 @@ export function DayAndComputer(props: {
       {props.computer ? <StartComputer {...props} directory={directory} notify={notify} /> : null}
     </>
   );
-}
-
-/** The day's time bar, which stands over a Menu window the clock runs under (SCR-2360). */
-function Clock(props: Parameters<typeof DayAndComputer>[0]): JSX.Element | null {
-  const clock = props.ww.run?.challenge ? undefined : props.hud?.clock;
-  const front = props.menuOpen || isMenuModal(props.ww.modal);
-  return clock ? <DayClock clock={clock} front={front} /> : null;
 }
 
 /** The start computer's screen with its apps. */

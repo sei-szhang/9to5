@@ -78,9 +78,12 @@ const measure = () =>
         const tick = () => {
           frames += 1;
           const ms = performance.now() - from;
-          if (ms < 2000) return globalThis.requestAnimationFrame(tick);
-          const s = globalThis.__nineToFiveE2E.renderStats();
-          done({ fps: (frames * 1000) / ms, calls: s.drawCalls, triangles: s.triangles });
+          if (ms < 2000) {
+            globalThis.requestAnimationFrame(tick);
+          } else {
+            const s = globalThis.__nineToFiveE2E.renderStats();
+            done({ fps: (frames * 1000) / ms, calls: s.drawCalls, triangles: s.triangles });
+          }
         };
         globalThis.requestAnimationFrame(tick);
       }),

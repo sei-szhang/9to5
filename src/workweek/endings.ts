@@ -1,3 +1,4 @@
+import { assertNever } from "../core";
 import type { PersonLookInput } from "../core";
 import type { SocialAxis } from "./social";
 import type {
@@ -68,6 +69,7 @@ function holds(c: EndingCondition, f: EndingFacts): boolean {
     case "social":
       return within(f.social[c.axis], c);
   }
+  return assertNever(c);
 }
 
 /** The ending the facts lead to; undefined when no headline fits. */

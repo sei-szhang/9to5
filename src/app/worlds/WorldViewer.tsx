@@ -120,7 +120,7 @@ function useEditorRefresh(d: Draft, row: WorldSummary): void {
   refresh.current = d.refresh;
   const onDisk = row.source === "user" && row.location === "disk";
   useEffect(() => {
-    if (!onDisk) return;
+    if (!onDisk) return undefined;
     editorRefresh.value = () => {
       void refresh.current();
     };

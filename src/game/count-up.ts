@@ -21,7 +21,7 @@ export function useCountUp(
   const still = done || stillness() || from === target;
   const [value, setValue] = useState(from);
   useEffect(() => {
-    if (still) return;
+    if (still) return undefined;
     let frame = 0;
     let start: number | undefined;
     const step = (now: number): void => {

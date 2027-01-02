@@ -14,7 +14,7 @@ export function SpreadsheetSum(props: GameProps<"spreadsheet-sum">): JSX.Element
   const [flash, setFlash] = useState(false);
   const play = useGameSound();
   useEffect(() => {
-    if (!flash) return;
+    if (!flash) return undefined;
     const timer = setTimeout(() => {
       setFlash(false);
     }, ROUND_FLASH_MS);

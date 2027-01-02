@@ -1,3 +1,4 @@
+import { assertNever } from "../core";
 import { dayCount, WEEKDAYS } from "./types";
 import type { PerkId } from "./perks";
 import { SOCIAL_AXIS_INFO, SOCIAL_MAX, SOCIAL_MIN, type SocialAxis } from "./social";
@@ -95,6 +96,7 @@ export function goalText(g: Goal, names: GoalNames): string {
       return `End the day with ${label} ${String(g.max)} or lower (${low})`;
     }
   }
+  return assertNever(g);
 }
 
 /** A limit as one line. */
@@ -400,6 +402,7 @@ function goalStatus(g: Goal, state: ObjectiveState, day: number, carried: number
       };
     }
   }
+  return assertNever(g);
 }
 
 function limitStatus(l: Limit, state: ObjectiveState, day: number): GoalStatus {

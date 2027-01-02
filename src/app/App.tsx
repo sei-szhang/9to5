@@ -1,3 +1,4 @@
+import { assertNever } from "../core";
 import { useEffect, useMemo } from "preact/hooks";
 import type { JSX } from "preact";
 import { PreviewVolumes, useUiScaleStyle } from "../game";
@@ -129,4 +130,5 @@ function renderScreen(
     case "diagnostics":
       return <DiagnosticsScreen runner={spikes} />;
   }
+  return assertNever(route);
 }

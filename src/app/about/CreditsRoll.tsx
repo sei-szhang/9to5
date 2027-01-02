@@ -15,7 +15,7 @@ export function CreditsRoll(): JSX.Element {
   const box = useRef<HTMLDivElement>(null);
   const held = useRef(false);
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     let frame = 0;
     let last: number | undefined;
     // Kept here because scrollTop is rounded, which would swallow a slow frame's step.

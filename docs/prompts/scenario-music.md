@@ -8,8 +8,11 @@ scenario if you want them to have their own. Start with the whole world.
 Every box works on its own. If the AI can listen to an upload, attach the world's first track when
 making more, so they sound related.
 
-**If a tool blocks a prompt:** paste it from FEELING onward, leaving out THE WORLD and THIS SCENARIO.
-The whole-world prompts already describe only the sound.
+Each box tells the AI what the game is, which world the music is for and what happens in it.
+
+**If a tool blocks a prompt:** delete THE GAME, THE WORLD and SCENARIOS (or THIS SCENARIO), and
+replace the first paragraph with "Compose a background theme for a friendly video game." What is
+left describes only the sound.
 
 [Topple & Co.](#topple--co) · [The Millwheel Bakery](#the-millwheel-bakery) · [The Little Museum](#the-little-museum) · [Two Names on the Door](#two-names-on-the-door) · [Capeside Support](#capeside-support) · [Bitmap Basement](#bitmap-basement) · [The Harbor Gazette](#the-harbor-gazette) · [Skyport Nine](#skyport-nine)
 
@@ -23,7 +26,30 @@ Final Penguin, Tiptoe Toy Parade). The prompts are here in case you want replace
 Save it as `topple-and-co.mp3`.
 
 ```text
-Compose a background theme for a friendly video game.
+Compose the background theme for "Topple & Co.", a world in Nine to Five, a
+video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
+
+THE WORLD: A small toy company that has made toys by hand since 1962. Its star
+is Wobbert, a wind-up penguin whose box says "Falls down. Gets up."
+
+SCENARIOS: Three stories in the same building, played in order. This one
+track plays under all of them.
+1. "Launch Week" (you are the Launch Assistant): The wind-up penguin launches
+   on Friday, then turns out to fall down and stay down. A first week of
+   finding out why: curious, welcoming, a little clumsy.
+2. "Return to Sender" (you are the Recall Lead): A child writes that the
+   penguin's button came out, and the boxes start coming back. Busy, honest,
+   hopeful: a company putting something right.
+3. "The Secret Send-off" (you are the Party Planner): The founder retires and
+   everybody knows but her, so the party is planned in secret. Mischievous,
+   tender, festive.
 
 FEELING: Warm, curious and a little wobbly, always getting back up.
 
@@ -64,8 +90,15 @@ about -18 LUFS, peaks below -1 dBFS.
 ### Topple & Co. 1: Launch Week
 
 ```text
-Compose the music for "Launch Week", scenario 1 of 3 in Topple & Co., a
-friendly video game about a week of work.
+Compose the music for "Launch Week", scenario 1 of 3 in "Topple & Co.", a
+world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A small toy company that has made toys by hand since 1962. Its star
 is Wobbert, a wind-up penguin whose box says "Falls down. Gets up."
@@ -109,8 +142,15 @@ about -18 LUFS, peaks below -1 dBFS. File name: topple-and-co-the-new-hire.mp3
 ### Topple & Co. 2: Return to Sender
 
 ```text
-Compose the music for "Return to Sender", scenario 2 of 3 in Topple & Co., a
-friendly video game about a week of work.
+Compose the music for "Return to Sender", scenario 2 of 3 in "Topple & Co.", a
+world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A small toy company that has made toys by hand since 1962. Its star
 is Wobbert, a wind-up penguin whose box says "Falls down. Gets up."
@@ -155,8 +195,15 @@ topple-and-co-return-to-sender.mp3
 ### Topple & Co. 3: The Secret Send-off
 
 ```text
-Compose the music for "The Secret Send-off", scenario 3 of 3 in Topple & Co.,
-a friendly video game about a week of work.
+Compose the music for "The Secret Send-off", scenario 3 of 3 in "Topple &
+Co.", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A small toy company that has made toys by hand since 1962. Its star
 is Wobbert, a wind-up penguin whose box says "Falls down. Gets up."
@@ -204,7 +251,30 @@ topple-and-co-secret-send-off.mp3
 Save it as `millwheel-bakery.mp3`.
 
 ```text
-Compose a background theme for a friendly video game.
+Compose the background theme for "The Millwheel Bakery", a world in Nine to
+Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
+
+THE WORLD: A bakery in an old windmill in a valley village: a picture-book
+place, warm, floury and a little absurd, where a goose has opinions and the
+family recipe book has notes from four generations.
+
+SCENARIOS: Three stories in the same building, played in order. This one
+track plays under all of them.
+1. "Fair Week" (you are the New Apprentice): The valley fair wants a cake
+   taller than the door. Sunny, bustling, proud.
+2. "The Runaway Starter" (you are the Night Baker): The hundred-year-old
+   sourdough starter is gone and floury prints are everywhere. A cozy moonlit
+   mystery, playful and never scary.
+3. "Three Weddings" (you are the Head Baker): Three couples, three cakes, one
+   good oven, and two couples are not speaking. Festive, hurried,
+   good-hearted.
 
 FEELING: Sunny, bustling and homely, with a dash of mischief.
 
@@ -243,8 +313,15 @@ about -18 LUFS, peaks below -1 dBFS.
 ### The Millwheel Bakery 1: Fair Week
 
 ```text
-Compose the music for "Fair Week", scenario 1 of 3 in The Millwheel Bakery, a
-friendly video game about a week of work.
+Compose the music for "Fair Week", scenario 1 of 3 in "The Millwheel Bakery",
+a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A bakery in an old windmill in a valley village: a picture-book
 place, warm, floury and a little absurd, where a goose has opinions and the
@@ -289,8 +366,15 @@ about -18 LUFS, peaks below -1 dBFS. File name: millwheel-bakery-fair-week.mp3
 ### The Millwheel Bakery 2: The Runaway Starter
 
 ```text
-Compose the music for "The Runaway Starter", scenario 2 of 3 in The Millwheel
-Bakery, a friendly video game about a week of work.
+Compose the music for "The Runaway Starter", scenario 2 of 3 in "The Millwheel
+Bakery", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A bakery in an old windmill in a valley village: a picture-book
 place, warm, floury and a little absurd, where a goose has opinions and the
@@ -336,8 +420,15 @@ millwheel-bakery-runaway-starter.mp3
 ### The Millwheel Bakery 3: Three Weddings
 
 ```text
-Compose the music for "Three Weddings", scenario 3 of 3 in The Millwheel
-Bakery, a friendly video game about a week of work.
+Compose the music for "Three Weddings", scenario 3 of 3 in "The Millwheel
+Bakery", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A bakery in an old windmill in a valley village: a picture-book
 place, warm, floury and a little absurd, where a goose has opinions and the
@@ -386,7 +477,30 @@ millwheel-bakery-three-weddings.mp3
 Save it as `little-museum.mp3`.
 
 ```text
-Compose a background theme for a friendly video game.
+Compose the background theme for "The Little Museum", a world in Nine to Five,
+a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
+
+THE WORLD: A small town museum that feels like a pop-up paper theater: quiet,
+curious and fond, full of objects with grand histories and small ones.
+
+SCENARIOS: Three stories in the same building, played in order. This one
+track plays under all of them.
+1. "The Dinosaur Room" (you are the Junior Curator): The town's one dinosaur
+   arrives in eleven crates with no instructions. Wide-eyed, comic, a little
+   grand.
+2. "The Borrowed Collection" (you are the Registrar for the Week): Five
+   museums lend their treasures, each with its own hour and forms. Careful,
+   elegant, ticking.
+3. "The Shuffled Labels" (you are the Gallery Guide): Every label is on the
+   wrong case, and the founder's vase is not what it says. A gentle puzzle:
+   sly, curious, touching.
 
 FEELING: Quiet, curious and fond.
 
@@ -425,8 +539,15 @@ about -18 LUFS, peaks below -1 dBFS.
 ### The Little Museum 1: The Dinosaur Room
 
 ```text
-Compose the music for "The Dinosaur Room", scenario 1 of 3 in The Little
-Museum, a friendly video game about a week of work.
+Compose the music for "The Dinosaur Room", scenario 1 of 3 in "The Little
+Museum", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A small town museum that feels like a pop-up paper theater: quiet,
 curious and fond, full of objects with grand histories and small ones.
@@ -470,8 +591,15 @@ little-museum-dinosaur-room.mp3
 ### The Little Museum 2: The Borrowed Collection
 
 ```text
-Compose the music for "The Borrowed Collection", scenario 2 of 3 in The Little
-Museum, a friendly video game about a week of work.
+Compose the music for "The Borrowed Collection", scenario 2 of 3 in "The
+Little Museum", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A small town museum that feels like a pop-up paper theater: quiet,
 curious and fond, full of objects with grand histories and small ones.
@@ -517,8 +645,15 @@ little-museum-borrowed-collection.mp3
 ### The Little Museum 3: The Shuffled Labels
 
 ```text
-Compose the music for "The Shuffled Labels", scenario 3 of 3 in The Little
-Museum, a friendly video game about a week of work.
+Compose the music for "The Shuffled Labels", scenario 3 of 3 in "The Little
+Museum", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A small town museum that feels like a pop-up paper theater: quiet,
 curious and fond, full of objects with grand histories and small ones.
@@ -567,7 +702,31 @@ little-museum-shuffled-labels.mp3
 Save it as `two-names.mp3`.
 
 ```text
-Compose a background theme for a friendly video game.
+Compose the background theme for "Two Names on the Door", a world in Nine to
+Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
+
+THE WORLD: Two small architecture studios merge onto one floor. One works from
+whiteboards and hugs, the other from binders and agendas. A gentle comedy of
+manners where both sides are right about something.
+
+SCENARIOS: Three stories in the same building, played in order. This one
+track plays under all of them.
+1. "Two Kitchens" (you are the Integration Coordinator): Two studios move onto
+   one floor and argue about software, chairs and kitchens before choosing a
+   name. Polite, awkward, funny, slowly thawing.
+2. "The First Project" (you are the Project Coordinator): The joined studio
+   turns two schemes into one competition entry: a reading room by a river.
+   Focused, creative, increasingly determined.
+3. "One Year On" (you are the Office Lead): The project is late and the two
+   halves have drifted back apart. Bittersweet and grown-up, finding its way
+   back.
 
 FEELING: Relaxed, wry and warm: two ways of working that slowly agree.
 
@@ -606,8 +765,15 @@ about -18 LUFS, peaks below -1 dBFS.
 ### Two Names on the Door 1: Two Kitchens
 
 ```text
-Compose the music for "Two Kitchens", scenario 1 of 3 in Two Names on the
-Door, a friendly video game about a week of work.
+Compose the music for "Two Kitchens", scenario 1 of 3 in "Two Names on the
+Door", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: Two small architecture studios merge onto one floor. One works from
 whiteboards and hugs, the other from binders and agendas. A gentle comedy of
@@ -651,8 +817,15 @@ about -18 LUFS, peaks below -1 dBFS. File name: two-names-two-kitchens.mp3
 ### Two Names on the Door 2: The First Project
 
 ```text
-Compose the music for "The First Project", scenario 2 of 3 in Two Names on the
-Door, a friendly video game about a week of work.
+Compose the music for "The First Project", scenario 2 of 3 in "Two Names on
+the Door", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: Two small architecture studios merge onto one floor. One works from
 whiteboards and hugs, the other from binders and agendas. A gentle comedy of
@@ -696,8 +869,15 @@ about -18 LUFS, peaks below -1 dBFS. File name: two-names-first-project.mp3
 ### Two Names on the Door 3: One Year On
 
 ```text
-Compose the music for "One Year On", scenario 3 of 3 in Two Names on the Door,
-a friendly video game about a week of work.
+Compose the music for "One Year On", scenario 3 of 3 in "Two Names on the
+Door", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: Two small architecture studios merge onto one floor. One works from
 whiteboards and hugs, the other from binders and agendas. A gentle comedy of
@@ -745,7 +925,29 @@ about -18 LUFS, peaks below -1 dBFS. File name: two-names-one-year-on.mp3
 Save it as `capeside.mp3`.
 
 ```text
-Compose a background theme for a friendly video game.
+Compose the background theme for "Capeside Support", a world in Nine to Five,
+a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
+
+THE WORLD: The help desk of a superhero headquarters, where capes snag in the
+printer and the heroes are very sensitive about it. Bright, silly and
+affectionate; nobody gets hurt.
+
+SCENARIOS: Three stories in the same building, played in order. This one
+track plays under all of them.
+1. "Gadget Monday" (you are the Support Technician): It is the week of the
+   city parade and nothing with a plug is behaving. Cheeky, bouncy, hands-on.
+2. "Secret Identities" (you are the Records Clerk): A reporter is in the
+   building and no hero may be unmasked. A sneaky spy caper with a wink.
+3. "The Villain's Intern" (you are the Onboarding Lead): The new hire used to
+   work for the other side and somebody is meddling with the gadgets.
+   Suspicious, then loyal and triumphant.
 
 FEELING: Bright, silly and affectionate, heroic in a small way.
 
@@ -784,8 +986,15 @@ about -18 LUFS, peaks below -1 dBFS.
 ### Capeside Support 1: Gadget Monday
 
 ```text
-Compose the music for "Gadget Monday", scenario 1 of 3 in Capeside Support, a
-friendly video game about a week of work.
+Compose the music for "Gadget Monday", scenario 1 of 3 in "Capeside Support",
+a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: The help desk of a superhero headquarters, where capes snag in the
 printer and the heroes are very sensitive about it. Bright, silly and
@@ -827,8 +1036,15 @@ about -18 LUFS, peaks below -1 dBFS. File name: capeside-gadget-monday.mp3
 ### Capeside Support 2: Secret Identities
 
 ```text
-Compose the music for "Secret Identities", scenario 2 of 3 in Capeside
-Support, a friendly video game about a week of work.
+Compose the music for "Secret Identities", scenario 2 of 3 in "Capeside
+Support", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: The help desk of a superhero headquarters, where capes snag in the
 printer and the heroes are very sensitive about it. Bright, silly and
@@ -870,8 +1086,15 @@ about -18 LUFS, peaks below -1 dBFS. File name: capeside-secret-identities.mp3
 ### Capeside Support 3: The Villain's Intern
 
 ```text
-Compose the music for "The Villain's Intern", scenario 3 of 3 in Capeside
-Support, a friendly video game about a week of work.
+Compose the music for "The Villain's Intern", scenario 3 of 3 in "Capeside
+Support", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: The help desk of a superhero headquarters, where capes snag in the
 printer and the heroes are very sensitive about it. Bright, silly and
@@ -919,7 +1142,29 @@ about -18 LUFS, peaks below -1 dBFS. File name: capeside-villains-intern.mp3
 Save it as `bitmap-basement.mp3`.
 
 ```text
-Compose a background theme for a friendly video game.
+Compose the background theme for "Bitmap Basement", a world in Nine to Five, a
+video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
+
+THE WORLD: It is 1987. A tiny game studio in a basement must send its
+cartridge to the factory, and the last level does not end. Everyone is tired
+and delighted.
+
+SCENARIOS: Three stories in the same building, played in order. This one
+track plays under all of them.
+1. "Going Gold" (you are the Playtester): The last level loops forever and the
+   game is due at the factory. A hopeful adventure with a ticking deadline.
+2. "The Box Art War" (you are the Producer): Art, music and code all want the
+   last four free kilobytes. A friendly three-way squabble.
+3. "The Cursed Cartridge" (you are the Debugger): A tested game freezes and
+   something wakes underneath. Eerie, clever, determined, spooky in a cartoon
+   way.
 
 FEELING: Hopeful 8-bit adventure with a ticking deadline, tired and delighted.
 
@@ -957,8 +1202,15 @@ about -18 LUFS, peaks below -1 dBFS.
 ### Bitmap Basement 1: Going Gold
 
 ```text
-Compose the music for "Going Gold", scenario 1 of 3 in Bitmap Basement, a
-friendly video game about a week of work.
+Compose the music for "Going Gold", scenario 1 of 3 in "Bitmap Basement", a
+world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: It is 1987. A tiny game studio in a basement must send its
 cartridge to the factory, and the last level does not end. Everyone is tired
@@ -1001,8 +1253,15 @@ about -18 LUFS, peaks below -1 dBFS. File name: bitmap-basement-going-gold.mp3
 ### Bitmap Basement 2: The Box Art War
 
 ```text
-Compose the music for "The Box Art War", scenario 2 of 3 in Bitmap Basement, a
-friendly video game about a week of work.
+Compose the music for "The Box Art War", scenario 2 of 3 in "Bitmap Basement",
+a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: It is 1987. A tiny game studio in a basement must send its
 cartridge to the factory, and the last level does not end. Everyone is tired
@@ -1047,8 +1306,15 @@ bitmap-basement-box-art-war.mp3
 ### Bitmap Basement 3: The Cursed Cartridge
 
 ```text
-Compose the music for "The Cursed Cartridge", scenario 3 of 3 in Bitmap
-Basement, a friendly video game about a week of work.
+Compose the music for "The Cursed Cartridge", scenario 3 of 3 in "Bitmap
+Basement", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: It is 1987. A tiny game studio in a basement must send its
 cartridge to the factory, and the last level does not end. Everyone is tired
@@ -1097,7 +1363,28 @@ bitmap-basement-cursed-cartridge.mp3
 Save it as `harbor-gazette.mp3`.
 
 ```text
-Compose a background theme for a friendly video game.
+Compose the background theme for "The Harbor Gazette", a world in Nine to
+Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
+
+THE WORLD: A hundred-year-old city newspaper preparing its Centennial Edition:
+dry, smoky and humane, with a mystery no worse than a kept secret.
+
+SCENARIOS: Three stories in the same building, played in order. This one
+track plays under all of them.
+1. "Stop the Press" (you are the Temporary Copy Editor): The lead story about
+   the paper's mysterious benefactor is a rumor. Rainy, watchful, inquisitive.
+2. "Extra! Extra!" (you are the Lead Reporter): A rival blog calls the
+   anniversary edition invented, and every claim needs a second source.
+   Urgent, sharp, stubborn, still cool.
+3. "Final Edition" (you are the Night Editor): Somebody is buying the paper
+   and its hundred years of archive. Late-night, elegiac, defiant.
 
 FEELING: Smoky, humane and watchful, like rain on a window at night.
 
@@ -1137,8 +1424,15 @@ about -18 LUFS, peaks below -1 dBFS.
 ### The Harbor Gazette 1: Stop the Press
 
 ```text
-Compose the music for "Stop the Press", scenario 1 of 3 in The Harbor Gazette,
-a friendly video game about a week of work.
+Compose the music for "Stop the Press", scenario 1 of 3 in "The Harbor
+Gazette", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A hundred-year-old city newspaper preparing its Centennial Edition:
 dry, smoky and humane, with a mystery no worse than a kept secret.
@@ -1181,8 +1475,15 @@ harbor-gazette-stop-the-press.mp3
 ### The Harbor Gazette 2: Extra! Extra!
 
 ```text
-Compose the music for "Extra! Extra!", scenario 2 of 3 in The Harbor Gazette,
-a friendly video game about a week of work.
+Compose the music for "Extra! Extra!", scenario 2 of 3 in "The Harbor
+Gazette", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A hundred-year-old city newspaper preparing its Centennial Edition:
 dry, smoky and humane, with a mystery no worse than a kept secret.
@@ -1225,8 +1526,15 @@ about -18 LUFS, peaks below -1 dBFS. File name: harbor-gazette-extra-extra.mp3
 ### The Harbor Gazette 3: Final Edition
 
 ```text
-Compose the music for "Final Edition", scenario 3 of 3 in The Harbor Gazette,
-a friendly video game about a week of work.
+Compose the music for "Final Edition", scenario 3 of 3 in "The Harbor
+Gazette", a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A hundred-year-old city newspaper preparing its Centennial Edition:
 dry, smoky and humane, with a mystery no worse than a kept secret.
@@ -1273,7 +1581,31 @@ harbor-gazette-final-edition.mp3
 Save it as `skyport-nine.mp3`.
 
 ```text
-Compose a background theme for a friendly video game.
+Compose the background theme for "Skyport Nine", a world in Nine to Five, a
+video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
+
+THE WORLD: A rooftop terminal for flying taxis in a neon city, in its busiest
+week, with a polite announcer system that is wrong about once an hour. Bright,
+brisk and kind; delays are the only danger.
+
+SCENARIOS: Three stories in the same building, played in order. This one
+track plays under all of them.
+1. "Festival Rush" (you are the Dispatcher): A festival brings three times the
+   passengers to a rooftop terminal. Neon celebration, very busy but never
+   panicked.
+2. "Lost Luggage" (you are the Baggage Chief): A cello, a wedding dress and a
+   very small robot are on the wrong flights. A playful chase with a soft
+   heart.
+3. "The Mayor's Flight" (you are the Protocol Officer): A surprise departure
+   must stay secret while reporters work out the gate. Sleek, secretive,
+   finally soaring.
 
 FEELING: Bright, brisk and kind, calm in a rush.
 
@@ -1312,8 +1644,15 @@ about -18 LUFS, peaks below -1 dBFS.
 ### Skyport Nine 1: Festival Rush
 
 ```text
-Compose the music for "Festival Rush", scenario 1 of 3 in Skyport Nine, a
-friendly video game about a week of work.
+Compose the music for "Festival Rush", scenario 1 of 3 in "Skyport Nine", a
+world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A rooftop terminal for flying taxis in a neon city, in its busiest
 week, with a polite announcer system that is wrong about once an hour. Bright,
@@ -1356,8 +1695,15 @@ about -18 LUFS, peaks below -1 dBFS. File name: skyport-nine-festival-rush.mp3
 ### Skyport Nine 2: Lost Luggage
 
 ```text
-Compose the music for "Lost Luggage", scenario 2 of 3 in Skyport Nine, a
-friendly video game about a week of work.
+Compose the music for "Lost Luggage", scenario 2 of 3 in "Skyport Nine", a
+world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A rooftop terminal for flying taxis in a neon city, in its busiest
 week, with a polite announcer system that is wrong about once an hour. Bright,
@@ -1400,8 +1746,15 @@ about -18 LUFS, peaks below -1 dBFS. File name: skyport-nine-lost-luggage.mp3
 ### Skyport Nine 3: The Mayor's Flight
 
 ```text
-Compose the music for "The Mayor's Flight", scenario 3 of 3 in Skyport Nine, a
-friendly video game about a week of work.
+Compose the music for "The Mayor's Flight", scenario 3 of 3 in "Skyport Nine",
+a world in Nine to Five, a video game about a week of work.
+
+THE GAME: Nine to Five is a friendly browser game about office life. The
+player spends a week at work in a 3D building: walking from room to room,
+taking tasks from a computer and from coworkers, playing quizzes and short
+minigames, going to meetings and looking after their reputation. It is warm,
+gently funny and safe to open at work. Each world is one workplace with its
+own building, people and story, told in three scenarios.
 
 THE WORLD: A rooftop terminal for flying taxis in a neon city, in its busiest
 week, with a polite announcer system that is wrong about once an hour. Bright,

@@ -373,7 +373,7 @@ Most minigame tasks only name a game and a difficulty, and the game draws one of
 
 ## Music and thoughts
 
-Prompts for one track for the world, or one per episode: [music prompts](../../prompts/scenario-music.md#topple--co).
+Prompts for the world’s music and more songs built on it: [music prompts](../../prompts/scenario-music.md#topple--co).
 
 **Music.** “Wind-up Waltz”, made by Gemini from a description of the story, plays on every floor (`lib/audio/wind-up-waltz.mp3`). Sound effects and greetings are the built-in ones. Each NPC and character keeps one voice, set in their `person`.
 

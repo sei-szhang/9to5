@@ -128,7 +128,7 @@
       "spaceId": "f1-kitchen",
       "yawDeg": 180,
       "at": [
-        13.0,
+        13,
         3.2
       ],
       "paletteId": "warm"
@@ -231,7 +231,7 @@
       "yawDeg": 0,
       "at": [
         21.9,
-        1.0
+        1
       ]
     },
     {
@@ -927,7 +927,7 @@
       "yawDeg": 0,
       "at": [
         6,
-        15.0
+        15
       ]
     },
     {
@@ -2347,7 +2347,7 @@
       "spaceId": "f1-accounts",
       "yawDeg": 180,
       "at": [
-        17.0,
+        17,
         11.55
       ]
     },
@@ -2424,9 +2424,201 @@
       "spaceId": "f3-archive",
       "yawDeg": 180,
       "at": [
-        18.0,
+        18,
         11.55
       ]
     }
-  ]
+  ],
+  "scenarios": {
+    "return-to-sender": {
+      "placements": [
+        {
+          "id": "your-desk",
+          "furnishingId": "desk-computer",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 90,
+          "at": [
+            1.7,
+            2.4
+          ],
+          "canStart": true,
+          "paletteId": "warm"
+        },
+        {
+          "id": "f1-desk-toy-shelf-1",
+          "furnishingId": "toy-shelf",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 90,
+          "at": [
+            6.6,
+            2
+          ]
+        },
+        {
+          "id": "f1-desk-guest-chair-1",
+          "furnishingId": "guest-chair",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 180,
+          "at": [
+            3.4,
+            4.4
+          ],
+          "paletteId": "warm"
+        },
+        {
+          "id": "f1-desk-wall-cabinet-1",
+          "furnishingId": "wall-cabinet",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 0,
+          "at": [
+            1.6,
+            0.4
+          ]
+        },
+        {
+          "id": "f1-desk-plant-1",
+          "furnishingId": "plant",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 0,
+          "at": [
+            0.5,
+            4.5
+          ]
+        },
+        {
+          "id": "return-penguin",
+          "furnishingId": "wobbert",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 270,
+          "at": [
+            4.6,
+            2.4
+          ]
+        },
+        {
+          "id": "return-crates",
+          "furnishingId": "toy-crates",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 0,
+          "at": [
+            4.6,
+            0.5
+          ]
+        },
+        {
+          "id": "return-shelf",
+          "furnishingId": "parcel-shelf",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 180,
+          "at": [
+            1.8,
+            4.6
+          ]
+        }
+      ]
+    },
+    "secret-send-off": {
+      "placements": [
+        {
+          "id": "your-desk",
+          "furnishingId": "desk-computer",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 270,
+          "at": [
+            5,
+            2.6
+          ],
+          "canStart": true,
+          "paletteId": "warm"
+        },
+        {
+          "id": "f1-desk-toy-shelf-1",
+          "furnishingId": "toy-shelf",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 180,
+          "at": [
+            2.4,
+            4.5
+          ]
+        },
+        {
+          "id": "f1-desk-wall-cabinet-1",
+          "furnishingId": "wall-cabinet",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 270,
+          "at": [
+            0.45,
+            3.6
+          ]
+        },
+        {
+          "id": "f1-desk-guest-chair-1",
+          "furnishingId": "guest-chair",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 270,
+          "at": [
+            0.5,
+            2.2
+          ],
+          "paletteId": "warm"
+        },
+        {
+          "id": "party-cake",
+          "furnishingId": "cake-table",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 0,
+          "at": [
+            1.7,
+            1.4
+          ]
+        },
+        {
+          "id": "party-penguin",
+          "furnishingId": "wobbert",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 0,
+          "at": [
+            3.5,
+            0.6
+          ]
+        },
+        {
+          "id": "party-bunting",
+          "furnishingId": "bunting",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 0,
+          "at": [
+            1.8,
+            0.15
+          ]
+        },
+        {
+          "id": "party-bunting-2",
+          "furnishingId": "bunting",
+          "floorId": "f1-floor",
+          "spaceId": "f1-desk",
+          "yawDeg": 0,
+          "at": [
+            5.2,
+            0.15
+          ]
+        }
+      ]
+    }
+  }
 }

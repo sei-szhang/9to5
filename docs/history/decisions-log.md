@@ -321,6 +321,7 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - [D-2721: Music prompts are per world, with follow-ups for more songs](#d-2721-music-prompts-are-per-world-with-follow-ups-for-more-songs)
 - [D-2730: Networker's teleport lands beside the person, not on them](#d-2730-networkers-teleport-lands-beside-the-person-not-on-them)
 - [D-2711: The large rule files are folders](#d-2711-the-large-rule-files-are-folders)
+- [D-2731: The play and drawing code is tested in Node](#d-2731-the-play-and-drawing-code-is-tested-in-node)
 
 ## D-480: Maps no longer draw blueprint points of interest
 - The purple dots on the maps were the blueprint's `pois` (information, seating, water, bicycle and so on). They are not 3D objects (SCR-031) and cannot be used, so the maps now draw only the player's computer among them.
@@ -1534,3 +1535,14 @@ Found by the session tests added for the refactoring's R9.
 Refactoring R10: `geometry.ts`, `package.ts`, `autoplay.ts`, `access-check.ts`, `minigames/rules.ts`,
 `office.ts` and `progress.ts` are each a folder with an `index.ts` that keeps the old public names,
 so no importer changed. The code moved as it was; there is no change in behavior.
+
+## D-2731: The play and drawing code is tested in Node
+
+R9 of the refactoring plan. Stand-ins for the canvas, the page, WebGL and Web Audio
+(`test/helpers/`) let the play session and the 3D renderer run in unit tests. The loading steps,
+the held music and the lost 3D view moved from `use-session.ts` to `play-screen/loading.ts` so that
+they can be tested without a screen. Nothing about how the game plays changes.
+
+The minimum line coverage of each module and of the whole rose to what these tests reach. Screen
+components (`.tsx`) are still run only by the browser smoke test: unit tests have no page to draw
+them in.

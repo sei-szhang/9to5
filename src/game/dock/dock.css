@@ -227,6 +227,13 @@
 .app:has(.dock) .play .computer {
   background: transparent;
 }
+/* A game being played has its own words: the strip says nothing under it. */
+.play:has(.ww-panel .mg:not(.is-over), .ww-panel .ww-sudoku)
+  .dock--strip
+  :is(.dock__talk, .dock__picture) {
+  visibility: hidden;
+}
+
 /* A question stands right on the strip, only as tall as it needs, without the picture again. */
 .app:has(.dock) .play .computer:not(:has(.ww-panel--full)) {
   align-items: end;

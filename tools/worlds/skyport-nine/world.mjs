@@ -319,17 +319,6 @@ export const world = {
   people: PEOPLE,
   characters: CHARACTERS,
   thoughts: THOUGHTS,
-  minigameText: [
-    ["cable-connect", "Charge the pad", "Every lead to its own port, no crossings."],
-    ["calendar-tetris", "Load the hold", "Everything aboard, nothing on top of the cake."],
-    ["coffee-run", "Lounge orders", "Every cup right before the call."],
-    ["spreadsheet-sum", "Balance the manifest", "Find the two numbers that make the total."],
-    ["spot-the-typo", "Proofread the board", "One wrong letter sends people to the wrong pier."],
-    ["inbox-sort", "Sort the calls", "Now, later, or never mind."],
-    ["stapler-timing", "Quick turn", "Hit the window, not the door."],
-    ["meeting-memory", "Faces and flights", "Pair each passenger with their seat."],
-    ["copier-jam", "Belt jam", "Ease it out. Do not yank."],
-  ],
   objectTasks: [
     {
       placement: "charging-bay",

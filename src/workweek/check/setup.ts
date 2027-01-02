@@ -16,7 +16,7 @@ import {
   weekdays,
 } from "./shared";
 import { checkMeetingOffer } from "./schedule";
-import { checkMinigameText, checkObjectTasks } from "./tasks";
+import { checkMinigameLogo, checkObjectTasks } from "./tasks";
 
 /** Problems of the setup file. */
 export function checkSetup(f: WorldFiles, plan: PlanIndex, out: Out): void {
@@ -75,7 +75,7 @@ export function checkSetup(f: WorldFiles, plan: PlanIndex, out: Out): void {
   checkNamedPrompts(f, out);
   checkBindings(f, plan, placements, out);
   checkObjectTasks(f, placements, out);
-  checkMinigameText(f, out);
+  checkMinigameLogo(f, out);
 }
 
 /** Every work talk that names its prompt (SCR-710); a prompt is named at most once. */

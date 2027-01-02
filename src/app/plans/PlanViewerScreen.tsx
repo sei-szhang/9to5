@@ -1,5 +1,7 @@
 import type { JSX } from "preact";
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
+import { loadBuiltinProps } from "../../game";
+import { loadFolder } from "../worlds/bundled";
 import { HoldButton } from "../../ui";
 import type { AppServices } from "../composition-root";
 import { hrefFor } from "../router";
@@ -35,10 +37,15 @@ export function PlanViewerScreen(props: {
   };
   useStorageNews(setNote, bump, services);
   const row = rows.find((r) => r.id === buildingId);
+  const download = useDownload(buildingId);
   if (buildingId !== undefined) {
     return (
       <div class="screen fp-screen">
-        {row ? (
+        {row && download !== "ready" ? (
+          <p class="muted" aria-live="polite">
+            {download}
+          </p>
+        ) : row ? (
           <WorldViewer key={row.id} services={services} row={row} onSaved={bump} />
         ) : (
           <p class="muted">
@@ -77,6 +84,26 @@ export function PlanViewerScreen(props: {
       )}
     </div>
   );
+}
+
+/**
+ * Downloads the world the editor opens, and every built-in model (one may be named while editing):
+ * "ready", or what to show meanwhile. Only the hosted version has anything to wait for (SCR-2550).
+ */
+function useDownload(id: string | undefined): string {
+  const [done, setDone] = useState<{ readonly id: string; readonly text: string }>();
+  useEffect(() => {
+    if (id === undefined) return;
+    void Promise.all([loadFolder(id), loadBuiltinProps()]).then(
+      () => {
+        setDone({ id, text: "ready" });
+      },
+      (error: unknown) => {
+        setDone({ id, text: error instanceof Error ? error.message : String(error) });
+      },
+    );
+  }, [id]);
+  return done && done.id === id ? done.text : "Loading…";
 }
 
 /** Create world (from scratch), and the way to Play. */
@@ -121,7 +148,7 @@ function NewWorld(props: {
   );
 }
 
-/** Inspect, Copy, and for your own worlds Move to folder and Delete (held). */
+/** Inspect (built-in) or Edit (yours), Copy, and for your own worlds Move to folder and Delete (held). */
 function RowActions(props: {
   readonly row: WorldSummary;
   readonly services: AppServices;
@@ -148,7 +175,7 @@ function RowActions(props: {
   return (
     <span class="scn-actions">
       <a class="ui-button ui-button--primary" href={hrefFor("plans", row.id)}>
-        Inspect
+        {row.source === "user" ? "Edit" : "Inspect"}
       </a>
       <button
         type="button"

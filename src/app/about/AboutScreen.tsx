@@ -30,10 +30,6 @@ const STATE_LABEL: Record<CapabilityState, string> = {
   missing: "Missing",
 };
 
-const ABOUT =
-  "Turns office floor plan screenshots into a building you can walk through. Everything runs " +
-  "in this browser; floor plans never leave this computer.";
-
 /** Props for {@link AboutScreen}. */
 export interface AboutScreenProps {
   readonly services: AppServices;
@@ -60,8 +56,6 @@ export function AboutScreen({ services }: AboutScreenProps): JSX.Element {
     <div class="screen screen--narrow">
       <Section title="Nine to Five">
         <img src={logo} alt="Nine to Five logo" width="64" height="64" />
-        <p>{ABOUT}</p>
-        <ManualLink />
         <CreditsButton services={services} />
         <KeyValue
           items={[
@@ -175,14 +169,5 @@ function CreditsButton({ services }: { readonly services: AppServices }): JSX.El
     <div class="button-row">
       <Button onClick={open}>Credits</Button>
     </div>
-  );
-}
-
-/** The About screen's way into the manual (doc 11). */
-function ManualLink(): JSX.Element {
-  return (
-    <p>
-      <a href={hrefFor("manual")}>Read the user manual</a>
-    </p>
   );
 }

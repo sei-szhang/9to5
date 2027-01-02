@@ -51,12 +51,6 @@
   flex-direction: column;
 }
 
-.ww-object__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
 /* Remote work: the icon is a button (SCR-1401). */
 .mailicon--open {
   padding: 0;

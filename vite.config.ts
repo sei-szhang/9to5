@@ -1,8 +1,8 @@
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { basename } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
+import { hosted, minifyJson } from "./tools/hosted-build.mjs";
 
 /** Output file name of the single-file build (doc 02 §7). */
 const OUTPUT_HTML = "9to5.html";
@@ -68,71 +68,52 @@ function icons(web: boolean): Plugin {
   };
 }
 
-const MEDIA_SRC = "media-src data: blob:";
-
-/** In the web build, a sound file larger than this is downloaded when it plays (SCR-1280). */
-const SONG_BYTES = 200_000;
-
-/**
- * The web build (`--mode web`, published on GitHub Pages): long sounds are files in `audio/`
- * beside the page, imported as `./audio/<name>#<bytes>` instead of a data URL. Names do not change
- * with the content, so a page left open across a publish still finds its songs.
- */
-function songsBesideThePage(): Plugin {
-  const taken = new Map<string, string>();
+/** In the single file, minified JSON of the shipped worlds: nobody reads it there. */
+function smallWorlds(): Plugin {
   return {
-    name: "nine-to-five:songs",
+    name: "nine-to-five:small-worlds",
+    apply: "build",
     enforce: "pre",
     load(id) {
       const [file = "", query] = id.split("?");
-      if (query !== "inline" || !/\.(mp3|ogg|wav|m4a)$/i.test(file)) return undefined;
-      const bytes = readFileSync(file);
-      if (bytes.length <= SONG_BYTES) return undefined;
-      const world = /\/content\/(?:test|story)\/([^/]+)\//.exec(file)?.[1];
-      const name = `audio/${world ? `${world}-` : ""}${basename(file)}`;
-      if ((taken.get(name) ?? file) !== file) this.error(`Two songs would be named ${name}.`);
-      taken.set(name, file);
-      this.emitFile({ type: "asset", fileName: name, source: bytes });
-      return `export default ${JSON.stringify(`./${name}#${String(bytes.length)}`)};`;
-    },
-    // The page may then play files from its own site, and from nowhere else.
-    transformIndexHtml: {
-      order: "post",
-      handler: (html) => html.replace(MEDIA_SRC, "media-src 'self' data: blob:"),
+      if (query !== "raw" || !/\/content\/.*\.(json|world)$/.test(file)) return undefined;
+      return `export default ${JSON.stringify(minifyJson(readFileSync(file, "utf8")))};`;
     },
   };
 }
 
 /**
- * Content Security Policy for the built file (doc 02 §8). `connect-src` allows any http(s)
+ * Content Security Policy for the built page (doc 02 §8). `connect-src` allows any http(s)
  * origin because the LLM endpoint is configured at run time in Settings, after the policy is
  * fixed; see docs/history/decisions-log.md.
  */
-const CSP = [
-  "default-src 'none'",
-  "script-src 'self' 'unsafe-inline' blob:",
-  "worker-src blob:",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  // The built-in tracks are data URLs, and the editor previews a sound from a blob (SCR-821).
-  MEDIA_SRC,
-  "connect-src 'self' data: blob: http: https:",
-  // The styles' fonts are data URLs.
-  "font-src data:",
-  "object-src 'none'",
-  "base-uri 'none'",
-  "form-action 'none'",
-].join("; ");
+const csp = (web: boolean): string =>
+  [
+    "default-src 'none'",
+    // The single file holds its script in the page; the hosted page loads its own files.
+    web ? "script-src 'self' blob:" : "script-src 'self' 'unsafe-inline' blob:",
+    "worker-src blob:",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    // The built-in tracks are data URLs, and the editor previews a sound from a blob (SCR-821).
+    web ? "media-src 'self' data: blob:" : "media-src data: blob:",
+    "connect-src 'self' data: blob: http: https:",
+    // The styles' fonts are data URLs, or files beside the hosted page.
+    web ? "font-src 'self' data:" : "font-src data:",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'none'",
+  ].join("; ");
 
 /** Adds the CSP meta tag to the production build only (the dev server needs websockets). */
-function contentSecurityPolicy(): Plugin {
+function contentSecurityPolicy(web: boolean): Plugin {
   return {
     name: "nine-to-five:csp",
     apply: "build",
     transformIndexHtml: (html) =>
       html.replace(
         '<meta charset="UTF-8" />',
-        `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`,
+        `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp(web)}" />`,
       ),
   };
 }
@@ -151,31 +132,34 @@ function renameHtml(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => ({
-  base: "./",
-  define: {
-    __APP_VERSION__: JSON.stringify(pkg.version),
-    __BUILD_HASH__: JSON.stringify(buildHash()),
-    __BUILD_DATE__: JSON.stringify(buildDate()),
-  },
-  assetsInclude: ["**/*.gz", "**/*.glb"],
-  // Classic workers: Chrome refuses module workers from blob: URLs on file:// (D-061).
-  worker: { format: "iife" },
-  build: {
-    target: "es2022",
-    outDir: mode === "web" ? "dist/web" : "dist",
-    emptyOutDir: true,
-    assetsInlineLimit: Number.MAX_SAFE_INTEGER,
-    chunkSizeWarningLimit: 30_000,
-    reportCompressedSize: false,
-  },
-  plugins: [
-    icons(mode === "web"),
-    mode === "web" && songsBesideThePage(),
-    contentSecurityPolicy(),
-    viteSingleFile({ removeViteModuleLoader: true }),
-    renameHtml(),
-  ],
-  // Saving into content/user/ (a connected folder) must not hot-reload the page and lose edits.
-  server: { port: 5173, watch: { ignored: ["**/content/user/**"] } },
-}));
+export default defineConfig(({ mode }) => {
+  const web = mode === "web";
+  return {
+    base: "./",
+    define: {
+      __APP_VERSION__: JSON.stringify(pkg.version),
+      __BUILD_HASH__: JSON.stringify(buildHash()),
+      __BUILD_DATE__: JSON.stringify(buildDate()),
+    },
+    assetsInclude: ["**/*.gz", "**/*.glb"],
+    // Classic workers: Chrome refuses module workers from blob: URLs on file:// (D-061).
+    worker: { format: "iife" },
+    build: {
+      target: "es2022",
+      outDir: web ? "dist/web" : "dist",
+      emptyOutDir: true,
+      assetsInlineLimit: web ? 0 : Number.MAX_SAFE_INTEGER,
+      chunkSizeWarningLimit: 30_000,
+      reportCompressedSize: false,
+    },
+    plugins: [
+      icons(web),
+      contentSecurityPolicy(web),
+      ...(web
+        ? hosted()
+        : [smallWorlds(), viteSingleFile({ removeViteModuleLoader: true }), renameHtml()]),
+    ],
+    // Saving into content/user/ (a connected folder) must not hot-reload the page and lose edits.
+    server: { port: 5173, watch: { ignored: ["**/content/user/**"] } },
+  };
+});

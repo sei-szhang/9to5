@@ -6,6 +6,8 @@ const known = new WeakMap<WorldPackage, ReadonlyMap<string, number>>();
 /** The max PP of each scenario of world `id`, worked out once per package. */
 export function maxPpOf(id: string): ReadonlyMap<string, number> {
   const folder = folderById(id);
+  // The hosted version knows them before the world is downloaded (SCR-2550).
+  if (folder?.catalog) return new Map(Object.entries(folder.catalog.maxPp));
   const pkg = folder ? packageOf(folder) : undefined;
   if (!folder || !pkg) return new Map();
   let maxes = known.get(pkg);

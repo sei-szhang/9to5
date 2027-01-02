@@ -544,18 +544,6 @@ export const world = {
   people: PEOPLE.map((p) => ({ ...p, at: grownSpot(p.room, p.at) })),
   characters: CHARACTERS,
   thoughts: THOUGHTS,
-  minigameText: [
-    ["cable-connect", "Rewire the ray", "Every colour to its twin, no crossings."],
-    ["copier-jam", "Cape in the works", "Heroes and paper feeders never mix."],
-    ["sudoku-4x4", "Vault code", "Every row, column and block once."],
-    ["stapler-timing", "Percussive repair", "Hit it once, at exactly the right moment."],
-    ["inbox-sort", "Triage the calls", "What is on fire, and what only smells of it."],
-    ["spreadsheet-sum", "Damage total", "Find the two numbers that make the total."],
-    ["spot-the-typo", "Proofread", "One wrong letter can unmask a hero."],
-    ["meeting-memory", "Who is who", "Masks and faces, in pairs."],
-    ["calendar-tetris", "Patrol rota", "Everyone on, nobody twice."],
-    ["coffee-run", "The order", "Every cup right, or there will be speeches."],
-  ],
   objectTasks: [
     {
       placement: "fuse-panel",

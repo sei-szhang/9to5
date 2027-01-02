@@ -10,13 +10,13 @@ import {
   type WorkWeekRun,
 } from "../workweek";
 import { Clock, TimeUp } from "./minigames/Clock";
-import { GameDone, Minigame, useEndScreen } from "./minigames/Minigame";
+import { EndActions, GameDone, Minigame, useEndScreen } from "./minigames/Minigame";
 import { askQuestion } from "./ask";
 import { DifficultyContext } from "./minigames/shared";
 import { useCloseLocked } from "./close-lock";
 import { useStage } from "./dock/stage";
 import { useGameSound } from "./sound/context";
-import { GameWords, useBacking } from "./minigames/looks";
+import { useBacking } from "./minigames/looks";
 import { HintButton } from "./HintButton";
 import { PausedContext, useModalKeys, useRun } from "./ww-hooks";
 import { attemptStatus } from "./tasks/task-text";
@@ -77,6 +77,48 @@ function AttemptStatusLine({ attempt: a }: { readonly attempt: TaskAttempt }): J
   return own ? null : <p class="ww-tasks__meta">{attemptStatus(a)}</p>;
 }
 
+/** The button that plays a repeatable game once more, when the task has one. */
+function playAgain(run: WorkWeekRun, id: string): JSX.Element | null {
+  return run.canReplay(id) ? (
+    <button
+      type="button"
+      class="computer__button ui-button--again mg__big"
+      onClick={() => run.replay(id)}
+    >
+      Play again
+    </button>
+  ) : null;
+}
+
+/** What a task window holds: where to go for it, or the game or quiz itself. */
+function TaskBody(props: {
+  readonly run: WorkWeekRun;
+  readonly attempt: TaskAttempt;
+  readonly goTo: string | undefined;
+  /** Play again, for a repeatable game. */
+  readonly again: JSX.Element | null;
+}): JSX.Element {
+  const { run, attempt: a, goTo, again } = props;
+  if (goTo !== undefined)
+    return (
+      <>
+        <p class="ww-place" role="status">
+          This task is done {goTo}. Go there and use it (marked with a flag).
+        </p>
+        {again ? <p class="ww-bottom">{again}</p> : null}
+      </>
+    );
+  // A game's end screen has the row of buttons; anything else gets one of its own.
+  return (
+    <EndActions.Provider value={again}>
+      {a.trivia ? <Quiz attempt={a} /> : null}
+      {a.sudoku ? <Sudoku key={a.plays ?? 0} run={run} attempt={a} /> : null}
+      {a.game ? <Minigame key={a.plays ?? 0} run={run} attempt={a} /> : null}
+      {again && !a.sudoku && !a.game ? <p class="ww-bottom">{again}</p> : null}
+    </EndActions.Provider>
+  );
+}
+
 /** A quiz or Sudoku task (WW1.1-04). Closing keeps it active. */
 export function TaskPanel(props: {
   readonly run: WorkWeekRun;
@@ -90,6 +132,7 @@ export function TaskPanel(props: {
   const a = run.attempts.get(props.attemptId);
   if (!a) return null;
   const goTo = props.atPlace === true ? undefined : run.placeToGo(a);
+  const again = playAgain(run, a.id);
   return (
     <Panel
       title={a.offer.task.title}
@@ -98,29 +141,8 @@ export function TaskPanel(props: {
       theme="task"
     >
       <AttemptStatusLine attempt={a} />
-      {goTo !== undefined ? (
-        <p class="ww-place" role="status">
-          This task is done {goTo}. Go there and use it (marked with a flag).
-        </p>
-      ) : (
-        <>
-          {a.trivia ? <Quiz attempt={a} /> : null}
-          {a.sudoku ? <Sudoku key={a.plays ?? 0} run={run} attempt={a} /> : null}
-          {a.game ? <Minigame key={a.plays ?? 0} run={run} attempt={a} /> : null}
-        </>
-      )}
+      <TaskBody run={run} attempt={a} goTo={goTo} again={again} />
       <UnlockLine run={run} attempt={a} />
-      {run.canReplay(a.id) ? (
-        <p class="ww-bottom">
-          <button
-            type="button"
-            class="computer__button ui-button--again mg__big"
-            onClick={() => run.replay(a.id)}
-          >
-            Play again
-          </button>
-        </p>
-      ) : null}
     </Panel>
   );
 }
@@ -307,7 +329,7 @@ export function Sudoku({
           if (run.helpSudoku(attempt.id)) setBoard(s.board);
         }}
       />
-      <GameWords gameType={s.gameType} />
+      {active ? <p class="mg__how">Fill each row, column and box with 1 to {n}.</p> : null}
       <DifficultyContext.Provider value={attempt.offer.task.difficulty}>
         {s.seconds === undefined ? (
           view

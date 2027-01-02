@@ -8,7 +8,7 @@ Opening the game at the main menu first shows a welcome screen: the name over a 
 & Co. team. Any click, tap or key goes on, which also lets the music start. A link to any other screen
 skips it, and it does not return during the visit (SCR-1380).
 
-The menu lists Play, World Inspector, Manual, Settings and About, each with a one-line
+The menu lists Play, Editor, Manual, Settings and About, each with a one-line
 description, and the repository link with a QR code drawn in the page. About: version, build hash
 and time, capability list, diagnostics, log, and a **Credits** button. It opens a dialog where the
 credits scroll by themselves, as a game's do (SCR-2160): roles, then every song with its maker (the
@@ -98,12 +98,12 @@ equipped perks, one place per tier, empty places dashed; pointing at or pressing
 does. Progress is wiped only in Settings > Data. In a run, perks add **Teleport** buttons to the map's popups, **Go here** to the Directory, a
 Collectible star to the map and its legend, and a second color to a minigame's time bar (doc 05 §2).
 
-## 4. World Inspector
+## 4. Editor (the list of worlds)
 
 The same table, always detailed and without Play's columns, with **Config Size (Lines)** (all JSON files, as the editor
 shows them) and **File Size (KB)** (every file in the folder, whatever its kind), and the Blueprint column
 shows the building's name (✓ when it gives none). Each row has
-**Inspect**, **Copy** and, for user worlds, **Delete** (a hold button, doc 09). **Copy** makes a user
+**Inspect** (**Edit** for a user world), **Copy** and, for user worlds, **Delete** (a hold button, doc 09). **Copy** makes a user
 world with all the files and a name no other has ("Office (copy)", "Office (copy 2)"), and
 switches the filter to User. Above the table: **Create world** (a `.world` and a small valid
 blueprint), **Switch to Play** (the Play lobby, on the same filter) and **Help** (the
@@ -118,11 +118,14 @@ the browser ones, and each of them also has **Move to folder**. A move writes a 
 existing one), reads it back, then removes the browser copy, taking the records along. Floor plans that
 older versions listed on their own become user worlds once, unless a world already holds the
 same plan. **Test in Play** adds nothing to the lists. Such a run has no
-scenario: "World Tester" shows under "You".
+scenario: "World Tester" shows under "You". It plays
+the raw blueprint, which the Test tab says in one line; on its map every floor and room is shown and
+each room offers **Teleport**, with no perk or wait. **Play** in the editor's header uses all configs.
 
 ## 5. World Editor
 
-- The top bar's back button returns to the list. Under the world's name the header says whether it
+- An opened world's page is titled **World Editor** for a user world and **World Inspector** for a
+  built-in one, which is read-only. The top bar's back button returns to the list. Under the world's name the header says whether it
   is a Tutorial, Story, Challenge or User world.
 - Header: **Play** (green, off while anything is unsaved; leaving that run returns to the editor's
   Blueprint **Test** tab), **Export zip** (built-in worlds are read-only) and **Help**: searchable
@@ -152,11 +155,13 @@ scenario: "World Tester" shows under "You".
 - **Minigames** has a sub-tab per game, Sudoku first, in every world. A game with a puzzle bank
   of the world's own opens that file, with the built-in levels listed read-only under its text.
   Any other game shows its built-in levels as a read-only file.
-- Each file: **Edit** (JSON text with search, line and column, **Validate JSON**, **Dependencies:**
-  buttons for the files it uses (one **Minigames** button for all puzzle banks; a Manifest element
-  that names tasks also gets Trivia and Minigames), in tab order, colored by the section they open
-  with `↗` when that is another section, **Used by** buttons for the files that use it, Save, Discard), **Schema**, **Create from AI**. Nothing is parsed while
-  typing. A file with a syntax error opens as text. Unsaved tabs and title show `*`.
+- Each file: **Edit** (JSON text with search, line and column, and **Validate JSON**), **Schema**,
+  **Create from AI**. Between the file's name and its buttons (Validate JSON, Save, Discard), a
+  **Dependencies** row has buttons for the files it uses (one **Minigames** button for all puzzle
+  banks; a Manifest element that names tasks also gets Trivia and Minigames), and a **Used by** row
+  has buttons for the files that use it. Both are in tab order, colored by the section they open.
+  Nothing is parsed while typing. A file with a syntax error opens as text. Unsaved tabs and title
+  show `*`.
 - **Validate JSON** checks syntax, format, version and schema and lists each problem with path,
   line and expectation; older versions get a note on what to change.
 - **Save** writes nothing unless the whole world as it would be on disk has no broken link.

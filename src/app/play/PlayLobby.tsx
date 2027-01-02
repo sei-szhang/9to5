@@ -20,6 +20,7 @@ import {
   emptyProgress,
   filterRows,
   folderById,
+  loadFolder,
   packageOf,
   perkWaiting,
   earnedEp,
@@ -95,7 +96,7 @@ export function PlayLobby({
   // The list runs from the easiest story world up, so its first is where to begin (SCR-2361).
   const startHere = filterRows(all, "story")[0]?.id;
   const records = useRecords(storage, all);
-  const chooseScenario = useScenarioPopup(storage, modals, volumes, styleChoice);
+  const chooseScenario = useScenarioPopup(storage, modals, volumes, styleChoice, setNote);
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
@@ -108,7 +109,7 @@ export function PlayLobby({
     <div class="screen play-lobby world-list">
       <p class="scn-actions">
         <a class="ui-button" href={hrefFor("plans")}>
-          Switch to World Inspector
+          Switch to Editor
         </a>
         <button
           type="button"
@@ -163,6 +164,7 @@ function useScenarioPopup(
   modals: ModalStore,
   volumes: () => Volumes,
   styleChoice: () => StyleId | undefined,
+  onNote: (text: string) => void,
 ): (row: WorldSummary, initial?: string) => void {
   const close = useRef<() => void>(undefined);
   const opening = useRef(false);
@@ -174,15 +176,14 @@ function useScenarioPopup(
       close.current?.();
     };
   }, []);
-  return (row, initial) => {
+  const open = (row: WorldSummary, initial?: string): void => {
     const folder = folderById(row.id);
     const pkg = folder ? packageOf(folder) : undefined;
     if (!folder || !pkg || pkg.scenarios.length === 0) {
+      opening.current = false;
       location.hash = playHref(row.id);
       return;
     }
-    if (opening.current) return;
-    opening.current = true;
     const cards = scenarioCards(pkg, (name) => folder.files.get(name));
     const characters = characterCards(pkg);
     const voices = characterVoices(folder, pkg, volumes);
@@ -223,6 +224,20 @@ function useScenarioPopup(
       close.current = undefined;
       opening.current = false;
     });
+  };
+  return (row, initial) => {
+    if (opening.current) return;
+    opening.current = true;
+    // The hosted version downloads the world first: its cards are in files of its own.
+    void loadFolder(row.id).then(
+      () => {
+        if (live.current) open(row, initial);
+      },
+      (error: unknown) => {
+        opening.current = false;
+        onNote(error instanceof Error ? error.message : String(error));
+      },
+    );
   };
 }
 
@@ -358,7 +373,7 @@ function PlayButton(props: {
 
 /**
  * A row's Completion cell, EP cell (the bank) and Perks cell (round-3 15 and 23, SCR-320).
- * Deleting and editing belong to the World Inspector.
+ * Deleting and editing belong to the Editor.
  */
 function RowCells(props: {
   readonly row: WorldSummary;

@@ -25,7 +25,7 @@ The same with npm directly:
 npm ci
 npm run dev          # hot-reload development server
 npm run build        # dist/9to5.html (single file)
-npm run build:web    # dist/web/: the Pages version, songs in audio/ beside the page
+npm run build:web    # dist/web/: the hosted version, assets as separate files
 npm run ci           # lint, format, typecheck, boundaries, tests + coverage, build, size budget
 ```
 
@@ -74,6 +74,7 @@ The built-in worlds use fictional people and synthetic buildings only.
 | `test`, `test:coverage`, `test:perf`          | Vitest; coverage thresholds per doc 10 §2                                               |
 | `spikes`                                      | Runs spikes SP-1 to SP-4 in Chrome against `dist/9to5.html` → `test-output/spikes.json` |
 | `size-budget`                                 | Fails if `dist/9to5.html` exceeds 100 MB                                                |
+| `site-check`                                  | Fails if the hosted version has a file over 25 MB or a large first load                 |
 | `smoke`, `load-test`                          | Scripted play of the built file; many worlds loaded in a row (not in CI)                |
 | `loc`                                         | `cloc` report, app and tests separately (needs `cloc` installed)                        |
 | `sloc`                                        | Built-in SLOC count by area and module, no blank lines or comments (no `cloc` needed)   |
@@ -91,12 +92,14 @@ and open `9to5.html` in Chrome. Coverage HTML, `junit.xml` and `sloc.json` are i
 
 Pushes to `main` also run a CodeQL analysis and a build report.
 
-**Live preview.** Pushes to `main` publish the web version to GitHub Pages at
-<https://sei-szhang.github.io/9to5/> when the repository variable `PAGES_ENABLED` is `true`. It loads
-faster than the single file because each long song is downloaded only when it is about to play. The
-single file, with everything inside, is published beside it at
-<https://sei-szhang.github.io/9to5/9to5.html>. A fork
-turns it on under Settings → Pages → Source: **GitHub Actions**, then adds that variable.
+**Live preview.** Pushes to `main` publish the hosted version to GitHub Pages at
+<https://sei-szhang.github.io/9to5/> when the repository variable `PAGES_ENABLED` is `true`. It is a
+small page that downloads worlds, models, pictures and sounds when they are needed, so it opens
+much faster than the single file. A fork turns it on under Settings → Pages → Source: **GitHub
+Actions**, then adds that variable.
+
+**Other hosts.** `dist/web/` is a static site: upload it as it is. For Cloudflare Pages, no file may
+exceed 25 MiB (`npm run site-check` checks this) and `_headers` sets the caching.
 
 ## Documentation
 

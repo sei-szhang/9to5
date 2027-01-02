@@ -358,6 +358,18 @@ export function staplerPresses(
   });
 }
 
+/**
+ * The misses still allowed after these presses, counting the one that loses: at 0 the level cannot
+ * be won any more.
+ */
+export function staplerHearts(
+  level: Levels["stapler-timing"],
+  presses: readonly { readonly hit: boolean }[],
+): number {
+  const { hits, presses: most } = staplerTargets(level);
+  return Math.max(0, most - hits + 1 - presses.filter((p) => !p.hit).length);
+}
+
 /** Press times that hit every time: what a perfect player would do. */
 function solveStapler(level: Levels["stapler-timing"]): number[] {
   const { hits, seconds } = staplerTargets(level);
@@ -495,7 +507,7 @@ export interface GameRules<T extends MinigameType> {
 export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   "inbox-sort": {
     label: "Inbox Sort",
-    instruction: "File each email as Urgent or Later before it reaches the end.",
+    instruction: "File each email as Urgent or Later.",
     helpEffect: `Files the next ${String(INBOX_HELPED)} emails for you.`,
     check: () => undefined,
     solve: (l) => l.emails.map((e) => e.urgent),
@@ -503,7 +515,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "cable-connect": {
     label: "Cable Connect",
-    instruction: "Join each pair of same-colored ports without crossing.",
+    instruction: "Join matching ports. No crossing.",
     helpEffect: "Lays all the cables but one.",
     check: (l) => {
       const ends = l.pairs.flat();
@@ -519,7 +531,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "stapler-timing": {
     label: "Stapler Timing",
-    instruction: "Staple while the marker is in the green zone.",
+    instruction: "Staple when the marker is in the green.",
     helpEffect: "Makes the green zone much wider.",
     check: (l) => {
       const { hits, presses } = staplerTargets(l);
@@ -555,7 +567,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "meeting-memory": {
     label: "Meeting Memory",
-    instruction: "Flip two cards at a time and match the pairs of people.",
+    instruction: "Match the pairs of faces.",
     helpEffect: "Shows every card for 2 seconds.",
     check: () => undefined,
     solve: (l) => memoryPairs(l),
@@ -563,7 +575,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "copier-jam": {
     label: "Copier Jam",
-    instruction: "Slide the sheets back into order, 1 to 8 with the gap last.",
+    instruction: "Slide the sheets into order, 1 to 8.",
     helpEffect: "Makes all but the last two moves.",
     check: (l) => {
       if ([...l.tiles].sort().join("") !== "012345678")
@@ -576,7 +588,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "coffee-run": {
     label: "Coffee Run",
-    instruction: "Carry the coffee down the hallway: one spill ends the walk.",
+    instruction: "Dodge the boxes. One spill ends it.",
     helpEffect: "Clears all but one obstacle.",
     check: (l) => {
       const wide = l.obstacles.some((o) => typeof o !== "number" && new Set(o).size !== 2);
@@ -592,7 +604,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "spot-the-typo": {
     label: "Spot the Typo",
-    instruction: "Mark the typos in the memo, then press Submit.",
+    instruction: "Mark every typo, then Submit.",
     helpEffect: "Highlights all the typos but one.",
     check: (l) =>
       typoIndices(l).length === l.typos.length && new Set(l.typos).size === l.typos.length
@@ -613,7 +625,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "calendar-tetris": {
     label: "Calendar Tetris",
-    instruction: "Drag every meeting into the day without overlaps.",
+    instruction: "Fit every meeting into the day.",
     helpEffect: "Places all but one meeting.",
     check: (l) => (solveCalendar(l) ? undefined : "The meetings cannot all fit."),
     solve: (l) => solveCalendar(l) ?? [],

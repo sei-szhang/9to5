@@ -999,48 +999,6 @@
   }
  ],
  "minigameLogo": true,
- "minigameText": [
-  {
-   "gameType": "stapler-timing",
-   "title": "Pull it now",
-   "line": "One clean pull. Too soon is dough, too late is coal."
-  },
-  {
-   "gameType": "coffee-run",
-   "title": "The bun round",
-   "line": "Every door, every bun, the right way round."
-  },
-  {
-   "gameType": "meeting-memory",
-   "title": "Whose order",
-   "line": "Match each cake to whoever asked for it."
-  },
-  {
-   "gameType": "spreadsheet-sum",
-   "title": "Weigh it out",
-   "line": "Find the two weights that make the total."
-  },
-  {
-   "gameType": "inbox-sort",
-   "title": "Spike the slips",
-   "line": "What bakes today, and what can wait."
-  },
-  {
-   "gameType": "cable-connect",
-   "title": "Set the sails",
-   "line": "Every rope to its own cleat, none crossed."
-  },
-  {
-   "gameType": "spot-the-typo",
-   "title": "Proof the label",
-   "line": "One wrong letter and it is salt for sugar."
-  },
-  {
-   "gameType": "calendar-tetris",
-   "title": "Fit the ovens",
-   "line": "Every bake gets an hour, and no two share it."
-  }
- ],
  "objectTasks": [
   {
    "placementId": "big-berta",

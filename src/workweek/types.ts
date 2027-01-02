@@ -169,8 +169,6 @@ export interface Setup {
   readonly keptItems?: readonly KeptItem[];
   /** Shows the desktop's picture faintly behind every minigame (SCR-1054). */
   readonly minigameLogo?: boolean;
-  /** The world's own words inside minigames (SCR-1053). */
-  readonly minigameText?: readonly MinigameText[];
 }
 
 /** A thing the player takes from a bound object and keeps for the rest of the run (SCR-1913). */
@@ -182,14 +180,6 @@ export interface KeptItem {
   /** A picture for the inventory, from the image bank. */
   readonly imageId?: string;
   readonly scenarios?: readonly string[];
-}
-
-/** A title and a flavor line for one game, shown above its board. */
-export interface MinigameText {
-  readonly scenarios?: readonly string[];
-  readonly gameType: string;
-  readonly title?: string;
-  readonly line?: string;
 }
 
 /** A task an object offers (SCR-1050): only minigames for now. */

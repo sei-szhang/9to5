@@ -6,7 +6,7 @@ import {
   type SoundCue,
   type SoundLayout,
 } from "../../workweek";
-import { builtinBytes, BUILTIN_URLS } from "./builtin";
+import { builtinBytes, BUILTIN_URLS, UI_SOUNDS } from "./builtin";
 import { isSongUrl } from "./songs";
 
 /**
@@ -20,6 +20,8 @@ export interface SoundPlan {
   readonly songOf: (id: string) => string | undefined;
   /** The downloads this world's music can need, to fetch ahead. */
   readonly songs: readonly string[];
+  /** The downloads its effects and the interface's sounds need, so that none comes late. */
+  readonly effectFiles: readonly string[];
   /** The music of a floor; undefined plays none. */
   readonly musicOf: (floorId: string) => string | undefined;
   /** The variations of a cue that can play. */
@@ -86,18 +88,23 @@ export function soundPlan(
     // Without the voices' folder (SCR-1212) there is none, and a greeting is text only.
     return suited[Math.floor(random() * suited.length)];
   };
+  const effectsFor = (cue: SoundCue): string[] => {
+    const mine = (effects.get(cue) ?? []).filter(there);
+    return mine.length > 0 ? mine : builtins((c) => c.cue === cue).filter(there);
+  };
+  const cues = [...new Set([...effects.keys(), ...BUILTIN_CLIPS.flatMap((c) => c.cue ?? [])])];
+  const urls = (ids: readonly (string | undefined)[]): string[] =>
+    ids.flatMap((id) => {
+      const url = id === undefined ? undefined : songOf(id);
+      return url === undefined ? [] : [url];
+    });
   return {
     clips: { get: (id) => own.get(id) ?? builtinBytes(id) },
     songOf,
-    songs: [layout?.music?.default, ...floors.values()].flatMap((id) => {
-      const url = id === undefined ? undefined : songOf(id);
-      return url === undefined ? [] : [url];
-    }),
+    songs: urls([layout?.music?.default, ...floors.values()]),
+    effectFiles: urls([...cues.flatMap(effectsFor), ...UI_SOUNDS.map((name) => `game-${name}`)]),
     musicOf: (floorId) => has(floors.get(floorId)) ?? has(layout?.music?.default),
-    effects: (cue) => {
-      const mine = (effects.get(cue) ?? []).filter(there);
-      return mine.length > 0 ? mine : builtins((c) => c.cue === cue).filter(there);
-    },
+    effects: effectsFor,
     voiceOf: (id, random) => {
       const who = cast ? cast.npcs.get(id) : { personId: id };
       return who && voiceFor(who, random);

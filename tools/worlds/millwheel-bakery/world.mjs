@@ -459,16 +459,6 @@ export const world = {
   people: PEOPLE,
   characters: CHARACTERS,
   thoughts: THOUGHTS,
-  minigameText: [
-    ["stapler-timing", "Pull it now", "One clean pull. Too soon is dough, too late is coal."],
-    ["coffee-run", "The bun round", "Every door, every bun, the right way round."],
-    ["meeting-memory", "Whose order", "Match each cake to whoever asked for it."],
-    ["spreadsheet-sum", "Weigh it out", "Find the two weights that make the total."],
-    ["inbox-sort", "Spike the slips", "What bakes today, and what can wait."],
-    ["cable-connect", "Set the sails", "Every rope to its own cleat, none crossed."],
-    ["spot-the-typo", "Proof the label", "One wrong letter and it is salt for sugar."],
-    ["calendar-tetris", "Fit the ovens", "Every bake gets an hour, and no two share it."],
-  ],
   objectTasks: [
     {
       placement: "big-berta",

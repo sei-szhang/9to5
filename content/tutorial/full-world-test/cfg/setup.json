@@ -561,16 +561,5 @@
       ]
     }
   ],
-  "minigameText": [
-    {
-      "gameType": "copier-jam",
-      "title": "Tray 2",
-      "line": "Slide the pages home before anyone needs a copy.",
-      "scenarios": [
-        "alice",
-        "bob"
-      ]
-    }
-  ],
   "minigameLogo": true
 }

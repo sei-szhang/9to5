@@ -44,7 +44,7 @@ worlds and contributions, not license terms.
 
 | ID | Requirement |
 |---|---|
-| FR-APP-01 | Main menu: **Play**, **World Inspector**, **Manual**, **Settings**, **About**, plus a link and locally drawn QR code to the source repository. |
+| FR-APP-01 | Main menu: **Play**, **Editor**, **Manual**, **Settings**, **About**, plus a link and locally drawn QR code to the source repository. |
 | FR-APP-02 | Hash routes that work from `file://`: menu `#/`, `#/play`, `#/play/<worldId>?scenario=<id>`, `#/plans` (Inspector), `#/plans/<id>` (Editor), `#/manual/<chapter>`, `#/settings`, `#/about`, `#/diagnostics`. |
 | FR-APP-03 | Errors and long tasks show in a status area and toasts. No blocking browser dialogs. Every popup closes with a × at its top right and with Esc (meetings are the exception, FR-MTG-04). |
 | FR-APP-04 | Leaving a screen with unsaved edits asks first. |

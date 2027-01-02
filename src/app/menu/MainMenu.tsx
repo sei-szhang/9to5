@@ -23,6 +23,13 @@ const GLYPHS = {
       stroke-linejoin="round"
     />
   ),
+  studio: (
+    <g>
+      <path d="M10 15.5V7.5l7-1.5v8" stroke="currentColor" stroke-width="1.6" fill="none" />
+      <circle cx="8.6" cy="15.6" r="2" />
+      <circle cx="15.6" cy="14.1" r="2" />
+    </g>
+  ),
   manual: (
     <path
       d="M12 8c-1.6-1.3-3.6-1.6-6-1.2v10c2.4-.4 4.4-.1 6 1.2 1.6-1.3 3.6-1.6 6-1.2v-10c-2.4-.4-4.4-.1-6 1.2zM12 8v10"
@@ -60,6 +67,12 @@ const DESTINATIONS: readonly Destination[] = [
     name: "Editor",
     description: "Inspect worlds or edit your own.",
     glyph: GLYPHS.plans,
+  },
+  {
+    route: "studio",
+    name: "Studio",
+    description: "Listen to the music and sounds.",
+    glyph: GLYPHS.studio,
   },
   {
     route: "manual",

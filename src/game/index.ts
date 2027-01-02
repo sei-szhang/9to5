@@ -19,7 +19,7 @@ export { PortraitStyle } from "./portrait-style";
 export { PerkIcon } from "./PerkIcon";
 export { PuzzlePreview } from "./minigames/Preview";
 export { autoUiScale, useUiScaleStyle } from "./ui-scale";
-export { builtinBytes, BUILTIN_URLS, UI_SOUNDS } from "./sound/builtin";
+export { builtinBytes, BUILTIN_URLS, UI_SOUNDS, type UiSound } from "./sound/builtin";
 export { builtinProp, loadBuiltinProps } from "./props";
 export { fetchSong, isSongUrl, songSize, songSource } from "./sound/songs";
 export { soundPlan } from "./sound/plan";

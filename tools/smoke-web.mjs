@@ -269,6 +269,25 @@ try {
 
   await crashed();
 
+  // The Studio lists every world's sounds and downloads one only when it is played (SCR-2611).
+  const studio = await open("#/studio");
+  const waltzRow = studio.page.getByRole("button", { name: "Play Wind-up Waltz" });
+  await waltzRow.waitFor({ timeout: TIMEOUT });
+  await studio.page.waitForTimeout(1000);
+  const heard = () => studio.asked.filter((name) => name.endsWith(".mp3"));
+  check(heard().length === 0, `the Studio lists without loading a sound ${heard().join(", ")}`);
+  check(worldsOf(studio.asked).length === 0, "the Studio downloads no world");
+  await waltzRow.click();
+  check(
+    await until(() => heard().join() === "topple-and-co-wind-up-waltz.mp3"),
+    "playing a sound loads that one only",
+  );
+  await studio.page.getByRole("link", { name: "Inspect Topple & Co." }).first().click();
+  await studio.page.getByTestId("audio-bank-preview").waitFor({ timeout: TIMEOUT });
+  check(true, "its link opens the world's Audio preview");
+  check(studio.errors.length === 0, `Studio without errors ${studio.errors.join("; ")}`);
+  await studio.context.close();
+
   const edit = await open("#/plans/preset%2Ftopple-and-co");
   const button = edit.page.getByRole("button", { name: "Export zip" });
   await button.waitFor({ timeout: TIMEOUT });

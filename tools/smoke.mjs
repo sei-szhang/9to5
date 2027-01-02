@@ -893,6 +893,17 @@ try {
   await shot("5e-world-map-help");
   await page.getByRole("button", { name: "Close", exact: true }).click();
 
+  await begin("studio");
+  await page.goto(`${PAGE_URL}#/studio`);
+  await page.getByLabel("World", { exact: true }).selectOption({ label: "Topple & Co." });
+  await page.getByRole("button", { name: "Play Wind-up Waltz" }).click();
+  await page.getByRole("button", { name: "Pause", exact: true }).waitFor({ timeout: TIMEOUT });
+  if (await page.locator("[data-menu-player]").isVisible())
+    throw new Error("the menu player shows over the Studio");
+  await shot("5f0-studio");
+  await page.getByRole("link", { name: "Inspect Topple & Co." }).first().click();
+  await page.getByTestId("audio-bank-preview").waitFor({ timeout: TIMEOUT });
+
   await begin("world editor objects");
   // A world with models: the built-in Full World Test's Objects preview (SCR-1790).
   await page.getByRole("link", { name: "Editor", exact: true }).click();

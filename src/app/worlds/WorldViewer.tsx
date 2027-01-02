@@ -14,7 +14,8 @@ import {
   type Picked,
   useDraft,
 } from "./viewer/draft";
-import { TOP_LABEL, UNSAVED, type TabId } from "./viewer/types";
+import { AUDIO_BANK, TOP_LABEL, UNSAVED, type TabId } from "./viewer/types";
+import { soundsViewOf } from "../router";
 import { editorRefresh } from "./WorldToolbar";
 import { BrokenLinks, VersionList, ViewerHeader, useLeaveGuard } from "./viewer/header";
 import { UpgradeOffer } from "./viewer/upgrade-offer";
@@ -41,9 +42,7 @@ export function WorldViewer(props: {
   const { row, services } = props;
   const readOnly = row.source === "preset";
   const d = useDraft(props);
-  const [tab, setTab] = useState<TabId>("blueprint");
-  /** The sub-tab picked in Manifest and in Library, kept here so "Go to" can set it. */
-  const [picked, setPicked] = useState<Picked>({});
+  const { tab, setTab, picked, setPicked, startSub } = useOpenTabs(d);
   const dirtyAll = d.dirtyIn(d.allNames);
   useLeaveGuard(services, row.name, dirtyAll.length > 0);
   useEditorRefresh(d, row);
@@ -96,6 +95,7 @@ export function WorldViewer(props: {
         row={row}
         services={services}
         readOnly={readOnly}
+        startSub={startSub}
         picked={picked}
         onPick={(group, name) => {
           setPicked((p) => ({ ...p, [group]: name }));
@@ -112,6 +112,21 @@ export function WorldViewer(props: {
       />
     </section>
   );
+}
+
+/**
+ * The tab shown and the sub-tabs picked in Manifest and in Library, kept here so "Go to" can set
+ * them. A link from the Studio opens the world on its sounds (SCR-2611).
+ */
+function useOpenTabs(d: Draft) {
+  const [sounds] = useState(() => soundsViewOf(location.hash));
+  const [tab, setTab] = useState<TabId>(sounds ? "library" : "blueprint");
+  const [picked, setPicked] = useState<Picked>(() => {
+    const bank = d.groups.library.find((n) => d.formatOfName(n) === AUDIO_BANK);
+    return sounds && bank !== undefined ? { library: bank } : {};
+  });
+  const startSub = sounds ? ("preview" as const) : undefined;
+  return { tab, setTab, picked, setPicked, startSub };
 }
 
 /** Offers Refresh at the top right while the world shown is one read from disk (SCR-1790). */
@@ -139,6 +154,8 @@ function TabBody(props: {
   /** Something is not saved, so Create from AI is off (SCR-1790). */
   readonly unsaved: boolean;
   readonly picked: Picked;
+  /** The element sub-tab to open first. */
+  readonly startSub: "preview" | undefined;
   readonly onPick: (group: keyof Picked, name: string) => void;
   readonly onGo: (name: string) => void;
 }): JSX.Element {
@@ -201,6 +218,7 @@ function TabBody(props: {
           {...shared}
           {...pickOf(props, "library")}
           section="library"
+          startSub={props.startSub}
           empty="This world has no Library elements."
           assets={{ files: d.assets }}
         />

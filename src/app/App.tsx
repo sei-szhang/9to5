@@ -19,12 +19,14 @@ import { PlayLobby } from "./play/PlayLobby";
 import { PlayRoute } from "./play/PlayRoute";
 import { PlanViewerScreen } from "./plans/PlanViewerScreen";
 import { SettingsScreen } from "./settings/SettingsScreen";
+import { StudioScreen } from "./studio/StudioScreen";
 import { buildLabel } from "./build-info";
 
 const TITLES: Record<Route, string> = {
   menu: "Directory",
   play: "Play",
   plans: "Editor",
+  studio: "Studio",
   manual: "Manual",
   settings: "Settings",
   about: "About",
@@ -121,6 +123,8 @@ function renderScreen(
           <PlanViewerScreen key={param ?? ""} services={services} buildingId={param} />
         </PreviewVolumes.Provider>
       );
+    case "studio":
+      return <StudioScreen storage={services.storage} />;
     case "manual":
       return <ManualScreen chapter={param} />;
     case "settings":

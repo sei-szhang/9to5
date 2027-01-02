@@ -361,11 +361,11 @@ reduced-motion settings cut the movement). A partly right result earns PP in pro
 as done, not solved.
 
 **Result screen.** Every game, Sudoku included, ends on the same screen: how it went (Solved,
-Partly done, Not solved), **Performance** (the quality), **PP multiplier** (the score; left out
+Partly done, Not solved), **Performance** (the quality), **PP multiplier** (the score, with a shining **Perfect score** tag beside it at ×1.00; left out
 where the play pays no PP and in a Challenge), **EP Rewards** (only where EP is paid) and **PP
 Rewards** as what it paid over the most it could ("+7 / 10"). A game that ends while its window is
 open keeps its board up for about a second, taking no input, and the result screen then takes its
-place. A game opened after it ended, and one solved by Mastermind, shows the screen at once. In its own window, **Done** under it closes the window; a meeting goes on with **Next**. Timed games wait while the hint confirm is open, and show the time left in one shared timer
+place. A game opened after it ended, and one solved by Mastermind, shows the screen at once. In its own window, **Done** closes the window, in one row at the bottom with **Practice** and **Play** (at an object) or **Play again**; a meeting goes on with **Next**. Timed games wait while the hint confirm is open, and show the time left in one shared timer
 bar at the bottom of the game, the seconds written inside it. Meeting Memory deals nothing until
 **Start**, on every level.
 
@@ -387,10 +387,10 @@ own) gets 30. Every level must be winnable (schema
 | `sudoku-4x4` (also `sudoku-6x6`) | Fill the grid; not checked until Submit, then locked. 4×4 has 2×2 boxes | solved or not | fills cells |
 | `inbox-sort` | File each email (6–12), shown on a still mail card, Urgent or Later before its time ends | share right | files the next 6 |
 | `cable-connect` | 5×5 to 7×7 grid, join 3–6 color pairs without crossing (drawn as cables), around blocked cells; joining the last pair hands the board in, and there is no Submit | share of cables | lays all but one |
-| `stapler-timing` | Press while the sweeping marker is in the green zone; a level sets hits and presses, and may make the zone move or shrink and the marker change speed. An arrow under the bar marks where each press landed. Hits still needed show as red hearts, staples left as black triangles | hits / hits needed | zone ×2.5 (max 80 %) |
+| `stapler-timing` | Press while the sweeping marker is in the green zone; a level sets hits and presses, and may make the zone move or shrink and the marker change speed. An arrow under the bar marks where each press landed. Staples still to land show as black triangles, and one goes with each hit; the misses left show as red hearts, one going with each miss. The game ends when the hits are landed or the hearts are gone (presses − hits + 1 of them) | hits / hits needed | zone ×2.5 (max 80 %) |
 | `spreadsheet-sum` | Each round, pick the two or three cells that add to the target (exactly one choice) | share of rounds | greys wrong cells |
 | `meeting-memory` | Flip two cards, match 3–8 pairs of faces within the time: those the level names (`people`), else NPCs drawn by chance; a face-up card shows the first name. A level may show every card first, or swap two face-down cards after some misses | pairs found / pairs | shows all for 2 s |
-| `copier-jam` | 3×3 sliding puzzle, 1–8 with the gap last; sheets slide, and those that can move have a thick bright outline | solved or not | all but last two moves |
+| `copier-jam` | 3×3 sliding puzzle, 1–8 with the gap last; a sheet next to the gap is tapped, or swiped into it (it follows the finger and goes home past 30 % of the way); those that can move have a thick bright outline | solved or not | all but last two moves |
 | `coffee-run` | Three lanes; dodge 4–30 obstacles carrying coffee, some two lanes wide. The first spill ends the walk | 1 without a spill, else the share of the walk survived (at most 0.95) | one obstacle left |
 | `spot-the-typo` | Mark the 2–5 typos in a memo, then **Submit**, which works once as many words are marked as there are typos; a tap on a marked word unmarks it | typos found | highlights all but one |
 | `calendar-tetris` | Drag every meeting block into the day grid (or pick it and tap where it starts); a dragged block is held by its middle, a placed one can be dragged or tapped back, and the last one placed ends the game | all placed or not | places all but one |
@@ -419,9 +419,8 @@ finished or abandoned. **Abandon** (a hold button) ends it for good; abandoning 
 was earned before and offers no further replay. A task with `retryAfterAbandon` (§4) can be taken
 again.
 
-**A world's own words** (`minigameText` in the setup, doc 04): a title and one line for a game,
-shown above its board wherever it is started (mail, NPC, object or meeting). The levels and
-rules stay the same, and a game without words looks as usual.
+**What to do.** Every game shows one short instruction above its board, and no other words: a world
+cannot add a title or flavor text, and the interaction panel under a game stays blank.
 
 With `"minigameLogo": true` the desktop picture (`desktopImageId`, the company logo) shows faintly
 behind every board.

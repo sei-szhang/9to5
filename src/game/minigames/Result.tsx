@@ -92,7 +92,9 @@ export function GameResult(props: {
         {multiplied ? (
           <>
             <dt>PP multiplier</dt>
-            <dd>×{score.toFixed(2)}</dd>
+            <dd>
+              {score >= 1 ? <em class="mg__perfect">Perfect score</em> : null}×{score.toFixed(2)}
+            </dd>
           </>
         ) : null}
         {pay ? <Rewards {...pay} /> : null}

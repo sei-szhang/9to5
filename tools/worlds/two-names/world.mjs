@@ -456,17 +456,6 @@ export const world = {
   people: PEOPLE,
   characters: CHARACTERS,
   thoughts: THOUGHTS,
-  minigameText: [
-    ["calendar-tetris", "Book the room", "Both diaries, one room, no overlaps."],
-    ["copier-jam", "Free the printer", "It takes both studios' paper. Badly."],
-    ["meeting-memory", "Whose note", "Match the notes on the wall to their twins."],
-    ["inbox-sort", "Sort the paper", "What needs a partner today, and what can wait."],
-    ["spot-the-typo", "Proof the sheet", "One wrong letter on a door lasts for years."],
-    ["spreadsheet-sum", "Check the figures", "Find the two numbers that make the total."],
-    ["stapler-timing", "One clean press", "Hang it, pin it, glue it: once."],
-    ["coffee-run", "The order", "Both kitchens, every cup right."],
-    ["sudoku-4x4", "Sketch the grid", "Every row, column and block once."],
-  ],
   objectTasks: [
     {
       placement: "plan-chest",

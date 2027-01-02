@@ -443,17 +443,6 @@ export const world = {
   people: PEOPLE,
   characters: CHARACTERS,
   thoughts: THOUGHTS,
-  minigameText: [
-    ["calendar-tetris", "Hang the wall", "Fit every frame on the wall, none overlapping."],
-    ["spot-the-typo", "Read the label", "One wrong letter and visitors write in."],
-    ["meeting-memory", "Which drawer", "Small things live in pairs of drawers."],
-    ["cable-connect", "Light the case", "Lamps to sockets, no crossed wires."],
-    ["inbox-sort", "Sort the post", "What needs a signature today, and what can wait."],
-    ["spreadsheet-sum", "Count the tickets", "Find the two numbers that make the total."],
-    ["stapler-timing", "One clean press", "Glue, pin or seat it: once."],
-    ["coffee-run", "The order", "Cups for drivers and donors, all correct."],
-    ["sudoku-4x4", "Fit the pieces", "Every row, column and block once."],
-  ],
   objectTasks: [
     {
       placement: "label-press",

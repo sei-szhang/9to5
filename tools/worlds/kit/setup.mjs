@@ -47,7 +47,6 @@ export function writeSetup(kit, placed) {
       })),
     personBindings: world.people.map((p) => ({ key: p.id, npcId: npcId(p.id) })),
     minigameLogo: true,
-    minigameText: world.minigameText.map(([gameType, title, line]) => ({ gameType, title, line })),
     objectTasks: world.objectTasks.map((o) => ({
       placementId: o.placement,
       name: o.name,

@@ -1535,53 +1535,6 @@
   }
  ],
  "minigameLogo": true,
- "minigameText": [
-  {
-   "gameType": "calendar-tetris",
-   "title": "Book the room",
-   "line": "Both diaries, one room, no overlaps."
-  },
-  {
-   "gameType": "copier-jam",
-   "title": "Free the printer",
-   "line": "It takes both studios' paper. Badly."
-  },
-  {
-   "gameType": "meeting-memory",
-   "title": "Whose note",
-   "line": "Match the notes on the wall to their twins."
-  },
-  {
-   "gameType": "inbox-sort",
-   "title": "Sort the paper",
-   "line": "What needs a partner today, and what can wait."
-  },
-  {
-   "gameType": "spot-the-typo",
-   "title": "Proof the sheet",
-   "line": "One wrong letter on a door lasts for years."
-  },
-  {
-   "gameType": "spreadsheet-sum",
-   "title": "Check the figures",
-   "line": "Find the two numbers that make the total."
-  },
-  {
-   "gameType": "stapler-timing",
-   "title": "One clean press",
-   "line": "Hang it, pin it, glue it: once."
-  },
-  {
-   "gameType": "coffee-run",
-   "title": "The order",
-   "line": "Both kitchens, every cup right."
-  },
-  {
-   "gameType": "sudoku-4x4",
-   "title": "Sketch the grid",
-   "line": "Every row, column and block once."
-  }
- ],
  "objectTasks": [
   {
    "placementId": "plan-chest",

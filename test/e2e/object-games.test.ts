@@ -86,10 +86,9 @@ describe("object games", () => {
     expect(g.run.playObject(id)?.game?.level.difficulty).toBe("hard");
   });
 
-  it("carries the world's own words and logo for its games", () => {
+  it("carries the world's own logo for its games", () => {
     const g = start();
     const looks = minigameLooks(g.run, fixtureWorld("object-games").images);
-    expect(looks.texts.map((t) => t.gameType)).toEqual(["copier-jam"]);
     expect(looks.logo).toMatch(/^data:image/);
   });
 

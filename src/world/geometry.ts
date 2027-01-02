@@ -325,6 +325,8 @@ export interface PlanDoor {
   readonly elevatorId: string | undefined;
   /** Has a window in its leaf (SCR-974). */
   readonly glazed: boolean;
+  /** A door in the building's outer wall: the way out, open only for leaving work (SCR-2591). */
+  readonly exterior: boolean;
 }
 
 /** Converts a door to plan meters. */
@@ -344,6 +346,7 @@ export function planDoor(floor: FloorSpec, d: FloorSpec["doors"][number]): PlanD
     hostWallIds: d.hostWallIds,
     elevatorId: d.elevatorId,
     glazed: d.glazed === true,
+    exterior: d.leadsOutside,
   };
 }
 

@@ -11,6 +11,8 @@ export type WorkWeekModal =
       readonly from?: string;
     }
   | { readonly t: "tasks" }
+  /** "Leave Work", asked at a door out of the building (SCR-2591). */
+  | { readonly t: "leave" }
   | { readonly t: "people" }
   | { readonly t: "picture"; readonly id: string }
   | { readonly t: "collectible"; readonly id: string; readonly first: boolean }

@@ -138,7 +138,7 @@ export abstract class SessionWalkers extends SessionTravel {
   protected syncLocks(): void {
     const { access } = this.options;
     const model = this.sim.model;
-    const key = `${String(this.floorLoads)}#${String(this.discovery.revision)}#${String(access?.revision ?? 0)}`;
+    const key = `${String(this.floorLoads)}#${String(this.discovery.revision)}#${String(access?.revision ?? 0)}#${String(access?.exitsOpen)}`;
     if (key === this.lockKey) return;
     this.lockKey = key;
     this.renderer.setDoorFrames(doorFrames(this.discovery, access, model));

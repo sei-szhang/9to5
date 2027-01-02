@@ -29,10 +29,7 @@
           "imageId": "pocket-flat-duck",
           "floorId": "f1-floor",
           "spaceId": "f1-loading",
-          "atPct": [
-            10,
-            40
-          ]
+          "atPct": [6, 40]
         },
         {
           "id": "captain-peg",
@@ -42,10 +39,7 @@
           "imageId": "pocket-captain-peg",
           "floorId": "f1-floor",
           "spaceId": "f1-stockroom",
-          "atPct": [
-            86,
-            91
-          ]
+          "atPct": [86, 94]
         },
         {
           "id": "moth-elephant",
@@ -55,10 +49,7 @@
           "imageId": "pocket-moth-elephant",
           "floorId": "f2-floor",
           "spaceId": "f2-nook",
-          "atPct": [
-            93,
-            86
-          ]
+          "atPct": [93, 94]
         },
         {
           "id": "half-robot",
@@ -68,10 +59,7 @@
           "imageId": "pocket-half-robot",
           "floorId": "f2-floor",
           "spaceId": "f2-playroom",
-          "atPct": [
-            5,
-            88
-          ]
+          "atPct": [5, 94]
         },
         {
           "id": "penny-snail",
@@ -81,10 +69,7 @@
           "imageId": "pocket-penny-snail",
           "floorId": "f3-floor",
           "spaceId": "f3-archive",
-          "atPct": [
-            8,
-            24
-          ]
+          "atPct": [7, 6]
         },
         {
           "id": "sir-cork",
@@ -107,10 +92,7 @@
           "imageId": "pocket-wobbert-zero",
           "floorId": "f3-floor",
           "spaceId": "f3-terrace",
-          "atPct": [
-            92,
-            88
-          ]
+          "atPct": [92, 94]
         }
       ]
     }

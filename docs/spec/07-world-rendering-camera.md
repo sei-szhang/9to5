@@ -31,6 +31,7 @@ may pin `k`; furnishing sizes stay native and only their positions scale.
 | Floors | Room polygons (earcut), color by room type or finishes; a footprint slab below |
 | Walls | Boxes, 0.12–0.45 m thick, full wall height, split at doors and windows; corner ends extended by half a thickness, door ends not. Exterior walls 1.5× thicker with a darker cap. |
 | Doors | Lintel from 2.1 m; 4 cm leaves swinging up to 80°; double doors two half leaves; `opening` none. Locked doors stay shut. |
+| Ways out | Doors to `outside`: dark steel leaves with a daylight window, a push bar and a kick plate, no knobs, and a green mat inside (SCR-2592). They stay shut. |
 | Elevator doors | Static frame with two panels parked open at the threshold; a locked one shows closed |
 | Stairs | 8 treads in the stairwell (a room of type `stair`) rising away from the stop (down treads darker), and a round "STAIRS" floor label; a stop elsewhere gets the label alone (SCR-2050) |
 | Connector labels | "STAIRS" or "ELEVATOR", dark disc with white ring at each stop, turned upright to the camera; clicking it uses the connector |

@@ -347,7 +347,15 @@ puzzle solved, talk or delivery done), or from a talk or meeting answer's `unloc
 pays off. A door with `unlocksOnAccept` also opens as soon as that task is accepted, or at the
 deadline of the task's first offer if it never was; while it waits for a task offered by mail, the
 starting point's mark pulses. The offer of such a task says that accepting it unlocks the door. Opened locks stay open for the run, with a notice. A locked door or closed floor refuses
-with the reason and, if known, when it opens. Walking NPCs ignore locks.
+with the reason and, if known, when it opens. It is named after the room on the other side from the
+player (SCR-2590), in the refusal and, while they stand beside it, on the map. Walking NPCs ignore
+locks.
+
+**Ways out (SCR-2591).** Every door to `outside` is locked ("The way out is locked." and what is
+still to do) until the day can be left early. Then walking into it, or clicking it, opens the Leave
+Work window of the starting point; closing the window keeps the player inside, by the door. The door
+itself never opens. Like other locks it is framed red or green, and marked on the map, once come
+across. Both the starting point and such a door end the day.
 
 ## 7. Minigames
 
@@ -616,7 +624,8 @@ and after closing a minigame midway. The lines come from the characters file
 
 **Collectibles.** A world may hide things in the building (Collectibles element). One lies
 flat on the floor of its room as a small picture with sparkles (one placed inside furniture lies on
-the free floor beside it, SCR-2491): no overhead mark, no map or minimap symbol. Walking up
+the free floor beside it, SCR-2491). In the story worlds most of them lie close to a wall, often one
+that hides them until the camera is turned (SCR-2593). It has no overhead mark, no map or minimap symbol. Walking up
 and using it picks it up, and it is gone until the next run, when every item lies in its place again.
 A found item is recorded at once in the world's records, across runs, scenarios and characters, even
 if the run is abandoned. The popup marks a first-ever find apart from a refind. The character
